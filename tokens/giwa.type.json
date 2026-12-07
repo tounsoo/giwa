@@ -1,0 +1,74 @@
+{
+  "giwa": {
+    "type": {
+      "display": {
+        "size": {
+          "$description": "Font size for display hero headings.",
+          "$type": "dimension",
+          "$value": { "$ref": "#/font/size/6/$value" }
+        },
+        "leading": {
+          "$description": "Line height for display hero headings.",
+          "$type": "number",
+          "$value": { "$ref": "#/font/leading/tight/$value" }
+        },
+        "weight": {
+          "$description": "Font weight for display hero headings.",
+          "$type": "fontWeight",
+          "$value": { "$ref": "#/font/weight/bold/$value" }
+        }
+      },
+      "headline": {
+        "size": {
+          "$description": "Font size for primary page headlines.",
+          "$type": "dimension",
+          "$value": { "$ref": "#/font/size/5/$value" }
+        },
+        "leading": {
+          "$description": "Line height for primary page headlines.",
+          "$type": "number",
+          "$value": { "$ref": "#/font/leading/tight/$value" }
+        },
+        "weight": {
+          "$description": "Font weight for primary page headlines.",
+          "$type": "fontWeight",
+          "$value": { "$ref": "#/font/weight/bold/$value" }
+        }
+      },
+      "title": {
+        "size": {
+          "$description": "Font size for section and dialog titles.",
+          "$type": "dimension",
+          "$value": { "$ref": "#/font/size/4/$value" }
+        },
+        "leading": {
+          "$description": "Line height for section and dialog titles.",
+          "$type": "number",
+          "$value": { "$ref": "#/font/leading/snug/$value" }
+        },
+        "weight": {
+          "$description": "Font weight for section and dialog titles.",
+          "$type": "fontWeight",
+          "$value": { "$ref": "#/font/weight/medium/$value" }
+        }
+      },
+      "caption": {
+        "size": {
+          "$description": "Font size for secondary captions and compact helper notes.",
+          "$type": "dimension",
+          "$value": { "$ref": "#/font/size/1/$value" }
+        },
+        "leading": {
+          "$description": "Line height for secondary captions and compact helper notes.",
+          "$type": "number",
+          "$value": { "$ref": "#/font/leading/default/$value" }
+        },
+        "weight": {
+          "$description": "Font weight for secondary captions and compact helper notes.",
+          "$type": "fontWeight",
+          "$value": { "$ref": "#/font/weight/regular/$value" }
+        }
+      }
+    }
+  }
+}

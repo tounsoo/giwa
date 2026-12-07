@@ -1,0 +1,40 @@
+import { Text as TodaeText, type TextAs, type TextRootProps } from "@tounsoo/todae";
+
+export type TextRole = "display" | "headline" | "title" | "body" | "label" | "caption";
+
+const DEFAULT_TAG_BY_ROLE: Readonly<Record<TextRole, TextAs>> = {
+  display: "h1",
+  headline: "h2",
+  title: "h3",
+  body: "p",
+  label: "span",
+  caption: "span",
+};
+
+const ROLE_CLASS_BY_ROLE: Readonly<Partial<Record<TextRole, string>>> = {
+  display: "giwa-text--display",
+  headline: "giwa-text--headline",
+  title: "giwa-text--title",
+  caption: "giwa-text--caption",
+};
+
+export type TextProps = Omit<TextRootProps, "variant"> & {
+  textRole?: TextRole;
+  variant?: never;
+};
+
+export function Text({ textRole = "body", as, className, ref, ...props }: TextProps) {
+  const resolvedAs = as ?? DEFAULT_TAG_BY_ROLE[textRole];
+  const roleClass = ROLE_CLASS_BY_ROLE[textRole];
+  const mergedClassName = [roleClass, className].filter(Boolean).join(" ") || undefined;
+
+  return (
+    <TodaeText.Root
+      ref={ref}
+      as={resolvedAs}
+      variant={textRole === "label" ? "label" : undefined}
+      className={mergedClassName}
+      {...props}
+    />
+  );
+}

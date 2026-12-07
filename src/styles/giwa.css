@@ -1,0 +1,92 @@
+@layer reset, todae, giwa, app;
+
+@layer giwa {
+  .giwa-text--display {
+    font-size: var(--todae-giwa-type-display-size);
+    line-height: var(--todae-giwa-type-display-leading);
+    font-weight: var(--todae-giwa-type-display-weight);
+  }
+
+  .giwa-text--headline {
+    font-size: var(--todae-giwa-type-headline-size);
+    line-height: var(--todae-giwa-type-headline-leading);
+    font-weight: var(--todae-giwa-type-headline-weight);
+  }
+
+  .giwa-text--title {
+    font-size: var(--todae-giwa-type-title-size);
+    line-height: var(--todae-giwa-type-title-leading);
+    font-weight: var(--todae-giwa-type-title-weight);
+  }
+
+  .giwa-text--caption {
+    font-size: var(--todae-giwa-type-caption-size);
+    line-height: var(--todae-giwa-type-caption-leading);
+    font-weight: var(--todae-giwa-type-caption-weight);
+  }
+
+  .giwa-page-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--todae-giwa-layout-kicker);
+    margin-block-end: var(--todae-giwa-layout-section);
+  }
+
+  .giwa-page-header__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--todae-giwa-layout-group);
+  }
+
+  .giwa-form-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--todae-giwa-layout-group);
+  }
+
+  .giwa-form-actions {
+    padding-block-start: var(--todae-giwa-layout-inline);
+  }
+
+  .giwa-app-shell {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    block-size: 100dvh;
+  }
+
+  .giwa-app-shell__header {
+    padding-inline: var(--todae-giwa-layout-group);
+    padding-block: var(--todae-giwa-layout-inline);
+    border-block-end: var(--todae-border-width) solid var(--todae-color-border-subtle);
+    background-color: var(--todae-color-bg-surface);
+  }
+
+  .giwa-app-shell__sidebar {
+    padding: var(--todae-giwa-layout-group);
+  }
+
+  .giwa-app-shell__main {
+    padding: var(--todae-giwa-layout-page);
+    overflow: auto;
+  }
+
+  .giwa-interactive {
+    transition-property: background-color, border-color, color, opacity;
+    transition-duration: var(--todae-motion-duration-fast);
+    transition-timing-function: var(--todae-motion-easing-enter);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .giwa-interactive:hover {
+      border-color: var(--todae-color-border-default);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .giwa-interactive {
+      transition-property: opacity, background-color, border-color, color;
+    }
+  }
+}

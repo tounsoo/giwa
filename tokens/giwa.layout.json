@@ -1,0 +1,41 @@
+{
+  "giwa": {
+    "layout": {
+      "tight": {
+        "$description": "Tight layout gap between closely coupled elements such as badges or icon pairs.",
+        "$type": "dimension",
+        "$value": { "$ref": "#/space/1/$value" }
+      },
+      "inline": {
+        "$description": "Inline layout gap between horizontal sibling controls or metadata items.",
+        "$type": "dimension",
+        "$value": { "$ref": "#/space/2/$value" }
+      },
+      "group": {
+        "$description": "Layout gap inside a cohesive group of controls or fields.",
+        "$type": "dimension",
+        "$value": { "$ref": "#/space/3/$value" }
+      },
+      "kicker": {
+        "$description": "Vertical spacing between an eyebrow kicker label and its page or section heading.",
+        "$type": "dimension",
+        "$value": { "$ref": "#/space/1/$value" }
+      },
+      "card": {
+        "$description": "Internal padding and rhythm inside card-like surfaces and panels.",
+        "$type": "dimension",
+        "$value": { "$ref": "#/space/5/$value" }
+      },
+      "section": {
+        "$description": "Vertical spacing separating major sections within a page.",
+        "$type": "dimension",
+        "$value": { "$ref": "#/space/6/$value" }
+      },
+      "page": {
+        "$description": "Outer page padding and top-level layout frame spacing.",
+        "$type": "dimension",
+        "$value": { "$ref": "#/space/8/$value" }
+      }
+    }
+  }
+}

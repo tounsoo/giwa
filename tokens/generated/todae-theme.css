@@ -1,0 +1,28 @@
+@layer todae.reset, todae.base, todae.components, todae.theme;
+
+@layer todae.theme {
+:root:not([data-appearance]):not([data-density]):not([data-motion]),
+[data-appearance],
+[data-density],
+[data-motion] {
+  --todae-giwa-layout-card: var(--_todae-giwa-layout-card, var(--todae-space-5));
+  --todae-giwa-layout-group: var(--_todae-giwa-layout-group, var(--todae-space-3));
+  --todae-giwa-layout-inline: var(--_todae-giwa-layout-inline, var(--todae-space-2));
+  --todae-giwa-layout-kicker: var(--_todae-giwa-layout-kicker, var(--todae-space-1));
+  --todae-giwa-layout-page: var(--_todae-giwa-layout-page, var(--todae-space-8));
+  --todae-giwa-layout-section: var(--_todae-giwa-layout-section, var(--todae-space-6));
+  --todae-giwa-layout-tight: var(--_todae-giwa-layout-tight, var(--todae-space-1));
+  --todae-giwa-type-caption-leading: var(--_todae-giwa-type-caption-leading, var(--todae-font-leading-default));
+  --todae-giwa-type-caption-size: var(--_todae-giwa-type-caption-size, var(--todae-font-size-1));
+  --todae-giwa-type-caption-weight: var(--_todae-giwa-type-caption-weight, var(--todae-font-weight-regular));
+  --todae-giwa-type-display-leading: var(--_todae-giwa-type-display-leading, var(--todae-font-leading-tight));
+  --todae-giwa-type-display-size: var(--_todae-giwa-type-display-size, var(--todae-font-size-6));
+  --todae-giwa-type-display-weight: var(--_todae-giwa-type-display-weight, var(--todae-font-weight-bold));
+  --todae-giwa-type-headline-leading: var(--_todae-giwa-type-headline-leading, var(--todae-font-leading-tight));
+  --todae-giwa-type-headline-size: var(--_todae-giwa-type-headline-size, var(--todae-font-size-5));
+  --todae-giwa-type-headline-weight: var(--_todae-giwa-type-headline-weight, var(--todae-font-weight-bold));
+  --todae-giwa-type-title-leading: var(--_todae-giwa-type-title-leading, var(--todae-font-leading-snug));
+  --todae-giwa-type-title-size: var(--_todae-giwa-type-title-size, var(--todae-font-size-4));
+  --todae-giwa-type-title-weight: var(--_todae-giwa-type-title-weight, var(--todae-font-weight-medium));
+}
+}
