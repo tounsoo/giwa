@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Button, Field, Form } from "@tounsoo/todae";
 import axe from "axe-core";
@@ -17,7 +17,7 @@ function ControlledRequiredName() {
 }
 
 describe("FormField, FormSection, FormActions", () => {
-  it("wires label, description, and standalone error to the input and passes axe-core", async () => {
+  it("wires label, description, standalone error, and align='between' actions with zero axe violations", async () => {
     const ref = createRef<HTMLDivElement>();
     const { container } = render(
       <GiwaProvider>
@@ -32,7 +32,11 @@ describe("FormField, FormSection, FormActions", () => {
             >
               <ControlledEmailField />
             </FormField>
+            <FormField label="Optional field" description={false}>
+              <ControlledRequiredName />
+            </FormField>
             <FormActions
+              align="between"
               secondary={
                 <Button.Root type="button" variant="secondary">
                   Reset
@@ -49,6 +53,7 @@ describe("FormField, FormSection, FormActions", () => {
     expect(input).toHaveAttribute("name", "email");
     expect(input).toHaveAttribute("aria-invalid", "true");
     expect(input).toHaveAccessibleDescription("We never share your email. Enter a valid address");
+    expect(screen.getByLabelText("Optional field")).not.toHaveAttribute("aria-describedby");
     expect(screen.getByRole("group", { name: "Account details" })).toBeInTheDocument();
     expect(ref.current).toBeInstanceOf(HTMLDivElement);
 
@@ -63,7 +68,7 @@ describe("FormField, FormSection, FormActions", () => {
     render(
       <GiwaProvider>
         <Form.Root onSubmit={onSubmit}>
-          <FormField label="Full name" name="fullName">
+          <FormField label="Full name" name="fullName" autoError>
             <ControlledRequiredName />
           </FormField>
           <FormActions primary={<Button.Root type="submit">Save</Button.Root>} />
@@ -71,8 +76,12 @@ describe("FormField, FormSection, FormActions", () => {
       </GiwaProvider>,
     );
 
-    await user.click(screen.getByRole("button", { name: "Save" }));
+    const nameInput = screen.getByLabelText("Full name");
+    nameInput.focus();
+    await user.keyboard("{Enter}");
+    await waitFor(() => {
+      expect(screen.getByText("This field is required")).toBeInTheDocument();
+    });
     expect(onSubmit).not.toHaveBeenCalled();
-    expect(screen.getByText("This field is required")).toBeInTheDocument();
   });
 });

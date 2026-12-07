@@ -7,7 +7,7 @@ export type FormActionsProps = {
   primary: ReactNode;
   secondary?: ReactNode;
   align?: FormActionsAlign;
-} & Omit<StackRootProps, "children" | "direction" | "justify">;
+} & Omit<StackRootProps, "children" | "direction" | "justify" | "align">;
 
 export function FormActions({
   primary,

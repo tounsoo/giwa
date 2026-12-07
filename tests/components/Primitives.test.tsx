@@ -94,9 +94,11 @@ describe("IconButton, StatusBadge, EmptyState, Toaster", () => {
   });
 
   it("renders Toaster notifications via createGiwaToaster in en and ko", async () => {
+    const user = userEvent.setup();
+    const onUndo = vi.fn();
     const toaster = createGiwaToaster();
-    const { container } = render(
-      <GiwaProvider locale="ko">
+    const { container, rerender } = render(
+      <GiwaProvider locale="en">
         <main>
           <p>Workspace</p>
         </main>
@@ -107,11 +109,32 @@ describe("IconButton, StatusBadge, EmptyState, Toaster", () => {
     act(() => {
       toaster.add({
         tone: "success",
-        title: "저장 완료",
-        description: "변경 사항이 반영되었습니다.",
+        title: "Changes saved",
+        description: "Draft published.",
+        actionLabel: "Undo",
+        onAction: onUndo,
       });
     });
 
+    expect(screen.getByRole("region", { name: "Notifications" })).toBeInTheDocument();
+    expect(await screen.findByText("Changes saved")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Undo" }));
+    expect(onUndo).toHaveBeenCalledTimes(1);
+
+    rerender(
+      <GiwaProvider locale="ko">
+        <main>
+          <p>Workspace</p>
+        </main>
+        <Toaster toaster={toaster} />
+      </GiwaProvider>,
+    );
+    act(() => {
+      toaster.add({
+        tone: "info",
+        title: "저장 완료",
+      });
+    });
     expect(screen.getByRole("region", { name: "알림" })).toBeInTheDocument();
     expect(await screen.findByText("저장 완료")).toBeInTheDocument();
 

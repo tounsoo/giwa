@@ -8,9 +8,13 @@ import { ConfirmDialog, GiwaProvider } from "../../src/index";
 
 function Harness({
   confirmTone = "critical",
+  confirmLabel,
+  pending = false,
   onConfirm,
 }: {
   confirmTone?: "primary" | "critical";
+  confirmLabel?: string;
+  pending?: boolean;
   onConfirm: () => void | Promise<void>;
 }) {
   const [open, setOpen] = useState(false);
@@ -26,8 +30,9 @@ function Harness({
         onOpenChange={setOpen}
         title="Delete event?"
         description="This action permanently deletes the selected record."
-        confirmLabel="Delete"
+        confirmLabel={confirmLabel}
         confirmTone={confirmTone}
+        pending={pending}
         onConfirm={onConfirm}
         restoreFocusRef={triggerRef}
       />
@@ -36,7 +41,7 @@ function Harness({
 }
 
 describe("ConfirmDialog", () => {
-  it("renders alertdialog with Cancel focused first, supports Korean defaults, and runs onConfirm", async () => {
+  it("renders alertdialog with Cancel focused first, supports Tab/Enter confirm and Korean default labels", async () => {
     const user = userEvent.setup();
     const onConfirm = vi.fn();
 
@@ -53,47 +58,56 @@ describe("ConfirmDialog", () => {
     const cancelButton = screen.getByRole("button", { name: "취소" });
     expect(cancelButton).toHaveFocus();
 
-    const confirmButton = screen.getByRole("button", { name: "Delete" });
+    const confirmButton = screen.getByRole("button", { name: "확인" });
     expect(confirmButton).toHaveAttribute("data-button-variant", "critical");
 
     const results = await axe.run(container);
     expect(results.violations).toHaveLength(0);
 
-    await user.click(confirmButton);
+    await user.tab();
+    expect(confirmButton).toHaveFocus();
+    await user.keyboard("{Enter}");
     await waitFor(() => expect(onConfirm).toHaveBeenCalledTimes(1));
 
     rerender(
       <GiwaProvider locale="en">
-        <Harness confirmTone="primary" onConfirm={onConfirm} />
+        <Harness confirmTone="primary" pending onConfirm={onConfirm} />
       </GiwaProvider>,
     );
-    expect(screen.getByRole("button", { name: "Cancel" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Cancel" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Confirm" })).toBeDisabled();
   });
 
-  it("closes via Escape and Cancel without invoking onConfirm", async () => {
+  it("ignores backdrop clicks and restores focus to trigger on Cancel and Escape without calling onConfirm", async () => {
     const user = userEvent.setup();
     const onConfirm = vi.fn();
 
     render(
       <GiwaProvider>
-        <Harness onConfirm={onConfirm} />
+        <Harness confirmLabel="Delete" onConfirm={onConfirm} />
       </GiwaProvider>,
     );
 
-    await user.click(screen.getByRole("button", { name: "Delete item" }));
+    const trigger = screen.getByRole("button", { name: "Delete item" });
+    await user.click(trigger);
+    const dialog = screen.getByRole("alertdialog");
+
+    await user.click(dialog);
     expect(screen.getByRole("alertdialog")).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Cancel" }));
     await waitFor(() => {
       expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
     });
+    expect(trigger).toHaveFocus();
 
-    await user.click(screen.getByRole("button", { name: "Delete item" }));
+    await user.click(trigger);
     expect(screen.getByRole("alertdialog")).toBeInTheDocument();
     await user.keyboard("{Escape}");
     await waitFor(() => {
       expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
     });
+    expect(trigger).toHaveFocus();
     expect(onConfirm).not.toHaveBeenCalled();
   });
 });

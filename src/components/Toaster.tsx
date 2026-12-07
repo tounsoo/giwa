@@ -8,7 +8,8 @@ import {
   type ToastRecord,
   type ToastRegionProps,
 } from "@tounsoo/todae";
-import { isValidElement, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { hasSlotContent } from "./slots";
 
 export interface GiwaToastFields {
   readonly icon?: ReactNode;
@@ -16,11 +17,11 @@ export interface GiwaToastFields {
   readonly onAction?: () => void;
 }
 
-export type GiwaToaster<T extends object = GiwaToastFields> = TodaeToaster<T>;
+export type GiwaToaster<T extends Partial<GiwaToastFields> = GiwaToastFields> = TodaeToaster<T>;
 
-export type GiwaToastRecord<T extends object = GiwaToastFields> = ToastRecord<T>;
+export type GiwaToastRecord<T extends Partial<GiwaToastFields> = GiwaToastFields> = ToastRecord<T>;
 
-export function createGiwaToaster<T extends object = GiwaToastFields>(
+export function createGiwaToaster<T extends Partial<GiwaToastFields> = GiwaToastFields>(
   options: CreateToasterOptions = {},
 ): GiwaToaster<T> {
   return createToaster<T>({
@@ -28,35 +29,7 @@ export function createGiwaToaster<T extends object = GiwaToastFields>(
   });
 }
 
-function isRenderableNode(value: unknown): value is ReactNode {
-  return (
-    value === null ||
-    value === undefined ||
-    typeof value === "string" ||
-    typeof value === "number" ||
-    typeof value === "boolean" ||
-    isValidElement(value)
-  );
-}
-
-function extractToastFields(toast: object): Partial<GiwaToastFields> {
-  const fields: { icon?: ReactNode; actionLabel?: string; onAction?: () => void } = {};
-  if ("icon" in toast && isRenderableNode(toast.icon)) {
-    fields.icon = toast.icon;
-  }
-  if ("actionLabel" in toast && typeof toast.actionLabel === "string") {
-    fields.actionLabel = toast.actionLabel;
-  }
-  if ("onAction" in toast && typeof toast.onAction === "function") {
-    const fn = toast.onAction;
-    fields.onAction = () => {
-      fn();
-    };
-  }
-  return fields;
-}
-
-export type ToasterProps<T extends object = GiwaToastFields> = Omit<
+export type ToasterProps<T extends Partial<GiwaToastFields> = GiwaToastFields> = Omit<
   ToastRegionProps<T>,
   "children" | "toaster"
 > & {
@@ -66,7 +39,7 @@ export type ToasterProps<T extends object = GiwaToastFields> = Omit<
   renderToast?: (toast: GiwaToastRecord<T>) => ReactNode;
 };
 
-export function Toaster<T extends object = GiwaToastFields>({
+export function Toaster<T extends Partial<GiwaToastFields> = GiwaToastFields>({
   toaster,
   placement = "bottom-end",
   layout = "stack",
@@ -79,20 +52,15 @@ export function Toaster<T extends object = GiwaToastFields>({
         if (renderToast) {
           return renderToast(toast);
         }
-        const fields = extractToastFields(toast);
         return (
           <Toast.Root tone={toast.tone}>
-            {fields.icon !== undefined && fields.icon !== null ? (
-              <Toast.Icon>{fields.icon}</Toast.Icon>
-            ) : null}
-            {toast.title !== undefined && toast.title !== null ? (
-              <Toast.Title>{toast.title}</Toast.Title>
-            ) : null}
-            {toast.description !== undefined && toast.description !== null ? (
+            {hasSlotContent(toast.icon) ? <Toast.Icon>{toast.icon}</Toast.Icon> : null}
+            {hasSlotContent(toast.title) ? <Toast.Title>{toast.title}</Toast.Title> : null}
+            {hasSlotContent(toast.description) ? (
               <Toast.Description>{toast.description}</Toast.Description>
             ) : null}
-            {fields.actionLabel && fields.onAction ? (
-              <Toast.Action onClick={fields.onAction}>{fields.actionLabel}</Toast.Action>
+            {toast.actionLabel && toast.onAction ? (
+              <Toast.Action onClick={toast.onAction}>{toast.actionLabel}</Toast.Action>
             ) : null}
             <Toast.Close />
           </Toast.Root>

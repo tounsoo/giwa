@@ -1,5 +1,6 @@
 import { Breadcrumbs, Link, Stack } from "@tounsoo/todae";
 import type { ComponentPropsWithRef, ReactNode } from "react";
+import { hasSlotContent } from "./slots";
 import { Text } from "./Text";
 
 export interface PageHeaderBreadcrumb {
@@ -51,17 +52,17 @@ export function PageHeader({
       ) : null}
       <div className="giwa-page-header__row">
         <Stack.Root gap="condensed">
-          {kicker !== undefined && kicker !== null ? <Text textRole="label">{kicker}</Text> : null}
+          {hasSlotContent(kicker) ? <Text textRole="label">{kicker}</Text> : null}
           <Text textRole="headline" as={headingLevel}>
             {title}
           </Text>
-          {description !== undefined && description !== null ? (
+          {hasSlotContent(description) ? (
             <Text textRole="body" tone="muted">
               {description}
             </Text>
           ) : null}
         </Stack.Root>
-        {actions !== undefined && actions !== null ? (
+        {hasSlotContent(actions) ? (
           <Stack.Root direction="row" gap="condensed" align="center" wrap>
             {actions}
           </Stack.Root>

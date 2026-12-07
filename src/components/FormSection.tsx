@@ -1,5 +1,6 @@
 import { Fieldset, Stack, type FieldsetRootProps } from "@tounsoo/todae";
 import type { ReactNode } from "react";
+import { hasSlotContent } from "./slots";
 import { Text } from "./Text";
 
 export type FormSectionProps = {
@@ -20,7 +21,7 @@ export function FormSection({
   return (
     <Fieldset.Root className={mergedClassName} {...props}>
       <Fieldset.Legend>{legend}</Fieldset.Legend>
-      {description !== undefined && description !== null ? (
+      {hasSlotContent(description) ? (
         <Text textRole="body" tone="muted">
           {description}
         </Text>

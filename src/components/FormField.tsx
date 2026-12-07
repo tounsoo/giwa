@@ -1,10 +1,12 @@
 import { Description, ErrorMessage, Field, Label, type FieldGroupProps } from "@tounsoo/todae";
 import { useId, type ReactNode } from "react";
+import { hasSlotContent } from "./slots";
 
 export type FormFieldProps = {
   label: ReactNode;
   description?: ReactNode;
   error?: ReactNode;
+  autoError?: boolean;
   customValidity?: string;
   disabled?: boolean;
   invalid?: boolean;
@@ -17,6 +19,7 @@ export function FormField({
   label,
   description,
   error,
+  autoError = false,
   customValidity,
   disabled,
   invalid,
@@ -31,11 +34,12 @@ export function FormField({
   const descriptionId = `${fieldId}-description`;
   const errorId = `${fieldId}-error`;
 
-  const hasExplicitError = error !== undefined && error !== null && error !== false;
+  const hasDescription = hasSlotContent(description);
+  const hasExplicitError = hasSlotContent(error);
   const describedBy =
     [
       ariaDescribedBy,
-      description !== undefined && description !== null ? descriptionId : undefined,
+      hasDescription ? descriptionId : undefined,
       hasExplicitError ? errorId : undefined,
     ]
       .filter(Boolean)
@@ -54,14 +58,14 @@ export function FormField({
       >
         {children}
       </Field.Root>
-      {description !== undefined && description !== null ? (
+      {hasDescription ? (
         <Description.Root id={descriptionId}>{description}</Description.Root>
       ) : null}
       {hasExplicitError ? (
         <ErrorMessage.Root id={errorId}>{error}</ErrorMessage.Root>
-      ) : (
+      ) : autoError ? (
         <ErrorMessage.Root />
-      )}
+      ) : null}
     </Field.Group>
   );
 }

@@ -19,6 +19,12 @@ events:
     minutes_lost: 4
     proposed_todae_change: "Document controlled-only value requirement on Field input parts in Field docs intro"
   - kind: workaround
+    looked_in: dist types
+    todae_ref: node_modules/@tounsoo/todae/dist/components/ErrorMessage.d.ts
+    what: ErrorMessage.Root without id logs a dev warning outside Form.Root and Todae exports no hook to detect an enclosing Form.Root; FormField adds autoError prop
+    minutes_lost: 6
+    proposed_todae_change: "Make ErrorMessage.Root without id a silent no-op outside Form.Root or export useFormScope"
+  - kind: workaround
     looked_in: dist JS | docs MCP
     todae_ref: node_modules/@tounsoo/todae/dist/components/Dialog.d.ts
     what: Dialog.Root relies on Element.checkVisibility() and native HTMLDialogElement cancel events which jsdom lacks; required test setup polyfills
@@ -31,7 +37,7 @@ events:
     minutes_lost: 10
     proposed_todae_change: "Document async mount timing on Toast.Region for unit test suites"
 metrics:
-  turns: 4
+  turns: 5
   lint_or_type_errors_from_todae: 2
-  lines_in_giwa_wrapper: 457
+  lines_in_giwa_wrapper: 433
 ```
