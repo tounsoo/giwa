@@ -30,7 +30,9 @@ jobs:
         with:
           node-version: "22"
           cache: true
-      - run: pnpm add @tounsoo/todae@latest --no-save
+      - run: |
+          LATEST=$(npm view @tounsoo/todae version)
+          pnpm add --save-exact "@tounsoo/todae@${LATEST}"
       - run: pnpm exec vp check --deny-warnings
       - run: pnpm exec vp test
       - run: pnpm exec vp pack
