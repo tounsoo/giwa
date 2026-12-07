@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  pull_request: {}
+  push:
+    branches:
+      - main
+
+jobs:
+  ci:
+    name: Check, Test, Pack
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: voidzero-dev/setup-vp@v1.22.0
+        with:
+          node-version: "22"
+          cache: true
+      - run: pnpm exec vp check --deny-warnings
+      - run: pnpm exec vp test
+      - run: pnpm exec vp pack
+
+  todae-latest-canary:
+    name: Todae Latest Canary
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: voidzero-dev/setup-vp@v1.22.0
+        with:
+          node-version: "22"
+          cache: true
+      - run: pnpm add @tounsoo/todae@latest --no-save
+      - run: pnpm exec vp check --deny-warnings
+      - run: pnpm exec vp test
+      - run: pnpm exec vp pack

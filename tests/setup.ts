@@ -1,0 +1,55 @@
+import * as matchers from "@testing-library/jest-dom/matchers";
+import { cleanup } from "@testing-library/react";
+import { afterEach, expect } from "vite-plus/test";
+
+expect.extend(matchers);
+
+afterEach(() => {
+  cleanup();
+});
+
+if (typeof HTMLDialogElement !== "undefined") {
+  if (!HTMLDialogElement.prototype.showModal) {
+    HTMLDialogElement.prototype.showModal = function showModal() {
+      this.setAttribute("open", "");
+    };
+  }
+  if (!HTMLDialogElement.prototype.show) {
+    HTMLDialogElement.prototype.show = function show() {
+      this.setAttribute("open", "");
+    };
+  }
+  if (!HTMLDialogElement.prototype.close) {
+    HTMLDialogElement.prototype.close = function close(returnValue?: string) {
+      if (returnValue !== undefined) {
+        this.returnValue = returnValue;
+      }
+      this.removeAttribute("open");
+      this.dispatchEvent(new Event("close"));
+    };
+  }
+}
+
+if (typeof HTMLElement !== "undefined") {
+  if (!HTMLElement.prototype.showPopover) {
+    HTMLElement.prototype.showPopover = function showPopover() {
+      this.setAttribute("data-popover-open", "true");
+    };
+  }
+  if (!HTMLElement.prototype.hidePopover) {
+    HTMLElement.prototype.hidePopover = function hidePopover() {
+      this.removeAttribute("data-popover-open");
+    };
+  }
+  if (!HTMLElement.prototype.togglePopover) {
+    HTMLElement.prototype.togglePopover = function togglePopover(force?: boolean) {
+      const next = force ?? !this.hasAttribute("data-popover-open");
+      if (next) {
+        this.showPopover();
+      } else {
+        this.hidePopover();
+      }
+      return next;
+    };
+  }
+}

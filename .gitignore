@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+.vite-plus/
+.turbo/
+*.tsbuildinfo
+*.tgz
+.env
+.env.*
+.DS_Store
