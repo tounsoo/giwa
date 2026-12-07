@@ -1,6 +1,6 @@
 # Giwa (`@tounsoo/giwa`) Agent Instructions
 
-This repository builds `@tounsoo/giwa`, an opinionated design system layered on `@tounsoo/todae`.
+This repository builds **Giwa** (`@tounsoo/giwa`), an opinionated design system layered on the **Foundation** (`@tounsoo/todae`).
 
 ## 1. Published-Only Rule (Mandatory — Decided by Ben, Dec 7, 2026)
 
@@ -12,11 +12,11 @@ This repository builds `@tounsoo/giwa`, an opinionated design system layered on 
 
 ## 2. Domain Language & Architecture Guardrails
 
-- Consult [GLOSSARY.md](./GLOSSARY.md) before naming types, components, docs, or tests.
-- Consult [docs/adr/](./docs/adr/) before altering repository structure, package boundaries, lint architecture, or token conventions.
+- Consult [GLOSSARY.md](./GLOSSARY.md) before naming types, **Components**, docs, or tests.
+- Consult [docs/adr/](./docs/adr/) before altering repository structure, package boundaries, **Rule Core** / **Linter Adapter** boundaries, or **Token Layer** conventions.
 - Consult [CODING_STANDARDS.md](./CODING_STANDARDS.md) for TypeScript, React composition, accessibility, CSS craft, and testing rules.
-- **Compose Todae, never fork it**: Every Giwa component renders public `@tounsoo/todae` exports and forwards refs/native props. Never re-implement Todae overlay, focus, or selection mechanics.
-- **Exact Todae pin**: Keep `@tounsoo/todae` pinned to an exact version in `package.json` (no `^` or `~`).
+- **Compose Foundation parts, never fork them**: Every **Giwa** **Component** renders public `@tounsoo/todae` exports and forwards refs/native props. Never re-implement **Foundation** overlay, focus, or selection mechanics.
+- **Exact Foundation pin**: Keep `@tounsoo/todae` pinned to an exact version in `package.json` (no `^` or `~`) and merge only after verifying against the published npm package (no unlogged `local-link` sessions).
 
 ## 3. Workflow
 
@@ -31,9 +31,10 @@ This repository builds `@tounsoo/giwa`, an opinionated design system layered on 
 | Format, Oxlint rules, and TypeScript (`tsrs`) strict typecheck with 0 warnings | `vp check --deny-warnings` |
 | Unit, DOM, keyboard, codemod, CLI, and `axe-core` accessibility tests pass | `vp test` |
 | Library ESM bundle, CLI binary, and `.d.ts` declarations build cleanly | `vp pack` |
-| DTCG tokens and APCA light/dark contrast pairs pass without drift | `pnpm run tokens:check` (`todae-tokens build --check`) |
-| `manifest.json` covers every exported React component, pattern, and rule | `pnpm run manifest:check` (`scripts/generate-manifest.ts --check`) |
-| Zero raw colors/px/rem/`!important`, no raw Todae primitives where Giwa exists, mandatory `IconButton` `aria-label`, critical `ConfirmDialog` tone, single primary form action | `giwa lint` + `vp lint` (Oxlint plugin) + adapter fixture parity suite |
-| Exact multi-linter diagnostic and autofix parity (Rule Core, CLI, Oxlint, ESLint, Biome) | `src/lint/fixtures.test.ts` |
-| Published-Only Rule compliance & Todae friction capture | `todae-fitness/*.md` + PR `code-review` |
+| Exact `@tounsoo/todae` pin in `package.json` (no semver range or `workspace:`) | `giwa doctor` + `tests/repo-hygiene.test.ts` |
+| DTCG tokens and APCA light/dark contrast pairs pass without drift | `vp run --cache tokens:check` (`todae-tokens build --check`) |
+| `manifest.json` covers every exported React **Component**, **Pattern**, and rule | `vp run --cache manifest:check` (`scripts/generate-manifest.ts --check`) |
+| Zero raw colors/px/rem/`!important`, no raw **Foundation** parts where **Giwa** exists, mandatory `IconButton` `aria-label`, critical `ConfirmDialog` tone, single primary form action | `giwa lint` + `vp lint` (Oxlint plugin) + **Fixture Suite** parity |
+| Exact multi-linter diagnostic and autofix parity (**Rule Core**, CLI, Oxlint, ESLint, Biome) | `src/lint/fixtures.test.ts` |
+| **Published-Only Rule** compliance & **Todae-Fitness Log** capture | `todae-fitness/*.md` + PR `code-review` |
 | Two-axis Standards + Spec verification (max 3 rounds before PR) | Matt Pocock `code-review` skill |
