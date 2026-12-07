@@ -1,12 +1,9 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vite-plus/test";
+import { isRecord } from "./helpers";
 
 const ROOT = resolve(import.meta.dirname, "..");
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
 
 function readPackageJson(): Record<string, unknown> {
   const parsed: unknown = JSON.parse(readFileSync(resolve(ROOT, "package.json"), "utf8"));

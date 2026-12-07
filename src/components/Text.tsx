@@ -23,7 +23,7 @@ export type TextProps = Omit<TextRootProps, "variant"> & {
   variant?: never;
 };
 
-export function Text({ textRole = "body", as, className, ref, ...props }: TextProps) {
+export function Text({ textRole = "body", as, className, ref, weight, ...props }: TextProps) {
   const resolvedAs = as ?? DEFAULT_TAG_BY_ROLE[textRole];
   const roleClass = ROLE_CLASS_BY_ROLE[textRole];
   const mergedClassName = [roleClass, className].filter(Boolean).join(" ") || undefined;
@@ -33,6 +33,8 @@ export function Text({ textRole = "body", as, className, ref, ...props }: TextPr
       ref={ref}
       as={resolvedAs}
       variant={textRole === "label" ? "label" : undefined}
+      weight={weight}
+      data-giwa-weight-override={weight ? "true" : undefined}
       className={mergedClassName}
       {...props}
     />

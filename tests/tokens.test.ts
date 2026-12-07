@@ -4,13 +4,10 @@ import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
 import { buildCompanyTokens, contrastResults, resolveEntries } from "@tounsoo/todae/tokens-builder";
 import { describe, expect, it } from "vite-plus/test";
+import { isRecord } from "./helpers";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const require = createRequire(import.meta.url);
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
 
 describe("Giwa token layer", () => {
   it("passes todae-tokens build --check and APCA light/dark contrast checks", async () => {

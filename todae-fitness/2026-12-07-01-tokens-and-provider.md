@@ -9,7 +9,7 @@ events:
   - kind: workaround
     looked_in: dist types | dist/chunks/strings
     todae_ref: node_modules/@tounsoo/todae/dist/providers/StringsProvider.d.ts
-    what: DEFAULT_STRINGS is not exported from @tounsoo/todae '.' so Giwa had to define all 68 English fallback keys cleanly to allow nested locale="en" inside locale="ko"
+    what: DEFAULT_STRINGS is not exported from @tounsoo/todae '.' so Giwa had to define all 65 English fallback keys cleanly to allow nested locale="en" inside locale="ko"
     minutes_lost: 12
     proposed_todae_change: "Export DEFAULT_STRINGS from @tounsoo/todae main entry"
   - kind: workaround
@@ -27,5 +27,5 @@ events:
 metrics:
   turns: 2
   lint_or_type_errors_from_todae: 0
-  lines_in_giwa_wrapper: 132
+  lines_in_giwa_wrapper: 141
 ```

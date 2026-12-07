@@ -36,11 +36,18 @@ describe("Text", () => {
     expect(results.violations).toHaveLength(0);
   });
 
-  it("forwards ref, className, as override, and native ARIA role without shadowing", () => {
+  it("forwards ref, className, as override, weight override, and native ARIA role without shadowing", () => {
     const ref = createRef<HTMLElement>();
     render(
       <GiwaProvider>
-        <Text ref={ref} textRole="caption" as="span" role="status" className="custom-note">
+        <Text
+          ref={ref}
+          textRole="caption"
+          as="span"
+          weight="bold"
+          role="status"
+          className="custom-note"
+        >
           Saved
         </Text>
       </GiwaProvider>,
@@ -49,6 +56,7 @@ describe("Text", () => {
     const status = screen.getByRole("status");
     expect(status).toHaveTextContent("Saved");
     expect(status).toHaveClass("giwa-text--caption", "custom-note");
+    expect(status).toHaveAttribute("data-giwa-weight-override", "true");
     expect(ref.current).toBe(status);
   });
 });

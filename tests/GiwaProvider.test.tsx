@@ -63,8 +63,9 @@ describe("GiwaProvider", () => {
     expect(screen.getByTestId("density")).toHaveTextContent("compact");
     expect(screen.getByTestId("motion")).toHaveTextContent("snappy");
     expect(screen.getByTestId("locale")).toHaveTextContent("ko");
-    expect(screen.getByTestId("todae-close")).not.toHaveTextContent("Close");
-    expect(screen.getByTestId("giwa-cancel")).toBeVisible();
+    expect(screen.getByTestId("todae-close")).toHaveTextContent("닫기");
+    expect(screen.getByTestId("giwa-cancel")).toHaveTextContent("취소");
+    expect(screen.getByTestId("giwa-status-live")).toHaveTextContent("운영 중");
     expect(screen.getByTestId("nested-todae-close")).toHaveTextContent("Close");
     expect(screen.getByTestId("nested-giwa-cancel")).toHaveTextContent("Cancel");
 
