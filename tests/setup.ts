@@ -28,7 +28,23 @@ if (typeof HTMLCanvasElement !== "undefined") {
   });
 }
 
+if (typeof Element !== "undefined" && !Element.prototype.checkVisibility) {
+  Element.prototype.checkVisibility = function checkVisibility() {
+    return !this.hasAttribute("hidden");
+  };
+}
+
 if (typeof HTMLDialogElement !== "undefined") {
+  if (typeof document !== "undefined") {
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      const target = event.target;
+      const dialog = target instanceof Element ? target.closest("dialog[open]") : null;
+      if (dialog) {
+        dialog.dispatchEvent(new Event("cancel", { cancelable: true }));
+      }
+    });
+  }
   if (!HTMLDialogElement.prototype.showModal) {
     HTMLDialogElement.prototype.showModal = function showModal() {
       this.setAttribute("open", "");

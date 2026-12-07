@@ -36,4 +36,29 @@
   .giwa-text--caption:not([data-giwa-weight-override]) {
     font-weight: var(--todae-giwa-type-caption-weight);
   }
+
+  .giwa-page-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--todae-giwa-layout-kicker);
+    margin-block-end: var(--todae-giwa-layout-section);
+  }
+
+  .giwa-page-header__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--todae-giwa-layout-group);
+  }
+
+  .giwa-form-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--todae-giwa-layout-group);
+  }
+
+  .giwa-form-actions {
+    padding-block-start: var(--todae-giwa-layout-inline);
+  }
 }
