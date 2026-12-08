@@ -1,0 +1,12 @@
+[
+  {
+    "ruleId": "giwa/confirm-dialog-tone",
+    "line": 6,
+    "message": "Use confirmTone=\"critical\" on <ConfirmDialog> for destructive actions."
+  },
+  {
+    "ruleId": "giwa/confirm-dialog-tone",
+    "line": 12,
+    "message": "Use confirmTone=\"critical\" on <ConfirmDialog> for destructive actions."
+  }
+]

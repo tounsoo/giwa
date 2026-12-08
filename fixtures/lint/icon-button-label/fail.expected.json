@@ -1,0 +1,17 @@
+[
+  {
+    "ruleId": "giwa/icon-button-label",
+    "line": 6,
+    "message": "Provide a non-empty aria-label on <IconButton> so screen readers can name the button."
+  },
+  {
+    "ruleId": "giwa/icon-button-label",
+    "line": 7,
+    "message": "Provide a non-empty aria-label on <IconButton> so screen readers can name the button."
+  },
+  {
+    "ruleId": "giwa/icon-button-label",
+    "line": 8,
+    "message": "Remove children from <IconButton> and pass the icon via the icon prop instead."
+  }
+]

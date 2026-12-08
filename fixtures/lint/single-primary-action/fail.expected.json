@@ -1,0 +1,7 @@
+[
+  {
+    "ruleId": "giwa/single-primary-action",
+    "line": 7,
+    "message": "Keep a single primary commit action per form; change extra actions to variant=\"secondary\" or use <FormActions>."
+  }
+]

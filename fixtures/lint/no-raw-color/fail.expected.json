@@ -1,0 +1,12 @@
+[
+  {
+    "ruleId": "giwa/no-raw-color",
+    "line": 2,
+    "message": "Replace raw color literal \"#111827\" on \"color\" with a semantic Todae color token (var(--todae-color-*))."
+  },
+  {
+    "ruleId": "giwa/no-raw-color",
+    "line": 3,
+    "message": "Replace raw color literal \"rgb(255, 255, 255)\" on \"background-color\" with a semantic Todae color token (var(--todae-color-*))."
+  }
+]

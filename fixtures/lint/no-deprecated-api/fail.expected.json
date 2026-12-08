@@ -1,0 +1,17 @@
+[
+  {
+    "ruleId": "giwa/no-deprecated-api",
+    "line": 6,
+    "message": "Replace deprecated <Text variant> with <Text textRole>."
+  },
+  {
+    "ruleId": "giwa/no-deprecated-api",
+    "line": 7,
+    "message": "Replace deprecated <ConfirmDialog tone> with <ConfirmDialog confirmTone>."
+  },
+  {
+    "ruleId": "giwa/no-deprecated-api",
+    "line": 8,
+    "message": "Replace deprecated <EmptyState actions> with <EmptyState action>."
+  }
+]

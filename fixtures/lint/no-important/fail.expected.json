@@ -1,0 +1,7 @@
+[
+  {
+    "ruleId": "giwa/no-important",
+    "line": 2,
+    "message": "Remove !important from \"color\" and organize overrides inside @layer app or @layer giwa."
+  }
+]

@@ -17,9 +17,10 @@ jobs:
           node-version: "22"
           cache: true
       - run: pnpm exec vp run --cache tokens:check
+      - run: pnpm exec vp run --cache manifest:check
       - run: pnpm exec vp check --deny-warnings
-      - run: pnpm exec vp test
       - run: pnpm exec vp pack
+      - run: pnpm exec vp test
 
   todae-latest-canary:
     name: Todae Latest Canary
@@ -35,6 +36,7 @@ jobs:
           LATEST=$(npm view @tounsoo/todae version)
           pnpm add --save-exact "@tounsoo/todae@${LATEST}"
       - run: pnpm exec vp run --cache tokens:build
+      - run: pnpm exec vp run --cache manifest:build
       - run: pnpm exec vp check --deny-warnings
-      - run: pnpm exec vp test
       - run: pnpm exec vp pack
+      - run: pnpm exec vp test
