@@ -16,14 +16,15 @@ Use this skill when initializing or auditing a product application consuming `@t
    import "@tounsoo/giwa/tokens.css";
    import "@tounsoo/giwa/styles.css";
    ```
-3. **Wrap the tree in `GiwaProvider`**:
+3. **Wrap the tree in `GiwaProvider` and import UI pieces from `@tounsoo/giwa`**:
    ```tsx
-   import { GiwaProvider } from "@tounsoo/giwa";
+   import { Button, GiwaProvider, PageHeader } from "@tounsoo/giwa";
 
    export function Root({ children }: { children: React.ReactNode }) {
      return <GiwaProvider locale="en">{children}</GiwaProvider>;
    }
    ```
+   Approved Foundation primitives (`Button`, `Card`, `Dialog`, `Tabs`, `Tooltip`, etc.), hooks, and formatters are re-exported directly from `@tounsoo/giwa` (and `@tounsoo/giwa/primitives`). Superseded primitives (`Text`, `EmptyState`, `Label`, `ThemeProvider`, etc.) remain excluded—always use Giwa's `Text`, `EmptyState`, `FormField`, and `GiwaProvider` instead.
 4. **Enable linting in `vite.config.ts`**:
    ```ts
    import { defineConfig } from "vite-plus";

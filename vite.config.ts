@@ -36,6 +36,7 @@ export default defineConfig({
   pack: {
     entry: {
       index: "src/index.ts",
+      primitives: "src/primitives.ts",
       cli: "src/cli/index.ts",
       "lint/core": "src/lint/core/index.ts",
       "lint/oxlint": "src/lint/adapters/oxlint.ts",

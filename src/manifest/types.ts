@@ -61,6 +61,14 @@ export interface ManifestTokensSummary {
   readonly totalTokens: number;
 }
 
+export interface ReexportedPrimitiveSpec {
+  readonly name: string;
+  readonly importPath: string;
+  readonly todaeExport: string;
+  readonly summary: string;
+  readonly parts: readonly string[];
+}
+
 export interface GiwaManifest {
   readonly schemaVersion: 1;
   readonly packageName: string;
@@ -68,6 +76,7 @@ export interface GiwaManifest {
   readonly todaeVersion: string;
   readonly exports: Readonly<Record<string, unknown>>;
   readonly components: readonly ComponentSpec[];
+  readonly reexportedPrimitives: readonly ReexportedPrimitiveSpec[];
   readonly patterns: readonly PatternSummary[];
   readonly rules: readonly GiwaRuleMeta[];
   readonly tokens: ManifestTokensSummary;

@@ -35,6 +35,10 @@
       "types": "./dist/lint/biome.d.mts",
       "default": "./dist/lint/biome.mjs"
     },
+    "./primitives": {
+      "types": "./dist/primitives.d.mts",
+      "default": "./dist/primitives.mjs"
+    },
     "./codemod": {
       "types": "./dist/codemod.d.mts",
       "default": "./dist/codemod.mjs"
@@ -1279,6 +1283,692 @@
         "Do not show duplicate removable chip rows outside FilterBar; let FilterBar manage active chip removal and focus handoff."
       ],
       "example": "<FilterBar\n  facets={facets}\n  value={filters}\n  onValueChange={setFilters}\n  filteredCount={filtered.length}\n  totalCount={allRows.length}\n/>"
+    }
+  ],
+  "reexportedPrimitives": [
+    {
+      "name": "Alert",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Alert",
+      "summary": "A status message in one of four tones. Takes native div attributes.",
+      "parts": [
+        "Alert.Root",
+        "Alert.Actions",
+        "Alert.Close",
+        "Alert.Description",
+        "Alert.Icon",
+        "Alert.Title"
+      ]
+    },
+    {
+      "name": "Attachment",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Attachment",
+      "summary": "One file in a composer or a message, as a div with role=\"group\" named by Attachment.Name unless it has an aria-label or aria-labelledby. The upload is product code: status shows its state. Takes native div attributes.",
+      "parts": [
+        "Attachment.Root",
+        "Attachment.Meta",
+        "Attachment.Name",
+        "Attachment.Preview",
+        "Attachment.Progress",
+        "Attachment.Remove"
+      ]
+    },
+    {
+      "name": "Avatar",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Avatar",
+      "summary": "A span that shows an image, or a fallback while it loads, when it fails or when there is none. Named by label as one image (role=\"img\"); without label it is hidden from assistive technology. It draws at --todae-avatar-size. Set that variable, or inline-size and block-size, on the avatar or on an ancestor with no appearance or density attribute and no scoped theme root between them. Takes native span attributes except role, aria-label and aria-labelledby.",
+      "parts": [
+        "Avatar.Root",
+        "Avatar.Fallback",
+        "Avatar.Image"
+      ]
+    },
+    {
+      "name": "Badge",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Badge",
+      "summary": "A short static label or count in a status or category tone. A span with no role; takes native span attributes.",
+      "parts": [
+        "Badge.Root"
+      ]
+    },
+    {
+      "name": "BottomSheet",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "BottomSheet",
+      "summary": "Modal bottom sheet on a native <dialog> opened with showModal(). Mid and full snap.",
+      "parts": [
+        "BottomSheet.Root",
+        "BottomSheet.Body",
+        "BottomSheet.Close",
+        "BottomSheet.Description",
+        "BottomSheet.Footer",
+        "BottomSheet.Grabber",
+        "BottomSheet.Header",
+        "BottomSheet.Title"
+      ]
+    },
+    {
+      "name": "Breadcrumbs",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Breadcrumbs",
+      "summary": "A nav landmark with an ordered list of the pages above this one. Takes native nav attributes.",
+      "parts": [
+        "Breadcrumbs.Root",
+        "Breadcrumbs.Item"
+      ]
+    },
+    {
+      "name": "Button",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Button",
+      "summary": "Native button, or an a through render. Owns variant, type, and disabled. Default type is button. aria-disabled=\"true\" draws it disabled and keeps it focusable; a click then runs no onClick and flips no toggle.",
+      "parts": [
+        "Button.Root",
+        "Button.Group",
+        "Button.Icon"
+      ]
+    },
+    {
+      "name": "Calendar",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Calendar",
+      "summary": "A role=\"group\" that holds one selected date, a Temporal.PlainDate, or with mode=\"range\" a DateRange, for its Calendar.Header and Calendar.Grid. In range mode the first pick starts a range and the second ends it, and a range holds only days that can be picked. It shows the month of the date that holds the grid's Tab stop. Todae ships no Temporal polyfill.",
+      "parts": [
+        "Calendar.Root",
+        "Calendar.Grid",
+        "Calendar.Header"
+      ]
+    },
+    {
+      "name": "Card",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Card",
+      "summary": "A bordered surface from the card tokens. A div with no role; takes native div attributes.",
+      "parts": [
+        "Card.Root",
+        "Card.Body",
+        "Card.Footer",
+        "Card.Header"
+      ]
+    },
+    {
+      "name": "Checkbox",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Checkbox",
+      "summary": "Native checkbox. Children are the visible label.",
+      "parts": [
+        "Checkbox.Root"
+      ]
+    },
+    {
+      "name": "Chip",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Chip",
+      "summary": "Text-only label with optional named remove button. A +N count is a plain chip with aria-hidden and a VisuallyHidden.Root name beside it.",
+      "parts": [
+        "Chip.Root"
+      ]
+    },
+    {
+      "name": "ChipList",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "ChipList",
+      "summary": "A list of chips that folds the ones past maxRows into a +N button, which opens a popover with the rest. Name it with aria-label or aria-labelledby.",
+      "parts": [
+        "ChipList.Root"
+      ]
+    },
+    {
+      "name": "Coachmark",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Coachmark",
+      "summary": "Dims the page around one element and points a popup at it. The element stays usable through a hole in the dim page; the rest is inert. One step only: a tour is the product’s sequence of coachmarks.",
+      "parts": [
+        "Coachmark.Root",
+        "Coachmark.Close",
+        "Coachmark.Description",
+        "Coachmark.Footer",
+        "Coachmark.Title"
+      ]
+    },
+    {
+      "name": "Code",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Code",
+      "summary": "A native code styled from the code tokens: inline, in the text color around it, on a box tinted from that color. Takes native code attributes.",
+      "parts": [
+        "Code.Root"
+      ]
+    },
+    {
+      "name": "CodeBlock",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "CodeBlock",
+      "summary": "A native pre styled from the code.block tokens. It scrolls sideways when a line is too long, and wraps those lines when wrap is set. It takes native pre attributes.",
+      "parts": [
+        "CodeBlock.Root"
+      ]
+    },
+    {
+      "name": "ColorPicker",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "ColorPicker",
+      "summary": "A role=\"group\" that holds the color for its ColorPicker.Area and ColorPicker.Hue. The color is #rrggbb; the parts work in hue, saturation and brightness, and keep the hue while the color is a gray.",
+      "parts": [
+        "ColorPicker.Root",
+        "ColorPicker.Area",
+        "ColorPicker.Hue"
+      ]
+    },
+    {
+      "name": "Contents",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Contents",
+      "summary": "A nav landmark holding a list of links to the sections of the page. It marks the link to the section being read with aria-current=\"location\". Takes native nav attributes.",
+      "parts": [
+        "Contents.Root",
+        "Contents.Item",
+        "Contents.Link",
+        "Contents.List"
+      ]
+    },
+    {
+      "name": "Conversation",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Conversation",
+      "summary": "A conversation of messages that keeps the newest one in view while it grows. It follows the end until the reader scrolls up, and Conversation.ScrollButton brings them back. Give it a height. Takes native div attributes.",
+      "parts": [
+        "Conversation.Root",
+        "Conversation.Content",
+        "Conversation.ScrollButton",
+        "Conversation.Viewport"
+      ]
+    },
+    {
+      "name": "DataList",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "DataList",
+      "summary": "A native dl for key and value pairs, such as a settings pane, an order summary or a profile. Takes native dl attributes; orientation sets whether each term sits beside its details or above them.",
+      "parts": [
+        "DataList.Root",
+        "DataList.Details",
+        "DataList.Item",
+        "DataList.Term"
+      ]
+    },
+    {
+      "name": "Description",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Description",
+      "summary": "Supporting text below a control. Required id. Sibling, not a Field part. Author wires aria-describedby.",
+      "parts": [
+        "Description.Root"
+      ]
+    },
+    {
+      "name": "Dialog",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Dialog",
+      "summary": "Native modal dialog. Stays centered. No sheet morph.",
+      "parts": [
+        "Dialog.Root",
+        "Dialog.Body",
+        "Dialog.Close",
+        "Dialog.Description",
+        "Dialog.Footer",
+        "Dialog.Header",
+        "Dialog.Title"
+      ]
+    },
+    {
+      "name": "Disclosure",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Disclosure",
+      "summary": "A native details styled from the disclosure tokens. Takes native details attributes.",
+      "parts": [
+        "Disclosure.Root",
+        "Disclosure.Summary"
+      ]
+    },
+    {
+      "name": "Drawer",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Drawer",
+      "summary": "Native modal dialog pinned to the start or end edge, full height. Built from Drawer parts.",
+      "parts": [
+        "Drawer.Root",
+        "Drawer.Body",
+        "Drawer.Close",
+        "Drawer.Description",
+        "Drawer.Footer",
+        "Drawer.Header",
+        "Drawer.Title"
+      ]
+    },
+    {
+      "name": "Drilldown",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Drilldown",
+      "summary": "Owns the stack of views, the first view first and the shown view last. Renders no element, so it can wrap an overlay header and body.",
+      "parts": [
+        "Drilldown.Root",
+        "Drilldown.Back",
+        "Drilldown.Label",
+        "Drilldown.Trigger",
+        "Drilldown.View",
+        "Drilldown.Viewport"
+      ]
+    },
+    {
+      "name": "ErrorMessage",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "ErrorMessage",
+      "summary": "Validation text below a control. With an id it renders as given, with no alert role. Without one, inside a Field.Group or Fieldset.Root in a Form.Root, it shows the scope's error and wires the controls' aria-describedby to itself. invalid lives on the control.",
+      "parts": [
+        "ErrorMessage.Root"
+      ]
+    },
+    {
+      "name": "Field",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Field",
+      "summary": "Field chrome only. No value. Children render in source order.",
+      "parts": [
+        "Field.Root",
+        "Field.Affix",
+        "Field.ChipInput",
+        "Field.Counter",
+        "Field.DateInput",
+        "Field.DateRangeInput",
+        "Field.DateTimeInput",
+        "Field.Decrement",
+        "Field.Group",
+        "Field.Icon",
+        "Field.Increment",
+        "Field.NumberInput",
+        "Field.OneTimeCode",
+        "Field.Picker",
+        "Field.Row",
+        "Field.Select",
+        "Field.Textarea",
+        "Field.TextInput",
+        "Field.TimeInput"
+      ]
+    },
+    {
+      "name": "Fieldset",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Fieldset",
+      "summary": "A native fieldset that groups related controls, such as a set of checkboxes, under one Legend. Takes native fieldset attributes. Inside a Form.Root it is a validation scope: its controls' native problems show in an ErrorMessage.Root with no id.",
+      "parts": [
+        "Fieldset.Root",
+        "Fieldset.Legend"
+      ]
+    },
+    {
+      "name": "Form",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Form",
+      "summary": "A native form that checks its controls before it submits and shows each problem in a Field.Group or Fieldset.Root. Sets noValidate. Takes native form attributes.",
+      "parts": [
+        "Form.Root",
+        "Form.Summary"
+      ]
+    },
+    {
+      "name": "GlyphsProvider",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "GlyphsProvider",
+      "summary": "Sets the glyphs Todae draws by itself, such as close crosses, check marks and chevrons, for its subtree, so they can come from your icon library. Renders no element; useGlyphs() reads the glyphs in effect.",
+      "parts": [
+        "GlyphsProvider"
+      ]
+    },
+    {
+      "name": "Grid",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Grid",
+      "summary": "CSS grid layout, the two-axis partner to Stack. Gap comes from the grid.gap contract token. Pass at most one of columns or minItemSize; with neither, set gridTemplateColumns yourself.",
+      "parts": [
+        "Grid.Root"
+      ]
+    },
+    {
+      "name": "Kbd",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Kbd",
+      "summary": "A native kbd drawn as a key cap from the kbd tokens. One with keys or samp inside stays plain text. Takes native kbd attributes.",
+      "parts": [
+        "Kbd.Root"
+      ]
+    },
+    {
+      "name": "Link",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Link",
+      "summary": "A link styled from the link tokens. Renders an a, or a router link through render; takes native a attributes.",
+      "parts": [
+        "Link.Root"
+      ]
+    },
+    {
+      "name": "Loader",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Loader",
+      "summary": "A native progress with no value, drawn from the loader tokens as a spinner or a wave through three dots. Takes native progress attributes except value and max.",
+      "parts": [
+        "Loader.Root"
+      ]
+    },
+    {
+      "name": "Mention",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Mention",
+      "summary": "A mention in sent text. A link when source.href returns a string, otherwise a button. Hover, focus, or click opens a Popover filled only by source.renderPeek.",
+      "parts": [
+        "Mention.Root"
+      ]
+    },
+    {
+      "name": "MentionText",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "MentionText",
+      "summary": "Renders a mention draft. A token whose character matches a source becomes Mention.Root. Any other token, and the text around them, stays plain text.",
+      "parts": [
+        "MentionText"
+      ]
+    },
+    {
+      "name": "Menu",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Menu",
+      "summary": "Owns open state for one action menu. Renders no element.",
+      "parts": [
+        "Menu.Root",
+        "Menu.CheckboxItem",
+        "Menu.Content",
+        "Menu.ContextTrigger",
+        "Menu.Group",
+        "Menu.Item",
+        "Menu.ItemIcon",
+        "Menu.ItemShortcut",
+        "Menu.RadioGroup",
+        "Menu.RadioItem",
+        "Menu.Separator",
+        "Menu.Submenu",
+        "Menu.SubmenuContent",
+        "Menu.SubmenuTrigger",
+        "Menu.Trigger"
+      ]
+    },
+    {
+      "name": "Message",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Message",
+      "summary": "A turn of a conversation, as an article from the message tokens. from sets the layout: a user's message sits at the end side in a bubble, a system message is a quiet centered line. Takes native article attributes.",
+      "parts": [
+        "Message.Root",
+        "Message.Actions",
+        "Message.Avatar",
+        "Message.Content",
+        "Message.Header",
+        "Message.Time"
+      ]
+    },
+    {
+      "name": "Meter",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Meter",
+      "summary": "A native meter drawn as a track and a fill from the progress and meter tokens. Takes native meter attributes.",
+      "parts": [
+        "Meter.Root"
+      ]
+    },
+    {
+      "name": "Nav",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Nav",
+      "summary": "A nav landmark that stacks Nav.Group lists. Takes native nav attributes.",
+      "parts": [
+        "Nav.Root",
+        "Nav.Branch",
+        "Nav.Group",
+        "Nav.Item",
+        "Nav.Link"
+      ]
+    },
+    {
+      "name": "OptionList",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "OptionList",
+      "summary": "Overlay listbox. Single or multiple. Use RadioGroup or Checkbox for a permanent choice on the page.",
+      "parts": [
+        "OptionList.Root",
+        "OptionList.Option",
+        "OptionList.OptionDetail"
+      ]
+    },
+    {
+      "name": "Pagination",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Pagination",
+      "summary": "A nav landmark around an ordered list of pages. Named by the pagination string from StringsProvider (\"Pagination\" in English; always English in the server entry) unless a non-empty aria-label or aria-labelledby is passed. Takes native nav attributes.",
+      "parts": [
+        "Pagination.Root",
+        "Pagination.Ellipsis",
+        "Pagination.Item"
+      ]
+    },
+    {
+      "name": "Popover",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Popover",
+      "summary": "Surface chrome. Spread getPopoverProps for wire.",
+      "parts": [
+        "Popover.Root"
+      ]
+    },
+    {
+      "name": "Progress",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Progress",
+      "summary": "A native progress drawn as a track and a fill from the progress tokens. Takes native progress attributes.",
+      "parts": [
+        "Progress.Root"
+      ]
+    },
+    {
+      "name": "Prose",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Prose",
+      "summary": "A div that styles the headings, paragraphs, lists and block quotes of rendered markdown inside it, and spaces its children. An element of any other kind, such as a div, table or pre, stops the styles from reaching what it holds; takes native div attributes.",
+      "parts": [
+        "Prose.Root"
+      ]
+    },
+    {
+      "name": "RadioGroup",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "RadioGroup",
+      "summary": "Exclusive choice. Requires aria-label or aria-labelledby. Owns value, name, disabled, and invalid.",
+      "parts": [
+        "RadioGroup.Root",
+        "RadioGroup.Item"
+      ]
+    },
+    {
+      "name": "ScrollArea",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "ScrollArea",
+      "summary": "A div that scrolls and keeps the focus rings of what it holds whole: its children sit in a content box padded by a ring's room, and it scroll-pads by the same. Takes native div attributes.",
+      "parts": [
+        "ScrollArea.Root"
+      ]
+    },
+    {
+      "name": "Separator",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Separator",
+      "summary": "A native hr drawn from the separator tokens. It keeps the separator role; takes native hr attributes.",
+      "parts": [
+        "Separator.Root"
+      ]
+    },
+    {
+      "name": "Skeleton",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Skeleton",
+      "summary": "A placeholder block from the skeleton tokens, shown while content loads, which pulses or shimmers. A div with no role; takes native div attributes.",
+      "parts": [
+        "Skeleton.Root"
+      ]
+    },
+    {
+      "name": "Slider",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Slider",
+      "summary": "A native range input tinted from the slider tokens, or with mode=\"range\" two thumbs on one track. One thumb takes native input attributes except type.",
+      "parts": [
+        "Slider.Root"
+      ]
+    },
+    {
+      "name": "Splitter",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Splitter",
+      "summary": "Two resizable panels and the handle between them, in the order Splitter.Panel, Splitter.Handle, Splitter.Panel; more panes nest roots. `value` is the size in CSS pixels of the primary panel, the first one unless `primary` is `end`; the other takes the rest. A vertical splitter needs a definite block size. Takes native div attributes.",
+      "parts": [
+        "Splitter.Root",
+        "Splitter.Handle",
+        "Splitter.Panel"
+      ]
+    },
+    {
+      "name": "Stack",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Stack",
+      "summary": "Flex layout. Each gap step but none reads a contract token: stack.gap-condensed, stack.gap or stack.gap-spacious.",
+      "parts": [
+        "Stack.Root"
+      ]
+    },
+    {
+      "name": "Steps",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Steps",
+      "summary": "An ordered list of steps, such as an agent's plan, a checklist or the steps of a form, as an ol with role=\"list\". Name it with aria-label or aria-labelledby when the page has more than one. Takes native ol attributes.",
+      "parts": [
+        "Steps.Root",
+        "Steps.Item"
+      ]
+    },
+    {
+      "name": "Switch",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Switch",
+      "summary": "On or off. Track and thumb. Children are the visible label. No check glyph.",
+      "parts": [
+        "Switch.Root"
+      ]
+    },
+    {
+      "name": "Table",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Table",
+      "summary": "A native table styled from the table tokens. Takes native table attributes; build its caption, rows and cells from the Table parts.",
+      "parts": [
+        "Table.Root",
+        "Table.Body",
+        "Table.Caption",
+        "Table.Cell",
+        "Table.Foot",
+        "Table.Head",
+        "Table.HeaderCell",
+        "Table.Row",
+        "Table.SortButton"
+      ]
+    },
+    {
+      "name": "Tabs",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Tabs",
+      "summary": "Owns the selected tab. Takes value with onValueChange, or defaultValue.",
+      "parts": [
+        "Tabs.Root",
+        "Tabs.List",
+        "Tabs.Panel",
+        "Tabs.Tab"
+      ]
+    },
+    {
+      "name": "Toast",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Toast",
+      "summary": "One toast, in one of four tones. Takes native div attributes.",
+      "parts": [
+        "Toast.Root",
+        "Toast.Action",
+        "Toast.Close",
+        "Toast.Description",
+        "Toast.Icon",
+        "Toast.Region",
+        "Toast.Title"
+      ]
+    },
+    {
+      "name": "ToggleGroup",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "ToggleGroup",
+      "summary": "role=\"group\" of toggle buttons with one tab stop and arrow-key focus. Inside a Toolbar, the toolbar owns the arrow keys. Takes native div attributes.",
+      "parts": [
+        "ToggleGroup.Root",
+        "ToggleGroup.Item"
+      ]
+    },
+    {
+      "name": "Toolbar",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Toolbar",
+      "summary": "role=\"toolbar\" whose controls share one tab stop, apart from text inputs and others that keep their own. Arrow keys, Home and End move focus between the focusable controls inside, wrappers included. Takes native div attributes.",
+      "parts": [
+        "Toolbar.Root",
+        "Toolbar.Group",
+        "Toolbar.Separator"
+      ]
+    },
+    {
+      "name": "Tooltip",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Tooltip",
+      "summary": "Tip chrome. Spread getTooltipProps for wire.",
+      "parts": [
+        "Tooltip.Root"
+      ]
+    },
+    {
+      "name": "Tree",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "Tree",
+      "summary": "A role=\"tree\" list with one tab stop. Up and Down move between the items shown, Right and Left open, close and move in and out, Home and End go to the ends, and typing finds an item.",
+      "parts": [
+        "Tree.Root",
+        "Tree.Group",
+        "Tree.Icon",
+        "Tree.Item",
+        "Tree.Label"
+      ]
+    },
+    {
+      "name": "VisuallyHidden",
+      "importPath": "@tounsoo/giwa",
+      "todaeExport": "VisuallyHidden",
+      "summary": "Hides content on screen and keeps it for assistive technology. A span with no role; takes native span attributes.",
+      "parts": [
+        "VisuallyHidden.Root"
+      ]
     }
   ],
   "patterns": [

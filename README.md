@@ -8,7 +8,7 @@ An opinionated, agent-ready product design system layered on `@tounsoo/todae` (*
 
 ## Status
 
-P0–P3 core build complete on `@tounsoo/todae@0.13.0` (outside-consumer verification in `tounsoo/giwa-test-app`). See [docs/plan.md](./docs/plan.md), [docs/spec.md](./docs/spec.md), [docs/migration/from-todae.md](./docs/migration/from-todae.md), and [AGENTS.md](./AGENTS.md).
+P0–P3 core build complete on `@tounsoo/todae@0.13.0` (outside-consumer verification in `tounsoo/giwa-test-app`), with single-package Foundation re-exports (`@tounsoo/giwa` & `@tounsoo/giwa/primitives`, see [ADR-0006](./docs/adr/0006-single-package-foundation-reexports.md)). See [docs/plan.md](./docs/plan.md), [docs/spec.md](./docs/spec.md), [docs/migration/from-todae.md](./docs/migration/from-todae.md), and [AGENTS.md](./AGENTS.md).
 
 ## Toolchain
 

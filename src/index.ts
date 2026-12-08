@@ -73,3 +73,4 @@ export {
   warnDeprecatedOnce,
   type DeprecatedPropOptions,
 } from "./components/shims";
+export * from "./primitives";
