@@ -5,12 +5,12 @@ Every unit of work in `tounsoo/giwa` that builds on or evaluates `@tounsoo/todae
 ```yaml
 # todae-fitness/<date>-<task>.md
 task: Giwa ConfirmDialog on Dialog.Root
-todae_version: 0.13.0        # the published version installed from npm
-todae_access: published-only | local-link   # local-link = a locally built Todae was linked
+todae_version: 0.13.0 # the published version installed from npm
+todae_access: published-only | local-link # local-link = a locally built Todae was linked
 outcome: done | done-with-workaround | blocked
 events:
   - kind: stuck | workaround | reimplemented | misread-docs | misread-types | escape-hatch | needed-source
-    looked_in: dist types | README | schema | docs site | docs MCP   # published surfaces checked first
+    looked_in: dist types | README | schema | docs site | docs MCP # published surfaces checked first
     todae_ref: node_modules/@tounsoo/todae/dist/components/Dialog.d.ts
     what: one line
     minutes_lost: 20
