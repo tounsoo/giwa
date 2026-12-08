@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import axe from "axe-core";
 import { createRef, useState } from "react";
@@ -14,7 +14,7 @@ import {
 } from "../../src/index";
 
 describe("Feedback, disclosure & menu components (Banner, LoadingState, ErrorState, Accordion, ActionMenu)", () => {
-  it("renders Banner tones, actions, ref forwarding, and bilingual dismiss button with 0 axe violations", async () => {
+  it("renders Banner tones, actions, falsy slot immunity, keyboard dismiss, ref forwarding, and bilingual dismiss with 0 axe violations", async () => {
     const user = userEvent.setup();
     const onDismiss = vi.fn();
     const bannerRef = createRef<HTMLDivElement>();
@@ -26,10 +26,18 @@ describe("Feedback, disclosure & menu components (Banner, LoadingState, ErrorSta
             ref={bannerRef}
             tone="warning"
             title="Storage at 85%"
+            icon={<span aria-hidden="true">!</span>}
             description="Archive old transcripts to keep headroom."
             action={<Button.Root variant="secondary">Review usage</Button.Root>}
             dismissible
             onDismiss={onDismiss}
+          />
+          <Banner
+            tone="info"
+            title="Falsy slots check"
+            icon={false}
+            description={false}
+            action={false}
           />
         </main>
       </GiwaProvider>,
@@ -41,27 +49,37 @@ describe("Feedback, disclosure & menu components (Banner, LoadingState, ErrorSta
     const dismissBtn = screen.getByRole("button", { name: "Dismiss" });
     expect((await axe.run(container)).violations).toHaveLength(0);
 
-    await user.click(dismissBtn);
+    dismissBtn.focus();
+    await user.keyboard("{Enter}");
     expect(onDismiss).toHaveBeenCalledTimes(1);
     expect(screen.queryByText("Storage at 85%")).not.toBeInTheDocument();
 
     rerender(
       <GiwaProvider locale="ko">
         <main>
-          <Banner key="ko-banner" tone="info" title="점검 예정 안내" dismissible />
+          <Banner
+            key="ko-banner"
+            tone="info"
+            title="점검 예정 안내"
+            dismissible
+            dismissLabel="알림 닫기"
+          />
+          <Banner key="ko-default" tone="info" title="기본 닫기 버튼" dismissible />
         </main>
       </GiwaProvider>,
     );
+    expect(screen.getByRole("button", { name: "알림 닫기" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "닫기" })).toBeInTheDocument();
     expect((await axe.run(container)).violations).toHaveLength(0);
   });
 
-  it("renders LoadingState in skeleton, spinner, and dots variants across en and ko with 0 axe violations", async () => {
+  it("renders LoadingState in skeleton, spinner, and dots variants with non-finite line guard across en and ko with 0 axe violations", async () => {
     const statusRef = createRef<HTMLDivElement>();
     const { container, rerender } = render(
       <GiwaProvider locale="en">
         <main>
           <LoadingState ref={statusRef} variant="skeleton" lines={4} />
+          <LoadingState variant="skeleton" lines={Number.NaN} />
           <LoadingState variant="spinner" inline label="Syncing glossary" />
           <LoadingState variant="dots" />
         </main>
@@ -69,9 +87,12 @@ describe("Feedback, disclosure & menu components (Banner, LoadingState, ErrorSta
     );
 
     expect(statusRef.current).toHaveAttribute("role", "status");
-    expect(container.querySelectorAll(".giwa-loading-state__line")).toHaveLength(4);
+    expect(statusRef.current).toHaveAttribute("aria-live", "polite");
+    expect(statusRef.current).toHaveAttribute("aria-busy", "true");
+    // 4 lines from first skeleton + 3 fallback lines from NaN skeleton
+    expect(container.querySelectorAll(".giwa-loading-state__line")).toHaveLength(7);
     expect(screen.getByRole("progressbar", { name: "Syncing glossary" })).toBeInTheDocument();
-    expect(screen.getAllByRole("status").length).toBeGreaterThanOrEqual(3);
+    expect(screen.getAllByRole("status").length).toBeGreaterThanOrEqual(4);
     expect((await axe.run(container)).violations).toHaveLength(0);
 
     rerender(
@@ -85,7 +106,7 @@ describe("Feedback, disclosure & menu components (Banner, LoadingState, ErrorSta
     expect((await axe.run(container)).violations).toHaveLength(0);
   });
 
-  it("renders ErrorState with default bilingual heading/retry, errorCode, secondaryAction, and 0 axe violations", async () => {
+  it("renders ErrorState with default bilingual heading/retry, block description, keyboard retry, errorCode, and 0 axe violations", async () => {
     const user = userEvent.setup();
     const onRetry = vi.fn();
     const errorRef = createRef<HTMLDivElement>();
@@ -95,7 +116,7 @@ describe("Feedback, disclosure & menu components (Banner, LoadingState, ErrorSta
         <main>
           <ErrorState
             ref={errorRef}
-            description="Could not reach the glossaries API."
+            description={<p>Could not reach the glossaries API.</p>}
             errorCode="ERR_504"
             onRetry={onRetry}
             secondaryAction={<Button.Root variant="ghost">View logs</Button.Root>}
@@ -108,7 +129,8 @@ describe("Feedback, disclosure & menu components (Banner, LoadingState, ErrorSta
     expect(screen.getByText("Something went wrong")).toBeInTheDocument();
     expect(screen.getByText("ERR_504")).toBeInTheDocument();
     const retryBtn = screen.getByRole("button", { name: "Try again" });
-    await user.click(retryBtn);
+    retryBtn.focus();
+    await user.keyboard("{Enter}");
     expect(onRetry).toHaveBeenCalledTimes(1);
     expect((await axe.run(container)).violations).toHaveLength(0);
 
@@ -124,8 +146,9 @@ describe("Feedback, disclosure & menu components (Banner, LoadingState, ErrorSta
     expect((await axe.run(container)).violations).toHaveLength(0);
   });
 
-  it("supports Accordion single/multiple/controlled modes, keyboard Enter/Space, and disabled items with 0 axe violations", async () => {
+  it("supports Accordion single/multiple/controlled modes, non-collapsible single, disabled semantics, native toggle sync, and keyboard Enter/Space with 0 axe violations", async () => {
     const user = userEvent.setup();
+    const accordionRef = createRef<HTMLDivElement>();
     const onControlledChange = vi.fn();
 
     function AccordionHarness() {
@@ -133,6 +156,7 @@ describe("Feedback, disclosure & menu components (Banner, LoadingState, ErrorSta
       return (
         <main>
           <Accordion
+            ref={accordionRef}
             type="single"
             defaultValue={["a"]}
             items={[
@@ -142,8 +166,16 @@ describe("Feedback, disclosure & menu components (Banner, LoadingState, ErrorSta
             ]}
           />
           <Accordion
-            type="multiple"
+            type="single"
             collapsible={false}
+            defaultValue={["pinned"]}
+            items={[
+              { id: "pinned", title: "Pinned item", content: <p>Pinned body</p> },
+              { id: "other", title: "Other item", content: <p>Other body</p> },
+            ]}
+          />
+          <Accordion
+            type="multiple"
             value={controlled}
             onValueChange={(next) => {
               onControlledChange(next);
@@ -164,18 +196,25 @@ describe("Feedback, disclosure & menu components (Banner, LoadingState, ErrorSta
       </GiwaProvider>,
     );
 
+    expect(accordionRef.current).toBeInstanceOf(HTMLDivElement);
+
     const summaryA = screen.getByText("Section A");
     const summaryB = screen.getByText("Section B");
     const summaryC = screen.getByText("Disabled C");
     expect(summaryA.closest("details")).toHaveAttribute("open");
     expect(summaryB.closest("details")).not.toHaveAttribute("open");
+    expect(summaryC).toHaveAttribute("aria-disabled", "true");
+    expect(summaryC).toHaveAttribute("tabindex", "-1");
 
     await user.click(summaryB);
     expect(summaryB.closest("details")).toHaveAttribute("open");
     expect(summaryA.closest("details")).not.toHaveAttribute("open");
 
-    // Disabled item does not open
+    // Disabled item ignores click and keyboard toggles
     await user.click(summaryC);
+    summaryC.focus();
+    await user.keyboard("{Enter}");
+    await user.keyboard(" ");
     expect(summaryC.closest("details")).not.toHaveAttribute("open");
 
     // Keyboard toggle via Enter and Space
@@ -185,6 +224,21 @@ describe("Feedback, disclosure & menu components (Banner, LoadingState, ErrorSta
     await user.keyboard(" ");
     expect(summaryA.closest("details")).not.toHaveAttribute("open");
 
+    // Simulated external find-in-page native toggle event reconciles open state
+    const detailsA = summaryA.closest("details");
+    expect(detailsA).not.toBeNull();
+    if (detailsA) {
+      detailsA.open = true;
+      fireEvent(detailsA, new Event("toggle"));
+      expect(detailsA).toHaveAttribute("open");
+    }
+
+    // collapsible={false} keeps the currently open single-mode item open when clicked again
+    const pinnedSummary = screen.getByText("Pinned item");
+    expect(pinnedSummary.closest("details")).toHaveAttribute("open");
+    await user.click(pinnedSummary);
+    expect(pinnedSummary.closest("details")).toHaveAttribute("open");
+
     // Multiple mode keeps existing open item when toggling second
     await user.click(screen.getByText("Ctrl 2"));
     expect(onControlledChange).toHaveBeenCalledWith(["first", "second"]);
@@ -192,10 +246,11 @@ describe("Feedback, disclosure & menu components (Banner, LoadingState, ErrorSta
     expect((await axe.run(container)).violations).toHaveLength(0);
   });
 
-  it("renders ActionMenu with bilingual icon trigger, groups, shortcuts, critical tone, and 0 axe violations when open", async () => {
+  it("supports ActionMenu keyboard navigation, focus restoration, labeled trigger naming, falsy trigger fallback, disabled items, and 0 axe violations", async () => {
     const user = userEvent.setup();
     const onDuplicate = vi.fn();
     const onDelete = vi.fn();
+    const onRun = vi.fn();
 
     const { container, rerender } = render(
       <GiwaProvider locale="en">
@@ -217,6 +272,13 @@ describe("Feedback, disclosure & menu components (Banner, LoadingState, ErrorSta
               },
               { type: "separator", id: "sep-1" },
               {
+                id: "disabled-item",
+                label: "Locked critical",
+                tone: "critical",
+                disabled: true,
+                onSelect: onDelete,
+              },
+              {
                 id: "delete",
                 label: "Delete glossary",
                 tone: "critical",
@@ -231,36 +293,70 @@ describe("Feedback, disclosure & menu components (Banner, LoadingState, ErrorSta
     const trigger = screen.getByRole("button", { name: "More actions" });
     expect((await axe.run(container)).violations).toHaveLength(0);
 
-    await user.click(trigger);
+    // Keyboard open, verify items & groups, Escape restores focus
+    trigger.focus();
+    await user.keyboard("{Enter}");
     const menu = screen.getByRole("menu", { name: "More actions" });
-    expect(menu).toBeInTheDocument();
+    expect(trigger).toHaveAttribute("aria-expanded", "true");
     expect(within(menu).getByRole("group", { name: "Manage" })).toBeInTheDocument();
     expect(within(menu).getByText("⌘D")).toBeInTheDocument();
     expect(within(menu).getByRole("menuitem", { name: "Delete glossary" })).toHaveAttribute(
       "data-giwa-tone",
       "critical",
     );
-
     expect((await axe.run(container)).violations).toHaveLength(0);
 
-    await user.click(within(menu).getByRole("menuitem", { name: /Duplicate/ }));
+    await user.keyboard("{Escape}");
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    expect(trigger).toHaveFocus();
+
+    // Reopen via keyboard (initial focus lands on Duplicate), move ArrowDown -> ArrowUp, select Duplicate with Enter
+    await user.keyboard("{Enter}");
+    expect(within(menu).getByRole("menuitem", { name: /Duplicate/ })).toHaveFocus();
+    await user.keyboard("{ArrowDown}");
+    expect(within(menu).getByRole("menuitem", { name: "Locked critical" })).toHaveFocus();
+    await user.keyboard("{ArrowUp}");
+    await user.keyboard("{Enter}");
     expect(onDuplicate).toHaveBeenCalledTimes(1);
 
+    // Disabled item never triggers onSelect
+    await user.click(trigger);
+    await user.click(within(menu).getByRole("menuitem", { name: "Locked critical" }));
+    expect(onDelete).not.toHaveBeenCalled();
+
+    // Falsy trigger={false} falls back to localized icon-only button
     rerender(
-      <GiwaProvider locale="ko">
+      <GiwaProvider locale="en">
         <main>
-          <ActionMenu trigger="작업" items={[{ id: "run", label: "실행", onSelect: vi.fn() }]} />
+          <ActionMenu
+            key="falsy-trigger"
+            trigger={false}
+            items={[{ id: "fallback", label: "Fallback", onSelect: onRun }]}
+          />
         </main>
       </GiwaProvider>,
     );
-    expect(screen.getByRole("button", { name: "작업" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "More actions" })).toBeInTheDocument();
+
+    // Labeled trigger links Menu.Content via trigger name in Korean
     rerender(
       <GiwaProvider locale="ko">
         <main>
-          <ActionMenu items={[{ id: "run", label: "실행", onSelect: vi.fn() }]} />
+          <ActionMenu
+            key="ko-labeled"
+            trigger="작업"
+            items={[{ id: "run", label: "실행", onSelect: onRun }]}
+          />
+          <ActionMenu key="ko-fallback" items={[{ id: "run-2", label: "실행", onSelect: onRun }]} />
         </main>
       </GiwaProvider>,
     );
+    const labeledBtn = screen.getByRole("button", { name: "작업" });
     expect(screen.getByRole("button", { name: "추가 작업" })).toBeInTheDocument();
+
+    await user.click(labeledBtn);
+    const koLabeledMenu = screen.getByRole("menu", { name: "작업" });
+    expect(koLabeledMenu).toBeInTheDocument();
+    expect((await axe.run(container)).violations).toHaveLength(0);
   });
 });

@@ -140,10 +140,16 @@
     align-items: center;
   }
 
+  .giwa-loading-state--inline .giwa-loading-state__lines {
+    flex: 1 1 auto;
+    min-inline-size: var(--giwa-layout-page);
+  }
+
   .giwa-loading-state__lines {
     display: flex;
     flex-direction: column;
     gap: var(--giwa-layout-tight);
+    inline-size: 100%;
   }
 
   .giwa-loading-state__line {
@@ -166,6 +172,10 @@
     flex-wrap: wrap;
     align-items: center;
     gap: var(--giwa-layout-tight);
+  }
+
+  .giwa-error-state__message {
+    display: block;
   }
 
   .giwa-accordion {
@@ -193,7 +203,7 @@
     color: var(--todae-color-fg-muted);
   }
 
-  .giwa-action-menu__item--critical {
+  .giwa-action-menu__item--critical:not([data-disabled]) {
     color: var(--todae-color-status-critical-fg);
   }
 }

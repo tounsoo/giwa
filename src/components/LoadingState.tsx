@@ -1,5 +1,5 @@
 import { Loader, Skeleton, VisuallyHidden } from "@tounsoo/todae";
-import type { ComponentPropsWithRef } from "react";
+import { useId, type ComponentPropsWithRef } from "react";
 import { useGiwa } from "../providers/GiwaProvider";
 import { Text } from "./Text";
 
@@ -10,6 +10,7 @@ export type LoadingStateProps = Omit<ComponentPropsWithRef<"div">, "children"> &
   lines?: number;
   label?: string;
   inline?: boolean;
+  children?: never;
 };
 
 export function LoadingState({
@@ -23,8 +24,9 @@ export function LoadingState({
   ...rest
 }: LoadingStateProps) {
   const { strings } = useGiwa();
+  const labelId = useId();
   const resolvedLabel = label ?? strings.loading;
-  const lineCount = Math.max(1, Math.floor(lines));
+  const lineCount = Number.isFinite(lines) ? Math.max(1, Math.floor(lines)) : 3;
   const rootClassName = [
     "giwa-loading-state",
     inline ? "giwa-loading-state--inline" : undefined,
@@ -34,14 +36,7 @@ export function LoadingState({
     .join(" ");
 
   return (
-    <div
-      role={role}
-      aria-live={ariaLive}
-      aria-busy="true"
-      aria-label={variant === "skeleton" ? resolvedLabel : undefined}
-      className={rootClassName}
-      {...rest}
-    >
+    <div role={role} aria-live={ariaLive} aria-busy="true" className={rootClassName} {...rest}>
       {variant === "skeleton" ? (
         <>
           <VisuallyHidden.Root>{resolvedLabel}</VisuallyHidden.Root>
@@ -63,8 +58,8 @@ export function LoadingState({
         </>
       ) : (
         <div className="giwa-loading-state__indicator">
-          <Loader.Root variant={variant} aria-label={resolvedLabel} />
-          <Text as="span" textRole="caption" tone="muted">
+          <Loader.Root variant={variant} aria-labelledby={labelId} />
+          <Text id={labelId} as="span" textRole="caption" tone="muted">
             {resolvedLabel}
           </Text>
         </div>

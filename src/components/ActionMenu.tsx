@@ -1,6 +1,7 @@
 import { Button, Menu, type ButtonVariant, type MenuRootProps } from "@tounsoo/todae";
 import type { ReactNode } from "react";
 import { useGiwa } from "../providers/GiwaProvider";
+import { hasSlotContent } from "./slots";
 
 export interface ActionMenuItem {
   readonly type?: "item";
@@ -66,12 +67,14 @@ export function ActionMenu({
   onOpenChange,
 }: ActionMenuProps) {
   const { strings } = useGiwa();
-  const resolvedTriggerLabel = triggerLabel ?? strings.moreActions;
-  const resolvedMenuLabel = label ?? resolvedTriggerLabel;
+  const hasVisibleTrigger =
+    hasSlotContent(trigger) && (typeof trigger !== "string" || trigger.trim().length > 0);
+  const resolvedFallbackLabel = triggerLabel ?? strings.moreActions;
+  const menuContentAriaLabel = label ?? triggerLabel;
 
   return (
     <Menu.Root open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
-      {trigger !== undefined ? (
+      {hasVisibleTrigger ? (
         <Menu.Trigger
           variant={triggerVariant ?? "secondary"}
           aria-label={triggerLabel}
@@ -83,13 +86,16 @@ export function ActionMenu({
       ) : (
         <Menu.Trigger
           variant={triggerVariant ?? "ghost"}
-          aria-label={resolvedTriggerLabel}
+          aria-label={resolvedFallbackLabel}
           disabled={disabled}
         >
           <Button.Icon>{triggerIcon ?? <span aria-hidden="true">⋯</span>}</Button.Icon>
         </Menu.Trigger>
       )}
-      <Menu.Content aria-label={resolvedMenuLabel} className="giwa-action-menu__content">
+      <Menu.Content
+        {...(menuContentAriaLabel ? { "aria-label": menuContentAriaLabel } : {})}
+        className="giwa-action-menu__content"
+      >
         {items.map((entry) => {
           if (entry.type === "separator") {
             return <Menu.Separator key={entry.id} />;
@@ -97,7 +103,11 @@ export function ActionMenu({
           if (entry.type === "group") {
             return (
               <Menu.Group key={entry.id} aria-label={entry.label}>
-                <span role="presentation" className="giwa-action-menu__group-label">
+                <span
+                  role="presentation"
+                  aria-hidden="true"
+                  className="giwa-action-menu__group-label"
+                >
                   {entry.label}
                 </span>
                 {entry.items.map((item) => renderActionItem(item))}

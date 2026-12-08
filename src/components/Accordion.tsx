@@ -2,11 +2,13 @@ import { Disclosure } from "@tounsoo/todae";
 import {
   useCallback,
   useId,
+  useRef,
   useState,
   type ComponentPropsWithRef,
   type KeyboardEvent,
   type MouseEvent,
   type ReactNode,
+  type SyntheticEvent,
 } from "react";
 
 export interface AccordionItem {
@@ -25,6 +27,7 @@ export type AccordionProps = Omit<ComponentPropsWithRef<"div">, "children" | "de
   defaultValue?: readonly string[];
   onValueChange?: (openIds: string[]) => void;
   collapsible?: boolean;
+  children?: never;
 };
 
 export function Accordion({
@@ -38,6 +41,7 @@ export function Accordion({
   ...rest
 }: AccordionProps) {
   const groupName = useId();
+  const handledKeyToggleRef = useRef(false);
   const isControlled = value !== undefined;
   const [internalOpenIds, setInternalOpenIds] = useState<readonly string[]>(() => {
     if (!defaultValue) return [];
@@ -46,35 +50,50 @@ export function Accordion({
 
   const openIds = isControlled ? (type === "single" ? value.slice(0, 1) : value) : internalOpenIds;
 
-  const toggleItem = useCallback(
-    (item: AccordionItem) => {
-      if (item.disabled) return;
-      const isCurrentlyOpen = openIds.includes(item.id);
-      let nextIds: string[];
-      if (type === "single") {
-        if (isCurrentlyOpen) {
-          if (!collapsible) return;
-          nextIds = [];
-        } else {
-          nextIds = [item.id];
-        }
-      } else if (isCurrentlyOpen) {
-        nextIds = openIds.filter((id) => id !== item.id);
-      } else {
-        nextIds = [...openIds, item.id];
-      }
-
+  const commitNextIds = useCallback(
+    (nextIds: string[]) => {
       if (!isControlled) {
         setInternalOpenIds(nextIds);
       }
       onValueChange?.(nextIds);
     },
-    [collapsible, isControlled, onValueChange, openIds, type],
+    [isControlled, onValueChange],
   );
+
+  const toggleItem = useCallback(
+    (item: AccordionItem) => {
+      if (item.disabled) return;
+      const isCurrentlyOpen = openIds.includes(item.id);
+      if (type === "single") {
+        if (isCurrentlyOpen) {
+          if (!collapsible) return;
+          commitNextIds([]);
+        } else {
+          commitNextIds([item.id]);
+        }
+      } else if (isCurrentlyOpen) {
+        commitNextIds(openIds.filter((id) => id !== item.id));
+      } else {
+        commitNextIds([...openIds, item.id]);
+      }
+    },
+    [collapsible, commitNextIds, openIds, type],
+  );
+
+  const markKeyboardToggle = useCallback(() => {
+    handledKeyToggleRef.current = true;
+    queueMicrotask(() => {
+      handledKeyToggleRef.current = false;
+    });
+  }, []);
 
   const handleSummaryClick = useCallback(
     (item: AccordionItem, event: MouseEvent<HTMLElement>) => {
       event.preventDefault();
+      if (handledKeyToggleRef.current) {
+        handledKeyToggleRef.current = false;
+        return;
+      }
       toggleItem(item);
     },
     [toggleItem],
@@ -82,12 +101,43 @@ export function Accordion({
 
   const handleSummaryKeyDown = useCallback(
     (item: AccordionItem, event: KeyboardEvent<HTMLElement>) => {
-      if (event.key === "Enter" || event.key === " ") {
+      if (event.repeat) return;
+      if (event.key === "Enter") {
         event.preventDefault();
+        markKeyboardToggle();
+        toggleItem(item);
+      } else if (event.key === " ") {
+        event.preventDefault();
+      }
+    },
+    [markKeyboardToggle, toggleItem],
+  );
+
+  const handleSummaryKeyUp = useCallback(
+    (item: AccordionItem, event: KeyboardEvent<HTMLElement>) => {
+      if (event.key === " ") {
+        event.preventDefault();
+        markKeyboardToggle();
         toggleItem(item);
       }
     },
-    [toggleItem],
+    [markKeyboardToggle, toggleItem],
+  );
+
+  const handleDetailsToggle = useCallback(
+    (item: AccordionItem, event: SyntheticEvent<HTMLDetailsElement>) => {
+      if (item.disabled) return;
+      const domOpen = event.currentTarget.open;
+      const currentlyOpen = openIds.includes(item.id);
+      if (domOpen === currentlyOpen) return;
+
+      if (domOpen && !currentlyOpen) {
+        commitNextIds(type === "single" ? [item.id] : [...openIds, item.id]);
+      } else if (!domOpen && currentlyOpen && (type !== "single" || collapsible)) {
+        commitNextIds(openIds.filter((id) => id !== item.id));
+      }
+    },
+    [collapsible, commitNextIds, openIds, type],
   );
 
   const rootClassName = ["giwa-accordion", className].filter(Boolean).join(" ");
@@ -101,6 +151,7 @@ export function Accordion({
             key={item.id}
             name={type === "single" ? groupName : undefined}
             open={isOpen}
+            onToggle={(event) => handleDetailsToggle(item, event)}
             className="giwa-accordion__item"
             data-disabled={item.disabled ? "true" : undefined}
           >
@@ -109,6 +160,7 @@ export function Accordion({
               tabIndex={item.disabled ? -1 : undefined}
               onClick={(event) => handleSummaryClick(item, event)}
               onKeyDown={(event) => handleSummaryKeyDown(item, event)}
+              onKeyUp={(event) => handleSummaryKeyUp(item, event)}
             >
               {item.title}
             </Disclosure.Summary>

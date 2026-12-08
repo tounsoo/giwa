@@ -1,6 +1,7 @@
 import { Alert, Button, Code, type AlertRootProps } from "@tounsoo/todae";
 import type { ReactNode } from "react";
 import { useGiwa } from "../providers/GiwaProvider";
+import { hasSlotContent } from "./slots";
 
 export type ErrorStateProps = Omit<AlertRootProps, "children" | "title" | "tone"> & {
   title?: ReactNode;
@@ -9,6 +10,8 @@ export type ErrorStateProps = Omit<AlertRootProps, "children" | "title" | "tone"
   onRetry?: () => void;
   retryLabel?: string;
   secondaryAction?: ReactNode;
+  tone?: never;
+  children?: never;
 };
 
 export function ErrorState({
@@ -23,24 +26,25 @@ export function ErrorState({
 }: ErrorStateProps) {
   const { strings } = useGiwa();
   const rootClassName = ["giwa-error-state", className].filter(Boolean).join(" ");
+  const hasSecondaryAction = hasSlotContent(secondaryAction);
 
   return (
-    <Alert.Root tone="critical" className={rootClassName} {...rest}>
+    <Alert.Root className={rootClassName} {...rest} tone="critical">
       <Alert.Title>{title ?? strings.errorTitle}</Alert.Title>
       <Alert.Description>
         <div className="giwa-error-state__content">
-          <span>{description}</span>
+          <div className="giwa-error-state__message">{description}</div>
           {errorCode ? <Code.Root className="giwa-error-state__code">{errorCode}</Code.Root> : null}
         </div>
       </Alert.Description>
-      {onRetry || secondaryAction ? (
+      {onRetry || hasSecondaryAction ? (
         <Alert.Actions>
           {onRetry ? (
             <Button.Root type="button" variant="primary" onClick={onRetry}>
               {retryLabel ?? strings.retry}
             </Button.Root>
           ) : null}
-          {secondaryAction ?? null}
+          {hasSecondaryAction ? secondaryAction : null}
         </Alert.Actions>
       ) : null}
     </Alert.Root>

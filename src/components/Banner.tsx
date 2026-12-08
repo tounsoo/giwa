@@ -1,6 +1,7 @@
 import { Alert, type AlertRootProps, type AlertTone } from "@tounsoo/todae";
 import { useCallback, useState, type ReactNode } from "react";
 import { useGiwa } from "../providers/GiwaProvider";
+import { hasSlotContent } from "./slots";
 
 export type BannerTone = AlertTone;
 
@@ -13,6 +14,7 @@ export type BannerProps = Omit<AlertRootProps, "children" | "title"> & {
   dismissible?: boolean;
   dismissLabel?: string;
   onDismiss?: () => void;
+  children?: never;
 };
 
 export function Banner({
@@ -43,12 +45,10 @@ export function Banner({
 
   return (
     <Alert.Root tone={tone} className={rootClassName} {...rest}>
-      {icon !== undefined && icon !== null ? <Alert.Icon>{icon}</Alert.Icon> : null}
+      {hasSlotContent(icon) ? <Alert.Icon>{icon}</Alert.Icon> : null}
       <Alert.Title>{title}</Alert.Title>
-      {description !== undefined && description !== null ? (
-        <Alert.Description>{description}</Alert.Description>
-      ) : null}
-      {action !== undefined && action !== null ? <Alert.Actions>{action}</Alert.Actions> : null}
+      {hasSlotContent(description) ? <Alert.Description>{description}</Alert.Description> : null}
+      {hasSlotContent(action) ? <Alert.Actions>{action}</Alert.Actions> : null}
       {dismissible ? (
         <Alert.Close
           type="button"
