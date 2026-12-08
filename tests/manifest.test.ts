@@ -4,8 +4,7 @@ import { resolve } from "node:path";
 import { parseSync } from "oxc-parser";
 import { describe, expect, it } from "vite-plus/test";
 import { GIWA_RULES } from "../src/lint/core/index";
-import { asString } from "../src/utils/isRecord";
-import { isRecord } from "./helpers";
+import { asString, isRecord } from "../src/utils/isRecord";
 
 const ROOT = resolve(import.meta.dirname, "..");
 

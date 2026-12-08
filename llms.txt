@@ -49,7 +49,7 @@
 
 - `giwa lint [--fix] [--json] [paths...]`: Runs TS/TSX + CSS rules
 - `giwa doctor [--json]`: Verifies stylesheet order, exact `@tounsoo/todae` pin, and linter adapter coverage
-- `giwa info <component> [--json]`: Prints component contract, props, defaults, slots, a11y rules, and example
+- `giwa info <component> [--json]`: Prints component contract, props, defaults, slots, a11y rules, do/don't guidance, and example
 - `giwa pattern [<id>] [--lang en|ko] [--json]`: Lists or prints bilingual patterns
 - `giwa scaffold <pattern> [--out <file>]`: Generates pattern-compliant TypeScript starter markup
 

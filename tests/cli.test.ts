@@ -137,6 +137,8 @@ describe("giwa CLI", () => {
     expect(textRun.status).toBe(0);
     expect(textRun.stdout).toContain("Props:");
     expect(textRun.stdout).toContain("A11y:");
+    expect(textRun.stdout).toContain("Do:");
+    expect(textRun.stdout).toContain("Don't:");
 
     const missingRun = runCli(["info", "NonExistentWidget"]);
     expect(missingRun.status).toBe(1);

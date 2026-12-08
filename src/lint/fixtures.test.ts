@@ -337,13 +337,13 @@ const note = \`Can't fail with \\\`backticks\\\` \${1 + 1}\`;
 export const SafeAfterTemplate = () => <ConfirmDialog open title="Delete preview?" description={note} onConfirm={() => {}} />;
 
 const fakeCommentInTemplate = \`
-// giwa-ignore-next-line giwa/confirm-dialog-tone: not a real comment
-\`;
+// giwa-ignore-next-line giwa/confirm-dialog-tone: not a real comment\`;
 export const RealFailure = () => <ConfirmDialog open title="Delete item?" description={fakeCommentInTemplate} onConfirm={() => {}} />;
 `;
     const templateDiags = lintText(tsxWithTemplateLiteral, "template.tsx");
     expect(templateDiags).toHaveLength(1);
     expect(templateDiags[0]?.ruleId).toBe("giwa/confirm-dialog-tone");
+    expect(templateDiags[0]?.line).toBe(8);
   });
 
   it("coordinates co-occurring ConfirmDialog autofixes and handles .ts generics and CSS edge cases", () => {
