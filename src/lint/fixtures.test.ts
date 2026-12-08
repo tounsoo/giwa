@@ -84,13 +84,14 @@ function runVpLintJson(
   viteConfigPath: string,
   fix = false,
 ): VpDiagnosticRecord[] {
-  const args = ["exec", "vp", "lint", "-c", viteConfigPath, "-f", "json"];
+  const vpBin = resolve(ROOT, "node_modules/.bin/vp");
+  const args = ["lint", "-c", viteConfigPath, "-f", "json"];
   if (fix) args.push("--fix");
   args.push(...targetPaths);
 
   let stdout = "";
   try {
-    stdout = execFileSync("pnpm", args, { cwd: ROOT, encoding: "utf8", stdio: "pipe" });
+    stdout = execFileSync(vpBin, args, { cwd: ROOT, encoding: "utf8", stdio: "pipe" });
   } catch (error: unknown) {
     if (isRecord(error) && typeof error["stdout"] === "string") {
       stdout = error["stdout"];
@@ -329,6 +330,20 @@ export function Demo() {
 }
 `;
     expect(lintText(tsxWithApostrophe, "demo.tsx")).toEqual([]);
+
+    const tsxWithTemplateLiteral = `import { ConfirmDialog } from "@tounsoo/giwa";
+const note = \`Can't fail with \\\`backticks\\\` \${1 + 1}\`;
+// giwa-ignore-next-line giwa/confirm-dialog-tone: justified by workflow
+export const SafeAfterTemplate = () => <ConfirmDialog open title="Delete preview?" description={note} onConfirm={() => {}} />;
+
+const fakeCommentInTemplate = \`
+// giwa-ignore-next-line giwa/confirm-dialog-tone: not a real comment
+\`;
+export const RealFailure = () => <ConfirmDialog open title="Delete item?" description={fakeCommentInTemplate} onConfirm={() => {}} />;
+`;
+    const templateDiags = lintText(tsxWithTemplateLiteral, "template.tsx");
+    expect(templateDiags).toHaveLength(1);
+    expect(templateDiags[0]?.ruleId).toBe("giwa/confirm-dialog-tone");
   });
 
   it("coordinates co-occurring ConfirmDialog autofixes and handles .ts generics and CSS edge cases", () => {

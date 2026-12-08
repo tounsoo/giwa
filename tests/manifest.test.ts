@@ -4,6 +4,7 @@ import { resolve } from "node:path";
 import { parseSync } from "oxc-parser";
 import { describe, expect, it } from "vite-plus/test";
 import { GIWA_RULES } from "../src/lint/core/index";
+import { asString } from "../src/utils/isRecord";
 import { isRecord } from "./helpers";
 
 const ROOT = resolve(import.meta.dirname, "..");
@@ -66,7 +67,7 @@ describe("Giwa manifest.json and agent surfaces", () => {
 
     const componentNames = components
       .filter(isRecord)
-      .map((entry) => String(entry["name"]))
+      .map((entry) => asString(entry["name"]))
       .sort();
 
     expect(componentNames).toEqual(collectExportedComponentNamesFromIndex());
@@ -94,7 +95,7 @@ describe("Giwa manifest.json and agent surfaces", () => {
     if (!Array.isArray(rules)) return;
     const ruleIds = rules
       .filter(isRecord)
-      .map((r) => String(r["id"]))
+      .map((r) => asString(r["id"]))
       .sort();
     expect(ruleIds).toEqual(GIWA_RULES.map((r) => r.id).sort());
 

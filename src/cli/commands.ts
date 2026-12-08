@@ -418,6 +418,20 @@ function runInfoCommand(argv: readonly string[], packageRoot: string): number {
       }
     }
 
+    if (Array.isArray(match["do"]) && match["do"].length > 0) {
+      console.log("\nDo:");
+      for (const item of match["do"]) {
+        console.log(`  - ${asString(item)}`);
+      }
+    }
+
+    if (Array.isArray(match["dont"]) && match["dont"].length > 0) {
+      console.log("\nDon't:");
+      for (const item of match["dont"]) {
+        console.log(`  - ${asString(item)}`);
+      }
+    }
+
     console.log(`\nExample:\n${asString(match["example"])}`);
   }
   return 0;
