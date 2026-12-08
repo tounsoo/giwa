@@ -1,5 +1,14 @@
 import type { ReactElement } from "react";
-import { ConfirmDialog, EmptyState, IconButton, StatusBadge, Text } from "../src/index";
+import {
+  AppShell,
+  ConfirmDialog,
+  DataTable,
+  EmptyState,
+  FilterBar,
+  IconButton,
+  StatusBadge,
+  Text,
+} from "../src/index";
 
 const icon = <span aria-hidden="true">*</span>;
 
@@ -27,5 +36,32 @@ export function verifyBannedProps(): ReactElement[] {
     <Text key="6" variant="label">
       Label
     </Text>,
+    <DataTable
+      key="7"
+      caption="Rows"
+      rows={[{ id: "1" }]}
+      getRowKey={(row) => row.id}
+      columns={[
+        // @ts-expect-error DataTable sortable column requires sortValue
+        { key: "id", header: "ID", cell: (row) => row.id, sortable: true },
+      ]}
+    />,
+  ];
+}
+
+export function verifyCompositeForwarding(): ReactElement[] {
+  return [
+    <AppShell key="shell" id="main-shell" data-test="ok" brand="Giwa" sidebar={<nav />}>
+      Content
+    </AppShell>,
+    <FilterBar key="filter" data-test="ok" facets={[]} value={{}} onValueChange={() => {}} />,
+    <DataTable
+      key="table"
+      data-test="ok"
+      caption="Items"
+      rows={[{ id: "1" }]}
+      getRowKey={(r) => r.id}
+      columns={[{ key: "id", header: "ID", cell: (r) => r.id }]}
+    />,
   ];
 }

@@ -1,0 +1,24 @@
+{
+  "id": "navigation-and-app-shell",
+  "tier": "v0",
+  "title": {
+    "en": "Navigation & App Shell",
+    "ko": "내비게이션과 앱 셸"
+  },
+  "summary": "Responsive multi-view workspace layout pairing AppShell collapsible Splitter sidebar, narrow-viewport Drawer navigation, Nav.Group landmark links, skip-to-content target, and utility IconButtons.",
+  "anatomy": [
+    "Focusable skip-to-content link targeting main landmark",
+    "Top header with toggle/drawer IconButton, brand, and compact headerActions",
+    "Collapsible desktop Splitter panel hosting Nav.Root / Nav.Group navigation",
+    "Narrow-viewport modal Drawer restoring focus on close",
+    "Single <main> workspace panel containing PageHeader and route body"
+  ],
+  "components": ["AppShell", "PageHeader", "IconButton", "Text", "GiwaProvider"],
+  "rules": ["giwa/icon-button-label", "giwa/no-raw-todae-primitive"],
+  "docsPath": {
+    "en": "docs/patterns/en/navigation-and-app-shell.md",
+    "ko": "docs/patterns/ko/navigation-and-app-shell.md"
+  },
+  "skillPath": "skills/giwa-navigation-and-app-shell/SKILL.md",
+  "examplePath": "src/examples/navigation-and-app-shell.tsx"
+}

@@ -20,6 +20,9 @@ const EXPECTED_V0_COMPONENTS = [
   "StatusBadge",
   "EmptyState",
   "Toaster",
+  "AppShell",
+  "DataTable",
+  "FilterBar",
 ] as const;
 
 function collectExportedComponentNamesFromIndex(): string[] {

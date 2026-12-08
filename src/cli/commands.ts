@@ -626,7 +626,10 @@ function runScaffoldCommand(argv: readonly string[], cwd: string, packageRoot: s
     const examplePath =
       typeof patternJson["examplePath"] === "string" ? patternJson["examplePath"] : "";
     if (examplePath && existsSync(resolve(packageRoot, examplePath))) {
-      content = readFileSync(resolve(packageRoot, examplePath), "utf8");
+      content = readFileSync(resolve(packageRoot, examplePath), "utf8").replace(
+        /from\s+["']\.\.\/index(?:\.js)?["']/g,
+        'from "@tounsoo/giwa"',
+      );
     }
   }
 
@@ -635,8 +638,12 @@ function runScaffoldCommand(argv: readonly string[], cwd: string, packageRoot: s
   }
 
   if (content === null) {
+    const patternIds = loadPatternEntries(packageRoot)
+      .map((entry) => asString(entry["id"]))
+      .filter(Boolean);
+    const available = [...new Set([...patternIds, ...Object.keys(BUILTIN_SCAFFOLDS)])].sort();
     console.error(
-      `Unknown scaffold "${templateName}". Built-in templates: ${Object.keys(BUILTIN_SCAFFOLDS).join(", ")}.`,
+      `Unknown scaffold "${templateName}". Available templates: ${available.join(", ")}.`,
     );
     return 1;
   }

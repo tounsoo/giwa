@@ -1,0 +1,24 @@
+{
+  "id": "forms-and-validation",
+  "tier": "v0",
+  "title": {
+    "en": "Forms & Validation",
+    "ko": "폼과 유효성 검증"
+  },
+  "summary": "Structured form composition using FormSection fieldsets, FormField label/description/error wiring, FormActions single-primary submit placement, and summary validation feedback.",
+  "anatomy": [
+    "PageHeader framing context",
+    "Summary Alert.Root tone=\"critical\" on failed submission",
+    "Grouped FormSection fieldsets separated by giwa.layout.section",
+    "Accessible FormField inputs with inline error messages",
+    "FormActions bar aligning optional secondary actions with one primary submit button"
+  ],
+  "components": ["FormField", "FormSection", "FormActions", "PageHeader", "Text", "GiwaProvider"],
+  "rules": ["giwa/no-raw-todae-primitive", "giwa/single-primary-action", "giwa/no-raw-spacing"],
+  "docsPath": {
+    "en": "docs/patterns/en/forms-and-validation.md",
+    "ko": "docs/patterns/ko/forms-and-validation.md"
+  },
+  "skillPath": "skills/giwa-forms-and-validation/SKILL.md",
+  "examplePath": "src/examples/forms-and-validation.tsx"
+}

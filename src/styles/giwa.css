@@ -61,4 +61,57 @@
   .giwa-form-actions {
     padding-block-start: var(--todae-giwa-layout-inline);
   }
+
+  .giwa-app-shell {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    min-block-size: 100%;
+    inline-size: 100%;
+    background-color: var(--todae-color-bg-canvas);
+    color: var(--todae-color-fg-default);
+  }
+
+  .giwa-app-shell__header {
+    display: flex;
+    align-items: center;
+    gap: var(--todae-giwa-layout-inline);
+    padding: var(--todae-giwa-layout-group) var(--todae-giwa-layout-card);
+    border-block-end: 1px solid var(--todae-color-border-subtle);
+    background-color: var(--todae-color-bg-surface);
+  }
+
+  .giwa-app-shell__actions {
+    margin-inline-start: auto;
+    display: flex;
+    align-items: center;
+    gap: var(--todae-giwa-layout-tight);
+  }
+
+  .giwa-app-shell__sidebar {
+    padding: var(--todae-giwa-layout-group);
+  }
+
+  .giwa-app-shell__main {
+    padding: var(--todae-giwa-layout-card);
+    outline: none;
+  }
+
+  .giwa-data-table__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--todae-giwa-layout-inline);
+  }
+
+  .giwa-data-table__cell--end {
+    text-align: end;
+  }
+
+  .giwa-filter-bar__chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--todae-giwa-layout-tight);
+  }
 }

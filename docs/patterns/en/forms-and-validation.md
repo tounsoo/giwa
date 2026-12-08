@@ -1,0 +1,44 @@
+# Forms & Validation
+
+Standard structure for multi-section forms, inline helper text, accessible validation errors, and single-primary submission controls.
+
+## Anatomy
+
+1. **Page framing**: `<PageHeader>` establishes context and optional status.
+2. **Error summary (when invalid on submit)**: Top-level `<Alert.Root tone="critical">` listing actionable errors above the form.
+3. **Grouped sections**: One or more `<FormSection>` (`<fieldset>` + `<legend>`) blocks separating logical groups using `--todae-giwa-layout-section`.
+4. **Input fields**: `<FormField>` pairing label, optional description, input control (`Field.TextInput` / `Field.Textarea` / `Select`), and inline error message.
+5. **Footer actions**: `<FormActions>` placing optional secondary actions alongside one primary commit button.
+
+## Components
+
+- `FormSection` (`@tounsoo/giwa`) — semantic fieldset grouping with description
+- `FormField` (`@tounsoo/giwa`) — accessible label, description, required indicator, and error binding
+- `FormActions` (`@tounsoo/giwa`) — action bar enforcing visual alignment and single primary commit hierarchy
+- `PageHeader`, `Text`, `GiwaProvider` (`@tounsoo/giwa`)
+- `Form.Root`, `Field.TextInput`, `Field.Textarea`, `Alert.Root`, `Button.Root` (`@tounsoo/todae`)
+
+## Microcopy
+
+- Field labels use concise noun phrases ("Glossary term", "Target translation").
+- Descriptions explain consequences or format constraints rather than repeating the label.
+- Error messages state what failed and how to fix it ("Enter a Korean translation before publishing.").
+- Submit buttons name the concrete verb ("Save entry", "Publish settings"), avoiding generic "Submit".
+
+## Accessibility
+
+- Every `<FormField>` wires `htmlFor`, `aria-describedby` (description + error), and `aria-invalid` automatically.
+- Summary validation `<Alert.Root tone="critical">` uses native `role="alert"` so screen readers announce submission blockers.
+- Keyboard submission (`Enter`) triggers validation without moving focus unexpectedly.
+
+## Responsive behavior
+
+- Fields stack vertically inside a single readable column constrained by form section width (`--todae-giwa-layout-section` between sections, `--todae-giwa-layout-group` between fields).
+- `<FormActions>` wraps secondary and primary buttons cleanly on narrow screens while keeping the primary commit action clear.
+
+## Do / Don't
+
+- **Do**: Keep exactly one `variant="primary"` / `type="submit"` commit action inside `<Form.Root>` (`giwa/single-primary-action`).
+- **Do**: Group related controls with `<FormSection>` rather than `<div>` borders.
+- **Don't**: Compose raw `<Field.Group>` + `<Label.Root>` + `<Field.Root>` directly (`giwa/no-raw-todae-primitive`).
+- **Don't**: Place two `variant="primary"` buttons in the same `<Form.Root>`.
