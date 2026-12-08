@@ -1,0 +1,38 @@
+{
+  "id": "settings",
+  "tier": "v1",
+  "title": {
+    "en": "Settings",
+    "ko": "설정"
+  },
+  "summary": "Grouped workspace preferences composing FormSection fieldsets, FormField text and select controls, Switch toggles, single primary FormActions, Toaster save feedback, and a Danger Zone ConfirmDialog.",
+  "anatomy": [
+    "PageHeader framing workspace settings with live StatusBadge state",
+    "Form.Root wrapping logical FormSection groups (General workspace identity and Caption automation toggles)",
+    "FormField wrapping controlled Field.TextInput and Field.Select alongside standalone Switch.Root controls",
+    "FormActions placing one primary Save settings action and secondary Reset defaults action",
+    "Separated Danger Zone Card triggering ConfirmDialog (confirmTone='critical') and Toaster feedback"
+  ],
+  "components": [
+    "FormSection",
+    "FormField",
+    "FormActions",
+    "ConfirmDialog",
+    "PageHeader",
+    "StatusBadge",
+    "Toaster",
+    "Text",
+    "GiwaProvider"
+  ],
+  "rules": [
+    "giwa/single-primary-action",
+    "giwa/confirm-dialog-tone",
+    "giwa/no-raw-todae-primitive"
+  ],
+  "docsPath": {
+    "en": "docs/patterns/en/settings.md",
+    "ko": "docs/patterns/ko/settings.md"
+  },
+  "skillPath": "skills/giwa-settings/SKILL.md",
+  "examplePath": "src/examples/settings.tsx"
+}

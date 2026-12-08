@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import axe from "axe-core";
 import { describe, expect, it } from "vite-plus/test";
@@ -11,23 +11,29 @@ import { EmptyLoadingErrorExample } from "../src/examples/empty-loading-error";
 import { FormsAndValidationExample } from "../src/examples/forms-and-validation";
 import { NavigationAndAppShellExample } from "../src/examples/navigation-and-app-shell";
 import { NotificationsAndToastsExample } from "../src/examples/notifications-and-toasts";
+import { OnboardingExample } from "../src/examples/onboarding";
+import { SearchAndFilterExample } from "../src/examples/search-and-filter";
+import { SettingsExample } from "../src/examples/settings";
 import { lintText } from "../src/lint/core/index";
 import { asString, isRecord } from "../src/utils/isRecord";
 
 const ROOT = resolve(import.meta.dirname, "..");
 
-const V0_EXAMPLES = [
-  { id: "forms-and-validation", Component: FormsAndValidationExample },
-  { id: "empty-loading-error", Component: EmptyLoadingErrorExample },
-  { id: "navigation-and-app-shell", Component: NavigationAndAppShellExample },
-  { id: "data-tables-and-lists", Component: DataTablesAndListsExample },
-  { id: "dialogs-and-confirmation", Component: DialogsAndConfirmationExample },
-  { id: "notifications-and-toasts", Component: NotificationsAndToastsExample },
+const ALL_PATTERN_EXAMPLES = [
+  { id: "forms-and-validation", tier: "v0", Component: FormsAndValidationExample },
+  { id: "empty-loading-error", tier: "v0", Component: EmptyLoadingErrorExample },
+  { id: "navigation-and-app-shell", tier: "v0", Component: NavigationAndAppShellExample },
+  { id: "data-tables-and-lists", tier: "v0", Component: DataTablesAndListsExample },
+  { id: "dialogs-and-confirmation", tier: "v0", Component: DialogsAndConfirmationExample },
+  { id: "notifications-and-toasts", tier: "v0", Component: NotificationsAndToastsExample },
+  { id: "search-and-filter", tier: "v1", Component: SearchAndFilterExample },
+  { id: "settings", tier: "v1", Component: SettingsExample },
+  { id: "onboarding", tier: "v1", Component: OnboardingExample },
 ] as const;
 
-describe("v0 canonical pattern examples & docs", () => {
-  it.each(V0_EXAMPLES)(
-    "renders $id cleanly in both en and ko locales with zero axe-core violations",
+describe("v0 and v1 canonical pattern examples & docs", () => {
+  it.each(ALL_PATTERN_EXAMPLES)(
+    "renders $id ($tier) cleanly in both en and ko locales with zero axe-core violations",
     async ({ id, Component }) => {
       for (const locale of ["en", "ko"] as const) {
         const view = render(<Component locale={locale} />);
@@ -38,7 +44,7 @@ describe("v0 canonical pattern examples & docs", () => {
     },
   );
 
-  it("verifies interactive state transitions and post-interaction axe-core compliance across v0 examples", async () => {
+  it("verifies interactive state transitions and post-interaction axe-core compliance across v0 and v1 examples", async () => {
     const user = userEvent.setup();
 
     // 1. Forms & Validation: Resetting required inputs and submitting renders inline errors + alert summary.
@@ -90,9 +96,102 @@ describe("v0 canonical pattern examples & docs", () => {
     expect(await screen.findByText("Glossary updated")).toBeInTheDocument();
     expect((await axe.run(toastView.container)).violations).toEqual([]);
     toastView.unmount();
+
+    // 6. Search & Filter (v1): OptionList scope exclusion, keyboard nav, FilterBar facets + Clear all, search-to-empty + axe, reset.
+    const searchView = render(<SearchAndFilterExample locale="en" />);
+    const glossaryOpt = screen.getByRole("option", { name: /Glossary terms/ });
+    await user.click(glossaryOpt);
+    expect(screen.getByText("Sanctification (성화)")).toBeInTheDocument();
+    expect(screen.queryByText("Sunday Worship — Romans 8")).not.toBeInTheDocument();
+    glossaryOpt.focus();
+    await user.keyboard("{ArrowUp}{Enter}");
+    expect(screen.getByText("Sunday Worship — Romans 8")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Status" }));
+    await user.click(await screen.findByRole("menuitemcheckbox", { name: "Draft" }));
+    await user.keyboard("{Escape}");
+    expect(screen.getByText("Good Friday Meditation")).toBeInTheDocument();
+    expect(screen.queryByText("Sunday Worship — Romans 8")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Clear all" }));
+    expect(screen.getByText("Sunday Worship — Romans 8")).toBeInTheDocument();
+    await user.type(screen.getByRole("searchbox"), "nonexistent-term");
+    expect(screen.getByText("No matching items")).toBeInTheDocument();
+    expect((await axe.run(searchView.container)).violations).toEqual([]);
+    await user.click(screen.getByRole("button", { name: "Reset search and filters" }));
+    expect(screen.getByText("Sunday Worship — Romans 8")).toBeInTheDocument();
+    expect((await axe.run(searchView.container)).violations).toEqual([]);
+    searchView.unmount();
+
+    // 7. Settings (v1): Validation error + Reset defaults, Switch/Select, save toast, Danger Zone Escape/focus-restore + open-dialog axe.
+    const settingsView = render(<SettingsExample locale="en" />);
+    const nameInput = screen.getByLabelText("Workspace name");
+    await user.clear(nameInput);
+    await user.click(screen.getByRole("button", { name: "Save settings" }));
+    expect(screen.getByRole("alert")).toHaveTextContent("Review required settings");
+    expect(screen.getByText("Workspace name cannot be empty.")).toBeInTheDocument();
+    expect((await axe.run(settingsView.container)).violations).toEqual([]);
+    await user.click(screen.getByRole("button", { name: "Reset defaults" }));
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    const autoPublishSwitch = screen.getByRole("switch", {
+      name: "Auto-publish verified captions",
+    });
+    expect(autoPublishSwitch).toBeChecked();
+    await user.click(autoPublishSwitch);
+    expect(autoPublishSwitch).not.toBeChecked();
+    await user.selectOptions(screen.getByLabelText("Default target language"), "es");
+    await user.click(screen.getByRole("button", { name: "Save settings" }));
+    expect(await screen.findByText("Settings saved")).toBeInTheDocument();
+    const dangerTrigger = screen.getByRole("button", { name: "Reset room cache" });
+    await user.click(dangerTrigger);
+    const firstDangerDialog = screen.getByRole("alertdialog");
+    expect(within(firstDangerDialog).getByRole("button", { name: "Cancel" })).toHaveFocus();
+    expect((await axe.run(settingsView.container)).violations).toEqual([]);
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument());
+    expect(dangerTrigger).toHaveFocus();
+    await user.click(dangerTrigger);
+    const secondDangerDialog = screen.getByRole("alertdialog");
+    await user.click(within(secondDangerDialog).getByRole("button", { name: "Reset cache" }));
+    expect(await screen.findByText("Room cache cleared")).toBeInTheDocument();
+    expect((await axe.run(settingsView.container)).violations).toEqual([]);
+    settingsView.unmount();
+
+    // 8. Onboarding (v1): Coachmark open axe, Escape & Got it focus-restore, Steps aria-current/Back/Next progression.
+    const onboardingView = render(<OnboardingExample locale="en" />);
+    expect(screen.getByRole("listitem", { current: "step" })).toHaveTextContent(
+      "Connect broadcast room",
+    );
+    const tipButton = screen.getByRole("button", { name: "Show guided tip" });
+    await user.click(tipButton);
+    expect(screen.getByRole("dialog", { name: "Broadcast room tip" })).toBeVisible();
+    expect((await axe.run(onboardingView.container)).violations).toEqual([]);
+    await user.keyboard("{Escape}");
+    await waitFor(() =>
+      expect(screen.queryByRole("dialog", { name: "Broadcast room tip" })).not.toBeInTheDocument(),
+    );
+    expect(tipButton).toHaveFocus();
+    await user.click(tipButton);
+    await user.click(screen.getByRole("button", { name: "Got it" }));
+    await waitFor(() =>
+      expect(screen.queryByRole("dialog", { name: "Broadcast room tip" })).not.toBeInTheDocument(),
+    );
+    expect(tipButton).toHaveFocus();
+    await user.click(screen.getByRole("button", { name: "Continue" }));
+    expect(screen.getByRole("listitem", { current: "step" })).toHaveTextContent(
+      "Assign glossary profile",
+    );
+    await user.click(screen.getByRole("button", { name: "Back" }));
+    expect(screen.getByRole("listitem", { current: "step" })).toHaveTextContent(
+      "Connect broadcast room",
+    );
+    await user.click(screen.getByRole("button", { name: "Continue" }));
+    await user.click(screen.getByRole("button", { name: "Continue" }));
+    await user.click(screen.getByRole("button", { name: "Complete setup" }));
+    expect(screen.getByText(/Onboarding complete/)).toBeInTheDocument();
+    expect((await axe.run(onboardingView.container)).violations).toEqual([]);
+    onboardingView.unmount();
   });
 
-  it.each(V0_EXAMPLES)(
+  it.each(ALL_PATTERN_EXAMPLES)(
     "produces zero Giwa lint issues for example $id and contains required 6 doc sections",
     ({ id }) => {
       const examplePath = resolve(ROOT, "src/examples", `${id}.tsx`);
@@ -138,7 +237,7 @@ describe("v0 canonical pattern examples & docs", () => {
     }
   });
 
-  it("supports giwa pattern (with anatomy & rules) and consumer-ready giwa scaffold for all v0 patterns", () => {
+  it("supports giwa pattern (with v0 & v1 tiers, anatomy, rules) and consumer-ready giwa scaffold for all 9 patterns", () => {
     const cliPath = resolve(ROOT, "dist/cli.mjs");
     expect(existsSync(cliPath)).toBe(true);
 
@@ -150,15 +249,21 @@ describe("v0 canonical pattern examples & docs", () => {
     expect(Array.isArray(listParsed)).toBe(true);
     if (!Array.isArray(listParsed)) return;
 
+    const tierById = new Map<string, string>();
     const patternIds = listParsed
       .filter(isRecord)
       .map((item) => {
         expect(Array.isArray(item["anatomy"]) && item["anatomy"].length > 0).toBe(true);
         expect(Array.isArray(item["rules"]) && item["rules"].length > 0).toBe(true);
-        return asString(item["id"]);
+        const id = asString(item["id"]);
+        tierById.set(id, asString(item["tier"]));
+        return id;
       })
       .sort();
-    expect(patternIds).toEqual(V0_EXAMPLES.map((entry) => entry.id).sort());
+    expect(patternIds).toEqual(ALL_PATTERN_EXAMPLES.map((entry) => entry.id).sort());
+    for (const entry of ALL_PATTERN_EXAMPLES) {
+      expect(tierById.get(entry.id)).toBe(entry.tier);
+    }
 
     const koPattern = execFileSync(
       process.execPath,
@@ -168,7 +273,7 @@ describe("v0 canonical pattern examples & docs", () => {
     expect(koPattern).toContain("폼과 유효성 검증");
     expect(koPattern).toContain("docs/patterns/ko/forms-and-validation.md");
 
-    for (const entry of V0_EXAMPLES) {
+    for (const entry of ALL_PATTERN_EXAMPLES) {
       const scaffolded = execFileSync(process.execPath, [cliPath, "scaffold", entry.id], {
         cwd: ROOT,
         encoding: "utf8",

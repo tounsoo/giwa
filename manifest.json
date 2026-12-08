@@ -1469,6 +1469,114 @@
       },
       "skillPath": "skills/giwa-notifications-and-toasts/SKILL.md",
       "examplePath": "src/examples/notifications-and-toasts.tsx"
+    },
+    {
+      "id": "onboarding",
+      "tier": "v1",
+      "title": {
+        "en": "Onboarding",
+        "ko": "온보딩"
+      },
+      "summary": "Guided multi-step workspace setup pairing progress Steps, interactive Coachmark contextual tips with safe backdrop handling, FormField configuration, and single primary FormActions progression.",
+      "anatomy": [
+        "PageHeader showing setup progress status via StatusBadge",
+        "Steps.Root (variant='progress') displaying done, current, and pending milestones",
+        "Contextual Coachmark.Root anchored to a setup control with Title, Description, Footer, and Close",
+        "FormSection and FormField inputs capturing per-step workspace configuration",
+        "FormActions providing Back and a single primary Continue/Complete button"
+      ],
+      "components": [
+        "PageHeader",
+        "FormSection",
+        "FormField",
+        "FormActions",
+        "StatusBadge",
+        "Text",
+        "GiwaProvider"
+      ],
+      "rules": [
+        "giwa/single-primary-action",
+        "giwa/no-raw-todae-primitive"
+      ],
+      "docsPath": {
+        "en": "docs/patterns/en/onboarding.md",
+        "ko": "docs/patterns/ko/onboarding.md"
+      },
+      "skillPath": "skills/giwa-onboarding/SKILL.md",
+      "examplePath": "src/examples/onboarding.tsx"
+    },
+    {
+      "id": "search-and-filter",
+      "tier": "v1",
+      "title": {
+        "en": "Search & Filter",
+        "ko": "검색과 필터"
+      },
+      "summary": "Interactive collection discovery combining a labeled FormField search input, an OptionList scope selector, multi-facet FilterBar with removable chips, and EmptyState recovery.",
+      "anatomy": [
+        "PageHeader framing the searchable collection and current match status",
+        "FormField wrapping controlled Field.TextInput (type='search') for live keyword filtering",
+        "OptionList scope selector switching target collections cleanly via arrow keys or clicks",
+        "FilterBar with Toolbar facet menus, removable active filter chips, Clear all, and result counts",
+        "Accessible result Card list with StatusBadge states and one-click EmptyState reset fallback"
+      ],
+      "components": [
+        "FilterBar",
+        "FormField",
+        "PageHeader",
+        "StatusBadge",
+        "EmptyState",
+        "Text",
+        "GiwaProvider"
+      ],
+      "rules": [
+        "giwa/no-raw-todae-primitive",
+        "giwa/no-deprecated-api"
+      ],
+      "docsPath": {
+        "en": "docs/patterns/en/search-and-filter.md",
+        "ko": "docs/patterns/ko/search-and-filter.md"
+      },
+      "skillPath": "skills/giwa-search-and-filter/SKILL.md",
+      "examplePath": "src/examples/search-and-filter.tsx"
+    },
+    {
+      "id": "settings",
+      "tier": "v1",
+      "title": {
+        "en": "Settings",
+        "ko": "설정"
+      },
+      "summary": "Grouped workspace preferences composing FormSection fieldsets, FormField text and select controls, Switch toggles, single primary FormActions, Toaster save feedback, and a Danger Zone ConfirmDialog.",
+      "anatomy": [
+        "PageHeader framing workspace settings with live StatusBadge state",
+        "Form.Root wrapping logical FormSection groups (General workspace identity and Caption automation toggles)",
+        "FormField wrapping controlled Field.TextInput and Field.Select alongside standalone Switch.Root controls",
+        "FormActions placing one primary Save settings action and secondary Reset defaults action",
+        "Separated Danger Zone Card triggering ConfirmDialog (confirmTone='critical') and Toaster feedback"
+      ],
+      "components": [
+        "FormSection",
+        "FormField",
+        "FormActions",
+        "ConfirmDialog",
+        "PageHeader",
+        "StatusBadge",
+        "Toaster",
+        "Text",
+        "GiwaProvider"
+      ],
+      "rules": [
+        "giwa/single-primary-action",
+        "giwa/confirm-dialog-tone",
+        "giwa/no-raw-todae-primitive"
+      ],
+      "docsPath": {
+        "en": "docs/patterns/en/settings.md",
+        "ko": "docs/patterns/ko/settings.md"
+      },
+      "skillPath": "skills/giwa-settings/SKILL.md",
+      "examplePath": "src/examples/settings.tsx"
     }
   ],
   "rules": [
