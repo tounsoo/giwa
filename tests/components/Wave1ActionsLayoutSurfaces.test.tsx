@@ -62,7 +62,7 @@ describe("Wave 1 Actions, Layout & Surfaces", () => {
     // Ensure Button passes children directly without React.Fragment so Todae wraps the label string.
     expect(
       Array.from(continueBtn.querySelectorAll("span")).some(
-        (span) => span.textContent === "Continue",
+        (span) => span.className.includes("todae_label_") && span.textContent === "Continue",
       ),
     ).toBe(true);
     const endIcon = screen.getByTestId("end-icon");
@@ -240,6 +240,9 @@ describe("Wave 1 Actions, Layout & Surfaces", () => {
           <Card data-testid="actions-only-card" headerActions={<Button>Export</Button>}>
             <p>Actions only</p>
           </Card>
+          <Card data-testid="custom-header-card" header={<h3>Custom Header</h3>}>
+            <p>Custom header body</p>
+          </Card>
           <Card
             data-testid="omitted-slots-card"
             title={false}
@@ -272,6 +275,13 @@ describe("Wave 1 Actions, Layout & Surfaces", () => {
     const actionsOnlyCard = screen.getByTestId("actions-only-card");
     expect(actionsOnlyCard.querySelector(".giwa-card__header-text")).toBeNull();
     expect(actionsOnlyCard.querySelector(".giwa-card__header-actions")).not.toBeNull();
+
+    const customHeaderCard = screen.getByTestId("custom-header-card");
+    const customHeaderHeading = screen.getByRole("heading", { level: 3, name: "Custom Header" });
+    expect(customHeaderCard.querySelector(".giwa-card__header")).toContainElement(
+      customHeaderHeading,
+    );
+    expect(customHeaderCard.querySelector(".giwa-card__header-text")).toBeNull();
 
     const omittedSlotsCard = screen.getByTestId("omitted-slots-card");
     expect(omittedSlotsCard.querySelector(".giwa-card__header")).toBeNull();

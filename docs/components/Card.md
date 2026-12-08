@@ -26,4 +26,4 @@ import { Button, Card, Text } from "@tounsoo/giwa";
 - `title?: ReactNode`, `titleAs?: "h2" | "h3" | "h4" | "p"` (default `"h2"`), `description?: ReactNode`, `headerActions?: ReactNode`
 - `header?: ReactNode`: replaces default structured header inside `Card.Header`
 - `footer?: ReactNode`: rendered in `Card.Footer` when truthy/non-empty (`0` renders, `false`/`null`/`undefined`/`""` omitted)
-- `padding?: "default" | "none"` (default `"default"`; `"none"` uses `.giwa-card__body--flush` for edge-to-edge tables or media)
+- `padding?: "default" | "none"` (default `"default"`; `"none"` sets `data-giwa-padding="none"` to remove outer Card padding for edge-to-edge body content via `.giwa-card__body--flush` while preserving `Card.Header` and `Card.Footer` padding)

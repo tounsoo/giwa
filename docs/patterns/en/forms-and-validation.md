@@ -7,7 +7,7 @@ Standard structure for multi-section forms, inline helper text, accessible valid
 1. **Page framing**: `<PageHeader>` establishes context and optional status.
 2. **Error summary (when invalid on submit)**: Top-level `<Alert.Root tone="critical">` listing actionable errors above the form.
 3. **Grouped sections**: One or more `<FormSection>` (`<fieldset>` + `<legend>`) blocks separating logical groups using `--giwa-layout-section`.
-4. **Input fields**: `<FormField>` pairing label, optional description, input control (`Field.TextInput` / `Field.Textarea` / `Select`), and inline error message.
+4. **Input fields**: `<FormField>` pairing label, optional description, input control (`Field.TextInput` / `Field.Textarea` / `Field.Select`), and inline error message.
 5. **Footer actions**: `<FormActions>` placing optional secondary actions alongside one primary commit button.
 
 ## Components

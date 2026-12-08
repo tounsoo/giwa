@@ -439,6 +439,7 @@
     align-items: center;
     gap: var(--giwa-layout-tight);
     flex-shrink: 0;
+    margin-inline-start: auto;
   }
 
   .giwa-card[data-giwa-padding="none"] {

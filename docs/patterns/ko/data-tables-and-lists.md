@@ -12,7 +12,7 @@
 
 - `DataTable` (`@tounsoo/giwa`) — 정렬·검색·선택·페이지네이션이 포함된 데이터 테이블
 - `FilterBar` (`@tounsoo/giwa`) — 다중 패싯 필터 메뉴 및 포커스 복귀 칩 목록
-- `Button`, `Stack`, `StatusBadge`, `PageHeader`, `EmptyState`, `GiwaProvider` (`@tounsoo/giwa`)
+- `Button`, `Stack`, `StatusBadge`, `PageHeader`, `GiwaProvider` (`@tounsoo/giwa`)
 
 ## 마이크로카피 (Microcopy)
 

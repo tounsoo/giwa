@@ -11,7 +11,7 @@ import { Button, ButtonGroup } from "@tounsoo/giwa";
 ## Usage
 
 ```tsx
-<ButtonGroup>
+<ButtonGroup aria-label="View interval">
   <Button variant="secondary">Day</Button>
   <Button variant="secondary">Week</Button>
   <Button variant="secondary">Month</Button>

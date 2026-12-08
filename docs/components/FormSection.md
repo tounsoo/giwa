@@ -5,7 +5,7 @@ Groups related form fields inside an accessible `<fieldset>` and `<legend>` usin
 ## Import
 
 ```tsx
-import { FormSection } from "@tounsoo/giwa";
+import { FormField, FormSection } from "@tounsoo/giwa";
 ```
 
 ## Usage

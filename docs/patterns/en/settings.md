@@ -11,7 +11,7 @@ Grouped application preferences combining fieldsets, text and select fields, boo
 
 ## Components
 
-- `FormSection`, `FormField`, `FormActions`, `ConfirmDialog`, `Toaster` (`@tounsoo/giwa`)
+- `FormSection`, `FormField`, `FormActions`, `ConfirmDialog`, `Toaster`, `createGiwaToaster` (`@tounsoo/giwa`)
 - `Card`, `Button`, `Stack`, `PageHeader`, `StatusBadge`, `Text`, `GiwaProvider` (`@tounsoo/giwa`)
 - `Form`, `Field.TextInput`, `Field.Select`, `Switch`, `Alert` (re-exported primitives from `@tounsoo/giwa`)
 
