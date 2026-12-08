@@ -5,42 +5,115 @@ on:
     branches:
       - main
 
+permissions: {}
+
 concurrency:
   group: release-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  release:
-    name: Version or Publish (@tounsoo/giwa)
+  select-mode:
+    name: Select Release Mode
     runs-on: ubuntu-latest
-    environment: npm-release
+    timeout-minutes: 10
+    outputs:
+      mode: ${{ steps.select-mode.outputs.mode }}
+      publish-plan-artifact-id: ${{ steps.select-mode.outputs.publish-plan-artifact-id }}
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: voidzero-dev/setup-vp@v1.22.0
+        with:
+          node-version: "24"
+          cache: false
+      - id: select-mode
+        uses: changesets/action/select-mode@v2
+
+  version:
+    name: Version Packages
+    if: needs.select-mode.outputs.mode == 'version'
+    needs: select-mode
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
       pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: voidzero-dev/setup-vp@v1.22.0
+        with:
+          node-version: "24"
+          cache: false
+      - name: Create or update Version Packages PR (and sync manifest.json)
+        uses: changesets/action/version@v2
+        with:
+          version-script: pnpm exec changeset version && pnpm run manifest:build
+          commit-message: "chore: version packages"
+          pr-title: "chore: version packages"
+
+  pack:
+    name: Verify, Pack & Test (@tounsoo/giwa)
+    if: needs.select-mode.outputs.mode == 'publish'
+    needs: select-mode
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      pack-dir-artifact-id: ${{ steps.pack.outputs.pack-dir-artifact-id }}
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: voidzero-dev/setup-vp@v1.22.0
+        with:
+          node-version: "24"
+          cache: false
+      - name: Verify tokens, manifest, lint, types, build, and tests
+        run: |
+          pnpm exec vp run tokens:check
+          pnpm exec vp run manifest:check
+          pnpm exec vp check --deny-warnings
+          pnpm exec vp pack
+          pnpm exec vp test
+      - id: pack
+        uses: changesets/action/pack@v2
+        with:
+          publish-plan-artifact-id: ${{ needs.select-mode.outputs.publish-plan-artifact-id }}
+
+  publish:
+    name: Publish (@tounsoo/giwa via npm OIDC)
+    needs: pack
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: npm-release
+    permissions:
+      contents: write
       id-token: write
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: voidzero-dev/setup-vp@v1.22.0
         with:
           node-version: "24"
           cache: false
-      - name: Verify Node and npm versions for OIDC Trusted Publishing
+      - name: Verify Node, pnpm, and npm versions for OIDC Trusted Publishing
         run: |
           node --version
+          pnpm --version
           npm --version
-      - name: Verify tokens, manifest, lint, types, and tests
-        run: |
-          pnpm exec vp run tokens:check
-          pnpm exec vp run manifest:check
-          pnpm exec vp check --deny-warnings
-          pnpm exec vp test
-      - name: Create Release PR or Publish via npm OIDC
-        uses: changesets/action@v2
+      - name: Publish to npm via OIDC and create GitHub Release
+        uses: changesets/action/publish@v2
         with:
-          version-script: pnpm exec changeset version
-          publish-script: pnpm run release
-          commit-message: "chore: version packages"
-          pr-title: "chore: version packages"
+          pack-dir-artifact-id: ${{ needs.pack.outputs.pack-dir-artifact-id }}
           create-github-releases: true
