@@ -4364,7 +4364,7 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
       },
       {
         name: "max",
-        type: "number",
+        type: "number | string",
         required: false,
         description: "Maximum completion bound.",
       },
@@ -4420,13 +4420,13 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
       },
       {
         name: "min",
-        type: "number",
+        type: "number | string",
         required: false,
         description: "Lower gauge bound.",
       },
       {
         name: "max",
-        type: "number",
+        type: "number | string",
         required: false,
         description: "Upper gauge bound.",
       },

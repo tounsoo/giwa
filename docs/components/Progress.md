@@ -17,4 +17,4 @@ import { Progress } from "@tounsoo/giwa";
 ## Props & Rules
 
 - Requires exactly one of `label: ReactNode`, `aria-label: string`, or `aria-labelledby: string` (direct `children` disallowed).
-- `value?: number | string` (omit for indeterminate sweeping indicator), `max?: number`, `valueLabel?: ReactNode`
+- `value?: number | string` (omit for indeterminate sweeping indicator), `max?: number | string`, `valueLabel?: ReactNode`

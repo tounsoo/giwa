@@ -15,6 +15,8 @@ import {
   Coachmark,
   Code,
   Combobox,
+  type ComboboxCloseReason,
+  type ComboboxFilterOptions,
   type ComboboxOption,
   CommandPalette,
   ConfirmDialog,
@@ -58,19 +60,34 @@ import {
   Text,
   Textarea,
   TextInput,
+  type ThemeColorValue,
+  type ThemeDimensionValue,
+  type ThemeFontFamilyValue,
   type ThemeOverride,
   ToggleGroup,
   Tooltip,
   VisuallyHidden,
 } from "../src/index";
 
-export function verifyExportedContractTypes(strings: Strings): {
+export function verifyExportedContractTypes(
+  strings: Strings,
+  closeReason: ComboboxCloseReason,
+  filterOptions: ComboboxFilterOptions,
+  themeColor: ThemeColorValue,
+  themeDimension: ThemeDimensionValue,
+  themeFontFamily: ThemeFontFamilyValue,
+): {
   appearance: Appearance;
   density: Density;
   motion: Motion;
   override: ThemeOverride;
   option: ComboboxOption;
   strings: Strings;
+  closeReason: ComboboxCloseReason;
+  filterOptions: ComboboxFilterOptions;
+  themeColor: ThemeColorValue;
+  themeDimension: ThemeDimensionValue;
+  themeFontFamily: ThemeFontFamilyValue;
 } {
   return {
     appearance: "light",
@@ -79,6 +96,11 @@ export function verifyExportedContractTypes(strings: Strings): {
     override: {},
     option: { value: "a", label: "A" },
     strings,
+    closeReason,
+    filterOptions,
+    themeColor,
+    themeDimension,
+    themeFontFamily,
   };
 }
 

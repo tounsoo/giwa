@@ -29,5 +29,5 @@ import { Nav } from "@tounsoo/giwa";
 ## Props & Rules
 
 - Mutually exclusive `groups: readonly NavGroupSpec[]` or flat `items: readonly NavLinkItem[]` (direct `children` disallowed)
-- Supports nested `children` branches (`branchLabel?`, `defaultOpen?`), `current?: boolean`, `onSelect?: () => void`, and custom `render` links.
+- Each `NavLinkItem` requires at least one of `href?`, `onSelect?`, `onClick?`, `render?`, or non-empty nested `children` branches (`branchLabel?`, `defaultOpen?`), and supports `current?: boolean`.
 - Defaults root `aria-label` to `strings.navigation` when neither `aria-label` nor `aria-labelledby` is supplied.

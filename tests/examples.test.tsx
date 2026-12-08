@@ -189,6 +189,27 @@ describe("v0 and v1 canonical pattern examples & docs", () => {
     expect(screen.getByText(/Onboarding complete/)).toBeInTheDocument();
     expect((await axe.run(onboardingView.container)).violations).toEqual([]);
     onboardingView.unmount();
+
+    // 9. Navigation & App Shell (v0): Interactive Nav route switch updates PageHeader/body and moves aria-current="page" cleanly with 0 axe violations.
+    const navShellView = render(<NavigationAndAppShellExample locale="en" />);
+    const glossaryLink = screen.getByRole("link", { name: "Glossary" });
+    const queueLink = screen.getByRole("link", { name: "Live Queue" });
+    expect(glossaryLink).toHaveAttribute("aria-current", "page");
+    expect(queueLink).not.toHaveAttribute("aria-current");
+    expect(screen.getByRole("heading", { level: 1, name: "Glossary" })).toBeInTheDocument();
+    await user.click(queueLink);
+    expect(queueLink).toHaveAttribute("aria-current", "page");
+    expect(glossaryLink).not.toHaveAttribute("aria-current");
+    expect(screen.getByRole("heading", { level: 1, name: "Live Queue" })).toBeInTheDocument();
+    expect(
+      screen.getByText("Active streams fall back cleanly when speaker audio stalls."),
+    ).toBeInTheDocument();
+    expect((await axe.run(navShellView.container)).violations).toEqual([]);
+    await user.click(glossaryLink);
+    expect(glossaryLink).toHaveAttribute("aria-current", "page");
+    expect(queueLink).not.toHaveAttribute("aria-current");
+    expect(screen.getByRole("heading", { level: 1, name: "Glossary" })).toBeInTheDocument();
+    navShellView.unmount();
   });
 
   it.each(ALL_PATTERN_EXAMPLES)(
