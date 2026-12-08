@@ -108,12 +108,28 @@ describe("Giwa manifest.json and agent surfaces", () => {
       expect(isRecord(exportsMap["./primitives"])).toBe(true);
     }
 
+    const componentsList = parsed["components"];
+    expect(Array.isArray(componentsList)).toBe(true);
+    if (Array.isArray(componentsList)) {
+      const compNames = componentsList.filter(isRecord).map((c) => asString(c["name"]));
+      for (const wave1 of [
+        "Button",
+        "ButtonGroup",
+        "Link",
+        "Stack",
+        "Grid",
+        "Card",
+        "Separator",
+        "ScrollArea",
+      ]) {
+        expect(compNames).toContain(wave1);
+      }
+    }
+
     const primitives = parsed["reexportedPrimitives"];
     expect(Array.isArray(primitives)).toBe(true);
     if (Array.isArray(primitives)) {
       const primNames = primitives.filter(isRecord).map((p) => asString(p["name"]));
-      expect(primNames).toContain("Button");
-      expect(primNames).toContain("Card");
       expect(primNames).toContain("Dialog");
       expect(primNames).toContain("GlyphsProvider");
       for (const excluded of [
@@ -124,6 +140,14 @@ describe("Giwa manifest.json and agent surfaces", () => {
         "DensityProvider",
         "MotionProvider",
         "StringsProvider",
+        "Button",
+        "ButtonGroup",
+        "Card",
+        "Grid",
+        "Link",
+        "ScrollArea",
+        "Separator",
+        "Stack",
       ]) {
         expect(primNames).not.toContain(excluded);
       }

@@ -605,4 +605,21 @@ export function EdgeCases() {
       expect(union).toEqual(allRuleIds);
     }
   });
+
+  it("enforces giwa/single-primary-action for Giwa Button components inside Form.Root", () => {
+    const diags = lintText(
+      `import { Button, Form } from "@tounsoo/giwa";
+export function DemoForm() {
+  return (
+    <Form.Root onSubmit={() => {}}>
+      <Button variant="primary">Save draft</Button>
+      <Button type="submit">Publish</Button>
+    </Form.Root>
+  );
+}
+`,
+      "src/DemoForm.tsx",
+    );
+    expect(diags.map((d) => d.ruleId)).toEqual(["giwa/single-primary-action"]);
+  });
 });

@@ -73,13 +73,13 @@ export function NotificationsAndToastsExample({
           description={t.pageDescription}
           actions={<StatusBadge status={status} />}
         />
-        <Stack.Root gap="normal">
+        <Stack gap="normal">
           <Banner tone="warning" title={t.alertTitle} description={t.alertDescription} />
           <Text textRole="body">{t.bodyNote}</Text>
-          <Button.Root type="button" variant="primary" onClick={handleNotify}>
+          <Button variant="primary" onClick={handleNotify}>
             {t.notifySuccess}
-          </Button.Root>
-        </Stack.Root>
+          </Button>
+        </Stack>
         <Toaster toaster={notificationsExampleToaster} />
       </main>
     </GiwaProvider>

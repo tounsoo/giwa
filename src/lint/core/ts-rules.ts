@@ -319,7 +319,11 @@ function isDestructiveCopy(text: string): boolean {
 }
 
 function isPrimaryCommitButton(opening: AstRecord, resolved: ResolvedComponent): boolean {
-  if ((resolved.pkg === "todae" || resolved.pkg === "giwa") && resolved.name === "Button.Root") {
+  const isTodaeButtonRoot =
+    (resolved.pkg === "todae" || resolved.pkg === "giwa") && resolved.name === "Button.Root";
+  const isGiwaButton = resolved.pkg === "giwa" && resolved.name === "Button";
+
+  if (isTodaeButtonRoot || isGiwaButton) {
     const variantAttr = findJsxAttribute(opening, "variant");
     const variantVal = variantAttr
       ? extractStaticString(variantAttr["value"])

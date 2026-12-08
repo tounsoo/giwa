@@ -16,9 +16,7 @@ const toaster = createGiwaToaster();
 export function AppShell() {
   return (
     <GiwaProvider locale="ko">
-      <Button.Root onClick={() => toaster.add({ tone: "success", title: "Saved" })}>
-        Save
-      </Button.Root>
+      <Button onClick={() => toaster.add({ tone: "success", title: "Saved" })}>Save</Button>
       <Toaster toaster={toaster} placement="bottom-end" />
     </GiwaProvider>
   );

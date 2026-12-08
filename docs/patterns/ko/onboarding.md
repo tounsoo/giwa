@@ -12,8 +12,8 @@
 ## 구성 컴포넌트 (Components)
 
 - `PageHeader`, `FormSection`, `FormField`, `FormActions` (`@tounsoo/giwa`)
-- `StatusBadge`, `Text`, `GiwaProvider` (`@tounsoo/giwa`)
-- `Steps`, `Coachmark`, `Field.TextInput`, `Button.Root`, `Stack.Root` (`@tounsoo/giwa` 재내보내기 프리미티브)
+- `Button`, `Stack`, `StatusBadge`, `Text`, `GiwaProvider` (`@tounsoo/giwa`)
+- `Steps`, `Coachmark`, `Field.TextInput` (`@tounsoo/giwa` 재내보내기 프리미티브)
 
 ## 마이크로카피 (Microcopy)
 
@@ -29,7 +29,7 @@
 
 ## 반응형 동작 (Responsive behavior)
 
-- 진행 표시, 단계 입력 섹션, 액션 푸터가 `<Stack.Root gap="spacious">`로 세로 배치되어 좁은 화면에서도 안정적입니다.
+- 진행 표시, 단계 입력 섹션, 액션 푸터가 `<Stack gap="spacious">`로 세로 배치되어 좁은 화면에서도 안정적입니다.
 - `<Coachmark.Root>`는 앵커 포지셔닝으로 화면 가장자리에 맞춰 자동 위치를 조정합니다.
 
 ## 권장 / 금지 사항 (Do / Don't)

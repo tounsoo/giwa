@@ -7,13 +7,13 @@ Grouped application preferences combining fieldsets, text and select fields, boo
 1. **Page header**: `<PageHeader>` naming the settings surface and showing current draft or saved state via `<StatusBadge>`.
 2. **Grouped form sections**: `<Form.Root onSubmit={...}>` containing `<FormSection>` (`Fieldset.Root` + `Fieldset.Legend`) blocks for Workspace Identity (`<FormField>` + `<Field.TextInput>` / `<Field.Select>`) and Live Caption Preferences (`<Switch.Root>`).
 3. **Commit footer**: `<FormActions>` exposing strictly one primary `Save settings` button paired with `Reset defaults`.
-4. **Danger zone**: Separate `<Card.Root>` below the form triggering `<ConfirmDialog confirmTone="critical">` with `<Toaster>` confirmation feedback.
+4. **Danger zone**: Separate `<Card>` below the form triggering `<ConfirmDialog confirmTone="critical">` with `<Toaster>` confirmation feedback.
 
 ## Components
 
 - `FormSection`, `FormField`, `FormActions`, `ConfirmDialog`, `Toaster` (`@tounsoo/giwa`)
-- `PageHeader`, `StatusBadge`, `Text`, `GiwaProvider` (`@tounsoo/giwa`)
-- `Form`, `Field.TextInput`, `Field.Select`, `Switch`, `Card`, `Button.Root`, `Alert`, `Stack.Root` (re-exported primitives from `@tounsoo/giwa`)
+- `Card`, `Button`, `Stack`, `PageHeader`, `StatusBadge`, `Text`, `GiwaProvider` (`@tounsoo/giwa`)
+- `Form`, `Field.TextInput`, `Field.Select`, `Switch`, `Alert` (re-exported primitives from `@tounsoo/giwa`)
 
 ## Microcopy
 
@@ -29,7 +29,7 @@ Grouped application preferences combining fieldsets, text and select fields, boo
 
 ## Responsive behavior
 
-- Fields stack vertically inside `<Stack.Root gap="normal">` so labels and helper text stay readable across viewports.
+- Fields stack vertically inside `<Stack gap="normal">` so labels and helper text stay readable across viewports.
 - `<FormActions align="between">` keeps secondary Reset left-aligned and single primary Save right-aligned without wrapping collisions.
 
 ## Do / Don't

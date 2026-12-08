@@ -14,7 +14,7 @@ import { EmptyState } from "@tounsoo/giwa";
 <EmptyState
   title="No matching terms"
   description="Reset active filters or add a new term."
-  action={<Button.Root variant="secondary">Clear filters</Button.Root>}
+  action={<Button variant="secondary">Clear filters</Button>}
 />
 ```
 

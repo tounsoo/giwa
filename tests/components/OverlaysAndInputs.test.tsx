@@ -43,9 +43,9 @@ describe("Overlays & interactive inputs (FormDialog, ResponsiveSheet, Combobox, 
 
       return (
         <main>
-          <Button.Root ref={triggerRef} type="button" onClick={() => setOpen(true)}>
+          <Button ref={triggerRef} type="button" onClick={() => setOpen(true)}>
             Edit entry
-          </Button.Root>
+          </Button>
           <FormDialog
             open={open}
             onOpenChange={setOpen}
@@ -181,9 +181,9 @@ describe("Overlays & interactive inputs (FormDialog, ResponsiveSheet, Combobox, 
         const triggerRef = useRef<HTMLButtonElement>(null);
         return (
           <main>
-            <Button.Root ref={triggerRef} type="button" onClick={() => setOpen(true)}>
+            <Button ref={triggerRef} type="button" onClick={() => setOpen(true)}>
               Inspect row
-            </Button.Root>
+            </Button>
             <ResponsiveSheet
               ref={(node) => {
                 latestSheetEl = node;
@@ -199,9 +199,9 @@ describe("Overlays & interactive inputs (FormDialog, ResponsiveSheet, Combobox, 
               title="Inspection details"
               description="Review audit trail"
               footer={
-                <Button.Root type="button" variant="primary" onClick={() => setOpen(false)}>
+                <Button type="button" variant="primary" onClick={() => setOpen(false)}>
                   Done
-                </Button.Root>
+                </Button>
               }
             >
               <p>Row body details</p>
@@ -533,9 +533,9 @@ describe("Overlays & interactive inputs (FormDialog, ResponsiveSheet, Combobox, 
       const triggerRef = useRef<HTMLButtonElement>(null);
       return (
         <main>
-          <Button.Root ref={triggerRef} type="button">
+          <Button ref={triggerRef} type="button">
             Workspace trigger
-          </Button.Root>
+          </Button>
           <CommandPalette commands={commands} shortcut={shortcut} restoreFocusRef={triggerRef} />
         </main>
       );

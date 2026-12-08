@@ -607,9 +607,9 @@ export function DestructiveActionStarter() {
   return (
     <GiwaProvider locale="en">
       <Text textRole="headline">Archive Workspace</Text>
-      <Button.Root variant="critical" onClick={() => setOpen(true)}>
+      <Button variant="critical" onClick={() => setOpen(true)}>
         Delete workspace
-      </Button.Root>
+      </Button>
       <ConfirmDialog
         open={open}
         onOpenChange={setOpen}
@@ -645,11 +645,11 @@ export function ProfileFormStarter() {
           </FormField>
         </FormSection>
         <FormActions
-          secondary={<Button.Root variant="secondary">Cancel</Button.Root>}
+          secondary={<Button variant="secondary">Cancel</Button>}
           primary={
-            <Button.Root type="submit" variant="primary">
+            <Button type="submit" variant="primary">
               Save
-            </Button.Root>
+            </Button>
           }
         />
       </Form.Root>
@@ -668,14 +668,14 @@ export function OverviewPageStarter() {
         actions={
           <>
             <StatusBadge status="live" />
-            <Button.Root variant="primary">New translation</Button.Root>
+            <Button variant="primary">New translation</Button>
           </>
         }
       />
       <EmptyState
         title="No active jobs"
         description="Start a new translation job to monitor progress."
-        action={<Button.Root variant="secondary">Browse archive</Button.Root>}
+        action={<Button variant="secondary">Browse archive</Button>}
       />
     </GiwaProvider>
   );

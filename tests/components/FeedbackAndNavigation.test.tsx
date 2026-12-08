@@ -28,7 +28,7 @@ describe("Feedback, disclosure & menu components (Banner, LoadingState, ErrorSta
             title="Storage at 85%"
             icon={<span aria-hidden="true">!</span>}
             description="Archive old transcripts to keep headroom."
-            action={<Button.Root variant="secondary">Review usage</Button.Root>}
+            action={<Button variant="secondary">Review usage</Button>}
             dismissible
             onDismiss={onDismiss}
           />
@@ -119,7 +119,7 @@ describe("Feedback, disclosure & menu components (Banner, LoadingState, ErrorSta
             description={<p>Could not reach the glossaries API.</p>}
             errorCode="ERR_504"
             onRetry={onRetry}
-            secondaryAction={<Button.Root variant="ghost">View logs</Button.Root>}
+            secondaryAction={<Button variant="ghost">View logs</Button>}
           />
         </main>
       </GiwaProvider>,

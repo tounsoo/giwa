@@ -140,7 +140,7 @@ export function SearchAndFilterExample({ locale = "en" }: SearchAndFilterExample
     <GiwaProvider locale={locale}>
       <main>
         <PageHeader headingLevel="h1" title={t.pageTitle} description={t.pageDescription} />
-        <Stack.Root gap="normal">
+        <Stack gap="normal">
           <FormField label={t.searchLabel} id="search-pattern-query">
             <Field.TextInput
               type="search"
@@ -177,32 +177,23 @@ export function SearchAndFilterExample({ locale = "en" }: SearchAndFilterExample
             <EmptyState
               title={t.emptyTitle}
               description={t.emptyDescription}
-              action={
-                <Button.Root type="button" variant="secondary" onClick={handleResetAll}>
-                  {t.resetLabel}
-                </Button.Root>
-              }
+              action={<Button onClick={handleResetAll}>{t.resetLabel}</Button>}
             />
           ) : (
-            <Stack.Root gap="condensed">
+            <Stack gap="condensed">
               {filteredItems.map((item) => (
-                <Card.Root key={item.id}>
-                  <Card.Body>
-                    <Stack.Root gap="condensed">
-                      <Stack.Root direction="row" justify="between" align="center">
-                        <Text textRole="title" as="h2">
-                          {item.title}
-                        </Text>
-                        <StatusBadge status={item.status} />
-                      </Stack.Root>
-                      <Text textRole="body">{item.summary}</Text>
-                    </Stack.Root>
-                  </Card.Body>
-                </Card.Root>
+                <Card
+                  key={item.id}
+                  title={item.title}
+                  titleAs="h2"
+                  headerActions={<StatusBadge status={item.status} />}
+                >
+                  <Text textRole="body">{item.summary}</Text>
+                </Card>
               ))}
-            </Stack.Root>
+            </Stack>
           )}
-        </Stack.Root>
+        </Stack>
       </main>
     </GiwaProvider>
   );

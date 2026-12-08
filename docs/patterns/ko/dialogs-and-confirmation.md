@@ -11,8 +11,7 @@
 ## 구성 컴포넌트 (Components)
 
 - `ConfirmDialog` (`@tounsoo/giwa`) — 취소 우선 포커스와 외부 클릭 닫기 차단이 적용된 `alertdialog`
-- `PageHeader`, `Toaster`, `createGiwaToaster`, `GiwaProvider` (`@tounsoo/giwa`)
-- `Button.Root`, `Stack.Root` (`@tounsoo/giwa` 재내보내기 프리미티브)
+- `Button`, `Stack`, `PageHeader`, `Toaster`, `createGiwaToaster`, `GiwaProvider` (`@tounsoo/giwa`)
 
 ## 마이크로카피 (Microcopy)
 

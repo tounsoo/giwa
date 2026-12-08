@@ -9,29 +9,26 @@ import { lintText } from "../src/lint/core/index";
 function SampleCardHarness() {
   useHotkey("k", () => {});
   return (
-    <Card.Root>
-      <Card.Body>
-        <Stack.Root gap="normal">
-          <Badge.Root tone="info">Ready</Badge.Root>
-          <Button.Root variant="primary">Save item</Button.Root>
-        </Stack.Root>
-      </Card.Body>
-    </Card.Root>
+    <Card>
+      <Stack gap="normal">
+        <Badge.Root tone="info">Ready</Badge.Root>
+        <Button variant="primary">Save item</Button>
+      </Stack>
+    </Card>
   );
 }
 
 describe("single-package @tounsoo/giwa Foundation re-exports", () => {
   it("re-exports approved Foundation UI primitives, hooks, and utilities identically", () => {
-    expect(GiwaIndex.Button).toBe(Todae.Button);
-    expect(GiwaIndex.Card).toBe(Todae.Card);
     expect(GiwaIndex.Dialog).toBe(Todae.Dialog);
     expect(GiwaIndex.Tabs).toBe(Todae.Tabs);
     expect(GiwaIndex.Tooltip).toBe(Todae.Tooltip);
+    expect(GiwaIndex.Badge).toBe(Todae.Badge);
     expect(GiwaIndex.GlyphsProvider).toBe(Todae.GlyphsProvider);
     expect(GiwaIndex.useCombobox).toBe(Todae.useCombobox);
     expect(GiwaIndex.formatDate).toBe(Todae.formatDate);
 
-    expect(GiwaPrimitives.Button).toBe(Todae.Button);
+    expect(GiwaPrimitives.Tabs).toBe(Todae.Tabs);
     expect(GiwaPrimitives.Field).toBe(Todae.Field);
     expect(GiwaPrimitives.Form).toBe(Todae.Form);
   });
@@ -46,13 +43,28 @@ describe("single-package @tounsoo/giwa Foundation re-exports", () => {
       "DensityProvider",
       "MotionProvider",
       "StringsProvider",
+      "Button",
+      "ButtonGroup",
+      "Card",
+      "Grid",
+      "Link",
+      "ScrollArea",
+      "Separator",
+      "Stack",
     ]) {
       expect(exportedKeys.has(forbidden)).toBe(false);
     }
 
-    // Giwa's own superseded exports keep distinct identities on the main entrypoint.
+    // Giwa's own wrapped/superseded exports keep distinct identities on the main entrypoint.
     expect(GiwaIndex.Text).not.toBe(Todae.Text);
     expect(GiwaIndex.EmptyState).not.toBe(Todae.EmptyState);
+    expect(GiwaIndex.Button).not.toBe(Todae.Button);
+    expect(GiwaIndex.Card).not.toBe(Todae.Card);
+    expect(GiwaIndex.Stack).not.toBe(Todae.Stack);
+    expect(GiwaIndex.Grid).not.toBe(Todae.Grid);
+    expect(GiwaIndex.Link).not.toBe(Todae.Link);
+    expect(GiwaIndex.Separator).not.toBe(Todae.Separator);
+    expect(GiwaIndex.ScrollArea).not.toBe(Todae.ScrollArea);
   });
 
   it("renders approved Foundation primitives imported solely from @tounsoo/giwa", () => {
@@ -107,8 +119,8 @@ export function Demo() {
 export function Demo() {
   return (
     <Form.Root>
-      <Button.Root variant="primary">Save</Button.Root>
-      <Button.Root type="submit">Apply</Button.Root>
+      <Button variant="primary">Save</Button>
+      <Button type="submit">Apply</Button>
     </Form.Root>
   );
 }
@@ -121,12 +133,10 @@ export function Demo() {
       `import { Button, Card, Dialog } from "@tounsoo/giwa";
 export function Demo() {
   return (
-    <Card.Root>
-      <Card.Body>
-        <Button.Root variant="primary">Create</Button.Root>
-        <Dialog.Root open={false}>Modal content</Dialog.Root>
-      </Card.Body>
-    </Card.Root>
+    <Card>
+      <Button variant="primary">Create</Button>
+      <Dialog.Root open={false}>Modal content</Dialog.Root>
+    </Card>
   );
 }
 `,

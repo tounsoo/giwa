@@ -119,9 +119,9 @@ export function SettingsExample({ locale = "en" }: SettingsExampleProps) {
           actions={<StatusBadge status={savedStatus} />}
         />
 
-        <Stack.Root gap="spacious">
+        <Stack gap="spacious">
           <Form.Root onSubmit={handleSubmit} onReset={handleResetDefaults}>
-            <Stack.Root gap="normal">
+            <Stack gap="normal">
               {nameError ? (
                 <Alert.Root tone="critical">
                   <Alert.Title>{t.errorTitle}</Alert.Title>
@@ -144,53 +144,41 @@ export function SettingsExample({ locale = "en" }: SettingsExampleProps) {
               </FormSection>
 
               <FormSection legend={t.automationLegend} description={t.automationDesc}>
-                <Stack.Root gap="condensed">
+                <Stack gap="condensed">
                   <Switch.Root checked={autoPublish} onCheckedChange={setAutoPublish}>
                     {t.autoPublishLabel}
                   </Switch.Root>
                   <Switch.Root checked={auditLog} onCheckedChange={setAuditLog}>
                     {t.auditLogLabel}
                   </Switch.Root>
-                </Stack.Root>
+                </Stack>
               </FormSection>
 
               <FormActions
                 align="between"
-                secondary={
-                  <Button.Root type="reset" variant="secondary">
-                    {t.discard}
-                  </Button.Root>
-                }
+                secondary={<Button type="reset">{t.discard}</Button>}
                 primary={
-                  <Button.Root type="submit" variant="primary">
+                  <Button type="submit" variant="primary">
                     {t.save}
-                  </Button.Root>
+                  </Button>
                 }
               />
-            </Stack.Root>
+            </Stack>
           </Form.Root>
 
-          <Card.Root>
-            <Card.Header>
-              <Text textRole="title" as="h2">
-                {t.dangerTitle}
-              </Text>
-            </Card.Header>
-            <Card.Body>
-              <Stack.Root gap="normal">
-                <Text textRole="body">{t.dangerDesc}</Text>
-                <Button.Root
-                  ref={dangerTriggerRef}
-                  type="button"
-                  variant="critical"
-                  onClick={() => setConfirmOpen(true)}
-                >
-                  {t.dangerTrigger}
-                </Button.Root>
-              </Stack.Root>
-            </Card.Body>
-          </Card.Root>
-        </Stack.Root>
+          <Card title={t.dangerTitle} titleAs="h2">
+            <Stack gap="normal">
+              <Text textRole="body">{t.dangerDesc}</Text>
+              <Button
+                ref={dangerTriggerRef}
+                variant="critical"
+                onClick={() => setConfirmOpen(true)}
+              >
+                {t.dangerTrigger}
+              </Button>
+            </Stack>
+          </Card>
+        </Stack>
 
         <ConfirmDialog
           open={confirmOpen}

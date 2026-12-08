@@ -11,8 +11,7 @@ Interruptive confirmation workflow guarding destructive or irreversible operatio
 ## Components
 
 - `ConfirmDialog` (`@tounsoo/giwa`) — locked `alertdialog` confirmation modal with Cancel-first focus and disabled backdrop dismiss
-- `PageHeader`, `Toaster`, `createGiwaToaster`, `GiwaProvider` (`@tounsoo/giwa`)
-- `Button.Root`, `Stack.Root` (re-exported primitives from `@tounsoo/giwa`)
+- `Button`, `Stack`, `PageHeader`, `Toaster`, `createGiwaToaster`, `GiwaProvider` (`@tounsoo/giwa`)
 
 ## Microcopy
 

@@ -12,8 +12,7 @@ Consistent tri-state view handling for asynchronous fetches, permission blocks, 
 ## Components
 
 - `LoadingState`, `ErrorState`, `EmptyState` (`@tounsoo/giwa`) — skeleton/spinner loading placeholders, critical retry alert, and actionable empty prompt
-- `PageHeader`, `StatusBadge`, `GiwaProvider` (`@tounsoo/giwa`)
-- `Stack.Root`, `Button.Root` (re-exported primitives from `@tounsoo/giwa`)
+- `Button`, `Stack`, `PageHeader`, `StatusBadge`, `GiwaProvider` (`@tounsoo/giwa`)
 
 ## Microcopy
 

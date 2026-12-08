@@ -7,14 +7,14 @@
 1. **페이지 헤더**: `<PageHeader>`가 검색 대상 컬렉션 제목과 설명을 제공합니다.
 2. **검색 입력과 범위 선택**: `<FormField>` 내부의 제어형 `<Field.TextInput type="search">`와 인라인 `<OptionList.Root>` 범위 선택기를 배치합니다(검색 가능한 드롭다운 선택기가 필요할 때는 `@tounsoo/giwa`의 `<Combobox>`를 사용합니다).
 3. **패싯 필터 바**: `<FilterBar>`가 드롭다운 필터 메뉴, 제거 가능한 칩, 전체 해제 버튼, 결과 건수 안내를 제공합니다.
-4. **결과 목록과 빈 상태 복구**: `<Card.Root>`와 `<StatusBadge>`로 항목을 렌더링하고, 결과가 0건이면 `<EmptyState>`가 원클릭 초기화 버튼을 제공합니다.
+4. **결과 목록과 빈 상태 복구**: `<Card>`와 `<StatusBadge>`로 항목을 렌더링하고, 결과가 0건이면 `<EmptyState>`가 원클릭 초기화 버튼을 제공합니다.
 
 ## 구성 컴포넌트 (Components)
 
 - `FormField` (`@tounsoo/giwa`) — 라벨이 연결된 검색 입력(`Field.TextInput`)
 - `FilterBar` (`@tounsoo/giwa`) — 다중 패싯 메뉴·칩·포커스 복귀 관리
-- `PageHeader`, `StatusBadge`, `EmptyState`, `Text`, `GiwaProvider` (`@tounsoo/giwa`)
-- `Field.TextInput`, `OptionList`, `Card`, `Button.Root`, `Stack.Root` (`@tounsoo/giwa` 재내보내기 프리미티브)
+- `Card`, `Button`, `Stack`, `PageHeader`, `StatusBadge`, `EmptyState`, `Text`, `GiwaProvider` (`@tounsoo/giwa`)
+- `Field.TextInput`, `OptionList` (`@tounsoo/giwa` 재내보내기 프리미티브)
 
 ## 마이크로카피 (Microcopy)
 
@@ -30,7 +30,7 @@
 
 ## 반응형 동작 (Responsive behavior)
 
-- 검색 입력과 필터 바를 `<Stack.Root gap="normal">`로 세로 배치해 모바일 화면에서도 겹치지 않도록 합니다.
+- 검색 입력과 필터 바를 `<Stack gap="normal">`로 세로 배치해 모바일 화면에서도 겹치지 않도록 합니다.
 - 활성 필터 칩 목록은 `--giwa-layout-tight` 간격으로 자동 줄바꿈됩니다.
 
 ## 권장 / 금지 사항 (Do / Don't)

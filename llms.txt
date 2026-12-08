@@ -66,6 +66,14 @@
 - `Combobox` (`docs/components/Combobox.md`) — searchable single/multi select, async loader/retry, creatable options
 - `CommandPalette` (`docs/components/CommandPalette.md`) — Meta+K/Control+K global hotkey command launcher
 - `FileUpload` (`docs/components/FileUpload.md`) — dropzone, Attachment rows, cumulative maxFiles & size/type validation
+- `Button` (`docs/components/Button.md`) — action button defaulting to `type="button"` and `variant="secondary"` with `icon`, `iconPosition`, `loading`, and `render` support
+- `ButtonGroup` (`docs/components/ButtonGroup.md`) — grouped button strip wrapping Todae `Button.Group`
+- `Link` (`docs/components/Link.md`) — styled anchor wrapper with `external` `target`/`rel` safety
+- `Stack` (`docs/components/Stack.md`) — vertical/horizontal flex stack with density and Giwa semantic layout gaps
+- `Grid` (`docs/components/Grid.md`) — responsive grid with fixed `columns` or `minItemSize` tracks and Giwa semantic gaps
+- `Card` (`docs/components/Card.md`) — structured surface container with `title`, `description`, `headerActions`, custom `header`, `footer`, and `padding` control
+- `Separator` (`docs/components/Separator.md`) — thematic `<hr>` divider with `decorative` option
+- `ScrollArea` (`docs/components/ScrollArea.md`) — styled scroll container defaulting to `axis="block"`
 
 ## Patterns (v0)
 

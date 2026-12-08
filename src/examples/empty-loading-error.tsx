@@ -72,22 +72,12 @@ export function EmptyLoadingErrorExample({
           title={t.title}
           description={t.description}
           actions={
-            <Stack.Root direction="row" gap="condensed">
+            <Stack direction="row" gap="condensed">
               {statusBadge}
-              <Button.Root type="button" variant="secondary" onClick={() => setViewState("empty")}>
-                {t.showEmpty}
-              </Button.Root>
-              <Button.Root
-                type="button"
-                variant="secondary"
-                onClick={() => setViewState("loading")}
-              >
-                {t.showLoading}
-              </Button.Root>
-              <Button.Root type="button" variant="secondary" onClick={() => setViewState("error")}>
-                {t.showError}
-              </Button.Root>
-            </Stack.Root>
+              <Button onClick={() => setViewState("empty")}>{t.showEmpty}</Button>
+              <Button onClick={() => setViewState("loading")}>{t.showLoading}</Button>
+              <Button onClick={() => setViewState("error")}>{t.showError}</Button>
+            </Stack>
           }
         />
 
@@ -110,9 +100,9 @@ export function EmptyLoadingErrorExample({
             description={t.emptyDescription}
             titleAs="h2"
             action={
-              <Button.Root type="button" variant="primary" onClick={() => setViewState("loading")}>
+              <Button variant="primary" onClick={() => setViewState("loading")}>
                 {t.emptyAction}
-              </Button.Root>
+              </Button>
             }
           />
         ) : null}

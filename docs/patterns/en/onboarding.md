@@ -12,8 +12,8 @@ Multi-step first-run setup pairing ordered progress steps, dismissible contextua
 ## Components
 
 - `PageHeader`, `FormSection`, `FormField`, `FormActions` (`@tounsoo/giwa`)
-- `StatusBadge`, `Text`, `GiwaProvider` (`@tounsoo/giwa`)
-- `Steps`, `Coachmark`, `Field.TextInput`, `Button.Root`, `Stack.Root` (re-exported primitives from `@tounsoo/giwa`)
+- `Button`, `Stack`, `StatusBadge`, `Text`, `GiwaProvider` (`@tounsoo/giwa`)
+- `Steps`, `Coachmark`, `Field.TextInput` (re-exported primitives from `@tounsoo/giwa`)
 
 ## Microcopy
 
@@ -29,7 +29,7 @@ Multi-step first-run setup pairing ordered progress steps, dismissible contextua
 
 ## Responsive behavior
 
-- Progress steps, step form card, and navigation footer sit cleanly in `<Stack.Root gap="spacious">` without horizontal overflow.
+- Progress steps, step form card, and navigation footer sit cleanly in `<Stack gap="spacious">` without horizontal overflow.
 - `<Coachmark.Root>` uses Top-Layer anchor positioning with overflow edge indicator arrows (`arrows` enabled by default) so tooltips remain legible inside narrow viewports.
 
 ## Do / Don't
