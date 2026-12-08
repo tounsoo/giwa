@@ -5,8 +5,8 @@
 ## 해부 구조 (Anatomy)
 
 1. **페이지 헤더**: `<PageHeader>`가 목록 제목과 주요 생성 액션을 제공합니다.
-2. **필터 바**: `<FilterBar>`의 `<Toolbar.Root>` 메뉴, 제거 가능한 `<ChipList.Root>` 배지, 전체 해제 버튼이 필터 상태를 제어합니다.
-3. **데이터 테이블**: `<DataTable>`이 검색 입력, 일괄 작업 툴바(`bulkActions`), 정렬 가능한 열, `<StatusBadge>` 상태 셀, `<Pagination.Root>`, `<EmptyState>`를 제공합니다.
+2. **필터 바**: `<FilterBar>`의 패싯 필터 메뉴, 제거 가능한 필터 칩 목록, 전체 해제 버튼이 필터 상태를 제어합니다.
+3. **데이터 테이블**: `<DataTable>`이 검색 입력, 일괄 작업 툴바(`bulkActions`), 정렬 가능한 열, `<StatusBadge>` 상태 셀, 페이지 탐색, `<EmptyState>`를 제공합니다.
 
 ## 구성 컴포넌트 (Components)
 

@@ -8,13 +8,14 @@
   "summary": "Guided multi-step workspace setup pairing progress Steps, interactive Coachmark contextual tips with safe backdrop handling, FormField configuration, and single primary FormActions progression.",
   "anatomy": [
     "PageHeader showing setup progress status via StatusBadge",
-    "Steps.Root (variant='progress') displaying done, current, and pending milestones",
-    "Contextual Coachmark.Root anchored to a setup control with Title, Description, Footer, and Close",
+    "Steps (variant='progress') displaying done, current, and pending milestones",
+    "Contextual Coachmark anchored to a setup control with title, description, and close control",
     "FormSection and FormField inputs capturing per-step workspace configuration",
     "FormActions providing Back and a single primary Continue/Complete button"
   ],
   "components": [
     "Button",
+    "Coachmark",
     "TextInput",
     "PageHeader",
     "FormSection",
@@ -22,6 +23,7 @@
     "FormActions",
     "Stack",
     "StatusBadge",
+    "Steps",
     "Text",
     "GiwaProvider"
   ],

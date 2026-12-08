@@ -433,34 +433,8 @@ function runInfoCommand(argv: readonly string[], packageRoot: string): number {
     (c) => asString(c["name"]).toLowerCase() === targetName.toLowerCase(),
   );
   if (!match) {
-    const primitivesRaw = Array.isArray(manifest["reexportedPrimitives"])
-      ? manifest["reexportedPrimitives"]
-      : [];
-    const primitiveMatch = primitivesRaw
-      .filter(isRecord)
-      .find((p) => asString(p["name"]).toLowerCase() === targetName.toLowerCase());
-    if (primitiveMatch) {
-      if (json) {
-        console.log(JSON.stringify(primitiveMatch, null, 2));
-      } else {
-        const primName = asString(primitiveMatch["name"]);
-        console.log(`${primName} (foundation re-export from @tounsoo/todae)`);
-        console.log(asString(primitiveMatch["summary"]));
-        console.log(
-          `Import: import { ${primName} } from "${asString(primitiveMatch["importPath"], "@tounsoo/giwa")}";`,
-        );
-        console.log(`Todae export: ${asString(primitiveMatch["todaeExport"], primName)}`);
-        if (Array.isArray(primitiveMatch["parts"]) && primitiveMatch["parts"].length > 0) {
-          console.log(`Parts: ${primitiveMatch["parts"].map((part) => asString(part)).join(", ")}`);
-        }
-      }
-      return 0;
-    }
-
     const names = components.map((c) => asString(c["name"])).join(", ");
-    console.error(
-      `Unknown Giwa component or re-exported Foundation primitive "${targetName}". Available Giwa components: ${names}`,
-    );
+    console.error(`Unknown Giwa component "${targetName}". Available Giwa components: ${names}`);
     return 1;
   }
 

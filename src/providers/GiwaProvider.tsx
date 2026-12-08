@@ -104,4 +104,14 @@ export function useGiwa(): GiwaContextValue {
   return useContext(GiwaContext);
 }
 
-export { THEME_OVERRIDE_TYPES };
+export {
+  THEME_OVERRIDE_TYPES,
+  type Appearance,
+  type Density,
+  type Motion,
+  type Strings,
+  type ThemeColorValue,
+  type ThemeDimensionValue,
+  type ThemeFontFamilyValue,
+  type ThemeOverride,
+};

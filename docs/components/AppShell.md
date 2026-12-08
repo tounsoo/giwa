@@ -14,15 +14,16 @@ import { AppShell, Nav, PageHeader } from "@tounsoo/giwa";
 <AppShell
   brand="Sermon Console"
   sidebar={
-    <Nav.Root aria-label="Primary">
-      <Nav.Group label="Workspace">
-        <Nav.Item>
-          <Nav.Link href="#queue" aria-current="page">
-            Queue
-          </Nav.Link>
-        </Nav.Item>
-      </Nav.Group>
-    </Nav.Root>
+    <Nav
+      aria-label="Primary"
+      groups={[
+        {
+          id: "workspace",
+          label: "Workspace",
+          items: [{ id: "queue", label: "Queue", href: "#queue", current: true }],
+        },
+      ]}
+    />
   }
 >
   <PageHeader title="Queue" />

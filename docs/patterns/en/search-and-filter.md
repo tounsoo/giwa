@@ -6,7 +6,7 @@ Interactive collection discovery combining live keyword search, a collection sco
 
 1. **Header**: `<PageHeader>` framing the collection and displaying a live result summary.
 2. **Search input & scope**: `<FormField>` with controlled `<TextInput type="search">` alongside `<OptionList>` inline scope choices (`<Combobox>` from `@tounsoo/giwa` is available when a searchable dropdown picker is needed).
-3. **Facet bar**: `<FilterBar>` managing dropdown facet menus, removable `<ChipList.Root>` pills, Clear all, and polite result count announcements.
+3. **Facet bar**: `<FilterBar>` managing dropdown facet menus, removable filter chips, Clear all, and polite result count announcements.
 4. **Results & recovery**: `<Card>` result items paired with `<StatusBadge>`, or an `<EmptyState>` with a single reset action when zero items match.
 
 ## Components

@@ -11,10 +11,9 @@ Grouped application preferences combining fieldsets, text and select fields, boo
 
 ## Components
 
-- `Form`, `TextInput`, `Select`, `Switch` (`@tounsoo/giwa`)
+- `Form`, `TextInput`, `Select`, `Switch`, `Banner` (`@tounsoo/giwa`)
 - `FormSection`, `FormField`, `FormActions`, `ConfirmDialog`, `Toaster`, `createGiwaToaster` (`@tounsoo/giwa`)
 - `Card`, `Button`, `Stack`, `PageHeader`, `StatusBadge`, `Text`, `GiwaProvider` (`@tounsoo/giwa`)
-- `Alert` (re-exported primitive from `@tounsoo/giwa`)
 
 ## Microcopy
 
@@ -26,7 +25,7 @@ Grouped application preferences combining fieldsets, text and select fields, boo
 
 - `<FormSection>` wraps related controls in `<fieldset>` + `<legend>` so screen readers announce group context automatically.
 - Keep `<Switch>` directly labeled (never double-nested inside a separate `<FormField>` `<label>`) for clean `role="switch"` announcements.
-- Validation errors appear both inline (`FormField error`) and in a polite/assertive summary `<Alert.Root>` on submit failure.
+- Validation errors appear both inline (`FormField error`) and in a polite/assertive summary `<Banner tone="critical">` on submit failure.
 
 ## Responsive behavior
 

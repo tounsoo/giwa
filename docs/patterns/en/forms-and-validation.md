@@ -5,7 +5,7 @@ Standard structure for multi-section forms, inline helper text, accessible valid
 ## Anatomy
 
 1. **Page framing**: `<PageHeader>` establishes context and optional status.
-2. **Error summary (when invalid on submit)**: Top-level `<Alert.Root tone="critical">` listing actionable errors above the form.
+2. **Error summary (when invalid on submit)**: Top-level `<Banner tone="critical" title={...} description={...} />` listing actionable errors above the form.
 3. **Grouped sections**: One or more `<FormSection>` (`<fieldset>` + `<legend>`) blocks separating logical groups using `--giwa-layout-section`.
 4. **Input fields**: `<FormField>` pairing label, optional description, input control (`TextInput` / `Textarea` / `Select`), and inline error message.
 5. **Footer actions**: `<FormActions>` placing optional secondary actions alongside one primary commit button.
@@ -16,8 +16,8 @@ Standard structure for multi-section forms, inline helper text, accessible valid
 - `FormSection` (`@tounsoo/giwa`) — semantic fieldset grouping with description
 - `FormField` (`@tounsoo/giwa`) — accessible label, description, required indicator, and error binding
 - `FormActions` (`@tounsoo/giwa`) — action bar enforcing visual alignment and single primary commit hierarchy
+- `Banner` (`@tounsoo/giwa`) — inline critical summary banner (`role="alert"`) on failed submission
 - `TextInput`, `Textarea`, `Select`, `Button`, `Stack`, `StatusBadge`, `PageHeader`, `GiwaProvider` (`@tounsoo/giwa`)
-- `Alert.Root` (re-exported primitive from `@tounsoo/giwa`)
 
 ## Microcopy
 
@@ -29,7 +29,7 @@ Standard structure for multi-section forms, inline helper text, accessible valid
 ## Accessibility
 
 - Every `<FormField>` wires `htmlFor`, `aria-describedby` (description + error), and `aria-invalid` automatically.
-- Summary validation `<Alert.Root tone="critical">` uses native `role="alert"` so screen readers announce submission blockers.
+- Summary validation `<Banner tone="critical">` uses native `role="alert"` so screen readers announce submission blockers.
 - Keyboard submission (`Enter`) triggers validation without moving focus unexpectedly.
 
 ## Responsive behavior

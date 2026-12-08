@@ -62,10 +62,18 @@ export {
   GiwaProvider,
   THEME_OVERRIDE_TYPES,
   useGiwa,
+  type Appearance,
+  type Density,
   type GiwaContextValue,
   type GiwaOverrideKey,
   type GiwaProviderProps,
   type GiwaThemeOverrides,
+  type Motion,
+  type Strings,
+  type ThemeColorValue,
+  type ThemeDimensionValue,
+  type ThemeFontFamilyValue,
+  type ThemeOverride,
 } from "./providers/GiwaProvider";
 export {
   resetDeprecationWarnings,
@@ -107,7 +115,10 @@ export {
 } from "./components/ResponsiveSheet";
 export {
   Combobox,
+  type ComboboxCloseReason,
+  type ComboboxFilterOptions,
   type ComboboxMultipleProps,
+  type ComboboxOption,
   type ComboboxPresentation,
   type ComboboxProps,
   type ComboboxSingleProps,
@@ -189,4 +200,51 @@ export {
   type OptionListProps,
   type OptionListSingleModeProps,
 } from "./components/OptionList";
-export * from "./primitives";
+export {
+  Tabs,
+  type TabItem,
+  type TabsActivation,
+  type TabsOrientation,
+  type TabsProps,
+} from "./components/Tabs";
+export { Breadcrumbs, type BreadcrumbItem, type BreadcrumbsProps } from "./components/Breadcrumbs";
+export { Pagination, type PaginationProps } from "./components/Pagination";
+export { Nav, type NavGroupSpec, type NavLinkItem, type NavProps } from "./components/Nav";
+export { Dialog, type DialogCloseReason, type DialogProps } from "./components/Dialog";
+export {
+  Popover,
+  type PopoverCloseReason,
+  type PopoverHaspopup,
+  type PopoverProps,
+  type PopoverTriggerWire,
+} from "./components/Popover";
+export {
+  Tooltip,
+  type TooltipInteractiveProps,
+  type TooltipNonInteractiveProps,
+  type TooltipOpenReason,
+  type TooltipProps,
+  type TooltipTriggerWire,
+} from "./components/Tooltip";
+export { Coachmark, type CoachmarkCloseReason, type CoachmarkProps } from "./components/Coachmark";
+export { Badge, type BadgeProps, type BadgeTone } from "./components/Badge";
+export { Avatar, type AvatarProps, type AvatarTone } from "./components/Avatar";
+export { Chip, type ChipProps, type ChipTone } from "./components/Chip";
+export { Progress, type ProgressProps } from "./components/Progress";
+export { Meter, type MeterProps } from "./components/Meter";
+export {
+  DataList,
+  type DataListEntry,
+  type DataListOrientation,
+  type DataListProps,
+} from "./components/DataList";
+export {
+  Steps,
+  type StepItem,
+  type StepsProps,
+  type StepsStatus,
+  type StepsVariant,
+} from "./components/Steps";
+export { Code, type CodeProps } from "./components/Code";
+export { Kbd, type KbdProps } from "./components/Kbd";
+export { VisuallyHidden, type VisuallyHiddenProps } from "./components/VisuallyHidden";

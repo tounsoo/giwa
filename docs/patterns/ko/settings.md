@@ -11,10 +11,9 @@
 
 ## 구성 컴포넌트 (Components)
 
-- `Form`, `TextInput`, `Select`, `Switch` (`@tounsoo/giwa`)
+- `Form`, `TextInput`, `Select`, `Switch`, `Banner` (`@tounsoo/giwa`)
 - `FormSection`, `FormField`, `FormActions`, `ConfirmDialog`, `Toaster`, `createGiwaToaster` (`@tounsoo/giwa`)
 - `Card`, `Button`, `Stack`, `PageHeader`, `StatusBadge`, `Text`, `GiwaProvider` (`@tounsoo/giwa`)
-- `Alert` (`@tounsoo/giwa` 재내보내기 프리미티브)
 
 ## 마이크로카피 (Microcopy)
 
@@ -26,7 +25,7 @@
 
 - `<FormSection>`은 `<fieldset>`과 `<legend>`로 관련 컨트롤의 그룹 맥락을 전달합니다.
 - `<Switch>`는 자체 라벨 구조(`role="switch"`)를 사용하므로 `<FormField>`의 `<label>` 안에 중첩하지 않습니다.
-- 제출 시 오류가 있으면 상단 `<Alert.Root>` 요약과 개별 `FormField error`를 동시에 제공합니다.
+- 제출 시 오류가 있으면 상단 `<Banner tone="critical">` 요약과 개별 `FormField error`를 동시에 제공합니다.
 
 ## 반응형 동작 (Responsive behavior)
 

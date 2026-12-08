@@ -4,7 +4,7 @@ import { parseSync } from "oxc-parser";
 import { GIWA_RULES } from "../lint/core/index";
 import { asString, isRecord } from "../utils/isRecord";
 import { GIWA_COMPONENT_SPECS } from "./components";
-import type { GiwaManifest, PatternSummary, ReexportedPrimitiveSpec } from "./types";
+import type { GiwaManifest, PatternSummary } from "./types";
 
 function readJsonRecord(filePath: string): Record<string, unknown> {
   const parsed: unknown = JSON.parse(readFileSync(filePath, "utf8"));
@@ -42,51 +42,6 @@ function collectExportedComponentNamesFromFile(rootDir: string, relPath: string)
 
 function collectExportedComponentNames(rootDir: string): string[] {
   return collectExportedComponentNamesFromFile(rootDir, "src/index.ts");
-}
-
-function buildReexportedPrimitives(rootDir: string): ReexportedPrimitiveSpec[] {
-  const primitiveNames = collectExportedComponentNamesFromFile(rootDir, "src/primitives.ts");
-  const schemaPath = resolve(rootDir, "node_modules/@tounsoo/todae/schema/components.json");
-  const schemaDoc = existsSync(schemaPath) ? readJsonRecord(schemaPath) : {};
-  const schemaEntries = Array.isArray(schemaDoc["components"]) ? schemaDoc["components"] : [];
-
-  return primitiveNames.map((name) => {
-    const matching = schemaEntries.filter((entry): entry is Record<string, unknown> => {
-      if (!isRecord(entry)) return false;
-      const entryName = entry["name"];
-      return (
-        typeof entryName === "string" && (entryName === name || entryName.startsWith(`${name}.`))
-      );
-    });
-    const rootEntry =
-      matching.find((entry) => entry["name"] === `${name}.Root`) ??
-      matching.find((entry) => entry["name"] === name) ??
-      matching[0];
-    const summaryRaw =
-      rootEntry && typeof rootEntry["description"] === "string"
-        ? rootEntry["description"].trim()
-        : "";
-    const summary =
-      summaryRaw.length > 0
-        ? summaryRaw
-        : `Foundation ${name} primitive re-exported from @tounsoo/todae.`;
-    const parts = matching
-      .map((entry) => asString(entry["name"]))
-      .filter((part) => part.length > 0)
-      .sort((a, b) => {
-        if (a === `${name}.Root` || a === name) return -1;
-        if (b === `${name}.Root` || b === name) return 1;
-        return a.localeCompare(b);
-      });
-
-    return {
-      name,
-      importPath: "@tounsoo/giwa",
-      todaeExport: name,
-      summary,
-      parts,
-    };
-  });
 }
 
 function loadPatternSummaries(rootDir: string): PatternSummary[] {
@@ -197,8 +152,6 @@ export function buildManifest(rootDir: string): GiwaManifest {
     return a.localeCompare(b);
   });
 
-  const reexportedPrimitives = buildReexportedPrimitives(rootDir);
-
   return {
     schemaVersion: 1,
     packageName: asString(pkg["name"], "@tounsoo/giwa"),
@@ -206,7 +159,7 @@ export function buildManifest(rootDir: string): GiwaManifest {
     todaeVersion,
     exports: isRecord(exportsField) ? exportsField : {},
     components: GIWA_COMPONENT_SPECS,
-    reexportedPrimitives,
+    reexportedPrimitives: [],
     patterns,
     rules: GIWA_RULES,
     tokens: {

@@ -5,8 +5,8 @@ Collection browsing, multi-facet filtering, sorting, row selection with bulk act
 ## Anatomy
 
 1. **Page header**: `<PageHeader>` with item count summary or top-level create action.
-2. **Facet filters**: `<FilterBar>` with `<Toolbar.Root>` facet menus, removable `<ChipList.Root>` pills, and Clear all control.
-3. **Collection table**: `<DataTable>` combining search field, selection toolbar (`bulkActions`), sortable columns, `<StatusBadge>` cells, `<Pagination.Root>`, and `<EmptyState>`.
+2. **Facet filters**: `<FilterBar>` with toolbar facet menus, removable filter chips, and Clear all control.
+3. **Collection table**: `<DataTable>` combining search field, selection toolbar (`bulkActions`), sortable columns, `<StatusBadge>` cells, pagination controls, and `<EmptyState>`.
 
 ## Components
 

@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import {
-  Alert,
+  Banner,
   Button,
   Form,
   FormActions,
@@ -97,10 +97,7 @@ export function FormsAndValidationExample({ locale = "en" }: FormsAndValidationE
         />
         <Stack gap="spacious">
           {hasErrors ? (
-            <Alert.Root tone="critical">
-              <Alert.Title>{t.summaryTitle}</Alert.Title>
-              <Alert.Description>{t.summaryBody}</Alert.Description>
-            </Alert.Root>
+            <Banner tone="critical" title={t.summaryTitle} description={t.summaryBody} />
           ) : null}
 
           <Form onSubmit={handleSubmit} onReset={handleReset}>

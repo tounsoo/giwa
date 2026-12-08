@@ -14,6 +14,7 @@
     "Separated Danger Zone Card triggering ConfirmDialog (confirmTone='critical') and Toaster feedback"
   ],
   "components": [
+    "Banner",
     "Button",
     "Card",
     "Form",

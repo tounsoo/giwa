@@ -108,13 +108,14 @@ export function OnboardingExample({ locale = "en" }: OnboardingExampleProps) {
         />
 
         <Stack gap="spacious">
-          <Steps.Root variant="progress">
-            {t.steps.map((step, index) => (
-              <Steps.Item key={step.title} status={stepStatus(index)}>
-                {step.title}
-              </Steps.Item>
-            ))}
-          </Steps.Root>
+          <Steps
+            variant="progress"
+            steps={t.steps.map((step, index) => ({
+              id: step.title,
+              label: step.title,
+              status: stepStatus(index),
+            }))}
+          />
 
           <FormSection legend={currentStep.title} description={currentStep.detail}>
             <Stack gap="normal">
@@ -122,20 +123,15 @@ export function OnboardingExample({ locale = "en" }: OnboardingExampleProps) {
                 <Button ref={tipButtonRef} onClick={() => setTourOpen(true)}>
                   {t.tipTrigger}
                 </Button>
-                <Coachmark.Root
+                <Coachmark
                   open={tourOpen}
-                  hidden={!tourOpen || undefined}
                   onOpenChange={(open) => setTourOpen(open)}
                   targetRef={tipButtonRef}
                   restoreFocusRef={tipButtonRef}
-                  aria-label={t.tipTitle}
-                >
-                  <Coachmark.Title>{t.tipTitle}</Coachmark.Title>
-                  <Coachmark.Description>{t.tipDescription}</Coachmark.Description>
-                  <Coachmark.Footer>
-                    <Coachmark.Close>{t.tipClose}</Coachmark.Close>
-                  </Coachmark.Footer>
-                </Coachmark.Root>
+                  title={t.tipTitle}
+                  description={t.tipDescription}
+                  closeLabel={t.tipClose}
+                />
               </div>
 
               <FormField label={currentFieldLabel} id={`onboarding-step-${stepIndex}`}>

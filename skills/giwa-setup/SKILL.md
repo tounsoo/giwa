@@ -15,7 +15,7 @@ Use this skill when initializing or auditing a product application consuming `@t
    import "@tounsoo/giwa/styles.css";
    ```
    For CSS-only consumers who only need tokens, import `@tounsoo/giwa/tokens.css`.
-3. **Wrap the tree in `GiwaProvider` and import all UI pieces from `@tounsoo/giwa`**:
+3. **Wrap the tree in `GiwaProvider` and import all UI components from `@tounsoo/giwa`**:
    ```tsx
    import { Button, GiwaProvider, PageHeader } from "@tounsoo/giwa";
 
@@ -23,7 +23,7 @@ Use this skill when initializing or auditing a product application consuming `@t
      return <GiwaProvider locale="en">{children}</GiwaProvider>;
    }
    ```
-   Approved Foundation primitives (`Dialog`, `Tabs`, `Tooltip`, `Badge`, `Nav`, etc.), hooks, and formatters remain re-exported directly from `@tounsoo/giwa` (and `@tounsoo/giwa/primitives`). Wrapped/superseded UI pieces (`Button`, `ButtonGroup`, `Card`, `Checkbox`, `EmptyState`, `Form`, `FormField`, `GiwaProvider`, `Grid`, `Link`, `NumberInput`, `OptionList`, `RadioGroup`, `ScrollArea`, `Select`, `Separator`, `Slider`, `Stack`, `Switch`, `Text`, `Textarea`, `TextInput`, `ToggleGroup`) are Giwa Components exported directly from `@tounsoo/giwa`; raw `Description`, `ErrorMessage`, `Field`, `Fieldset`, `Label`, and `*Provider` primitives remain excluded.
+   All 61 Giwa components (providers, typography, layout, actions, forms, feedback, navigation, overlays, and data display) and essential provider types (`Appearance`, `Density`, `Motion`, `Strings`, `ThemeOverride`) are exported directly from `@tounsoo/giwa` with zero raw `@tounsoo/todae` pass-through namespaces.
 4. **Enable linting in `vite.config.ts`**:
    ```ts
    import { defineConfig } from "vite-plus";

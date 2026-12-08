@@ -67,34 +67,31 @@ export function NavigationAndAppShellExample({ locale = "en" }: NavigationAndApp
           </>
         }
         sidebar={
-          <Nav.Root aria-label={t.navLabel}>
-            <Nav.Group label={t.workspaceGroup}>
-              <Nav.Item>
-                <Nav.Link
-                  href="#glossary"
-                  aria-current={route === "glossary" ? "page" : undefined}
-                  onClick={(event) => {
-                    event.preventDefault();
-                    setRoute("glossary");
-                  }}
-                >
-                  {t.glossary}
-                </Nav.Link>
-              </Nav.Item>
-              <Nav.Item>
-                <Nav.Link
-                  href="#queue"
-                  aria-current={route === "queue" ? "page" : undefined}
-                  onClick={(event) => {
-                    event.preventDefault();
-                    setRoute("queue");
-                  }}
-                >
-                  {t.queue}
-                </Nav.Link>
-              </Nav.Item>
-            </Nav.Group>
-          </Nav.Root>
+          <Nav
+            aria-label={t.navLabel}
+            groups={[
+              {
+                id: "workspace",
+                label: t.workspaceGroup,
+                items: [
+                  {
+                    id: "glossary",
+                    label: t.glossary,
+                    href: "#glossary",
+                    current: route === "glossary",
+                    onSelect: () => setRoute("glossary"),
+                  },
+                  {
+                    id: "queue",
+                    label: t.queue,
+                    href: "#queue",
+                    current: route === "queue",
+                    onSelect: () => setRoute("queue"),
+                  },
+                ],
+              },
+            ]}
+          />
         }
       >
         <PageHeader
