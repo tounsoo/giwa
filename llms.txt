@@ -58,6 +58,11 @@
 - `AppShell` (`docs/components/AppShell.md`) — skip link, Splitter sidebar, narrow Drawer navigation
 - `DataTable` (`docs/components/DataTable.md`) — sortable, searchable, selectable, paginated data table
 - `FilterBar` (`docs/components/FilterBar.md`) — Toolbar facet menus, removable chips, focus handoff
+- `Banner` (`docs/components/Banner.md`) — inline alert banner with tone, action slot, and bilingual dismiss
+- `LoadingState` (`docs/components/LoadingState.md`) — accessible skeleton, spinner, or dots status placeholder
+- `ErrorState` (`docs/components/ErrorState.md`) — critical error alert with errorCode and primary retry action
+- `Accordion` (`docs/components/Accordion.md`) — controlled/uncontrolled native Disclosure sections
+- `ActionMenu` (`docs/components/ActionMenu.md`) — dropdown menu with groups, shortcuts, and critical items
 
 ## Patterns (v0)
 

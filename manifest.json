@@ -1283,6 +1283,391 @@
         "Do not show duplicate removable chip rows outside FilterBar; let FilterBar manage active chip removal and focus handoff."
       ],
       "example": "<FilterBar\n  facets={facets}\n  value={filters}\n  onValueChange={setFilters}\n  filteredCount={filtered.length}\n  totalCount={allRows.length}\n/>"
+    },
+    {
+      "name": "Banner",
+      "importPath": "@tounsoo/giwa",
+      "category": "feedback",
+      "summary": "Inline feedback banner composing Todae Alert parts with semantic tones, action slot, and bilingual dismissal.",
+      "docsPath": "docs/components/Banner.md",
+      "todaePrimitives": [
+        "Alert.Root",
+        "Alert.Icon",
+        "Alert.Title",
+        "Alert.Description",
+        "Alert.Actions",
+        "Alert.Close"
+      ],
+      "props": [
+        {
+          "name": "tone",
+          "type": "\"info\" | \"success\" | \"warning\" | \"critical\"",
+          "required": false,
+          "defaultValue": "\"info\"",
+          "description": "Semantic alert tone."
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Concise banner headline."
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional supporting detail."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional icon node rendered inside Alert.Icon."
+        },
+        {
+          "name": "action",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional action button or link rendered in Alert.Actions."
+        },
+        {
+          "name": "dismissible",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Shows localized dismiss button and hides banner on click."
+        },
+        {
+          "name": "dismissLabel",
+          "type": "string",
+          "required": false,
+          "description": "Override accessible label for dismiss button (defaults to strings.dismiss)."
+        },
+        {
+          "name": "onDismiss",
+          "type": "() => void",
+          "required": false,
+          "description": "Callback invoked when user dismisses the banner."
+        }
+      ],
+      "defaults": {
+        "tone": "\"info\"",
+        "dismissible": "false"
+      },
+      "slots": [
+        {
+          "name": "icon",
+          "description": "Leading decorative icon."
+        },
+        {
+          "name": "action",
+          "description": "Follow-up CTA action."
+        }
+      ],
+      "a11y": [
+        "Inherits Alert.Root ARIA live region semantics based on tone; pass role=\"none\" for static initial notices.",
+        "Supplies accessible dismiss button name defaulting to localized strings.dismiss."
+      ],
+      "bilingualStrings": [
+        "strings.dismiss"
+      ],
+      "do": [
+        "Use Banner for persistent workspace/section notices rather than transient toasts."
+      ],
+      "dont": [
+        "Do not stack multiple critical banners in the same region."
+      ],
+      "example": "<Banner tone=\"info\" title=\"Maintenance scheduled\" dismissible />"
+    },
+    {
+      "name": "LoadingState",
+      "importPath": "@tounsoo/giwa",
+      "category": "feedback",
+      "summary": "Accessible skeleton, spinner, or dots loading indicator composing Todae Skeleton, Loader, and VisuallyHidden.",
+      "docsPath": "docs/components/LoadingState.md",
+      "todaePrimitives": [
+        "Skeleton.Root",
+        "Loader.Root",
+        "VisuallyHidden.Root"
+      ],
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"skeleton\" | \"spinner\" | \"dots\"",
+          "required": false,
+          "defaultValue": "\"skeleton\"",
+          "description": "Visual loading style."
+        },
+        {
+          "name": "lines",
+          "type": "number",
+          "required": false,
+          "defaultValue": "3",
+          "description": "Number of skeleton placeholder rows in skeleton variant."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "Accessible status text (defaults to strings.loading)."
+        },
+        {
+          "name": "inline",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Renders inline horizontal alignment for compact regions."
+        }
+      ],
+      "defaults": {
+        "variant": "\"skeleton\"",
+        "lines": "3",
+        "inline": "false"
+      },
+      "slots": [],
+      "a11y": [
+        "Marks container role=\"status\", aria-live=\"polite\", and aria-busy=\"true\".",
+        "Labels native progressbar inside Loader.Root and uses VisuallyHidden label for skeleton bars."
+      ],
+      "bilingualStrings": [
+        "strings.loading"
+      ],
+      "do": [
+        "Match skeleton line count roughly to incoming content height to limit layout shift."
+      ],
+      "dont": [
+        "Do not render bare Loader.Root without an accessible label."
+      ],
+      "example": "<LoadingState variant=\"skeleton\" lines={3} />"
+    },
+    {
+      "name": "ErrorState",
+      "importPath": "@tounsoo/giwa",
+      "category": "feedback",
+      "summary": "Recoverable error alert panel composing Todae Alert (tone=\"critical\"), Code errorCode, and primary retry CTA.",
+      "docsPath": "docs/components/ErrorState.md",
+      "todaePrimitives": [
+        "Alert.Root",
+        "Alert.Title",
+        "Alert.Description",
+        "Alert.Actions",
+        "Button.Root",
+        "Code.Root"
+      ],
+      "props": [
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Error heading (defaults to strings.errorTitle)."
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Actionable error explanation."
+        },
+        {
+          "name": "errorCode",
+          "type": "string",
+          "required": false,
+          "description": "Optional machine-readable error code rendered in Code.Root."
+        },
+        {
+          "name": "onRetry",
+          "type": "() => void",
+          "required": false,
+          "description": "Retry handler wired to the single primary retry button."
+        },
+        {
+          "name": "retryLabel",
+          "type": "string",
+          "required": false,
+          "description": "Custom retry button label (defaults to strings.retry)."
+        },
+        {
+          "name": "secondaryAction",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional non-primary follow-up control."
+        }
+      ],
+      "defaults": {},
+      "slots": [
+        {
+          "name": "secondaryAction",
+          "description": "Secondary recovery link or ghost button."
+        }
+      ],
+      "a11y": [
+        "Always renders Alert.Root tone=\"critical\" for assertive screen-reader notification.",
+        "Includes localized default heading and retry button label."
+      ],
+      "bilingualStrings": [
+        "strings.errorTitle",
+        "strings.retry"
+      ],
+      "do": [
+        "Include clear next steps and an onRetry callback whenever failure is recoverable."
+      ],
+      "dont": [
+        "Do not pass another variant=\"primary\" control inside secondaryAction."
+      ],
+      "example": "<ErrorState description=\"Request timed out.\" errorCode=\"E_TIMEOUT\" onRetry={retry} />"
+    },
+    {
+      "name": "Accordion",
+      "importPath": "@tounsoo/giwa",
+      "category": "navigation",
+      "summary": "Controlled or uncontrolled collapsible sections composing Todae Disclosure.Root and Disclosure.Summary.",
+      "docsPath": "docs/components/Accordion.md",
+      "todaePrimitives": [
+        "Disclosure.Root",
+        "Disclosure.Summary"
+      ],
+      "props": [
+        {
+          "name": "items",
+          "type": "readonly AccordionItem[]",
+          "required": true,
+          "description": "Section definitions with id, title, content, and optional disabled flag."
+        },
+        {
+          "name": "type",
+          "type": "\"single\" | \"multiple\"",
+          "required": false,
+          "defaultValue": "\"single\"",
+          "description": "Allows either one section open at a time or multiple simultaneously."
+        },
+        {
+          "name": "value",
+          "type": "readonly string[]",
+          "required": false,
+          "description": "Controlled list of open item IDs."
+        },
+        {
+          "name": "defaultValue",
+          "type": "readonly string[]",
+          "required": false,
+          "description": "Initial open item IDs in uncontrolled mode."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(openIds: string[]) => void",
+          "required": false,
+          "description": "Called whenever an item is expanded or collapsed."
+        },
+        {
+          "name": "collapsible",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "When type=\"single\", whether the open item can also collapse to empty."
+        }
+      ],
+      "defaults": {
+        "type": "\"single\"",
+        "collapsible": "true"
+      },
+      "slots": [],
+      "a11y": [
+        "Backed by native details/summary semantics with Enter and Space keyboard toggling.",
+        "Marks disabled summaries aria-disabled=\"true\" with tabIndex={-1}."
+      ],
+      "bilingualStrings": [],
+      "do": [
+        "Keep section titles scannable and reserve type=\"single\" for mutually exclusive FAQs."
+      ],
+      "dont": [
+        "Do not hide required primary form controls inside collapsed Accordion panels."
+      ],
+      "example": "<Accordion items={[{ id: \"s1\", title: \"Details\", content: \"Section body\" }]} />"
+    },
+    {
+      "name": "ActionMenu",
+      "importPath": "@tounsoo/giwa",
+      "category": "action",
+      "summary": "Dropdown action menu composing Todae Menu parts with localized icon-button trigger fallback, groups, shortcuts, and critical tone.",
+      "docsPath": "docs/components/ActionMenu.md",
+      "todaePrimitives": [
+        "Menu.Root",
+        "Menu.Trigger",
+        "Menu.Content",
+        "Menu.Group",
+        "Menu.Item",
+        "Menu.ItemIcon",
+        "Menu.ItemShortcut",
+        "Menu.Separator",
+        "Button.Icon"
+      ],
+      "props": [
+        {
+          "name": "items",
+          "type": "readonly ActionMenuEntry[]",
+          "required": true,
+          "description": "Menu items, groups, and separators rendered inside Menu.Content."
+        },
+        {
+          "name": "trigger",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Visible label/content for the Menu.Trigger button; omits to render icon-only trigger."
+        },
+        {
+          "name": "triggerIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional icon placed inside Button.Icon on Menu.Trigger."
+        },
+        {
+          "name": "triggerLabel",
+          "type": "string",
+          "required": false,
+          "description": "Accessible name for icon-only trigger (defaults to strings.moreActions)."
+        },
+        {
+          "name": "triggerVariant",
+          "type": "ButtonVariant",
+          "required": false,
+          "description": "Button variant on Menu.Trigger (defaults to ghost when icon-only, secondary when labeled)."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "Accessible label on Menu.Content (defaults to triggerLabel or strings.moreActions)."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Disables the trigger button."
+        }
+      ],
+      "defaults": {
+        "disabled": "false"
+      },
+      "slots": [
+        {
+          "name": "trigger",
+          "description": "Custom trigger label content."
+        }
+      ],
+      "a11y": [
+        "Menu.Trigger owns the accessible button directly (never nests <button> elements).",
+        "Always provides non-empty aria-label on icon-only triggers and Menu.Content."
+      ],
+      "bilingualStrings": [
+        "strings.moreActions"
+      ],
+      "do": [
+        "Use tone=\"critical\" on destructive menu items such as Delete or Revoke."
+      ],
+      "dont": [
+        "Do not pass another clickable <button> inside trigger."
+      ],
+      "example": "<ActionMenu items={[{ id: \"edit\", label: \"Edit\", onSelect: handleEdit }]} />"
     }
   ],
   "reexportedPrimitives": [

@@ -1,12 +1,17 @@
 import type { ReactElement } from "react";
 import {
+  Accordion,
+  ActionMenu,
   AppShell,
+  Banner,
   ConfirmDialog,
   DataTable,
   EmptyState,
+  ErrorState,
   FilterBar,
   GiwaProvider,
   IconButton,
+  LoadingState,
   StatusBadge,
   Text,
 } from "../src/index";
@@ -101,5 +106,19 @@ export function verifyCompositeForwarding(): ReactElement[] {
       getRowKey={(r) => r.id}
       columns={[{ key: "id", header: "ID", cell: (r) => r.id }]}
     />,
+    <Banner key="banner" data-test="ok" title="Saved" tone="success" dismissible />,
+    // @ts-expect-error LoadingState disallows children
+    <LoadingState key="loading-bad">Custom child</LoadingState>,
+    <LoadingState key="loading" data-test="ok" variant="spinner" lines={2} inline />,
+    // @ts-expect-error ErrorState fixes tone to critical
+    <ErrorState key="error-bad" tone="info" description="Oops" />,
+    <ErrorState key="error" data-test="ok" description="Timed out" errorCode="E_TIMEOUT" />,
+    <Accordion
+      key="accordion"
+      data-test="ok"
+      type="single"
+      items={[{ id: "a", title: "One", content: "Body" }]}
+    />,
+    <ActionMenu key="action-menu" items={[{ id: "run", label: "Run", onSelect: () => {} }]} />,
   ];
 }
