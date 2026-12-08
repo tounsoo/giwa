@@ -203,7 +203,7 @@ function findTodaeDependencySpec(pkg: Record<string, unknown>): string | null {
   return null;
 }
 
-const REQUIRED_STYLESHEETS = [
+const LEGACY_ORDERED_STYLESHEETS = [
   "@tounsoo/todae/todae.css",
   "@tounsoo/giwa/tokens.css",
   "@tounsoo/giwa/styles.css",
@@ -218,25 +218,22 @@ function checkConsumerStylesheets(srcDir: string): DoctorCheckResult {
 
   for (const filePath of files) {
     const text = readFileSync(filePath, "utf8");
-    const idxTodae = text.indexOf(REQUIRED_STYLESHEETS[0]);
-    const idxTokens = text.indexOf(REQUIRED_STYLESHEETS[1]);
-    const idxStyles = text.indexOf(REQUIRED_STYLESHEETS[2]);
+    const idxTodae = text.indexOf(LEGACY_ORDERED_STYLESHEETS[0]);
+    const idxTokens = text.indexOf(LEGACY_ORDERED_STYLESHEETS[1]);
+    const idxStyles = text.indexOf(LEGACY_ORDERED_STYLESHEETS[2]);
     if (idxTodae !== -1) foundTodae = true;
     if (idxTokens !== -1) foundTokens = true;
     if (idxStyles !== -1) foundStyles = true;
 
-    const positions = [idxTodae, idxTokens, idxStyles].filter((idx) => idx !== -1);
-    if (positions.length >= 2) {
-      const pairs: readonly [number, number][] = [
-        [idxTodae, idxTokens],
-        [idxTodae, idxStyles],
-        [idxTokens, idxStyles],
-      ];
-      for (const [before, after] of pairs) {
-        if (before !== -1 && after !== -1 && before > after) {
-          orderErrorFile = filePath;
-          break;
-        }
+    const pairs: readonly [number, number][] = [
+      [idxTodae, idxTokens],
+      [idxTodae, idxStyles],
+      [idxTokens, idxStyles],
+    ];
+    for (const [before, after] of pairs) {
+      if (before !== -1 && after !== -1 && before > after) {
+        orderErrorFile = filePath;
+        break;
       }
     }
   }
@@ -245,34 +242,46 @@ function checkConsumerStylesheets(srcDir: string): DoctorCheckResult {
     return {
       id: "stylesheets",
       status: "fail",
-      detail: `Stylesheets imported out of cascade order in ${orderErrorFile}. Expected: ${REQUIRED_STYLESHEETS.join(" -> ")}.`,
+      detail: `Stylesheets imported out of cascade order in ${orderErrorFile}. Expected: @tounsoo/giwa/styles.css (or ${LEGACY_ORDERED_STYLESHEETS.join(" -> ")}).`,
     };
   }
 
-  const missing = REQUIRED_STYLESHEETS.filter((sheet, index) =>
-    index === 0 ? !foundTodae : index === 1 ? !foundTokens : !foundStyles,
-  );
-
-  if (missing.length === 0) {
+  if (foundStyles) {
+    if (foundTodae) {
+      return {
+        id: "stylesheets",
+        status: "pass",
+        detail:
+          "Stylesheets imported in cascade order (note: @tounsoo/giwa/styles.css is now self-contained, so @tounsoo/todae/todae.css is optional).",
+      };
+    }
+    if (foundTokens) {
+      return {
+        id: "stylesheets",
+        status: "pass",
+        detail:
+          "Giwa stylesheets imported in cascade order (@tounsoo/giwa/tokens.css -> @tounsoo/giwa/styles.css).",
+      };
+    }
     return {
       id: "stylesheets",
       status: "pass",
-      detail: `All 3 stylesheets imported in cascade order (${REQUIRED_STYLESHEETS.join(" -> ")}).`,
+      detail: "Self-contained @tounsoo/giwa/styles.css imported.",
     };
   }
 
-  if (missing.length === REQUIRED_STYLESHEETS.length) {
+  if (!foundTokens && !foundTodae) {
     return {
       id: "stylesheets",
       status: "warn",
-      detail: `Expected stylesheet imports in src/: ${REQUIRED_STYLESHEETS.join(" -> ")}.`,
+      detail: "Expected stylesheet import in src/: @tounsoo/giwa/styles.css.",
     };
   }
 
   return {
     id: "stylesheets",
     status: "fail",
-    detail: `Incomplete stylesheet setup in src/; missing: ${missing.join(", ")}.`,
+    detail: "Incomplete stylesheet setup in src/; missing: @tounsoo/giwa/styles.css.",
   };
 }
 
@@ -300,12 +309,31 @@ function runDoctorCommand(argv: readonly string[], cwd: string): number {
     });
   } else {
     const pkg = readJsonObject(pkgPath);
+    const pkgName = typeof pkg["name"] === "string" ? pkg["name"] : "";
     const todaeSpec = findTodaeDependencySpec(pkg);
-    if (!todaeSpec) {
+    if (pkgName === "@tounsoo/giwa") {
+      if (!todaeSpec || !/^\d+\.\d+\.\d+$/.test(todaeSpec)) {
+        hasFailure = true;
+        checks.push({
+          id: "todae-pin",
+          status: "fail",
+          detail: todaeSpec
+            ? `@tounsoo/todae must be pinned to an exact version (found "${todaeSpec}").`
+            : "@tounsoo/todae must be declared and pinned to an exact version in @tounsoo/giwa.",
+        });
+      } else {
+        checks.push({
+          id: "todae-pin",
+          status: "pass",
+          detail: `@tounsoo/todae is pinned exactly at ${todaeSpec}.`,
+        });
+      }
+    } else if (!todaeSpec) {
       checks.push({
         id: "todae-pin",
-        status: "warn",
-        detail: "@tounsoo/todae is not declared directly in package.json.",
+        status: "pass",
+        detail:
+          "Self-contained @tounsoo/giwa install (no direct @tounsoo/todae dependency required).",
       });
     } else if (/^\d+\.\d+\.\d+$/.test(todaeSpec)) {
       checks.push({
@@ -318,11 +346,10 @@ function runDoctorCommand(argv: readonly string[], cwd: string): number {
       checks.push({
         id: "todae-pin",
         status: "fail",
-        detail: `@tounsoo/todae must be pinned to an exact version (found "${todaeSpec}").`,
+        detail: `@tounsoo/todae must be pinned to an exact version (found "${todaeSpec}") or removed when using @tounsoo/giwa standalone.`,
       });
     }
 
-    const pkgName = typeof pkg["name"] === "string" ? pkg["name"] : "";
     const srcDir = resolve(cwd, "src");
     if (pkgName !== "@tounsoo/giwa" && existsSync(srcDir)) {
       const sheetResult = checkConsumerStylesheets(srcDir);
@@ -572,8 +599,7 @@ function runPatternCommand(argv: readonly string[], packageRoot: string): number
 
 const BUILTIN_SCAFFOLDS: Readonly<Record<string, string>> = {
   "confirm-dialog": `import { useState } from "react";
-import { Button } from "@tounsoo/todae";
-import { ConfirmDialog, GiwaProvider, Text } from "@tounsoo/giwa";
+import { Button, ConfirmDialog, GiwaProvider, Text } from "@tounsoo/giwa";
 
 export function DestructiveActionStarter() {
   const [open, setOpen] = useState(false);
@@ -597,8 +623,15 @@ export function DestructiveActionStarter() {
 }
 `,
   form: `import { useState } from "react";
-import { Button, Field, Form } from "@tounsoo/todae";
-import { FormActions, FormField, FormSection, GiwaProvider } from "@tounsoo/giwa";
+import {
+  Button,
+  Field,
+  Form,
+  FormActions,
+  FormField,
+  FormSection,
+  GiwaProvider,
+} from "@tounsoo/giwa";
 
 export function ProfileFormStarter() {
   const [name, setName] = useState("");
@@ -624,8 +657,7 @@ export function ProfileFormStarter() {
   );
 }
 `,
-  page: `import { Button } from "@tounsoo/todae";
-import { EmptyState, GiwaProvider, PageHeader, StatusBadge } from "@tounsoo/giwa";
+  page: `import { Button, EmptyState, GiwaProvider, PageHeader, StatusBadge } from "@tounsoo/giwa";
 
 export function OverviewPageStarter() {
   return (

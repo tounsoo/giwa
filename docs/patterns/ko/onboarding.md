@@ -13,7 +13,7 @@
 
 - `PageHeader`, `FormSection`, `FormField`, `FormActions` (`@tounsoo/giwa`)
 - `StatusBadge`, `Text`, `GiwaProvider` (`@tounsoo/giwa`)
-- `Steps`, `Coachmark`, `Field.TextInput`, `Button.Root`, `Stack.Root` (`@tounsoo/todae`)
+- `Steps`, `Coachmark`, `Field.TextInput`, `Button.Root`, `Stack.Root` (`@tounsoo/giwa` 재내보내기 프리미티브)
 
 ## 마이크로카피 (Microcopy)
 

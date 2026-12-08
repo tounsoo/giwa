@@ -120,7 +120,7 @@
         "All 65 Todae Strings keys plus Giwa skipLink, cancel, confirm, statusLabels, dataTable, emptyLoadingError"
       ],
       "do": [
-        "Wrap the app root once in GiwaProvider alongside @tounsoo/todae/todae.css, @tounsoo/giwa/tokens.css, and @tounsoo/giwa/styles.css."
+        "Wrap the app root once in GiwaProvider alongside @tounsoo/giwa/styles.css (self-contained with Foundation layers and tokens)."
       ],
       "dont": [
         "Do not mount redundant nested ThemeProvider + StringsProvider stacks when GiwaProvider already configures them."
@@ -3232,18 +3232,19 @@
         "en": "Empty, Loading & Error States",
         "ko": "빈 상태 · 로딩 · 오류 상태"
       },
-      "summary": "Tri-state view handling combining Skeleton loading placeholders, Alert error recovery with retry, and EmptyState actionable prompts with localized status labels.",
+      "summary": "Tri-state view handling combining LoadingState placeholders, ErrorState recovery with retry, and EmptyState actionable prompts with localized status labels.",
       "anatomy": [
         "Persistent PageHeader preserved across view transitions",
-        "Accessible status-labeled Skeleton loading placeholders",
-        "Inline critical Alert.Root with retry action for recoverable errors",
+        "Accessible status-labeled LoadingState placeholders",
+        "Inline critical ErrorState alert with retry action for recoverable errors",
         "Actionable EmptyState distinguishing initial empty vs filtered zero matches"
       ],
       "components": [
+        "LoadingState",
+        "ErrorState",
         "EmptyState",
         "PageHeader",
         "StatusBadge",
-        "Text",
         "GiwaProvider"
       ],
       "rules": [
@@ -3332,15 +3333,16 @@
         "en": "Notifications & Toasts",
         "ko": "알림과 토스트"
       },
-      "summary": "Feedback taxonomy coordinating non-blocking Toaster announcements (createGiwaToaster), inline Alert.Root persistence for errors requiring user action, and StatusBadge state indicators.",
+      "summary": "Feedback taxonomy coordinating non-blocking Toaster announcements (createGiwaToaster), persistent inline Banner notices for issues requiring user action, and StatusBadge state indicators.",
       "anatomy": [
         "Single module-level createGiwaToaster store mounted once in Toaster",
         "StatusBadge indicating persistent record state inside PageHeader or cards",
-        "Inline Alert.Root banner preserving actionable errors and recovery copy",
+        "Inline Banner preserving actionable warnings and recovery copy",
         "Ephemeral toast notifications with optional single Undo/Retry action"
       ],
       "components": [
         "Toaster",
+        "Banner",
         "PageHeader",
         "StatusBadge",
         "Text",

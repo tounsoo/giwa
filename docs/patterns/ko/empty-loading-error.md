@@ -5,15 +5,15 @@
 ## 해부 구조 (Anatomy)
 
 1. **헤더 유지**: 로딩·오류·빈 상태 전환 중에도 `<PageHeader>`를 유지해 화면 문맥이 흔들리지 않게 합니다.
-2. **로딩 상태**: 예상 콘텐츠 구조와 유사한 `<Skeleton.Root>` 자리 표시자와 정중한 상태 알림을 제공합니다.
-3. **오류 상태**: 인라인 `<Alert.Root tone="critical">`으로 실패 원인과 단일 재시도 액션(`다시 시도`)을 제공합니다.
+2. **로딩 상태**: `<LoadingState variant="skeleton" lines={3} aria-label={...} />`로 예상 콘텐츠 구조와 정중한 상태 알림을 제공합니다.
+3. **오류 상태**: 인라인 `<ErrorState title="..." description="..." onRetry={...} />`로 실패 원인과 단일 재시도 액션(`다시 시도`)을 제공합니다.
 4. **빈 상태**: `<EmptyState>`로 제목, 설명, 다음 행동 버튼을 안내합니다.
 
 ## 구성 컴포넌트 (Components)
 
-- `EmptyState` (`@tounsoo/giwa`) — 제목, 설명, 아이콘, 행동 버튼을 갖춘 빈 상태 화면
-- `PageHeader`, `StatusBadge`, `Text`, `GiwaProvider` (`@tounsoo/giwa`)
-- `Skeleton.Root`, `Alert.Root`, `Stack.Root`, `Button.Root` (`@tounsoo/todae`)
+- `LoadingState`, `ErrorState`, `EmptyState` (`@tounsoo/giwa`) — 로딩 자리 표시자, 재시도 오류 경고, 빈 상태 안내
+- `PageHeader`, `StatusBadge`, `GiwaProvider` (`@tounsoo/giwa`)
+- `Stack.Root`, `Button.Root` (`@tounsoo/giwa` 재내보내기 프리미티브)
 
 ## 마이크로카피 (Microcopy)
 
@@ -23,13 +23,13 @@
 
 ## 접근성 (Accessibility)
 
-- 로딩 영역은 포커스를 가두지 않으면서 `aria-busy="true"` 또는 접근 가능한 상태 텍스트를 제공합니다.
-- 오류 배너는 `tone="critical"`(`role="alert"`)과 `<Alert.Actions>` 내부의 포커스 가능한 재시도 버튼을 사용합니다.
+- `<LoadingState>`는 포커스를 가두지 않으면서 `role="status"`, `aria-live="polite"`, `aria-busy="true"`를 제공합니다.
+- `<ErrorState>`는 `role="alert"`와 포커스 가능한 기본 재시도 버튼을 제공합니다.
 - `<EmptyState>`는 주변 제목 계층에 맞게 `titleAs="h2"` 또는 `"h3"`을 지정합니다.
 
 ## 반응형 동작 (Responsive behavior)
 
-- `<Skeleton.Root>` 블록은 유동 너비와 `--giwa-layout-group` 간격으로 배치되어 데이터 로드 후 레이아웃 이동을 줄입니다.
+- `<LoadingState>` 스켈레톤 줄은 유동 너비와 `--giwa-layout-group` 간격으로 배치되어 데이터 로드 후 레이아웃 이동을 줄입니다.
 - `<EmptyState>` 액션 버튼은 좁은 화면에서도 넘치지 않고 줄바꿈됩니다.
 
 ## 권장 / 금지 사항 (Do / Don't)

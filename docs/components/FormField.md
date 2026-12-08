@@ -5,8 +5,7 @@ Accessible form field wrapper wiring Todae `Field.Group`, `Label.Root`, `Field.R
 ## Import
 
 ```tsx
-import { FormField } from "@tounsoo/giwa";
-import { Field } from "@tounsoo/todae";
+import { Field, FormField } from "@tounsoo/giwa";
 ```
 
 ## Usage

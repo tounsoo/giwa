@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { parseSync } from "oxc-parser";
 import { describe, expect, it } from "vite-plus/test";
@@ -130,7 +130,7 @@ describe("Giwa manifest.json and agent surfaces", () => {
     }
   });
 
-  it("ships llms.txt and giwa-setup skill describing the published package", () => {
+  it("ships standalone llms.txt, skills, and consumer docs without direct @tounsoo/todae imports", () => {
     const llmsPath = resolve(ROOT, "llms.txt");
     const setupSkillPath = resolve(ROOT, "skills/giwa-setup/SKILL.md");
     expect(existsSync(llmsPath)).toBe(true);
@@ -140,7 +140,29 @@ describe("Giwa manifest.json and agent surfaces", () => {
     expect(llms).toContain("@tounsoo/giwa");
     expect(llms).toContain("@tounsoo/giwa/tokens.css");
     expect(llms).toContain("@tounsoo/giwa/styles.css");
+    expect(llms).not.toContain("@tounsoo/todae/todae.css");
     expect(llms).toContain("giwa lint");
+
+    const setupSkill = readFileSync(setupSkillPath, "utf8");
+    expect(setupSkill).not.toContain("@tounsoo/todae/todae.css");
+
+    const docsDirs = [
+      resolve(ROOT, "docs/components"),
+      resolve(ROOT, "docs/patterns/en"),
+      resolve(ROOT, "docs/patterns/ko"),
+    ];
+    for (const dir of docsDirs) {
+      for (const file of readdirSync(dir)) {
+        if (!file.endsWith(".md")) continue;
+        const text = readFileSync(resolve(dir, file), "utf8");
+        expect(text, `Unexpected JS import in ${file}`).not.toMatch(
+          /from\s+["']@tounsoo\/todae["']/,
+        );
+        expect(text, `Unexpected todae.css import in ${file}`).not.toContain(
+          "@tounsoo/todae/todae.css",
+        );
+      }
+    }
   });
 
   it("passes scripts/generate-manifest.ts --check without drift", () => {

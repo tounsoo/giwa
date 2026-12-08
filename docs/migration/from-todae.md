@@ -4,27 +4,25 @@ Incremental guide for migrating an existing `@tounsoo/todae` product application
 
 ## Prerequisites
 
-1. Pin `@tounsoo/todae` to the exact version required by `@tounsoo/giwa` (`0.13.0`):
+1. Add standalone `@tounsoo/giwa` (re-exporting all approved Foundation primitives, types, and stylesheets so `@tounsoo/todae` can be removed once migration finishes):
    ```bash
-   pnpm add -E @tounsoo/todae@0.13.0 @tounsoo/giwa
+   pnpm add @tounsoo/giwa
    ```
-2. Verify installation and stylesheet cascade order with:
+2. Verify installation and stylesheet setup with:
    ```bash
    pnpm exec giwa doctor
    ```
 
 ## Step 1: Cascade Layers, Providers & Token Migration
 
-Import styles in layer order at the app entrypoint before any product CSS (`@layer app`):
+Import Giwa's self-contained stylesheet (which includes Foundation layers, design tokens, and Giwa component styles inside `@layer reset, todae, giwa, app;`) before any product CSS (`@layer app`):
 
 ```tsx
-import "@tounsoo/todae/todae.css";
-import "@tounsoo/giwa/tokens.css";
 import "@tounsoo/giwa/styles.css";
 import "./globals.css";
 ```
 
-Wrap custom styles in `globals.css` inside `@layer app { ... }`, replace nested `ThemeProvider` / `StringsProvider` / ad-hoc locale bundles with a single `<GiwaProvider locale={locale}>`, and migrate custom layout spacing aliases (`--layout-*`, `--space-layout-*`, `--app-layout-*`) to `@tounsoo/giwa` layout roles using `@tounsoo/giwa/codemod`:
+Wrap custom styles in `globals.css` inside `@layer app { ... }`, replace imports from `@tounsoo/todae` with `@tounsoo/giwa`, swap nested `ThemeProvider` / `StringsProvider` / ad-hoc locale bundles for a single `<GiwaProvider locale={locale}>`, and migrate custom layout spacing aliases (`--layout-*`, `--space-layout-*`, `--app-layout-*`) to `@tounsoo/giwa` layout roles using `@tounsoo/giwa/codemod`:
 
 ```bash
 pnpm exec giwa codemod layout-aliases-to-giwa-tokens src --write

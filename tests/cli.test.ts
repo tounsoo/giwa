@@ -83,7 +83,7 @@ describe("giwa CLI", () => {
     }
   });
 
-  it("runs `giwa doctor --json` validating exact @tounsoo/todae pins and CSS stylesheet cascade order", () => {
+  it("runs `giwa doctor --json` validating standalone apps, exact @tounsoo/todae pins, and CSS stylesheet cascade order", () => {
     const repoCheck = runCli(["doctor", "--json"]);
     expect(repoCheck.status).toBe(0);
     const parsed: unknown = JSON.parse(repoCheck.stdout);
@@ -104,28 +104,60 @@ describe("giwa CLI", () => {
       mkdirSync(join(tmp, "src"), { recursive: true });
       writeFileSync(
         join(tmp, "package.json"),
+        JSON.stringify({ name: "standalone-app", dependencies: { "@tounsoo/giwa": "0.0.1" } }),
+      );
+      writeFileSync(join(tmp, "src/main.tsx"), `import "@tounsoo/giwa/styles.css";\n`);
+      const standaloneApp = runCli(["doctor", "--json"], tmp);
+      expect(standaloneApp.status).toBe(0);
+      const standaloneParsed: unknown = JSON.parse(standaloneApp.stdout);
+      expect(isRecord(standaloneParsed) && standaloneParsed["ok"]).toBe(true);
+      if (isRecord(standaloneParsed) && Array.isArray(standaloneParsed["checks"])) {
+        const statuses = new Map<string, unknown>();
+        for (const check of standaloneParsed["checks"]) {
+          if (isRecord(check) && typeof check["id"] === "string") {
+            statuses.set(check["id"], check["status"]);
+          }
+        }
+        expect(statuses.get("todae-pin")).toBe("pass");
+        expect(statuses.get("stylesheets")).toBe("pass");
+      }
+
+      writeFileSync(
+        join(tmp, "src/main.tsx"),
+        `import "@tounsoo/giwa/tokens.css";\nimport "@tounsoo/giwa/styles.css";\n`,
+      );
+      expect(runCli(["doctor", "--json"], tmp).status).toBe(0);
+
+      writeFileSync(join(tmp, "src/main.tsx"), `import "@tounsoo/giwa/tokens.css";\n`);
+      expect(runCli(["doctor", "--json"], tmp).status).toBe(1);
+
+      writeFileSync(
+        join(tmp, "src/main.tsx"),
+        `import "@tounsoo/giwa/styles.css";\nimport "@tounsoo/giwa/tokens.css";\n`,
+      );
+      expect(runCli(["doctor", "--json"], tmp).status).toBe(1);
+
+      writeFileSync(
+        join(tmp, "package.json"),
         JSON.stringify({ name: "good-app", dependencies: { "@tounsoo/todae": "0.13.0" } }),
       );
       writeFileSync(
         join(tmp, "src/main.tsx"),
         `import "@tounsoo/todae/todae.css";\nimport "@tounsoo/giwa/tokens.css";\nimport "@tounsoo/giwa/styles.css";\n`,
       );
-      const validApp = runCli(["doctor", "--json"], tmp);
-      expect(validApp.status).toBe(0);
+      expect(runCli(["doctor", "--json"], tmp).status).toBe(0);
 
       writeFileSync(
         join(tmp, "src/main.tsx"),
         `import "@tounsoo/giwa/styles.css";\nimport "@tounsoo/giwa/tokens.css";\nimport "@tounsoo/todae/todae.css";\n`,
       );
-      const badOrder = runCli(["doctor", "--json"], tmp);
-      expect(badOrder.status).toBe(1);
+      expect(runCli(["doctor", "--json"], tmp).status).toBe(1);
 
       writeFileSync(
         join(tmp, "package.json"),
         JSON.stringify({ name: "bad-app", dependencies: { "@tounsoo/todae": "^0.13.0" } }),
       );
-      const badPin = runCli(["doctor", "--json"], tmp);
-      expect(badPin.status).toBe(1);
+      expect(runCli(["doctor", "--json"], tmp).status).toBe(1);
     } finally {
       rmSync(tmp, { recursive: true, force: true });
     }
@@ -167,7 +199,7 @@ describe("giwa CLI", () => {
     expect(missingRun.status).toBe(1);
   });
 
-  it("supports `giwa pattern`, rejects path traversal, and generates lint-clean starter TSX with `giwa scaffold`", () => {
+  it("supports `giwa pattern`, rejects path traversal, and generates standalone lint-clean starter TSX with `giwa scaffold`", () => {
     const patternList = runCli(["pattern", "--json"]);
     expect(patternList.status).toBe(0);
 
@@ -176,13 +208,16 @@ describe("giwa CLI", () => {
 
     const tmp = mkdtempSync(join(tmpdir(), "giwa-cli-scaffold-"));
     try {
-      const outFile = join(tmp, "StarterPage.tsx");
-      const scaffoldRun = runCli(["scaffold", "confirm-dialog", "--out", outFile]);
-      expect(scaffoldRun.status).toBe(0);
-      expect(existsSync(outFile)).toBe(true);
-      const generated = readFileSync(outFile, "utf8");
-      expect(generated).toContain("ConfirmDialog");
-      expect(lintText(generated, outFile)).toEqual([]);
+      for (const template of ["confirm-dialog", "form", "page"]) {
+        const outFile = join(tmp, `${template}.tsx`);
+        const scaffoldRun = runCli(["scaffold", template, "--out", outFile]);
+        expect(scaffoldRun.status).toBe(0);
+        expect(existsSync(outFile)).toBe(true);
+        const generated = readFileSync(outFile, "utf8");
+        expect(generated).toContain('from "@tounsoo/giwa"');
+        expect(generated).not.toContain("@tounsoo/todae");
+        expect(lintText(generated, outFile)).toEqual([]);
+      }
     } finally {
       rmSync(tmp, { recursive: true, force: true });
     }

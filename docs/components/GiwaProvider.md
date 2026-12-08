@@ -8,13 +8,13 @@ Root provider configuring Todae `ThemeProvider`, `DensityProvider`, `MotionProvi
 import { GiwaProvider } from "@tounsoo/giwa";
 ```
 
-Always load stylesheets in order at the app entry:
+Load `@tounsoo/giwa/styles.css` (self-contained with Foundation styles, theme tokens, and Giwa styles in cascade order) at the app entry:
 
 ```tsx
-import "@tounsoo/todae/todae.css";
-import "@tounsoo/giwa/tokens.css";
 import "@tounsoo/giwa/styles.css";
 ```
+
+For CSS-only consumers who only need tokens, import `@tounsoo/giwa/tokens.css`.
 
 ## Usage
 

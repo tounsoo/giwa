@@ -5,8 +5,7 @@ Packaged application frame composing header skip link, sidebar toggle (`IconButt
 ## Import
 
 ```tsx
-import { AppShell } from "@tounsoo/giwa";
-import { Nav } from "@tounsoo/todae";
+import { AppShell, Nav, PageHeader } from "@tounsoo/giwa";
 ```
 
 ## Usage

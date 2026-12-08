@@ -192,10 +192,11 @@ describe("v0 and v1 canonical pattern examples & docs", () => {
   });
 
   it.each(ALL_PATTERN_EXAMPLES)(
-    "produces zero Giwa lint issues for example $id and contains required 6 doc sections",
+    "produces zero Giwa lint issues for example $id, contains zero @tounsoo/todae imports, and contains required 6 doc sections",
     ({ id }) => {
       const examplePath = resolve(ROOT, "src/examples", `${id}.tsx`);
       const exampleSource = readFileSync(examplePath, "utf8");
+      expect(exampleSource).not.toContain("@tounsoo/todae");
       expect(lintText(exampleSource, examplePath)).toEqual([]);
 
       const enDoc = readFileSync(resolve(ROOT, "docs/patterns/en", `${id}.md`), "utf8");
@@ -280,6 +281,7 @@ describe("v0 and v1 canonical pattern examples & docs", () => {
       });
       expect(scaffolded).toContain('from "@tounsoo/giwa"');
       expect(scaffolded).not.toContain('from "../index"');
+      expect(scaffolded).not.toContain("@tounsoo/todae");
       expect(lintText(scaffolded, `${entry.id}.tsx`)).toEqual([]);
     }
   });

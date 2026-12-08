@@ -1,6 +1,15 @@
-import { Alert, Button, Skeleton, Stack } from "@tounsoo/todae";
 import { useState } from "react";
-import { EmptyState, GiwaProvider, PageHeader, StatusBadge, Text, type GiwaLocale } from "../index";
+import {
+  Button,
+  EmptyState,
+  ErrorState,
+  GiwaProvider,
+  LoadingState,
+  PageHeader,
+  Stack,
+  StatusBadge,
+  type GiwaLocale,
+} from "../index";
 
 export type ViewLoadState = "empty" | "loading" | "error";
 
@@ -83,32 +92,16 @@ export function EmptyLoadingErrorExample({
         />
 
         {viewState === "loading" ? (
-          <Stack.Root role="status" gap="normal" aria-busy="true" aria-label={t.loadingLabel}>
-            <Text textRole="caption" tone="muted">
-              {t.loadingLabel}
-            </Text>
-            <Skeleton.Root variant="pulse" aria-hidden="true">
-              <span aria-hidden="true">Skeleton line 1</span>
-            </Skeleton.Root>
-            <Skeleton.Root variant="pulse" aria-hidden="true">
-              <span aria-hidden="true">Skeleton line 2</span>
-            </Skeleton.Root>
-            <Skeleton.Root variant="pulse" aria-hidden="true">
-              <span aria-hidden="true">Skeleton line 3</span>
-            </Skeleton.Root>
-          </Stack.Root>
+          <LoadingState variant="skeleton" lines={3} aria-label={t.loadingLabel} />
         ) : null}
 
         {viewState === "error" ? (
-          <Alert.Root tone="critical">
-            <Alert.Title>{t.errorTitle}</Alert.Title>
-            <Alert.Description>{t.errorDescription}</Alert.Description>
-            <Alert.Actions>
-              <Button.Root type="button" variant="secondary" onClick={() => setViewState("empty")}>
-                {t.retry}
-              </Button.Root>
-            </Alert.Actions>
-          </Alert.Root>
+          <ErrorState
+            title={t.errorTitle}
+            description={t.errorDescription}
+            retryLabel={t.retry}
+            onRetry={() => setViewState("empty")}
+          />
         ) : null}
 
         {viewState === "empty" ? (

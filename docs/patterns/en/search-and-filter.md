@@ -5,7 +5,7 @@ Interactive collection discovery combining live keyword search, a collection sco
 ## Anatomy
 
 1. **Header**: `<PageHeader>` framing the collection and displaying a live result summary.
-2. **Search input & scope**: `<FormField>` with controlled `<Field.TextInput type="search">` alongside `<OptionList.Root>` scope choices (`@tounsoo/todae@0.13.0` provides `OptionList` as the Foundation listbox primitive where Combobox remains a recipe).
+2. **Search input & scope**: `<FormField>` with controlled `<Field.TextInput type="search">` alongside `<OptionList.Root>` inline scope choices (`<Combobox>` from `@tounsoo/giwa` is available when a searchable dropdown picker is needed).
 3. **Facet bar**: `<FilterBar>` managing dropdown facet menus, removable `<ChipList.Root>` pills, Clear all, and polite result count announcements.
 4. **Results & recovery**: `<Card.Root>` result items paired with `<StatusBadge>`, or an `<EmptyState>` with a single reset action when zero items match.
 
@@ -14,7 +14,7 @@ Interactive collection discovery combining live keyword search, a collection sco
 - `FormField` (`@tounsoo/giwa`) — labeled search input (`Field.TextInput`)
 - `FilterBar` (`@tounsoo/giwa`) — multi-facet dropdowns, removable chips, focus handoff
 - `PageHeader`, `StatusBadge`, `EmptyState`, `Text`, `GiwaProvider` (`@tounsoo/giwa`)
-- `Field.TextInput`, `OptionList`, `Card`, `Button.Root`, `Stack.Root` (`@tounsoo/todae`)
+- `Field.TextInput`, `OptionList`, `Card`, `Button.Root`, `Stack.Root` (re-exported primitives from `@tounsoo/giwa`)
 
 ## Microcopy
 
@@ -35,7 +35,6 @@ Interactive collection discovery combining live keyword search, a collection sco
 
 ## Do / Don't
 
-- **Do**: Combine `OptionList` + `FormField` + `FilterBar` against a single derived filtered array so counts never drift.
+- **Do**: Combine `OptionList` + `FormField` + `FilterBar` against a single derived filtered array so counts never drift, and reach for `@tounsoo/giwa` `Combobox` for dropdown autocomplete fields.
 - **Do**: Reset both the search query and facet map from `<EmptyState>`.
 - **Don't**: Render unlabelled search inputs or duplicate filter chip strips outside `<FilterBar>`.
-- **Don't**: Reach for non-existent Foundation `Combobox` exports when `OptionList` + `FilterBar` covers selection and filtering cleanly.

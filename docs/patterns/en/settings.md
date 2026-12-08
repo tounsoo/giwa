@@ -13,7 +13,7 @@ Grouped application preferences combining fieldsets, text and select fields, boo
 
 - `FormSection`, `FormField`, `FormActions`, `ConfirmDialog`, `Toaster` (`@tounsoo/giwa`)
 - `PageHeader`, `StatusBadge`, `Text`, `GiwaProvider` (`@tounsoo/giwa`)
-- `Form`, `Field.TextInput`, `Field.Select`, `Switch`, `Card`, `Button.Root`, `Alert`, `Stack.Root` (`@tounsoo/todae`)
+- `Form`, `Field.TextInput`, `Field.Select`, `Switch`, `Card`, `Button.Root`, `Alert`, `Stack.Root` (re-exported primitives from `@tounsoo/giwa`)
 
 ## Microcopy
 

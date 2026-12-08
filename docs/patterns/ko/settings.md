@@ -13,7 +13,7 @@
 
 - `FormSection`, `FormField`, `FormActions`, `ConfirmDialog`, `Toaster` (`@tounsoo/giwa`)
 - `PageHeader`, `StatusBadge`, `Text`, `GiwaProvider` (`@tounsoo/giwa`)
-- `Form`, `Field.TextInput`, `Field.Select`, `Switch`, `Card`, `Button.Root`, `Alert`, `Stack.Root` (`@tounsoo/todae`)
+- `Form`, `Field.TextInput`, `Field.Select`, `Switch`, `Card`, `Button.Root`, `Alert`, `Stack.Root` (`@tounsoo/giwa` 재내보내기 프리미티브)
 
 ## 마이크로카피 (Microcopy)
 

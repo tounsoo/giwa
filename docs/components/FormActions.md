@@ -5,8 +5,7 @@ Structured form footer pairing an optional secondary slot with a single primary 
 ## Import
 
 ```tsx
-import { FormActions } from "@tounsoo/giwa";
-import { Button } from "@tounsoo/todae";
+import { Button, FormActions } from "@tounsoo/giwa";
 ```
 
 ## Usage

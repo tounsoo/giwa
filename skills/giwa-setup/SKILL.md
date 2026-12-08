@@ -1,6 +1,6 @@
 ---
 name: giwa-setup
-description: Set up @tounsoo/giwa on top of @tounsoo/todae in a React + Vite+ product application with bilingual localization, cascade layers, and lint enforcement.
+description: Set up standalone @tounsoo/giwa in a React + Vite+ product application with bilingual localization, cascade layers, and lint enforcement.
 ---
 
 # Giwa Setup Skill
@@ -9,14 +9,13 @@ Use this skill when initializing or auditing a product application consuming `@t
 
 ## Steps
 
-1. **Verify dependencies**: Keep `@tounsoo/todae` aligned with `@tounsoo/giwa`'s required version and avoid wrapping `@tounsoo/todae` primitives directly when a Giwa component exists.
-2. **Import stylesheets in layer order** in the app's root module:
+1. **Verify dependencies**: Install `@tounsoo/giwa` alongside React 19 (no direct `@tounsoo/todae` dependency or import required) and avoid wrapping low-level primitives directly when a Giwa component exists.
+2. **Import stylesheet** in the app's root module (`@tounsoo/giwa/styles.css` is self-contained with Foundation layers, theme tokens, and Giwa styles in cascade order):
    ```tsx
-   import "@tounsoo/todae/todae.css";
-   import "@tounsoo/giwa/tokens.css";
    import "@tounsoo/giwa/styles.css";
    ```
-3. **Wrap the tree in `GiwaProvider` and import UI pieces from `@tounsoo/giwa`**:
+   For CSS-only consumers who only need tokens, import `@tounsoo/giwa/tokens.css`.
+3. **Wrap the tree in `GiwaProvider` and import all UI pieces from `@tounsoo/giwa`**:
    ```tsx
    import { Button, GiwaProvider, PageHeader } from "@tounsoo/giwa";
 
