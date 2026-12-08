@@ -2,6 +2,7 @@
   "name": "@tounsoo/giwa",
   "version": "0.0.1",
   "description": "An opinionated, agent-ready React design system, pattern library, and linter-agnostic tooling layer built on @tounsoo/todae.",
+  "homepage": "https://giwa.omsoo.design",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -78,6 +79,8 @@
     "check": "vp check --deny-warnings",
     "test": "vp test",
     "pack:lib": "vp pack",
+    "changeset:version": "changeset version && pnpm run manifest:build",
+    "release": "vp run tokens:check && vp run manifest:check && vp check --deny-warnings && vp pack && vp test && changeset publish",
     "ci": "vp run --cache tokens:check && vp run --cache manifest:check && vp run --cache check && vp run --cache pack:lib && vp run --cache test"
   },
   "dependencies": {
@@ -122,5 +125,6 @@
   },
   "engines": {
     "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
-  }
+  },
+  "packageManager": "pnpm@12.21.0"
 }
