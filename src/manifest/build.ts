@@ -1,0 +1,137 @@
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { parseSync } from "oxc-parser";
+import { GIWA_RULES } from "../lint/core/index";
+import { asString, isRecord } from "../utils/isRecord";
+import { GIWA_COMPONENT_SPECS } from "./components";
+import type { GiwaManifest, PatternSummary } from "./types";
+
+function readJsonRecord(filePath: string): Record<string, unknown> {
+  const parsed: unknown = JSON.parse(readFileSync(filePath, "utf8"));
+  if (!isRecord(parsed)) {
+    throw new Error(`Expected JSON object in ${filePath}`);
+  }
+  return parsed;
+}
+
+function collectExportedComponentNames(rootDir: string): string[] {
+  const indexPath = resolve(rootDir, "src/index.ts");
+  const source = readFileSync(indexPath, "utf8");
+  const parsed = parseSync("src/index.ts", source, { lang: "ts" });
+  const names: string[] = [];
+  if (!isRecord(parsed.program) || !Array.isArray(parsed.program["body"])) {
+    return names;
+  }
+  for (const stmt of parsed.program["body"]) {
+    if (!isRecord(stmt) || stmt["type"] !== "ExportNamedDeclaration") continue;
+    if (stmt["exportKind"] === "type") continue;
+    const specifiers = stmt["specifiers"];
+    if (!Array.isArray(specifiers)) continue;
+    for (const spec of specifiers) {
+      if (!isRecord(spec) || spec["exportKind"] === "type") continue;
+      const exported = spec["exported"];
+      const name =
+        isRecord(exported) && typeof exported["name"] === "string" ? exported["name"] : "";
+      if (/^[A-Z][a-zA-Z0-9]*$/.test(name)) {
+        names.push(name);
+      }
+    }
+  }
+  return names.sort();
+}
+
+function loadPatternSummaries(rootDir: string): PatternSummary[] {
+  const patternsDir = resolve(rootDir, "patterns");
+  if (!existsSync(patternsDir)) return [];
+
+  const summaries: PatternSummary[] = [];
+  const files = readdirSync(patternsDir)
+    .filter((file) => file.endsWith(".json"))
+    .sort();
+  for (const file of files) {
+    const raw = readJsonRecord(join(patternsDir, file));
+    const titleRaw = raw["title"];
+    const docsRaw = raw["docsPath"];
+    const componentsRaw = raw["components"];
+    const tier = raw["tier"] === "v1" ? "v1" : "v0";
+    if (!isRecord(titleRaw) || !isRecord(docsRaw)) continue;
+
+    summaries.push({
+      id: asString(raw["id"], file.replace(/\.json$/, "")),
+      tier,
+      title: {
+        en: asString(titleRaw["en"]),
+        ko: asString(titleRaw["ko"]),
+      },
+      summary: asString(raw["summary"]),
+      components: Array.isArray(componentsRaw) ? componentsRaw.map((c) => asString(c)) : [],
+      docsPath: {
+        en: asString(docsRaw["en"]),
+        ko: asString(docsRaw["ko"]),
+      },
+      skillPath: asString(raw["skillPath"]),
+      examplePath: asString(raw["examplePath"]),
+    });
+  }
+  return summaries;
+}
+
+export function buildManifest(rootDir: string): GiwaManifest {
+  const pkg = readJsonRecord(resolve(rootDir, "package.json"));
+  const deps = pkg["dependencies"];
+  const exportsField = pkg["exports"];
+  const todaeVersion =
+    isRecord(deps) && typeof deps["@tounsoo/todae"] === "string" ? deps["@tounsoo/todae"] : "0.0.0";
+
+  const exportedNames = collectExportedComponentNames(rootDir);
+  const specNames = GIWA_COMPONENT_SPECS.map((c) => c.name).sort();
+  if (exportedNames.join(",") !== specNames.join(",")) {
+    throw new Error(
+      `Manifest component specs out of sync with src/index.ts exports.\nExpected: ${exportedNames.join(", ")}\nGot: ${specNames.join(", ")}`,
+    );
+  }
+
+  for (const spec of GIWA_COMPONENT_SPECS) {
+    const docAbs = resolve(rootDir, spec.docsPath);
+    if (!existsSync(docAbs)) {
+      throw new Error(`Missing component doc referenced by manifest: ${spec.docsPath}`);
+    }
+  }
+
+  const catalog = readJsonRecord(resolve(rootDir, "tokens/generated/tokens.catalog.json"));
+  const tokenList = Array.isArray(catalog["tokens"]) ? catalog["tokens"] : [];
+  const layoutRoles: string[] = [];
+  const typeRoles = ["display", "headline", "title", "body", "label", "caption"];
+  for (const entry of tokenList) {
+    if (!isRecord(entry)) continue;
+    const tokenPath = typeof entry["path"] === "string" ? entry["path"] : "";
+    const cssVar = typeof entry["cssVar"] === "string" ? entry["cssVar"] : "";
+    if (tokenPath.startsWith("giwa.layout.") && cssVar && !layoutRoles.includes(cssVar)) {
+      layoutRoles.push(cssVar);
+    }
+  }
+  layoutRoles.sort();
+
+  return {
+    schemaVersion: 1,
+    packageName: asString(pkg["name"], "@tounsoo/giwa"),
+    version: asString(pkg["version"], "0.0.1"),
+    todaeVersion,
+    exports: isRecord(exportsField) ? exportsField : {},
+    components: GIWA_COMPONENT_SPECS,
+    patterns: loadPatternSummaries(rootDir),
+    rules: GIWA_RULES,
+    tokens: {
+      catalogPath: "tokens/generated/tokens.catalog.json",
+      cssSubpath: "@tounsoo/giwa/tokens.css",
+      stylesSubpath: "@tounsoo/giwa/styles.css",
+      layoutRoles,
+      typeRoles,
+      totalTokens: tokenList.length,
+    },
+  };
+}
+
+export function serializeManifest(manifest: GiwaManifest): string {
+  return `${JSON.stringify(manifest, null, 2)}\n`;
+}

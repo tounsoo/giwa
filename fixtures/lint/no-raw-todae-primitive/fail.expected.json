@@ -1,0 +1,22 @@
+[
+  {
+    "ruleId": "giwa/no-raw-todae-primitive",
+    "line": 6,
+    "message": "Use <ConfirmDialog> from @tounsoo/giwa instead of raw <Dialog.Root role=\"alertdialog\">."
+  },
+  {
+    "ruleId": "giwa/no-raw-todae-primitive",
+    "line": 10,
+    "message": "Use <FormField> from @tounsoo/giwa instead of raw <Field.Group> + <Label.Root> + <Field.Root>."
+  },
+  {
+    "ruleId": "giwa/no-raw-todae-primitive",
+    "line": 16,
+    "message": "Use <IconButton> from @tounsoo/giwa instead of raw icon-only <Button.Root> + <Button.Icon>."
+  },
+  {
+    "ruleId": "giwa/no-raw-todae-primitive",
+    "line": 19,
+    "message": "Use <EmptyState> from @tounsoo/giwa instead of raw <EmptyState.Root>."
+  }
+]

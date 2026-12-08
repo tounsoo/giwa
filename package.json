@@ -7,9 +7,17 @@
     "type": "git",
     "url": "git+https://github.com/tounsoo/giwa.git"
   },
+  "bin": {
+    "giwa": "./dist/cli.mjs"
+  },
   "files": [
     "dist",
     "tokens/generated/tokens.catalog.json",
+    "manifest.json",
+    "llms.txt",
+    "AGENTS.md",
+    "skills",
+    "docs/components",
     "README.md",
     "LICENSE"
   ],
@@ -25,6 +33,20 @@
     "./tokens.css": "./dist/tokens.css",
     "./styles.css": "./dist/styles.css",
     "./tokens.json": "./tokens/generated/tokens.catalog.json",
+    "./manifest.json": "./manifest.json",
+    "./llms.txt": "./llms.txt",
+    "./lint/core": {
+      "types": "./dist/lint/core.d.mts",
+      "default": "./dist/lint/core.mjs"
+    },
+    "./lint/oxlint": {
+      "types": "./dist/lint/oxlint.d.mts",
+      "default": "./dist/lint/oxlint.mjs"
+    },
+    "./lint/vite-plus": {
+      "types": "./dist/lint/vite-plus.d.mts",
+      "default": "./dist/lint/vite-plus.mjs"
+    },
     "./package.json": "./package.json"
   },
   "publishConfig": {
@@ -33,10 +55,12 @@
   "scripts": {
     "tokens:build": "todae-tokens build --resolver ./tokens/resolver.json --css ./tokens/generated/todae-theme.css --catalog ./tokens/generated/tokens.catalog.json --types ./tokens/generated/todae-theme.types.ts",
     "tokens:check": "todae-tokens build --resolver ./tokens/resolver.json --css ./tokens/generated/todae-theme.css --catalog ./tokens/generated/tokens.catalog.json --types ./tokens/generated/todae-theme.types.ts --check",
+    "manifest:build": "node --experimental-strip-types --no-warnings scripts/generate-manifest.ts",
+    "manifest:check": "node --experimental-strip-types --no-warnings scripts/generate-manifest.ts --check",
     "check": "vp check --deny-warnings",
     "test": "vp test",
     "pack:lib": "vp pack",
-    "ci": "vp run --cache tokens:check && vp run --cache check && vp run --cache test && vp run --cache pack:lib"
+    "ci": "vp run --cache tokens:check && vp run --cache manifest:check && vp run --cache check && vp run --cache pack:lib && vp run --cache test"
   },
   "dependencies": {
     "@tounsoo/todae": "0.13.0",
@@ -62,7 +86,13 @@
   },
   "peerDependencies": {
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "vite-plus": ">=1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "vite-plus": {
+      "optional": true
+    }
   },
   "engines": {
     "node": "^22.18.0 || ^24.11.0 || >=26.0.0"

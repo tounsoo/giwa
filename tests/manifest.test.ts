@@ -1,0 +1,124 @@
+import { execFileSync } from "node:child_process";
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { parseSync } from "oxc-parser";
+import { describe, expect, it } from "vite-plus/test";
+import { GIWA_RULES } from "../src/lint/core/index";
+import { isRecord } from "./helpers";
+
+const ROOT = resolve(import.meta.dirname, "..");
+
+const EXPECTED_V0_COMPONENTS = [
+  "GiwaProvider",
+  "Text",
+  "FormField",
+  "FormSection",
+  "FormActions",
+  "ConfirmDialog",
+  "PageHeader",
+  "IconButton",
+  "StatusBadge",
+  "EmptyState",
+  "Toaster",
+] as const;
+
+function collectExportedComponentNamesFromIndex(): string[] {
+  const source = readFileSync(resolve(ROOT, "src/index.ts"), "utf8");
+  const parsed = parseSync("src/index.ts", source, { lang: "ts" });
+  const names: string[] = [];
+  if (!isRecord(parsed.program) || !Array.isArray(parsed.program["body"])) {
+    return names;
+  }
+  for (const stmt of parsed.program["body"]) {
+    if (!isRecord(stmt) || stmt["type"] !== "ExportNamedDeclaration") continue;
+    if (stmt["exportKind"] === "type") continue;
+    const specifiers = stmt["specifiers"];
+    if (!Array.isArray(specifiers)) continue;
+    for (const spec of specifiers) {
+      if (!isRecord(spec) || spec["exportKind"] === "type") continue;
+      const exported = spec["exported"];
+      const name =
+        isRecord(exported) && typeof exported["name"] === "string" ? exported["name"] : "";
+      if (/^[A-Z][a-zA-Z0-9]*$/.test(name)) {
+        names.push(name);
+      }
+    }
+  }
+  return names.sort();
+}
+
+describe("Giwa manifest.json and agent surfaces", () => {
+  it("covers every exported component in src/index.ts and every Rule Core rule", () => {
+    const manifestPath = resolve(ROOT, "manifest.json");
+    expect(existsSync(manifestPath)).toBe(true);
+
+    const parsed: unknown = JSON.parse(readFileSync(manifestPath, "utf8"));
+    expect(isRecord(parsed)).toBe(true);
+    if (!isRecord(parsed)) return;
+
+    expect(parsed["schemaVersion"]).toBe(1);
+    expect(parsed["packageName"]).toBe("@tounsoo/giwa");
+    expect(parsed["todaeVersion"]).toBe("0.13.0");
+
+    const components = parsed["components"];
+    expect(Array.isArray(components)).toBe(true);
+    if (!Array.isArray(components)) return;
+
+    const componentNames = components
+      .filter(isRecord)
+      .map((entry) => String(entry["name"]))
+      .sort();
+
+    expect(componentNames).toEqual(collectExportedComponentNamesFromIndex());
+    for (const expectedName of EXPECTED_V0_COMPONENTS) {
+      expect(componentNames).toContain(expectedName);
+    }
+
+    for (const comp of components) {
+      if (!isRecord(comp)) continue;
+      const docsPath = comp["docsPath"];
+      expect(typeof docsPath).toBe("string");
+      if (typeof docsPath === "string") {
+        expect(existsSync(resolve(ROOT, docsPath))).toBe(true);
+      }
+      expect(Array.isArray(comp["props"])).toBe(true);
+      expect(Array.isArray(comp["todaePrimitives"])).toBe(true);
+      expect(Array.isArray(comp["do"])).toBe(true);
+      expect(Array.isArray(comp["dont"])).toBe(true);
+      expect(typeof comp["example"]).toBe("string");
+    }
+
+    const rules = parsed["rules"];
+    expect(Array.isArray(rules)).toBe(true);
+    if (Array.isArray(rules)) {
+      const ruleIds = rules
+        .filter(isRecord)
+        .map((r) => String(r["id"]))
+        .sort();
+      expect(ruleIds).toEqual(GIWA_RULES.map((r) => r.id).sort());
+    }
+  });
+
+  it("ships llms.txt and giwa-setup skill describing the published package", () => {
+    const llmsPath = resolve(ROOT, "llms.txt");
+    const setupSkillPath = resolve(ROOT, "skills/giwa-setup/SKILL.md");
+    expect(existsSync(llmsPath)).toBe(true);
+    expect(existsSync(setupSkillPath)).toBe(true);
+
+    const llms = readFileSync(llmsPath, "utf8");
+    expect(llms).toContain("@tounsoo/giwa");
+    expect(llms).toContain("@tounsoo/giwa/tokens.css");
+    expect(llms).toContain("@tounsoo/giwa/styles.css");
+    expect(llms).toContain("giwa lint");
+  });
+
+  it("passes scripts/generate-manifest.ts --check without drift", () => {
+    const scriptPath = resolve(ROOT, "scripts/generate-manifest.ts");
+    expect(existsSync(scriptPath)).toBe(true);
+    execFileSync(
+      process.execPath,
+      ["--experimental-strip-types", "--no-warnings", scriptPath, "--check"],
+      { cwd: ROOT, encoding: "utf8", stdio: "pipe" },
+    );
+  }, 15_000);
+});

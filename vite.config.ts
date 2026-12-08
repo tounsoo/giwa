@@ -1,4 +1,11 @@
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  chmodSync,
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
 import { resolve } from "node:path";
 import { defineConfig } from "vite-plus";
 
@@ -13,7 +20,13 @@ export default defineConfig({
     },
   },
   fmt: {
-    ignorePatterns: ["dist/**", "tokens/generated/**", "fixtures/**", "docs/concept.md"],
+    ignorePatterns: [
+      "dist/**",
+      "tokens/generated/**",
+      "fixtures/**",
+      "docs/concept.md",
+      "manifest.json",
+    ],
   },
   test: {
     environment: "jsdom",
@@ -21,7 +34,13 @@ export default defineConfig({
     include: ["src/**/*.test.{ts,tsx}", "tests/**/*.test.{ts,tsx}"],
   },
   pack: {
-    entry: ["src/index.ts"],
+    entry: {
+      index: "src/index.ts",
+      cli: "src/cli/index.ts",
+      "lint/core": "src/lint/core/index.ts",
+      "lint/oxlint": "src/lint/adapters/oxlint.ts",
+      "lint/vite-plus": "src/lint/adapters/vite-plus.ts",
+    },
     dts: true,
     format: ["esm"],
     sourcemap: true,
@@ -33,6 +52,10 @@ export default defineConfig({
       const tokensCss = `@layer reset, todae, giwa, app;\n\n${themeCss}`;
       writeFileSync(resolve(distDir, "tokens.css"), tokensCss, "utf8");
       copyFileSync(resolve(ROOT, "src/styles/giwa.css"), resolve(distDir, "styles.css"));
+      const cliOut = resolve(distDir, "cli.mjs");
+      if (existsSync(cliOut)) {
+        chmodSync(cliOut, 0o755);
+      }
     },
   },
 });
