@@ -35,7 +35,8 @@ export function Pagination({
   }
 
   const total = Math.trunc(totalPages);
-  const currentPage = Math.min(Math.max(1, Math.trunc(page)), total);
+  const safePage = Number.isFinite(page) ? Math.trunc(page) : 1;
+  const currentPage = Math.min(Math.max(1, safePage), total);
   const items = paginationRange({
     page: currentPage,
     count: total,

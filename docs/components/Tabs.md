@@ -23,5 +23,5 @@ import { Tabs } from "@tounsoo/giwa";
 ## Props & Rules
 
 - `items: readonly TabItem[]` (required: `{ value, label, content, disabled?, keepMounted? }`; direct `children` disallowed)
-- Controlled (`value` + `onValueChange`) or uncontrolled (`defaultValue?` defaulting to first item value)
-- `orientation?: "horizontal" | "vertical"`, `activation?: "automatic" | "manual"`, `arrows?: boolean`, `listLabel?: string`, `listLabelledBy?: string`
+- Controlled (`value` + `onValueChange`) or uncontrolled (`defaultValue?` defaulting to first enabled item value)
+- `orientation?: "horizontal" | "vertical"`, `activation?: "automatic" | "manual"`, `arrows?: boolean`, mutually exclusive `listLabel?: string` or `listLabelledBy?: string`, `listClassName?: string`, `panelClassName?: string`

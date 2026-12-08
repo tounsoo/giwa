@@ -33,6 +33,7 @@ type TooltipBaseProps = Omit<
   | "children"
   | "className"
   | "content"
+  | "hidden"
   | "style"
   | "id"
   | "ref"
@@ -71,13 +72,13 @@ function useForwardedSpanRef(
 ) {
   const forwardSpanRef = useCallback(
     (node: HTMLElement | null) => {
-      if (!ref) return;
+      if (!ref) return undefined;
       const spanNode = node instanceof HTMLSpanElement ? node : null;
       if (typeof ref === "function") {
-        ref(spanNode);
-      } else {
-        ref.current = spanNode;
+        return ref(spanNode);
       }
+      ref.current = spanNode;
+      return undefined;
     },
     [ref],
   );
@@ -210,6 +211,7 @@ function InteractiveTooltip(props: TooltipInteractiveProps) {
           onPointerEnter={wire.onPointerEnter}
           onPointerLeave={wire.onPointerLeave}
           aria-label={ariaLabel}
+          hidden={!wire.open || undefined}
           className={rootClassName}
         >
           {content}
@@ -252,6 +254,7 @@ function InteractiveTooltip(props: TooltipInteractiveProps) {
         onPointerEnter={wire.onPointerEnter}
         onPointerLeave={wire.onPointerLeave}
         aria-labelledby={ariaLabelledBy}
+        hidden={!wire.open || undefined}
         className={rootClassName}
       >
         {content}

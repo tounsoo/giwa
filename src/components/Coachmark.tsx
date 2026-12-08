@@ -49,7 +49,13 @@ export function Coachmark({
     [onOpenChange, open],
   );
 
-  const resolvedAriaLabel = ariaLabel ?? (typeof title === "string" ? title : undefined);
+  const resolvedAriaLabel = ariaLabel?.trim()
+    ? ariaLabel
+    : typeof title === "string" && title.trim().length > 0
+      ? title
+      : undefined;
+  const resolvedCloseLabel = closeLabel?.trim() ? closeLabel : strings.close;
+  const hasTitle = hasSlotContent(title);
   const rootClassName = ["giwa-coachmark", className].filter(Boolean).join(" ");
   const hasFooter = hasSlotContent(footer) || showCloseButton;
 
@@ -66,7 +72,7 @@ export function Coachmark({
       hidden={!isOpen || undefined}
       className={rootClassName}
     >
-      <TodaeCoachmark.Title>{title}</TodaeCoachmark.Title>
+      {hasTitle ? <TodaeCoachmark.Title>{title}</TodaeCoachmark.Title> : null}
       {hasSlotContent(description) ? (
         <TodaeCoachmark.Description>{description}</TodaeCoachmark.Description>
       ) : null}
@@ -75,7 +81,7 @@ export function Coachmark({
         <TodaeCoachmark.Footer>
           {footer}
           {showCloseButton ? (
-            <TodaeCoachmark.Close>{closeLabel ?? strings.close}</TodaeCoachmark.Close>
+            <TodaeCoachmark.Close>{resolvedCloseLabel}</TodaeCoachmark.Close>
           ) : null}
         </TodaeCoachmark.Footer>
       ) : null}

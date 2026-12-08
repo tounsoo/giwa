@@ -780,10 +780,10 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
       "strings.resizeNavigation",
     ],
     do: [
-      "Render semantic Nav.Root navigation lists inside the sidebar slot and reserve headerActions for compact global utilities.",
+      "Render declarative <Nav> groups/items inside the sidebar slot and reserve headerActions for compact global utilities.",
     ],
     dont: ["Do not nest another <main> landmark inside AppShell children."],
-    example: `<AppShell brand="Staff Console" sidebar={<Nav.Root aria-label="Primary"><Nav.Group label="Workspace"><Nav.Item><Nav.Link href="/" aria-current="page">Glossary</Nav.Link></Nav.Item></Nav.Group></Nav.Root>}>\n  <PageHeader title="Glossary" />\n</AppShell>`,
+    example: `<AppShell brand="Staff Console" sidebar={<Nav aria-label="Primary" groups={[{ id: "workspace", label: "Workspace", items: [{ id: "glossary", label: "Glossary", href: "/", current: true }] }]} />}>\n  <PageHeader title="Glossary" />\n</AppShell>`,
   },
   {
     name: "DataTable",
@@ -3444,8 +3444,9 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
         name: "defaultValue",
         type: "string",
         required: false,
-        defaultValue: "items[0]?.value",
-        description: "Initial active tab value in uncontrolled mode.",
+        defaultValue: "first enabled item.value",
+        description:
+          "Initial active tab value in uncontrolled mode (defaults to first non-disabled item).",
       },
       {
         name: "onValueChange",
@@ -3477,13 +3478,27 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
         name: "listLabel",
         type: "string",
         required: false,
-        description: "Accessible aria-label forwarded to Tabs.List.",
+        description:
+          "Accessible aria-label forwarded to Tabs.List (mutually exclusive with listLabelledBy).",
       },
       {
         name: "listLabelledBy",
         type: "string",
         required: false,
-        description: "Accessible aria-labelledby reference forwarded to Tabs.List.",
+        description:
+          "Accessible aria-labelledby reference forwarded to Tabs.List (mutually exclusive with listLabel).",
+      },
+      {
+        name: "listClassName",
+        type: "string",
+        required: false,
+        description: "Optional class name forwarded to Tabs.List.",
+      },
+      {
+        name: "panelClassName",
+        type: "string",
+        required: false,
+        description: "Optional class name applied to each Tabs.Panel.",
       },
     ],
     defaults: { orientation: '"horizontal"', activation: '"automatic"' },
@@ -3631,6 +3646,12 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
         description:
           "Navigation landmark label (defaults to strings.navigation when aria-labelledby is omitted).",
       },
+      {
+        name: "aria-labelledby",
+        type: "string",
+        required: false,
+        description: "ID reference naming the navigation landmark in place of aria-label.",
+      },
     ],
     defaults: {},
     slots: [],
@@ -3722,6 +3743,30 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
         defaultValue: "true",
         description: "Allows backdrop dismissal.",
       },
+      {
+        name: "initialFocusRef",
+        type: "RefObject<HTMLElement | null>",
+        required: false,
+        description: "Element focused when the dialog opens.",
+      },
+      {
+        name: "restoreFocusRef",
+        type: "RefObject<HTMLElement | null>",
+        required: false,
+        description: "Element to restore focus to when the dialog closes.",
+      },
+      {
+        name: "aria-label",
+        type: "string",
+        required: false,
+        description: "Optional accessible dialog label overriding the header title.",
+      },
+      {
+        name: "aria-labelledby",
+        type: "string",
+        required: false,
+        description: "Optional external heading ID naming the dialog.",
+      },
     ],
     defaults: { showCloseButton: "true", dismissOnEscape: "true", dismissOnBackdrop: "true" },
     slots: [
@@ -3754,6 +3799,31 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
         description: "Built-in Button trigger label (mutually exclusive with renderTrigger).",
       },
       {
+        name: "triggerVariant",
+        type: "ButtonVariant",
+        required: false,
+        defaultValue: '"secondary"',
+        description: "Visual variant applied to the built-in trigger Button.",
+      },
+      {
+        name: "triggerAriaLabel",
+        type: "string",
+        required: false,
+        description: "Optional aria-label forwarded to the built-in trigger Button.",
+      },
+      {
+        name: "triggerClassName",
+        type: "string",
+        required: false,
+        description: "Optional class name applied to the built-in trigger Button.",
+      },
+      {
+        name: "triggerDisabled",
+        type: "boolean",
+        required: false,
+        description: "Disables the built-in trigger button and popover interaction.",
+      },
+      {
         name: "renderTrigger",
         type: "(props: PopoverTriggerWire) => ReactElement",
         required: false,
@@ -3763,19 +3833,21 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
         name: "title",
         type: "Exclude<ReactNode, boolean | null | undefined>",
         required: false,
-        description: "Visible dialog heading automatically wired via aria-labelledby.",
+        description:
+          "Visible dialog heading automatically wired via aria-labelledby (mutually exclusive with aria-label and aria-labelledby).",
       },
       {
         name: "aria-label",
         type: "string",
         required: false,
-        description: "Accessible dialog label when title is omitted.",
+        description: "Accessible dialog label (mutually exclusive with title and aria-labelledby).",
       },
       {
         name: "aria-labelledby",
         type: "string",
         required: false,
-        description: "External heading ID naming the dialog.",
+        description:
+          "External heading ID naming the dialog (mutually exclusive with title and aria-label).",
       },
       {
         name: "open",
@@ -3794,6 +3866,49 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
         type: "(open: boolean, reason: PopoverCloseReason) => void",
         required: false,
         description: "Callback invoked on trigger toggle, Escape, or outside click.",
+      },
+      {
+        name: "anchorRef",
+        type: "RefObject<HTMLElement | null>",
+        required: false,
+        description: "Optional anchor element overriding the trigger position.",
+      },
+      {
+        name: "initialFocusRef",
+        type: "RefObject<HTMLElement | null>",
+        required: false,
+        description: "Element focused when the popover opens.",
+      },
+      {
+        name: "restoreFocusRef",
+        type: "RefObject<HTMLElement | null>",
+        required: false,
+        description: "Element to restore focus to when the popover closes.",
+      },
+      {
+        name: "enabled",
+        type: "boolean",
+        required: false,
+        description: "Enables or disables popover opening behavior.",
+      },
+      {
+        name: "id",
+        type: "string",
+        required: false,
+        description: "Optional explicit ID for the popover element.",
+      },
+      {
+        name: "haspopup",
+        type: "PopoverHaspopup",
+        required: false,
+        defaultValue: '"dialog"',
+        description: "Value assigned to trigger aria-haspopup.",
+      },
+      {
+        name: "arrows",
+        type: "boolean",
+        required: false,
+        description: "Enables overflow scroll arrows inside Popover.Root.",
       },
     ],
     defaults: { triggerVariant: '"secondary"', haspopup: '"dialog"' },
@@ -3839,6 +3954,19 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
           "Enables interactive dialog mode (requires aria-label or aria-labelledby when true).",
       },
       {
+        name: "aria-label",
+        type: "string",
+        required: false,
+        description: "Required dialog label when interactive={true} unless aria-labelledby is set.",
+      },
+      {
+        name: "aria-labelledby",
+        type: "string",
+        required: false,
+        description:
+          "Required external heading ID when interactive={true} unless aria-label is set.",
+      },
+      {
         name: "open",
         type: "boolean",
         required: false,
@@ -3849,6 +3977,12 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
         type: "boolean",
         required: false,
         description: "Uncontrolled initial open state.",
+      },
+      {
+        name: "onOpenChange",
+        type: "(open: boolean, reason: TooltipOpenReason) => void",
+        required: false,
+        description: "Callback invoked when tooltip opens or closes.",
       },
       {
         name: "showDelay",
@@ -3862,11 +3996,29 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
         required: false,
         description: "Hover close delay in milliseconds.",
       },
+      {
+        name: "skipDelay",
+        type: "number",
+        required: false,
+        description: "Warm hover window skipping showDelay after closing another tooltip.",
+      },
+      {
+        name: "enabled",
+        type: "boolean",
+        required: false,
+        description: "Disables tooltip opening when set to false.",
+      },
+      {
+        name: "id",
+        type: "string",
+        required: false,
+        description: "Optional explicit ID for the tooltip element.",
+      },
     ],
     defaults: { interactive: "false" },
     slots: [{ name: "content", description: "Phrasing content displayed in the floating tip." }],
     a11y: [
-      "Wires aria-describedby cleanly in standard mode and enforces aria-label/aria-labelledby dialog naming when interactive={true}.",
+      "Wires aria-describedby cleanly in standard mode and enforces aria-label/aria-labelledby dialog naming when interactive={true} while keeping closed dialogs hidden.",
     ],
     bilingualStrings: [],
     do: ["Keep non-interactive tooltips to concise phrasing content."],
@@ -3900,7 +4052,7 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
         name: "title",
         type: "ReactNode",
         required: true,
-        description: "Coachmark title rendered inside Coachmark.Title.",
+        description: "Coachmark title rendered inside Coachmark.Title when non-empty.",
       },
       {
         name: "description",
@@ -3958,6 +4110,31 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
         required: false,
         defaultValue: "true",
         description: "Allows Escape dismissal.",
+      },
+      {
+        name: "arrows",
+        type: "boolean",
+        required: false,
+        defaultValue: "true",
+        description: "Enables overflow edge arrows when the popup content scrolls.",
+      },
+      {
+        name: "initialFocusRef",
+        type: "RefObject<HTMLElement | null>",
+        required: false,
+        description: "Element focused when the coachmark opens.",
+      },
+      {
+        name: "restoreFocusRef",
+        type: "RefObject<HTMLElement | null>",
+        required: false,
+        description: "Element to restore focus to when the coachmark closes.",
+      },
+      {
+        name: "aria-label",
+        type: "string",
+        required: false,
+        description: "Accessible dialog label (falls back to non-empty string title when omitted).",
       },
     ],
     defaults: {
@@ -4031,6 +4208,48 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
         description: "Portrait image URL.",
       },
       {
+        name: "srcSet",
+        type: "string",
+        required: false,
+        description: "Responsive image source candidates.",
+      },
+      {
+        name: "sizes",
+        type: "string",
+        required: false,
+        description: "Responsive image layout size hints.",
+      },
+      {
+        name: "crossOrigin",
+        type: 'ComponentPropsWithRef<"img">["crossOrigin"]',
+        required: false,
+        description: "CORS mode for loading remote avatar images.",
+      },
+      {
+        name: "referrerPolicy",
+        type: 'ComponentPropsWithRef<"img">["referrerPolicy"]',
+        required: false,
+        description: "Referrer policy header mode for avatar image fetches.",
+      },
+      {
+        name: "loading",
+        type: 'ComponentPropsWithRef<"img">["loading"]',
+        required: false,
+        description: 'Native image loading strategy ("eager" | "lazy").',
+      },
+      {
+        name: "onImageLoad",
+        type: 'ComponentPropsWithRef<"img">["onLoad"]',
+        required: false,
+        description: "Load callback forwarded to the underlying Avatar.Image.",
+      },
+      {
+        name: "onImageError",
+        type: 'ComponentPropsWithRef<"img">["onError"]',
+        required: false,
+        description: "Error callback forwarded to the underlying Avatar.Image.",
+      },
+      {
         name: "fallback",
         type: "ReactNode",
         required: false,
@@ -4087,6 +4306,12 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
         type: "string",
         required: false,
         description: "Overrides default localized removeChip accessible name.",
+      },
+      {
+        name: "removeIcon",
+        type: "ReactNode",
+        required: false,
+        description: "Optional custom icon rendered inside the remove button.",
       },
       {
         name: "disabled",

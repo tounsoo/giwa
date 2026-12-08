@@ -19,5 +19,7 @@ import { Tooltip } from "@tounsoo/giwa";
 ## Props & Rules
 
 - `content: ReactNode`, `children: (props: TooltipTriggerWire) => ReactElement` (required)
-- `interactive?: boolean` (when `true`, requires `aria-label` or `aria-labelledby`; when `false`, bans them)
+- `open?: boolean`, `defaultOpen?: boolean`, `onOpenChange?: (open: boolean, reason: TooltipOpenReason) => void`
+- `showDelay?: number`, `hideDelay?: number`, `skipDelay?: number`, `enabled?: boolean`, `id?: string`, `ref?: Ref<HTMLSpanElement>`
+- `interactive?: boolean` (when `true`, requires `aria-label` or `aria-labelledby`; when `false`, disallows them and omits closed interactive dialogs cleanly)
 - Keep phrasing content only inside non-interactive tooltips (avoid block elements like `<div>` or `<p>`).

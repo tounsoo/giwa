@@ -46,7 +46,7 @@ afterEach(() => {
 });
 
 describe("Wave 3 Navigation, Overlays & Data Display components", () => {
-  it("supports Tabs controlled/uncontrolled switching, keyboard navigation, disabled tabs, ref forwarding, and 0 axe violations", async () => {
+  it("supports Tabs controlled/uncontrolled switching, skips leading disabled tab, keyboard navigation, ref forwarding, and 0 axe violations", async () => {
     const user = userEvent.setup();
     const tabsRef = createRef<HTMLDivElement>();
     const onValueChange = vi.fn();
@@ -59,8 +59,8 @@ describe("Wave 3 Navigation, Overlays & Data Display components", () => {
             listLabel="Workspace panels"
             onValueChange={onValueChange}
             items={[
-              { value: "overview", label: "Overview", content: <p>Overview body</p> },
               { value: "disabled", label: "Disabled", content: <p>Hidden</p>, disabled: true },
+              { value: "overview", label: "Overview", content: <p>Overview body</p> },
               { value: "logs", label: "Audit Logs", content: <p>Audit logs body</p> },
             ]}
           />
@@ -69,8 +69,10 @@ describe("Wave 3 Navigation, Overlays & Data Display components", () => {
     );
 
     expect(tabsRef.current).toBeInstanceOf(HTMLDivElement);
+    const disabledTab = screen.getByRole("tab", { name: "Disabled" });
     const overviewTab = screen.getByRole("tab", { name: "Overview" });
     const logsTab = screen.getByRole("tab", { name: "Audit Logs" });
+    expect(disabledTab).toHaveAttribute("aria-selected", "false");
     expect(overviewTab).toHaveAttribute("aria-selected", "true");
     expect(screen.getByText("Overview body")).toBeVisible();
     expect((await axe.run(container)).violations).toEqual([]);
@@ -102,21 +104,33 @@ describe("Wave 3 Navigation, Overlays & Data Display components", () => {
     expect(controlledChange).toHaveBeenCalledWith("logs");
   });
 
-  it("renders Breadcrumbs with current page marker, click handling, empty guard, ref forwarding, and 0 axe violations", async () => {
+  it("renders Breadcrumbs with KO default landmark name, custom render link preserving undefined href, current page marker, empty guard, ref forwarding, and 0 axe violations", async () => {
     const user = userEvent.setup();
     const navRef = createRef<HTMLElement>();
     const onHomeClick = vi.fn();
+    let capturedRenderHref: string | undefined = "not-called";
 
     const { container, rerender } = render(
-      <GiwaProvider>
+      <GiwaProvider locale="ko">
         <main>
           <Breadcrumbs
             ref={navRef}
             separator="›"
             items={[
-              { id: "home", label: "Home", onClick: onHomeClick },
-              { id: "rooms", label: "Sanctuaries", href: "/sanctuaries" },
-              { id: "main", label: "Main Sanctuary" },
+              { id: "home", label: "홈", onClick: onHomeClick },
+              {
+                id: "rooms",
+                label: "방송실",
+                render: (props) => {
+                  capturedRenderHref = props.href;
+                  return (
+                    <a {...props} href="/sanctuaries">
+                      {props.children}
+                    </a>
+                  );
+                },
+              },
+              { id: "main", label: "본당" },
             ]}
           />
         </main>
@@ -124,10 +138,12 @@ describe("Wave 3 Navigation, Overlays & Data Display components", () => {
     );
 
     expect(navRef.current).toBeInstanceOf(HTMLElement);
-    const homeLink = screen.getByRole("link", { name: "Home" });
+    expect(screen.getByRole("navigation", { name: "탐색 경로" })).toBeInTheDocument();
+    expect(capturedRenderHref).toBeUndefined();
+    const homeLink = screen.getByRole("link", { name: "홈" });
     await user.click(homeLink);
     expect(onHomeClick).toHaveBeenCalledTimes(1);
-    expect(screen.getByText("Main Sanctuary")).toHaveAttribute("aria-current", "page");
+    expect(screen.getByText("본당")).toHaveAttribute("aria-current", "page");
     expect((await axe.run(container)).violations).toEqual([]);
 
     rerender(
@@ -140,7 +156,7 @@ describe("Wave 3 Navigation, Overlays & Data Display components", () => {
     expect(screen.queryByRole("navigation")).not.toBeInTheDocument();
   });
 
-  it("renders Pagination with bilingual labels, ellipsis, bounds aria-disabled, ref forwarding, and 0 axe violations", async () => {
+  it("renders Pagination with bilingual labels, ellipsis, bounds aria-disabled, NaN page clamping, ref forwarding, and 0 axe violations", async () => {
     const user = userEvent.setup();
     const navRef = createRef<HTMLElement>();
     const onPageChange = vi.fn();
@@ -173,6 +189,15 @@ describe("Wave 3 Navigation, Overlays & Data Display components", () => {
     rerender(
       <GiwaProvider locale="en">
         <main>
+          <Pagination page={Number.NaN} totalPages={5} onPageChange={onPageChange} />
+        </main>
+      </GiwaProvider>,
+    );
+    expect(screen.getByRole("button", { name: "1" })).toHaveAttribute("aria-current", "page");
+
+    rerender(
+      <GiwaProvider locale="en">
+        <main>
           <Pagination page={5} totalPages={0} onPageChange={onPageChange} />
         </main>
       </GiwaProvider>,
@@ -180,15 +205,19 @@ describe("Wave 3 Navigation, Overlays & Data Display components", () => {
     expect(screen.queryByRole("navigation")).not.toBeInTheDocument();
   });
 
-  it("renders Nav with grouped items, flat items, nested branches, localized default label, ref forwarding, and 0 axe violations", async () => {
+  it("renders Nav with grouped/flat items, persistent branch toggle across sibling re-renders, onClick-only preventDefault, render href pass-through, localized fallback, ref forwarding, and 0 axe violations", async () => {
     const user = userEvent.setup();
     const navRef = createRef<HTMLElement>();
-    const onSelectGlossary = vi.fn();
+    const onClickOnly = vi.fn();
+    let capturedRenderHref: string | undefined = "not-called";
 
-    const { container, rerender } = render(
-      <GiwaProvider locale="ko">
+    function NavHarness() {
+      const [activeId, setActiveId] = useState<"glossary" | "queue">("glossary");
+
+      return (
         <Nav
           ref={navRef}
+          aria-label="   "
           groups={[
             {
               id: "ops",
@@ -197,26 +226,70 @@ describe("Wave 3 Navigation, Overlays & Data Display components", () => {
                 {
                   id: "glossary",
                   label: "용어집",
-                  current: true,
-                  onSelect: onSelectGlossary,
+                  current: activeId === "glossary",
+                  onSelect: () => setActiveId("glossary"),
                   defaultOpen: false,
                   branchLabel: "용어집 하위 페이지",
                   children: [{ id: "approved", label: "승인 용어", href: "#approved" }],
                 },
-                { id: "queue", label: "대기열", href: "#queue" },
+                {
+                  id: "queue",
+                  label: "대기열",
+                  current: activeId === "queue",
+                  onSelect: () => setActiveId("queue"),
+                },
+                {
+                  id: "logs",
+                  label: "감사 로그",
+                  onClick: (event) => onClickOnly(event.defaultPrevented),
+                },
+                {
+                  id: "docs",
+                  label: "문서",
+                  render: (props) => {
+                    capturedRenderHref = props.href;
+                    return (
+                      <a {...props} href="/docs">
+                        {props.children}
+                      </a>
+                    );
+                  },
+                },
               ],
             },
           ]}
         />
+      );
+    }
+
+    const { container, rerender } = render(
+      <GiwaProvider locale="ko">
+        <NavHarness />
       </GiwaProvider>,
     );
 
     expect(navRef.current).toBeInstanceOf(HTMLElement);
     expect(screen.getByRole("navigation", { name: "탐색" })).toBeInTheDocument();
-    const glossaryLink = screen.getByRole("link", { name: "용어집" });
-    expect(glossaryLink).toHaveAttribute("aria-current", "page");
-    await user.click(glossaryLink);
-    expect(onSelectGlossary).toHaveBeenCalledTimes(1);
+    expect(capturedRenderHref).toBeUndefined();
+
+    const detailsEl = container.querySelector("details");
+    expect(detailsEl).not.toBeNull();
+    expect(detailsEl?.open).toBe(false);
+
+    const branchToggle = container.querySelector("summary");
+    expect(branchToggle).not.toBeNull();
+    if (branchToggle) {
+      await user.click(branchToggle);
+    }
+    expect(detailsEl?.open).toBe(true);
+
+    const queueLink = screen.getByRole("link", { name: "대기열" });
+    await user.click(queueLink);
+    expect(queueLink).toHaveAttribute("aria-current", "page");
+    expect(detailsEl?.open).toBe(true);
+
+    await user.click(screen.getByRole("link", { name: "감사 로그" }));
+    expect(onClickOnly).toHaveBeenCalledWith(true);
     expect((await axe.run(container)).violations).toEqual([]);
 
     rerender(
@@ -251,6 +324,7 @@ describe("Wave 3 Navigation, Overlays & Data Display components", () => {
             restoreFocusRef={triggerRef}
             title="Channel Status"
             description="Audio input and live caption streams are synchronized."
+            closeLabel="   "
             footer={
               <Button variant="primary" onClick={() => setOpen(false)}>
                 Done
@@ -285,21 +359,29 @@ describe("Wave 3 Navigation, Overlays & Data Display components", () => {
     expect(trigger).toHaveFocus();
   });
 
-  it("renders Popover in triggerLabel and renderTrigger modes with accessible naming, Escape restore, empty title guard, ref forwarding, and 0 axe violations", async () => {
+  it("renders Popover with accessible naming, Escape restore, open empty-title fallback, React 19 callback ref cleanup, and 0 axe violations", async () => {
     const user = userEvent.setup();
-    const popoverRef = createRef<HTMLDivElement>();
+    const callbackCleanup = vi.fn();
+    let attachedNode: HTMLDivElement | null = null;
 
-    const { container, rerender } = render(
+    const { container, rerender, unmount } = render(
       <GiwaProvider>
         <main>
-          <Popover ref={popoverRef} triggerLabel="Display options" title="Caption Display">
+          <Popover
+            ref={(node) => {
+              attachedNode = node;
+              return callbackCleanup;
+            }}
+            triggerLabel="Display options"
+            title="Caption Display"
+          >
             <p>Show speaker labels</p>
           </Popover>
         </main>
       </GiwaProvider>,
     );
 
-    expect(popoverRef.current).toBeInstanceOf(HTMLDivElement);
+    expect(attachedNode).toBeInstanceOf(HTMLDivElement);
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect((await axe.run(container)).violations).toEqual([]);
 
@@ -331,19 +413,39 @@ describe("Wave 3 Navigation, Overlays & Data Display components", () => {
         </main>
       </GiwaProvider>,
     );
-    expect(screen.getByRole("button", { name: "Custom trigger" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Custom trigger" }));
+    expect(screen.getByText("Safe empty title fallback")).toBeVisible();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect((await axe.run(container)).violations).toEqual([]);
+
+    unmount();
+    expect(callbackCleanup).toHaveBeenCalledTimes(1);
   });
 
-  it("renders Tooltip in non-interactive and interactive modes with keyboard focus, Escape dismissal, ref forwarding, and 0 axe violations", async () => {
+  it("renders Tooltip in non-interactive and closed/open interactive modes with callback ref cleanup and 0 axe violations", async () => {
     const user = userEvent.setup();
-    const tipRef = createRef<HTMLSpanElement>();
+    const callbackCleanup = vi.fn();
+    let tipNode: HTMLSpanElement | null = null;
 
-    const { container } = render(
+    const { container, unmount } = render(
       <GiwaProvider>
         <main>
-          <Tooltip ref={tipRef} content="Opens quick search" showDelay={0}>
+          <Tooltip
+            ref={(node) => {
+              tipNode = node;
+              return callbackCleanup;
+            }}
+            content="Opens quick search"
+            showDelay={0}
+          >
             {(triggerProps) => <Button {...triggerProps}>Quick search</Button>}
+          </Tooltip>
+          <Tooltip
+            interactive
+            aria-label="Closed help"
+            content={<a href="#closed-help">Help docs</a>}
+          >
+            {(triggerProps) => <Button {...triggerProps}>Closed help trigger</Button>}
           </Tooltip>
           <Tooltip
             interactive
@@ -361,6 +463,7 @@ describe("Wave 3 Navigation, Overlays & Data Display components", () => {
       </GiwaProvider>,
     );
 
+    expect(screen.queryByRole("dialog", { name: "Closed help" })).not.toBeInTheDocument();
     const interactiveTip = screen.getByRole("dialog", { name: "Shortcut help" });
     expect(interactiveTip).toBeVisible();
     expect((await axe.run(container)).violations).toEqual([]);
@@ -370,19 +473,22 @@ describe("Wave 3 Navigation, Overlays & Data Display components", () => {
     expect(firstButton).toHaveFocus();
     const tooltip = await screen.findByRole("tooltip");
     expect(tooltip).toHaveTextContent("Opens quick search");
-    expect(tipRef.current).toBeInstanceOf(HTMLSpanElement);
+    expect(tipNode).toBeInstanceOf(HTMLSpanElement);
     expect(firstButton).toHaveAttribute("aria-describedby", tooltip.id);
     expect((await axe.run(container)).violations).toEqual([]);
 
     await user.keyboard("{Escape}");
     await waitFor(() => expect(screen.queryByRole("tooltip")).not.toBeInTheDocument());
+
+    unmount();
+    expect(callbackCleanup).toHaveBeenCalledTimes(1);
   });
 
-  it("renders Coachmark with controlled/uncontrolled close, localized label, focus restoration, ref forwarding, and 0 axe violations", async () => {
+  it("renders Coachmark with controlled and uncontrolled close, empty title guard, focus restoration, ref forwarding, and 0 axe violations", async () => {
     const user = userEvent.setup();
     const coachmarkRef = createRef<HTMLDivElement>();
 
-    function CoachmarkHarness() {
+    function ControlledCoachmarkHarness() {
       const triggerRef = useRef<HTMLButtonElement | null>(null);
       const [open, setOpen] = useState(false);
 
@@ -404,9 +510,9 @@ describe("Wave 3 Navigation, Overlays & Data Display components", () => {
       );
     }
 
-    const { container } = render(
+    const { container, rerender } = render(
       <GiwaProvider locale="ko">
-        <CoachmarkHarness />
+        <ControlledCoachmarkHarness />
       </GiwaProvider>,
     );
 
@@ -424,9 +530,43 @@ describe("Wave 3 Navigation, Overlays & Data Display components", () => {
     await user.click(within(dialog).getByRole("button", { name: "닫기" }));
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     expect(trigger).toHaveFocus();
+
+    function UncontrolledCoachmarkHarness() {
+      const triggerRef = useRef<HTMLButtonElement | null>(null);
+
+      return (
+        <main>
+          <Button ref={triggerRef}>Uncontrolled anchor</Button>
+          <Coachmark
+            defaultOpen
+            targetRef={triggerRef}
+            restoreFocusRef={triggerRef}
+            title=""
+            aria-label="Fallback Coachmark"
+            description="Dismissible uncontrolled coachmark."
+          />
+        </main>
+      );
+    }
+
+    rerender(
+      <GiwaProvider locale="en">
+        <UncontrolledCoachmarkHarness />
+      </GiwaProvider>,
+    );
+
+    const uncontrolledDialog = screen.getByRole("dialog", { name: "Fallback Coachmark" });
+    expect(uncontrolledDialog).toBeVisible();
+    expect(uncontrolledDialog.querySelector("[data-todae-coachmark-title]")).toBeNull();
+    expect((await axe.run(container)).violations).toEqual([]);
+
+    await user.click(within(uncontrolledDialog).getByRole("button", { name: "Close" }));
+    await waitFor(() =>
+      expect(screen.queryByRole("dialog", { name: "Fallback Coachmark" })).not.toBeInTheDocument(),
+    );
   });
 
-  it("renders Badge, Avatar, and Chip with auto-initials, image fallback, localized Chip removal, refs, and 0 axe violations", async () => {
+  it("renders Badge, Avatar, and Chip with auto-initials, whitespace decorative fallback, image alt='', localized removal, refs, and 0 axe violations", async () => {
     const user = userEvent.setup();
     const badgeRef = createRef<HTMLSpanElement>();
     const avatarRef = createRef<HTMLSpanElement>();
@@ -441,6 +581,7 @@ describe("Wave 3 Navigation, Overlays & Data Display components", () => {
           </Badge>
           <Avatar ref={avatarRef} label="Ada Lovelace" tone="category-1" />
           <Avatar label="한글" />
+          <Avatar label="   " />
           <Avatar label="Grace Hopper" src="/avatar.png" />
           <Chip ref={chipRef} tone="category-2" onRemove={onRemove}>
             주일 예배
@@ -454,6 +595,7 @@ describe("Wave 3 Navigation, Overlays & Data Display components", () => {
     expect(chipRef.current).toBeInstanceOf(HTMLSpanElement);
     expect(screen.getByRole("img", { name: "Ada Lovelace" })).toHaveTextContent("AL");
     expect(screen.getByRole("img", { name: "한글" })).toHaveTextContent("한글");
+    expect(container.querySelectorAll('[aria-hidden="true"].giwa-avatar')).toHaveLength(1);
     const graceImgContainer = screen.getByRole("img", { name: "Grace Hopper" });
     const imgEl = container.querySelector("img");
     expect(graceImgContainer).toContainElement(imgEl);
@@ -511,7 +653,7 @@ describe("Wave 3 Navigation, Overlays & Data Display components", () => {
     expect((await axe.run(container)).violations).toEqual([]);
   });
 
-  it("renders DataList, Steps, Code, Kbd, and VisuallyHidden with semantic DOM, refs, and 0 axe violations", async () => {
+  it("renders DataList, Steps (EN & KO localized), Code, Kbd, and VisuallyHidden with semantic DOM, refs, and 0 axe violations", async () => {
     const dataListRef = createRef<HTMLDListElement>();
     const stepsRef = createRef<HTMLOListElement>();
     const codeRef = createRef<HTMLElement>();
@@ -519,22 +661,22 @@ describe("Wave 3 Navigation, Overlays & Data Display components", () => {
     const vhRef = createRef<HTMLSpanElement>();
 
     const { container } = render(
-      <GiwaProvider>
+      <GiwaProvider locale="ko">
         <main>
           <DataList
             ref={dataListRef}
             orientation="vertical"
             items={[
-              { id: "room", term: "Room", details: "Main Sanctuary" },
-              { id: "status", term: "Status", details: "Live" },
+              { id: "room", term: "예배실", details: "본당" },
+              { id: "status", term: "상태", details: "송출 중" },
             ]}
           />
           <Steps
             ref={stepsRef}
             steps={[
-              { id: "1", label: "Connect", status: "done" },
-              { id: "2", label: "Verify", status: "current" },
-              { id: "3", label: "Publish", status: "pending" },
+              { id: "1", label: "연결", status: "done" },
+              { id: "2", label: "검수", status: "current" },
+              { id: "3", label: "게시", status: "pending" },
             ]}
           />
           <p>
@@ -545,7 +687,7 @@ describe("Wave 3 Navigation, Overlays & Data Display components", () => {
             .
           </p>
           <VisuallyHidden ref={vhRef} focusable>
-            <a href="#end">Jump to summary</a>
+            <a href="#end">요약으로 이동</a>
           </VisuallyHidden>
         </main>
       </GiwaProvider>,
@@ -554,7 +696,11 @@ describe("Wave 3 Navigation, Overlays & Data Display components", () => {
     expect(dataListRef.current).toBeInstanceOf(HTMLDListElement);
     expect(stepsRef.current).toBeInstanceOf(HTMLOListElement);
     expect(stepsRef.current).toHaveAttribute("data-variant", "progress");
-    expect(screen.getByRole("listitem", { current: "step" })).toHaveTextContent("Verify");
+    const currentStep = screen.getByRole("listitem", { current: "step" });
+    expect(currentStep).toHaveTextContent("검수");
+    expect(currentStep).toHaveTextContent("진행 중");
+    expect(screen.getByText(/^완료/)).toBeInTheDocument();
+    expect(screen.getByText(/^대기 중/)).toBeInTheDocument();
     expect(codeRef.current?.tagName).toBe("CODE");
     expect(kbdRef.current?.tagName).toBe("KBD");
     expect(vhRef.current).toBeInstanceOf(HTMLSpanElement);

@@ -16,7 +16,7 @@ events:
   - kind: workaround
     looked_in: dist types
     todae_ref: node_modules/@tounsoo/todae/dist/components/Coachmark.d.ts
-    what: Popover.Root and Coachmark.Root keep [popover="manual"] elements mounted when closed so restoreFocusRef works, requiring Giwa wrappers to pass hidden={!isOpen || undefined} so closed dialogs stay hidden from JSDOM and axe-core.
+    what: Popover.Root, Coachmark.Root, and Tooltip.Root (when interactive={true}) keep [popover="manual"] elements mounted when closed so restoreFocusRef works, requiring Giwa wrappers to pass hidden={!isOpen || undefined} so closed dialogs stay hidden from JSDOM and axe-core.
     minutes_lost: 5
     proposed_todae_change: "docs(popover): document hidden={!open || undefined} convention when rendering closed [popover='manual'] surfaces in JSDOM tests"
   - kind: misread-types
@@ -28,5 +28,5 @@ events:
 metrics:
   turns: 2
   lint_or_type_errors_from_todae: 2
-  lines_in_giwa_wrapper: 1669
+  lines_in_giwa_wrapper: 1811
 ```

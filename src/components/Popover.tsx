@@ -45,18 +45,18 @@ type PopoverTriggerMode =
 type PopoverNameProps =
   | {
       title: Exclude<ReactNode, boolean | null | undefined>;
-      "aria-label"?: string;
+      "aria-label"?: never;
       "aria-labelledby"?: never;
     }
   | {
       title?: never;
       "aria-label": string;
-      "aria-labelledby"?: string;
+      "aria-labelledby"?: never;
     }
   | {
       title?: never;
       "aria-labelledby": string;
-      "aria-label"?: string;
+      "aria-label"?: never;
     };
 
 export type PopoverProps = PopoverTriggerMode &
@@ -129,13 +129,13 @@ export function Popover(props: PopoverProps) {
   const popoverWire = popover.getPopoverProps();
   const forwardDivRef = useCallback(
     (node: HTMLElement | null) => {
-      if (!ref) return;
+      if (!ref) return undefined;
       const divNode = node instanceof HTMLDivElement ? node : null;
       if (typeof ref === "function") {
-        ref(divNode);
-      } else {
-        ref.current = divNode;
+        return ref(divNode);
       }
+      ref.current = divNode;
+      return undefined;
     },
     [ref],
   );
@@ -165,7 +165,7 @@ export function Popover(props: PopoverProps) {
   if (props.title !== undefined) {
     const {
       title,
-      "aria-label": ariaLabel,
+      "aria-label": _al,
       "aria-labelledby": _alby,
       triggerLabel: _tl,
       triggerVariant: _tv,
@@ -207,7 +207,6 @@ export function Popover(props: PopoverProps) {
             arrows={arrows}
             role="dialog"
             aria-labelledby={titleId}
-            aria-label={ariaLabel}
             hidden={!popover.open || undefined}
             className={rootClassName}
           >
@@ -226,8 +225,6 @@ export function Popover(props: PopoverProps) {
             onPointerDown={popoverWire.onPointerDown}
             onClick={popoverWire.onClick}
             arrows={arrows}
-            role="dialog"
-            aria-label={ariaLabel ?? ""}
             hidden={!popover.open || undefined}
             className={rootClassName}
           >
@@ -241,7 +238,7 @@ export function Popover(props: PopoverProps) {
   if (props["aria-labelledby"] !== undefined) {
     const {
       title: _t,
-      "aria-label": ariaLabel,
+      "aria-label": _al,
       "aria-labelledby": ariaLabelledBy,
       triggerLabel: _tl,
       triggerVariant: _tv,
@@ -266,27 +263,44 @@ export function Popover(props: PopoverProps) {
       role: _r,
       ...restNative
     } = props;
+    const hasLabelledBy = ariaLabelledBy.trim().length > 0;
 
     return (
       <>
         {triggerNode}
-        <TodaePopover.Root
-          {...restNative}
-          id={popoverWire.id}
-          open={popoverWire.open}
-          ref={mergedPopoverRef}
-          style={mergedStyle}
-          onPointerDown={popoverWire.onPointerDown}
-          onClick={popoverWire.onClick}
-          arrows={arrows}
-          role="dialog"
-          aria-labelledby={ariaLabelledBy}
-          aria-label={ariaLabel}
-          hidden={!popover.open || undefined}
-          className={rootClassName}
-        >
-          {children}
-        </TodaePopover.Root>
+        {hasLabelledBy ? (
+          <TodaePopover.Root
+            {...restNative}
+            id={popoverWire.id}
+            open={popoverWire.open}
+            ref={mergedPopoverRef}
+            style={mergedStyle}
+            onPointerDown={popoverWire.onPointerDown}
+            onClick={popoverWire.onClick}
+            arrows={arrows}
+            role="dialog"
+            aria-labelledby={ariaLabelledBy}
+            hidden={!popover.open || undefined}
+            className={rootClassName}
+          >
+            {children}
+          </TodaePopover.Root>
+        ) : (
+          <TodaePopover.Root
+            {...restNative}
+            id={popoverWire.id}
+            open={popoverWire.open}
+            ref={mergedPopoverRef}
+            style={mergedStyle}
+            onPointerDown={popoverWire.onPointerDown}
+            onClick={popoverWire.onClick}
+            arrows={arrows}
+            hidden={!popover.open || undefined}
+            className={rootClassName}
+          >
+            {children}
+          </TodaePopover.Root>
+        )}
       </>
     );
   }
@@ -318,26 +332,44 @@ export function Popover(props: PopoverProps) {
     role: _r,
     ...restNative
   } = props;
+  const hasAriaLabel = ariaLabel.trim().length > 0;
 
   return (
     <>
       {triggerNode}
-      <TodaePopover.Root
-        {...restNative}
-        id={popoverWire.id}
-        open={popoverWire.open}
-        ref={mergedPopoverRef}
-        style={mergedStyle}
-        onPointerDown={popoverWire.onPointerDown}
-        onClick={popoverWire.onClick}
-        arrows={arrows}
-        role="dialog"
-        aria-label={ariaLabel}
-        hidden={!popover.open || undefined}
-        className={rootClassName}
-      >
-        {children}
-      </TodaePopover.Root>
+      {hasAriaLabel ? (
+        <TodaePopover.Root
+          {...restNative}
+          id={popoverWire.id}
+          open={popoverWire.open}
+          ref={mergedPopoverRef}
+          style={mergedStyle}
+          onPointerDown={popoverWire.onPointerDown}
+          onClick={popoverWire.onClick}
+          arrows={arrows}
+          role="dialog"
+          aria-label={ariaLabel}
+          hidden={!popover.open || undefined}
+          className={rootClassName}
+        >
+          {children}
+        </TodaePopover.Root>
+      ) : (
+        <TodaePopover.Root
+          {...restNative}
+          id={popoverWire.id}
+          open={popoverWire.open}
+          ref={mergedPopoverRef}
+          style={mergedStyle}
+          onPointerDown={popoverWire.onPointerDown}
+          onClick={popoverWire.onClick}
+          arrows={arrows}
+          hidden={!popover.open || undefined}
+          className={rootClassName}
+        >
+          {children}
+        </TodaePopover.Root>
+      )}
     </>
   );
 }

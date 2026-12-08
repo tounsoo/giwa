@@ -17,5 +17,5 @@ import { Avatar } from "@tounsoo/giwa";
 ## Props & Rules
 
 - `label?: string` sets `role="img"` + accessible name (omit `label` for decorative avatars beside written names; direct `children` disallowed)
-- `src?: string`, `srcSet?: string`, `fallback?: ReactNode`, `tone?: AvatarTone` (default `"neutral"`)
+- `src?: string`, `srcSet?: string`, `sizes?: string`, `crossOrigin`, `referrerPolicy`, `loading`, `onImageLoad`, `onImageError`, `fallback?: ReactNode`, `tone?: AvatarTone` (default `"neutral"`)
 - Size via `--todae-avatar-size` or CSS `inline-size` / `block-size` (no `size` prop).

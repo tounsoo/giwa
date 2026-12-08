@@ -41,9 +41,9 @@ export function Breadcrumbs({ items, className, children: _children, ...rest }: 
             {isInteractive ? (
               <TodaeLink.Root
                 render={item.render}
-                href={item.href ?? "#"}
+                href={item.render ? item.href : (item.href ?? "#")}
                 onClick={
-                  item.href === undefined && item.onClick
+                  !item.render && item.href === undefined && item.onClick
                     ? (event) => {
                         event.preventDefault();
                         item.onClick?.(event);

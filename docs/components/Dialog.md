@@ -5,7 +5,7 @@ Non-destructive modal dialog wrapping Todae `Dialog` parts with locked `role="di
 ## Import
 
 ```tsx
-import { Dialog } from "@tounsoo/giwa";
+import { Button, Dialog, Text } from "@tounsoo/giwa";
 ```
 
 ## Usage
@@ -30,5 +30,6 @@ import { Dialog } from "@tounsoo/giwa";
 
 - `title: ReactNode`, `children: ReactNode` (required); `description?: ReactNode`, `footer?: ReactNode`
 - `open?: boolean`, `defaultOpen?: boolean`, `onOpenChange?: (open: boolean, reason: DialogCloseReason) => void`
+- `initialFocusRef?: RefObject<HTMLElement | null>`, `restoreFocusRef?: RefObject<HTMLElement | null>`, `aria-label?: string`, `aria-labelledby?: string`
 - `showCloseButton?: boolean` (default `true`), `closeLabel?: string` (defaults to `strings.close`), `dismissOnEscape?: boolean` (default `true`), `dismissOnBackdrop?: boolean` (default `true`)
 - Locks `role="dialog"` after prop spreads (`ConfirmDialog` owns `alertdialog`).

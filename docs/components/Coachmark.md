@@ -26,4 +26,5 @@ import { Coachmark } from "@tounsoo/giwa";
 
 - `targetRef: RefObject<HTMLElement | null>`, `title: ReactNode` (required); `description?: ReactNode`, `footer?: ReactNode`, `children?: ReactNode`
 - `open?: boolean`, `defaultOpen?: boolean`, `onOpenChange?: (open: boolean, reason: CoachmarkCloseReason) => void`
+- `initialFocusRef?: RefObject<HTMLElement | null>`, `restoreFocusRef?: RefObject<HTMLElement | null>`, `aria-label?: string`, `arrows?: boolean` (default `true`)
 - `dismissOnBackdrop` defaults to `false`, `dismissOnEscape` defaults to `true`, `showCloseButton` defaults to `true`, and `closeLabel` defaults to `strings.close`.

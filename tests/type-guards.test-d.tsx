@@ -2,6 +2,7 @@ import { createRef, type ReactElement } from "react";
 import {
   Accordion,
   ActionMenu,
+  type Appearance,
   AppShell,
   Avatar,
   Badge,
@@ -14,10 +15,12 @@ import {
   Coachmark,
   Code,
   Combobox,
+  type ComboboxOption,
   CommandPalette,
   ConfirmDialog,
   DataList,
   DataTable,
+  type Density,
   Dialog,
   EmptyState,
   ErrorState,
@@ -32,6 +35,7 @@ import {
   Link,
   LoadingState,
   Meter,
+  type Motion,
   Nav,
   NumberInput,
   OptionList,
@@ -48,15 +52,35 @@ import {
   Stack,
   StatusBadge,
   Steps,
+  type Strings,
   Switch,
   Tabs,
   Text,
   Textarea,
   TextInput,
+  type ThemeOverride,
   ToggleGroup,
   Tooltip,
   VisuallyHidden,
 } from "../src/index";
+
+export function verifyExportedContractTypes(strings: Strings): {
+  appearance: Appearance;
+  density: Density;
+  motion: Motion;
+  override: ThemeOverride;
+  option: ComboboxOption;
+  strings: Strings;
+} {
+  return {
+    appearance: "light",
+    density: "comfortable",
+    motion: "standard",
+    override: {},
+    option: { value: "a", label: "A" },
+    strings,
+  };
+}
 
 const icon = <span aria-hidden="true">*</span>;
 const dummyRef = createRef<HTMLElement>();
@@ -450,6 +474,19 @@ export function verifyCompositeForwarding(): ReactElement[] {
     <Tabs key="tabs-children" items={[{ value: "a", label: "A", content: "Body" }]}>
       Extra
     </Tabs>,
+    // @ts-expect-error Tabs value requires onValueChange
+    <Tabs
+      key="tabs-controlled-no-cb"
+      value="a"
+      items={[{ value: "a", label: "A", content: "Body" }]}
+    />,
+    // @ts-expect-error Tabs rejects simultaneous listLabel and listLabelledBy
+    <Tabs
+      key="tabs-both-labels"
+      listLabel="Views"
+      listLabelledBy="heading-id"
+      items={[{ value: "a", label: "A", content: "Body" }]}
+    />,
     <Tabs key="tabs-ok" listLabel="Views" items={[{ value: "a", label: "A", content: "Body" }]} />,
     // @ts-expect-error Breadcrumbs disallows children
     <Breadcrumbs key="bc-children" items={[{ label: "Home" }]}>
@@ -464,13 +501,15 @@ export function verifyCompositeForwarding(): ReactElement[] {
     // @ts-expect-error Nav rejects simultaneous groups and items
     <Nav
       key="nav-both"
-      groups={[{ id: "g", items: [{ id: "i", label: "Item" }] }]}
-      items={[{ id: "i", label: "Item" }]}
+      groups={[{ id: "g", items: [{ id: "i", label: "Item", href: "#i" }] }]}
+      items={[{ id: "i", label: "Item", href: "#i" }]}
     />,
     // @ts-expect-error Nav disallows children
-    <Nav key="nav-children" items={[{ id: "i", label: "Item" }]}>
+    <Nav key="nav-children" items={[{ id: "i", label: "Item", href: "#i" }]}>
       Extra
     </Nav>,
+    // @ts-expect-error Nav leaf item requires href, onSelect, onClick, or render
+    <Nav key="nav-dead-leaf" items={[{ id: "dead", label: "Dead" }]} />,
     <Nav key="nav-ok" items={[{ id: "i", label: "Item", href: "#i", current: true }]} />,
     // @ts-expect-error Dialog locks role to dialog and rejects alertdialog
     <Dialog key="dlg-role" role="alertdialog" title="Details">
@@ -492,6 +531,19 @@ export function verifyCompositeForwarding(): ReactElement[] {
     <Popover key="pop-noname" triggerLabel="Open">
       Body
     </Popover>,
+    // @ts-expect-error Popover rejects simultaneous title and aria-label
+    <Popover key="pop-title-label" triggerLabel="Open" title="Info" aria-label="Info">
+      Body
+    </Popover>,
+    // @ts-expect-error Popover rejects simultaneous aria-label and aria-labelledby
+    <Popover
+      key="pop-label-labelledby"
+      triggerLabel="Open"
+      aria-label="Info"
+      aria-labelledby="info-heading"
+    >
+      Body
+    </Popover>,
     // @ts-expect-error Popover locks role
     <Popover key="pop-role" triggerLabel="Open" title="Info" role="alertdialog">
       Body
@@ -505,6 +557,10 @@ export function verifyCompositeForwarding(): ReactElement[] {
     </Tooltip>,
     // @ts-expect-error Tooltip non-interactive disallows aria-label
     <Tooltip key="tip-nonint-name" aria-label="Help" content="Help">
+      {(wire) => <button {...wire}>Help</button>}
+    </Tooltip>,
+    // @ts-expect-error Tooltip disallows hidden prop
+    <Tooltip key="tip-hidden" hidden={false} content="Help">
       {(wire) => <button {...wire}>Help</button>}
     </Tooltip>,
     <Tooltip key="tip-ok" content="Help">
@@ -522,6 +578,8 @@ export function verifyCompositeForwarding(): ReactElement[] {
       Ada
     </Avatar>,
     <Avatar key="avatar-ok" label="Ada" />,
+    // @ts-expect-error Chip requires string children
+    <Chip key="chip-element">{<span>Filter</span>}</Chip>,
     <Chip key="chip-ok" onRemove={() => {}}>
       Filter
     </Chip>,
@@ -536,6 +594,10 @@ export function verifyCompositeForwarding(): ReactElement[] {
     <Meter key="meter-noname" value={50} />,
     // @ts-expect-error Meter requires numeric value
     <Meter key="meter-novalue" aria-label="Usage" />,
+    // @ts-expect-error Meter disallows children
+    <Meter key="meter-children" label="Usage" value={50} max={100}>
+      50%
+    </Meter>,
     <Meter key="meter-ok" label="Usage" value={50} max={100} />,
     // @ts-expect-error DataList disallows children
     <DataList key="dl-children" items={[{ term: "Key", details: "Val" }]}>

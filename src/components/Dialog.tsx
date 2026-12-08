@@ -50,7 +50,10 @@ export function Dialog({
           ) : null}
         </div>
         {showCloseButton ? (
-          <TodaeDialog.Close type="button" aria-label={closeLabel ?? strings.close} />
+          <TodaeDialog.Close
+            type="button"
+            aria-label={closeLabel?.trim() ? closeLabel : strings.close}
+          />
         ) : null}
       </TodaeDialog.Header>
       <TodaeDialog.Body>{children}</TodaeDialog.Body>

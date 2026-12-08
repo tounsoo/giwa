@@ -49,14 +49,15 @@ export function Avatar({
 }: AvatarProps) {
   const rootClassName = ["giwa-avatar", className].filter(Boolean).join(" ");
   const hasImage = Boolean(src || srcSet);
+  const normalizedLabel = label !== undefined && label.trim().length > 0 ? label : undefined;
   const resolvedFallback = hasSlotContent(fallback)
     ? fallback
-    : typeof label === "string"
-      ? deriveInitials(label)
+    : normalizedLabel !== undefined
+      ? deriveInitials(normalizedLabel)
       : null;
 
   return (
-    <TodaeAvatar.Root label={label} tone={tone} className={rootClassName} {...rest}>
+    <TodaeAvatar.Root label={normalizedLabel} tone={tone} className={rootClassName} {...rest}>
       {hasImage ? (
         <TodaeAvatar.Image
           src={src}

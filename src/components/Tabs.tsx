@@ -11,13 +11,21 @@ export interface TabItem {
   readonly keepMounted?: boolean;
 }
 
-type TabsSharedProps = {
+type TabsListNameProps =
+  | {
+      listLabel?: string;
+      listLabelledBy?: never;
+    }
+  | {
+      listLabel?: never;
+      listLabelledBy?: string;
+    };
+
+type TabsSharedProps = TabsListNameProps & {
   items: readonly TabItem[];
   orientation?: TabsOrientation;
   activation?: TabsActivation;
   arrows?: boolean;
-  listLabel?: string;
-  listLabelledBy?: string;
   listClassName?: string;
   panelClassName?: string;
   children?: never;
@@ -52,12 +60,14 @@ export function Tabs(props: TabsProps) {
     ...rest
   } = props;
   const rootClassName = ["giwa-tabs", className].filter(Boolean).join(" ");
+  const normalizedListLabel = listLabel?.trim() ? listLabel : undefined;
+  const normalizedListLabelledBy = listLabelledBy?.trim() ? listLabelledBy : undefined;
 
   const listNode = (
     <TodaeTabs.List
       arrows={arrows}
-      aria-label={listLabel}
-      aria-labelledby={listLabelledBy}
+      aria-label={normalizedListLabel}
+      aria-labelledby={normalizedListLabelledBy}
       className={listClassName}
     >
       {items.map((item) => (
@@ -113,11 +123,13 @@ export function Tabs(props: TabsProps) {
   }
 
   const { value: _value, defaultValue, onValueChange, ...rootProps } = rest;
+  const defaultEnabledValue =
+    defaultValue ?? items.find((item) => !item.disabled)?.value ?? items[0]?.value ?? "";
 
   return (
     <TodaeTabs.Root
       {...rootProps}
-      defaultValue={defaultValue ?? items[0]?.value ?? ""}
+      defaultValue={defaultEnabledValue}
       onValueChange={onValueChange}
       orientation={orientation}
       activation={activation}

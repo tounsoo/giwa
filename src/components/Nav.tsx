@@ -1,19 +1,60 @@
 import { Nav as TodaeNav, type LinkRenderProps, type NavRootProps } from "@tounsoo/todae";
-import type { MouseEventHandler, ReactElement, ReactNode } from "react";
+import {
+  useCallback,
+  useRef,
+  type MouseEventHandler,
+  type ReactElement,
+  type ReactNode,
+} from "react";
 import { useGiwa } from "../providers/GiwaProvider";
 
-export interface NavLinkItem {
+type NavLeafAction =
+  | {
+      readonly href: string;
+      readonly onSelect?: () => void;
+      readonly onClick?: MouseEventHandler<HTMLAnchorElement>;
+      readonly render?: (props: LinkRenderProps) => ReactElement;
+    }
+  | {
+      readonly href?: string;
+      readonly onSelect: () => void;
+      readonly onClick?: MouseEventHandler<HTMLAnchorElement>;
+      readonly render?: (props: LinkRenderProps) => ReactElement;
+    }
+  | {
+      readonly href?: string;
+      readonly onSelect?: () => void;
+      readonly onClick: MouseEventHandler<HTMLAnchorElement>;
+      readonly render?: (props: LinkRenderProps) => ReactElement;
+    }
+  | {
+      readonly href?: string;
+      readonly onSelect?: () => void;
+      readonly onClick?: MouseEventHandler<HTMLAnchorElement>;
+      readonly render: (props: LinkRenderProps) => ReactElement;
+    };
+
+interface NavLinkItemBase {
   readonly id: string;
   readonly label: ReactNode;
-  readonly href?: string;
   readonly current?: boolean;
-  readonly onSelect?: () => void;
-  readonly onClick?: MouseEventHandler<HTMLAnchorElement>;
-  readonly render?: (props: LinkRenderProps) => ReactElement;
-  readonly children?: readonly NavLinkItem[];
   readonly branchLabel?: string;
   readonly defaultOpen?: boolean;
 }
+
+export type NavLinkItem = NavLinkItemBase &
+  (
+    | (NavLeafAction & {
+        readonly children?: readonly NavLinkItem[];
+      })
+    | {
+        readonly href?: string;
+        readonly onSelect?: () => void;
+        readonly onClick?: MouseEventHandler<HTMLAnchorElement>;
+        readonly render?: (props: LinkRenderProps) => ReactElement;
+        readonly children: readonly NavLinkItem[];
+      }
+  );
 
 export interface NavGroupSpec {
   readonly id: string;
@@ -36,6 +77,34 @@ export type NavProps = (
     children?: never;
   };
 
+function NavBranchNode({
+  label,
+  defaultOpen,
+  children,
+}: {
+  label: ReactNode;
+  defaultOpen?: boolean;
+  children: ReactNode;
+}) {
+  const initializedRef = useRef(false);
+  const attachBranchRef = useCallback(
+    (node: HTMLDetailsElement | null) => {
+      if (!node || initializedRef.current) return;
+      initializedRef.current = true;
+      if (defaultOpen) {
+        node.open = true;
+      }
+    },
+    [defaultOpen],
+  );
+
+  return (
+    <TodaeNav.Branch ref={attachBranchRef} label={label}>
+      {children}
+    </TodaeNav.Branch>
+  );
+}
+
 function renderNavItem(item: NavLinkItem, fallbackBranchLabel: string): ReactElement {
   const hasChildren = Array.isArray(item.children) && item.children.length > 0;
   const hasLink =
@@ -44,20 +113,26 @@ function renderNavItem(item: NavLinkItem, fallbackBranchLabel: string): ReactEle
     item.onClick !== undefined ||
     item.render !== undefined;
 
+  const needsPreventDefault =
+    !item.render && (Boolean(item.onSelect) || (item.href === undefined && Boolean(item.onClick)));
+
+  const handleClick: MouseEventHandler<HTMLAnchorElement> | undefined =
+    needsPreventDefault || item.onSelect || item.onClick
+      ? (event) => {
+          if (needsPreventDefault) {
+            event.preventDefault();
+          }
+          item.onClick?.(event);
+          item.onSelect?.();
+        }
+      : undefined;
+
   const linkNode = hasLink ? (
     <TodaeNav.Link
-      href={item.href ?? "#"}
+      href={item.render ? item.href : (item.href ?? "#")}
       render={item.render}
       aria-current={item.current ? "page" : undefined}
-      onClick={
-        item.onSelect
-          ? (event) => {
-              event.preventDefault();
-              item.onClick?.(event);
-              item.onSelect?.();
-            }
-          : item.onClick
-      }
+      onClick={handleClick}
     >
       {item.label}
     </TodaeNav.Link>
@@ -72,9 +147,9 @@ function renderNavItem(item: NavLinkItem, fallbackBranchLabel: string): ReactEle
     return (
       <TodaeNav.Item key={item.id}>
         {linkNode}
-        <TodaeNav.Branch label={branchToggleLabel} open={item.defaultOpen}>
+        <NavBranchNode label={branchToggleLabel} defaultOpen={item.defaultOpen}>
           {childNodes}
-        </TodaeNav.Branch>
+        </NavBranchNode>
       </TodaeNav.Item>
     );
   }
@@ -99,7 +174,10 @@ export function Nav(props: NavProps) {
     children: _children,
   } = props;
   const rootClassName = ["giwa-nav", className].filter(Boolean).join(" ");
-  const resolvedAriaLabel = ariaLabel ?? (ariaLabelledBy ? undefined : strings.navigation);
+  const normalizedAriaLabel = ariaLabel?.trim() ? ariaLabel : undefined;
+  const normalizedAriaLabelledBy = ariaLabelledBy?.trim() ? ariaLabelledBy : undefined;
+  const resolvedAriaLabel =
+    normalizedAriaLabel ?? (normalizedAriaLabelledBy ? undefined : strings.navigation);
 
   if (props.groups !== undefined) {
     const {
@@ -116,7 +194,7 @@ export function Nav(props: NavProps) {
       <TodaeNav.Root
         {...rest}
         aria-label={resolvedAriaLabel}
-        aria-labelledby={ariaLabelledBy}
+        aria-labelledby={normalizedAriaLabelledBy}
         className={rootClassName}
       >
         {groups.map((group) => (
@@ -142,7 +220,7 @@ export function Nav(props: NavProps) {
     <TodaeNav.Root
       {...rest}
       aria-label={resolvedAriaLabel}
-      aria-labelledby={ariaLabelledBy}
+      aria-labelledby={normalizedAriaLabelledBy}
       className={rootClassName}
     >
       <TodaeNav.Group>
