@@ -4,7 +4,7 @@
 
 ## Problem Statement
 
-Product teams and AI coding agents building on `@tounsoo/todae` (**Foundation**) currently start from a deliberately unopinionated low-level base. Because the **Foundation** leaves out product-level defaults, **Layout Roles**, **Type Roles**, packaged recipes, localized UI copy, and design-system-level lint enforcement, each product app (such as `sermon-translator`) repeatedly invents its own local wrappers (`FieldLabel`, `ConfirmDialog`, `ActionIcon`, `StaffShell`), maintains custom layout CSS aliases, copies unexported internal strings, and risks diverging on accessibility, tokens, and component composition. Furthermore, without machine-readable component/pattern contracts, skills, and linter-agnostic enforcement, AI agents building product screens drift toward raw CSS literals, raw **Foundation** parts where standardized **Giwa** **Components** belong, or missing accessibility contracts, while the **Foundation** lacks systematic outside-consumer telemetry showing where its published npm package, types, and docs fall short.
+Product teams and AI coding agents building on `@tounsoo/todae` (**Foundation**) currently start from a deliberately unopinionated low-level base. Because the **Foundation** leaves out product-level defaults, **Layout Roles**, **Type Roles**, packaged recipes, localized UI copy, and design-system-level lint enforcement, each product app repeatedly invents its own local wrappers (`FieldLabel`, `ConfirmDialog`, `ActionIcon`, `StaffShell`), maintains custom layout CSS aliases, copies unexported internal strings, and risks diverging on accessibility, tokens, and component composition. Furthermore, without machine-readable component/pattern contracts, skills, and linter-agnostic enforcement, AI agents building product screens drift toward raw CSS literals, raw **Foundation** parts where standardized **Giwa** **Components** belong, or missing accessibility contracts, while the **Foundation** lacks systematic outside-consumer telemetry showing where its published npm package, types, and docs fall short.
 
 ## Solution
 
@@ -32,7 +32,7 @@ Build **Giwa** (`@tounsoo/giwa`) in its own **Outside Consumer** repository (`to
 12. As a consumer team using Vite+ (`vp lint` / `vp check`), I want to spread `giwaLint` from `@tounsoo/giwa/lint/vite-plus` into `vite.config.ts`, so that **Giwa** lint rules run natively in Oxlint with one import and one spread.
 13. As a consumer team using ESLint or Biome instead of Oxlint, I want `@tounsoo/giwa/lint/eslint` and `@tounsoo/giwa/lint/biome` **Linter Adapters** backed by the same **Rule Core** and verified by a shared **Fixture Suite**, so that diagnostics and autofixes match across linters.
 14. As a consumer engineer or agent hitting a lint error, I want every **Giwa** diagnostic message to name the exact fix (and provide an autofix where deterministic), plus standalone `giwa lint` for CSS and linter-free environments, so that violations can be resolved immediately.
-15. As a consumer engineer maintaining a product app like `sermon-translator`, I want `giwa doctor`, `@tounsoo/giwa/codemod` (`giwa codemod`), deprecation shims, a reusable CI workflow preset, and `giwa adopt`, so that migrating off raw **Foundation** parts and tracking adoption is automated and low-risk.
+15. As a consumer engineer maintaining a `@tounsoo/todae` product app, I want `giwa doctor`, `@tounsoo/giwa/codemod` (`giwa codemod`), deprecation shims, a reusable CI workflow preset, and `giwa adopt`, so that migrating off raw **Foundation** parts and tracking adoption is automated and low-risk.
 16. As a design-system maintainer on `tounsoo/giwa`, I want CI to verify `vp run --cache tokens:check`, `vp run --cache manifest:check`, `vp check --deny-warnings`, `vp test`, `vp pack`, exact `@tounsoo/todae` pinning, and a canary job against `@tounsoo/todae@latest`, so that token, metadata, type, and upstream compatibility regressions fail fast.
 17. As a **Foundation** maintainer, I want **Giwa** agents to follow the **Published-Only Rule** and record structured **Todae-Fitness Logs** (including `needed-source` events) culminating in a triaged gap report, so that every friction point in `@tounsoo/todae`'s published surface is measured and actionable.
 18. As an engineering lead evaluating agent readiness, I want `tounsoo/giwa-test-app` to install packed `@tounsoo/giwa` as a true **Outside Consumer** and run a pre-registered, frozen-judge **Agent-Readiness Eval** comparing raw **Foundation**, undocumented **Giwa**, and full agent-ready **Giwa**, so that **Giwa**'s impact on correctness, rule compliance, a11y, and efficiency is measured empirically.
@@ -60,14 +60,14 @@ Tests verify external behavior strictly at public seams without inspecting priva
 
 ## Out of Scope
 
-- Direct npm registry publishing (`npm publish`), OIDC token setup, or GitHub Actions secret provisioning (requires Ben's npm account/authorization).
-- Deploying the hosted interactive docs and Theme Playground web application (`giwa.omsoo.design`) — markdown component/pattern docs, runnable `src/examples/`, and DTCG export via `todae-tokens` ship in `@tounsoo/giwa`, while web hosting awaits Ben's target choice.
-- Directly committing changes to the `tounsoo/sermon-translator` repository (not mounted in this workspace; addressed via codemod, ESLint adapter, and documented migration guide proven on `giwa-test-app`).
+- Running `npm publish` directly from local/agent shells (releases publish through GitHub Actions npm OIDC Trusted Publishing `.github/workflows/release.yml` once Ben configures npm trusted publishing).
+- Deploying the hosted interactive docs and Theme Playground web application at `https://giwa.omsoo.design` (markdown component/pattern docs, runnable `src/examples/`, and DTCG export ship in `@tounsoo/giwa`).
+- Sermon-translator migration (explicitly dropped from Giwa's scope by Ben on Dec 7, 2026; generic migration lives in `docs/migration/from-todae.md`).
 - Running an HTTP/stdio MCP server for **Giwa** in v0 (CLI + `manifest.json` + `llms.txt` + `skills/` ship first per `docs/concept.md`).
 - Splitting `@tounsoo/giwa-tokens` or `@tounsoo/giwa-codemod` into separate npm packages before a real non-React or standalone codemod consumer requires it.
-- Merging any opened PRs (all PRs remain unmerged pending Ben's review).
+- Merging any opened PRs (all PRs remain open pending Ben's approval).
 
 ## Further Notes
 
 - Source specification: Giwa concept Page (`docs/concept.md`, sha256 `b258f635d0dbf1fbf0872c739f1b55619667cf19401a16fceff972ba7608e402`).
-- Note on workflow skills: `tounsoo/home` was inaccessible (HTTP 403/404 from repo-scoped `GH_TOKEN`), so Matt Pocock's `skills` and Emil Kowalski's `skills` upstream `SKILL.md` definitions were retrieved directly and followed verbatim.
+- Workflow skills: Giwa intentionally does **not** use `tounsoo/home` and follows upstream `mattpocock/skills` and `emilkowalski/skills` `SKILL.md` definitions directly.

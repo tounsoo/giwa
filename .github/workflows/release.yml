@@ -1,0 +1,46 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Version or Publish (@tounsoo/giwa)
+    runs-on: ubuntu-latest
+    environment: npm-release
+    permissions:
+      contents: write
+      pull-requests: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: voidzero-dev/setup-vp@v1.22.0
+        with:
+          node-version: "24"
+          cache: false
+      - name: Verify Node and npm versions for OIDC Trusted Publishing
+        run: |
+          node --version
+          npm --version
+      - name: Verify tokens, manifest, lint, types, and tests
+        run: |
+          pnpm exec vp run tokens:check
+          pnpm exec vp run manifest:check
+          pnpm exec vp check --deny-warnings
+          pnpm exec vp test
+      - name: Create Release PR or Publish via npm OIDC
+        uses: changesets/action@v2
+        with:
+          version-script: pnpm exec changeset version
+          publish-script: pnpm run release
+          commit-message: "chore: version packages"
+          pr-title: "chore: version packages"
+          create-github-releases: true
