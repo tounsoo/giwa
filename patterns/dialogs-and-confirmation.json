@@ -1,0 +1,23 @@
+{
+  "id": "dialogs-and-confirmation",
+  "tier": "v0",
+  "title": {
+    "en": "Dialogs & Confirmation",
+    "ko": "대화상자와 확인 흐름"
+  },
+  "summary": "Safe destructive and reversible confirmation workflow pairing ConfirmDialog alertdialog semantics, Cancel-first focus, disabled backdrop dismissal, focus restoration, and follow-up Toaster feedback.",
+  "anatomy": [
+    "PageHeader and triggering action control",
+    "ConfirmDialog alertdialog modal with Cancel-first focus and blocked backdrop dismiss",
+    "Destructive confirmTone=\"critical\" action button with explicit verb",
+    "Follow-up Toaster confirmation notice after focus restoration"
+  ],
+  "components": ["ConfirmDialog", "PageHeader", "Toaster", "GiwaProvider"],
+  "rules": ["giwa/no-raw-todae-primitive", "giwa/confirm-dialog-tone"],
+  "docsPath": {
+    "en": "docs/patterns/en/dialogs-and-confirmation.md",
+    "ko": "docs/patterns/ko/dialogs-and-confirmation.md"
+  },
+  "skillPath": "skills/giwa-dialogs-and-confirmation/SKILL.md",
+  "examplePath": "src/examples/dialogs-and-confirmation.tsx"
+}

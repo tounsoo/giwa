@@ -1,0 +1,23 @@
+{
+  "id": "empty-loading-error",
+  "tier": "v0",
+  "title": {
+    "en": "Empty, Loading & Error States",
+    "ko": "빈 상태 · 로딩 · 오류 상태"
+  },
+  "summary": "Tri-state view handling combining Skeleton loading placeholders, Alert error recovery with retry, and EmptyState actionable prompts with localized status labels.",
+  "anatomy": [
+    "Persistent PageHeader preserved across view transitions",
+    "Accessible status-labeled Skeleton loading placeholders",
+    "Inline critical Alert.Root with retry action for recoverable errors",
+    "Actionable EmptyState distinguishing initial empty vs filtered zero matches"
+  ],
+  "components": ["EmptyState", "PageHeader", "StatusBadge", "Text", "GiwaProvider"],
+  "rules": ["giwa/no-raw-todae-primitive", "giwa/no-deprecated-api"],
+  "docsPath": {
+    "en": "docs/patterns/en/empty-loading-error.md",
+    "ko": "docs/patterns/ko/empty-loading-error.md"
+  },
+  "skillPath": "skills/giwa-empty-loading-error/SKILL.md",
+  "examplePath": "src/examples/empty-loading-error.tsx"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "data-tables-and-lists",
+  "tier": "v0",
+  "title": {
+    "en": "Data Tables & Lists",
+    "ko": "데이터 테이블과 목록"
+  },
+  "summary": "Structured collection workflow combining FilterBar multi-facet Toolbar menus and removable chips with DataTable sorting, search, row selection, bulk toolbar actions, StatusBadge states, and pagination.",
+  "anatomy": [
+    "PageHeader framing collection context",
+    "FilterBar with facet Toolbar menus, active Filter chips, Clear all, and result count",
+    "DataTable search bar and selection/bulk-action toolbar",
+    "ScrollArea-wrapped Table with row header column, StatusBadge cells, and sortable columns",
+    "Client Pagination controls and localized EmptyState fallback"
+  ],
+  "components": ["DataTable", "FilterBar", "PageHeader", "StatusBadge", "GiwaProvider"],
+  "rules": ["giwa/no-raw-todae-primitive", "giwa/no-deprecated-api"],
+  "docsPath": {
+    "en": "docs/patterns/en/data-tables-and-lists.md",
+    "ko": "docs/patterns/ko/data-tables-and-lists.md"
+  },
+  "skillPath": "skills/giwa-data-tables-and-lists/SKILL.md",
+  "examplePath": "src/examples/data-tables-and-lists.tsx"
+}

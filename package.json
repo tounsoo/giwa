@@ -17,7 +17,10 @@
     "llms.txt",
     "AGENTS.md",
     "skills",
+    "patterns",
     "docs/components",
+    "docs/patterns",
+    "src/examples",
     "README.md",
     "LICENSE"
   ],
@@ -35,6 +38,7 @@
     "./tokens.json": "./tokens/generated/tokens.catalog.json",
     "./manifest.json": "./manifest.json",
     "./llms.txt": "./llms.txt",
+    "./patterns/*": "./patterns/*",
     "./skills/*": "./skills/*",
     "./lint/core": {
       "types": "./dist/lint/core.d.mts",

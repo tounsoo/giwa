@@ -52,19 +52,26 @@ function loadPatternSummaries(rootDir: string): PatternSummary[] {
     const raw = readJsonRecord(join(patternsDir, file));
     const titleRaw = raw["title"];
     const docsRaw = raw["docsPath"];
+    const anatomyRaw = raw["anatomy"];
     const componentsRaw = raw["components"];
-    const tier = raw["tier"] === "v1" ? "v1" : "v0";
+    const rulesRaw = raw["rules"];
+    const tierRaw = raw["tier"];
+    if (tierRaw !== "v0" && tierRaw !== "v1") {
+      throw new Error(`Invalid pattern tier "${String(tierRaw)}" in patterns/${file}`);
+    }
     if (!isRecord(titleRaw) || !isRecord(docsRaw)) continue;
 
     summaries.push({
       id: asString(raw["id"], file.replace(/\.json$/, "")),
-      tier,
+      tier: tierRaw,
       title: {
         en: asString(titleRaw["en"]),
         ko: asString(titleRaw["ko"]),
       },
       summary: asString(raw["summary"]),
+      anatomy: Array.isArray(anatomyRaw) ? anatomyRaw.map((step) => asString(step)) : [],
       components: Array.isArray(componentsRaw) ? componentsRaw.map((c) => asString(c)) : [],
+      rules: Array.isArray(rulesRaw) ? rulesRaw.map((rule) => asString(rule)) : [],
       docsPath: {
         en: asString(docsRaw["en"]),
         ko: asString(docsRaw["ko"]),
@@ -95,6 +102,23 @@ export function buildManifest(rootDir: string): GiwaManifest {
     const docAbs = resolve(rootDir, spec.docsPath);
     if (!existsSync(docAbs)) {
       throw new Error(`Missing component doc referenced by manifest: ${spec.docsPath}`);
+    }
+  }
+
+  const patterns = loadPatternSummaries(rootDir);
+  for (const pattern of patterns) {
+    const requiredPaths = [
+      ["docsPath.en", pattern.docsPath.en],
+      ["docsPath.ko", pattern.docsPath.ko],
+      ["skillPath", pattern.skillPath],
+      ["examplePath", pattern.examplePath],
+    ] as const;
+    for (const [label, relPath] of requiredPaths) {
+      if (!relPath || !existsSync(resolve(rootDir, relPath))) {
+        throw new Error(
+          `Missing or empty pattern ${label} for "${pattern.id}": ${relPath || "(empty)"}`,
+        );
+      }
     }
   }
 
@@ -131,7 +155,7 @@ export function buildManifest(rootDir: string): GiwaManifest {
     todaeVersion,
     exports: isRecord(exportsField) ? exportsField : {},
     components: GIWA_COMPONENT_SPECS,
-    patterns: loadPatternSummaries(rootDir),
+    patterns,
     rules: GIWA_RULES,
     tokens: {
       catalogPath: "tokens/generated/tokens.catalog.json",

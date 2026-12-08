@@ -22,6 +22,8 @@ export interface ComponentSpec {
     | "form"
     | "overlay"
     | "navigation"
+    | "layout"
+    | "data"
     | "action"
     | "feedback";
   readonly summary: string;
@@ -42,7 +44,9 @@ export interface PatternSummary {
   readonly tier: "v0" | "v1";
   readonly title: Readonly<{ readonly en: string; readonly ko: string }>;
   readonly summary: string;
+  readonly anatomy: readonly string[];
   readonly components: readonly string[];
+  readonly rules: readonly string[];
   readonly docsPath: Readonly<{ readonly en: string; readonly ko: string }>;
   readonly skillPath: string;
   readonly examplePath: string;
