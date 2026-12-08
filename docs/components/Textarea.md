@@ -21,4 +21,4 @@ import { FormField, Textarea } from "@tounsoo/giwa";
 - `value: string` (required) with `onValueChange?: (value: string) => void` and/or `onChange`
 - `rows?: number`, `maxRows?: number`, `autoGrow?: boolean`, `highlights?: readonly TextareaHighlight[]`, `maxLength?: number`
 - `showCounter?: boolean` (default `false`) renders `Field.Counter` beside the textarea.
-- Works both standalone (with `Field.Root` shell) and nested inside `<FormField>` without double-wrapping.
+- Standalone shell props (`id`, `name`, `disabled`, `invalid`, `customValidity`, `shellClassName`) render a `Field.Root` wrapper automatically when rendered outside `<FormField>`, and forward safely without double-wrapping when nested inside `<FormField>`.

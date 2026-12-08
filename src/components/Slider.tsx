@@ -10,6 +10,8 @@ export type { SliderRangeValue };
 
 export type SliderSingleModeProps = Omit<SliderSingleProps, "onValueChange"> & {
   onValueChange?: (value: number) => void;
+  startValueText?: never;
+  endValueText?: never;
 };
 
 export type SliderRangeModeProps = SliderRangeProps;

@@ -30,4 +30,5 @@ import { Button, Form, FormActions, FormField, TextInput } from "@tounsoo/giwa";
 - `showSummary?: boolean` (default `false`): renders `Form.Summary` at the top of the form when invalid fields exist on submit.
 - `summaryTitle?: ReactNode` and `renderSummary?: (fields: readonly FormInvalidField[]) => ReactNode`
 - `errors?: FormErrors`: server validation messages keyed by control `name`.
+- `onSubmit?: FormRootProps["onSubmit"]`, `onReset?: FormRootProps["onReset"]`: lifecycle handlers for validated submission and error-state clearing on reset.
 - Enforce `giwa/single-primary-action`: keep at most one `variant="primary"` / `type="submit"` commit action inside `<Form>`.

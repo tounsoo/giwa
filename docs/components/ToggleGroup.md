@@ -24,7 +24,7 @@ import { ToggleGroup } from "@tounsoo/giwa";
 
 ## Props & Rules
 
-- `items: readonly ToggleGroupItemOption[]` (required: `{ value, label?, icon?, disabled?, "aria-label"? }`; direct `children` disallowed)
+- `items: readonly ToggleGroupItemOption[]` (required: `{ value, label, icon?, disabled?, "aria-label"? }` OR icon-only `{ value, icon, "aria-label", disabled? }`; direct `children` disallowed)
 - Requires accessible group naming via `"aria-label": string` or `"aria-labelledby": string`.
 - `selectionMode?: "single" | "multiple"` (discriminates `string | null` vs `readonly string[]` values).
-- Pass `"aria-label"` on icon-only `items`.
+- Icon-only `items` enforce `"aria-label"` at compile time.

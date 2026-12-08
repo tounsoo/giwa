@@ -1,12 +1,6 @@
 import { Field as TodaeField } from "@tounsoo/todae";
-import { createContext, useContext, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useLayoutEffect, type ReactNode } from "react";
 import { hasSlotContent } from "./slots";
-
-export const GiwaFieldShellContext = createContext(false);
-
-export function useInsideFormField(): boolean {
-  return useContext(GiwaFieldShellContext);
-}
 
 export interface StandaloneFieldProps {
   id?: string;
@@ -16,6 +10,14 @@ export interface StandaloneFieldProps {
   customValidity?: string;
   shellClassName?: string;
 }
+
+export interface GiwaFieldShellContextValue {
+  readonly registerChildFieldProps: (props: StandaloneFieldProps) => void;
+}
+
+export const GiwaFieldShellContext = createContext<GiwaFieldShellContextValue | null>(null);
+
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 export interface FieldShellProps extends StandaloneFieldProps {
   leadingIcon?: ReactNode;
@@ -40,11 +42,26 @@ export function FieldShell({
   showCounter = false,
   children,
 }: FieldShellProps) {
-  const insideFormField = useInsideFormField();
+  const fieldShellContext = useContext(GiwaFieldShellContext);
   const hasLeadingIcon = hasSlotContent(leadingIcon);
   const hasPrefix = hasSlotContent(prefix);
   const hasSuffix = hasSlotContent(suffix);
   const hasTrailingIcon = hasSlotContent(trailingIcon);
+
+  useIsomorphicLayoutEffect(() => {
+    if (!fieldShellContext) return;
+    fieldShellContext.registerChildFieldProps({
+      id,
+      name,
+      disabled,
+      invalid,
+      customValidity,
+      shellClassName,
+    });
+    return () => {
+      fieldShellContext.registerChildFieldProps({});
+    };
+  }, [fieldShellContext, id, name, disabled, invalid, customValidity, shellClassName]);
 
   const content = (
     <>
@@ -57,7 +74,7 @@ export function FieldShell({
     </>
   );
 
-  if (insideFormField) {
+  if (fieldShellContext) {
     return content;
   }
 

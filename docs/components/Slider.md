@@ -26,4 +26,4 @@ import { Slider } from "@tounsoo/giwa";
 ## Props & Rules
 
 - Single mode (`mode?: "single"`): supports `value`, `defaultValue`, `min`, `max`, `step`, `onChange`, and convenience `onValueChange?: (value: number) => void` (single-thumb accessible name via `aria-label` / `aria-labelledby`).
-- Range mode (`mode="range"`): requires `startLabel: string` and `endLabel: string`, uses `SliderRangeValue` (`readonly [start: number, end: number]`), and calls `onValueChange?: (value: SliderRangeValue) => void`.
+- Range mode (`mode="range"`): requires `startLabel: string` and `endLabel: string`, uses `Readonly<SliderRangeValue>` (`readonly [start: number, end: number]`), and calls `onValueChange?: (value: SliderRangeValue) => void`.

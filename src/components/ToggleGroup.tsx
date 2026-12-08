@@ -10,13 +10,24 @@ import { hasSlotContent } from "./slots";
 
 export type { ToggleGroupOrientation };
 
-export interface ToggleGroupItemOption {
+type ToggleGroupItemBase = {
   readonly value: string;
-  readonly label?: ReactNode;
-  readonly icon?: ReactNode;
   readonly disabled?: boolean;
-  readonly "aria-label"?: string;
-}
+};
+
+export type ToggleGroupItemOption = ToggleGroupItemBase &
+  (
+    | {
+        readonly label: NonNullable<ReactNode>;
+        readonly icon?: ReactNode;
+        readonly "aria-label"?: string;
+      }
+    | {
+        readonly label?: never;
+        readonly icon: NonNullable<ReactNode>;
+        readonly "aria-label": string;
+      }
+  );
 
 type ToggleGroupAccessibleName =
   | { "aria-label": string; "aria-labelledby"?: never }
@@ -44,17 +55,45 @@ export type ToggleGroupMultipleModeProps = Omit<
 export type ToggleGroupProps = ToggleGroupSingleModeProps | ToggleGroupMultipleModeProps;
 
 function renderToggleItems(items: readonly ToggleGroupItemOption[]): ReactNode {
-  return items.map((item) => (
-    <TodaeToggleGroup.Item
-      key={item.value}
-      value={item.value}
-      disabled={item.disabled}
-      aria-label={item["aria-label"]}
-    >
-      {hasSlotContent(item.icon) ? <TodaeButton.Icon>{item.icon}</TodaeButton.Icon> : null}
-      {item.label}
-    </TodaeToggleGroup.Item>
-  ));
+  return items.map((item) => {
+    const hasIcon = hasSlotContent(item.icon);
+    const hasLabel = hasSlotContent(item.label);
+    if (hasIcon && hasLabel) {
+      return (
+        <TodaeToggleGroup.Item
+          key={item.value}
+          value={item.value}
+          disabled={item.disabled}
+          aria-label={item["aria-label"]}
+        >
+          <TodaeButton.Icon>{item.icon}</TodaeButton.Icon>
+          {item.label}
+        </TodaeToggleGroup.Item>
+      );
+    }
+    if (hasIcon) {
+      return (
+        <TodaeToggleGroup.Item
+          key={item.value}
+          value={item.value}
+          disabled={item.disabled}
+          aria-label={item["aria-label"]}
+        >
+          <TodaeButton.Icon>{item.icon}</TodaeButton.Icon>
+        </TodaeToggleGroup.Item>
+      );
+    }
+    return (
+      <TodaeToggleGroup.Item
+        key={item.value}
+        value={item.value}
+        disabled={item.disabled}
+        aria-label={item["aria-label"]}
+      >
+        {item.label}
+      </TodaeToggleGroup.Item>
+    );
+  });
 }
 
 export function ToggleGroup(props: ToggleGroupProps) {

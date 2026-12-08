@@ -16,7 +16,7 @@ export interface RadioOption {
 }
 
 type RadioGroupLabelProps = {
-  label: NonNullable<ReactNode>;
+  label: Exclude<ReactNode, boolean | null | undefined>;
   "aria-label"?: never;
   "aria-labelledby"?: never;
 };
@@ -42,6 +42,28 @@ export type RadioGroupProps = Omit<
     description?: ReactNode;
     children?: never;
   };
+
+function wrapWithDescription(
+  groupEl: ReactNode,
+  description: ReactNode,
+  descriptionId: string,
+  hasDescription: boolean,
+) {
+  if (!hasDescription) return groupEl;
+  return (
+    <div className="giwa-radio-group-field">
+      {groupEl}
+      <Text
+        id={descriptionId}
+        textRole="caption"
+        tone="muted"
+        className="giwa-radio-group-field__description"
+      >
+        {description}
+      </Text>
+    </div>
+  );
+}
 
 export function RadioGroup(props: RadioGroupProps) {
   const labelId = useId();
@@ -73,21 +95,36 @@ export function RadioGroup(props: RadioGroupProps) {
       children: _c,
       ...rest
     } = props;
+    const hasVisibleLabel = hasSlotContent(label);
 
     return (
       <div className="giwa-radio-group-field">
-        <Text as="span" id={labelId} textRole="label">
-          {label}
-        </Text>
-        <TodaeRadioGroup.Root
-          {...rest}
-          orientation={orientation}
-          className={rootClassName}
-          aria-labelledby={labelId}
-          aria-describedby={mergedDescribedBy}
-        >
-          {optionItems}
-        </TodaeRadioGroup.Root>
+        {hasVisibleLabel ? (
+          <>
+            <Text as="span" id={labelId} textRole="label">
+              {label}
+            </Text>
+            <TodaeRadioGroup.Root
+              {...rest}
+              orientation={orientation}
+              className={rootClassName}
+              aria-labelledby={labelId}
+              aria-describedby={mergedDescribedBy}
+            >
+              {optionItems}
+            </TodaeRadioGroup.Root>
+          </>
+        ) : (
+          <TodaeRadioGroup.Root
+            {...rest}
+            orientation={orientation}
+            className={rootClassName}
+            aria-label=""
+            aria-describedby={mergedDescribedBy}
+          >
+            {optionItems}
+          </TodaeRadioGroup.Root>
+        )}
         {hasDescription ? (
           <Text
             id={descriptionId}
@@ -116,7 +153,7 @@ export function RadioGroup(props: RadioGroupProps) {
       ...rest
     } = props;
 
-    const groupEl = (
+    return wrapWithDescription(
       <TodaeRadioGroup.Root
         {...rest}
         orientation={orientation}
@@ -125,23 +162,10 @@ export function RadioGroup(props: RadioGroupProps) {
         aria-describedby={mergedDescribedBy}
       >
         {optionItems}
-      </TodaeRadioGroup.Root>
-    );
-
-    if (!hasDescription) return groupEl;
-
-    return (
-      <div className="giwa-radio-group-field">
-        {groupEl}
-        <Text
-          id={descriptionId}
-          textRole="caption"
-          tone="muted"
-          className="giwa-radio-group-field__description"
-        >
-          {description}
-        </Text>
-      </div>
+      </TodaeRadioGroup.Root>,
+      description,
+      descriptionId,
+      hasDescription,
     );
   }
 
@@ -158,7 +182,7 @@ export function RadioGroup(props: RadioGroupProps) {
     ...rest
   } = props;
 
-  const groupEl = (
+  return wrapWithDescription(
     <TodaeRadioGroup.Root
       {...rest}
       orientation={orientation}
@@ -167,22 +191,9 @@ export function RadioGroup(props: RadioGroupProps) {
       aria-describedby={mergedDescribedBy}
     >
       {optionItems}
-    </TodaeRadioGroup.Root>
-  );
-
-  if (!hasDescription) return groupEl;
-
-  return (
-    <div className="giwa-radio-group-field">
-      {groupEl}
-      <Text
-        id={descriptionId}
-        textRole="caption"
-        tone="muted"
-        className="giwa-radio-group-field__description"
-      >
-        {description}
-      </Text>
-    </div>
+    </TodaeRadioGroup.Root>,
+    description,
+    descriptionId,
+    hasDescription,
   );
 }

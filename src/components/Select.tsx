@@ -1,6 +1,6 @@
 import { Field as TodaeField, type FieldSelectProps } from "@tounsoo/todae";
 import type { ReactNode } from "react";
-import { FieldShell, useInsideFormField, type StandaloneFieldProps } from "./fieldShell";
+import { FieldShell, type StandaloneFieldProps } from "./fieldShell";
 import { hasSlotContent } from "./slots";
 
 export interface SelectOption {
@@ -95,19 +95,8 @@ function renderGroupedOptions(
 }
 
 export function Select(props: SelectProps) {
-  const insideFormField = useInsideFormField();
-  const {
-    id,
-    name,
-    disabled,
-    invalid,
-    customValidity,
-    shellClassName,
-    leadingIcon,
-    className,
-    "aria-disabled": ariaDisabled,
-    "aria-invalid": ariaInvalid,
-  } = props;
+  const { id, name, disabled, invalid, customValidity, shellClassName, leadingIcon, className } =
+    props;
   const rootClassName = ["giwa-select", className].filter(Boolean).join(" ");
 
   let selectContent: ReactNode;
@@ -123,8 +112,6 @@ export function Select(props: SelectProps) {
       shellClassName: _sc,
       leadingIcon: _li,
       className: _cn,
-      "aria-disabled": _ad,
-      "aria-invalid": _ai,
       options,
       placeholder,
       children: _c,
@@ -142,8 +129,6 @@ export function Select(props: SelectProps) {
       shellClassName: _sc,
       leadingIcon: _li,
       className: _cn,
-      "aria-disabled": _ad,
-      "aria-invalid": _ai,
       options: _o,
       placeholder: _p,
       children,
@@ -152,20 +137,6 @@ export function Select(props: SelectProps) {
     selectContent = children;
     selectPropsRest = rest;
   }
-
-  const selectDisabledInField = Boolean(insideFormField && disabled);
-  const selectElement = (
-    <TodaeField.Select
-      {...selectPropsRest}
-      onChange={selectDisabledInField ? undefined : selectPropsRest.onChange}
-      onValueChange={selectDisabledInField ? undefined : selectPropsRest.onValueChange}
-      aria-disabled={selectDisabledInField ? true : ariaDisabled}
-      aria-invalid={insideFormField && invalid ? true : ariaInvalid}
-      className={rootClassName}
-    >
-      {selectContent}
-    </TodaeField.Select>
-  );
 
   return (
     <FieldShell
@@ -177,7 +148,9 @@ export function Select(props: SelectProps) {
       shellClassName={shellClassName}
       leadingIcon={leadingIcon}
     >
-      {selectElement}
+      <TodaeField.Select {...selectPropsRest} className={rootClassName}>
+        {selectContent}
+      </TodaeField.Select>
     </FieldShell>
   );
 }

@@ -3091,6 +3091,42 @@
           "required": false,
           "defaultValue": "false",
           "description": "Renders Field.Counter inside the field shell when maxLength is used."
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "Control/shell ID forwarded cleanly whether standalone or inside FormField."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Form submission name and server-error key."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables the control and Field.Root shell cleanly."
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "required": false,
+          "description": "Marks the control and Field.Root shell invalid."
+        },
+        {
+          "name": "customValidity",
+          "type": "string",
+          "required": false,
+          "description": "Custom constraint validation message forwarded to Field.Root."
+        },
+        {
+          "name": "shellClassName",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class applied to the Field.Root shell wrapper."
         }
       ],
       "defaults": {
@@ -3164,6 +3200,42 @@
           "required": false,
           "defaultValue": "false",
           "description": "Renders Field.Counter inside the field shell."
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "Control/shell ID forwarded cleanly whether standalone or inside FormField."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Form submission name and server-error key."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables the textarea and Field.Root shell cleanly."
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "required": false,
+          "description": "Marks the textarea and Field.Root shell invalid."
+        },
+        {
+          "name": "customValidity",
+          "type": "string",
+          "required": false,
+          "description": "Custom constraint validation message forwarded to Field.Root."
+        },
+        {
+          "name": "shellClassName",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class applied to the Field.Root shell wrapper."
         }
       ],
       "defaults": {
@@ -3223,6 +3295,42 @@
           "type": "ReactNode",
           "required": false,
           "description": "Optional icon rendered before the select control."
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "Control/shell ID forwarded cleanly whether standalone or inside FormField."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Form submission name and server-error key forwarded via Field.Root."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables the native select and Field.Root shell cleanly."
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "required": false,
+          "description": "Marks the select and Field.Root shell invalid."
+        },
+        {
+          "name": "customValidity",
+          "type": "string",
+          "required": false,
+          "description": "Custom constraint validation message forwarded to Field.Root."
+        },
+        {
+          "name": "shellClassName",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class applied to the Field.Root shell wrapper."
         }
       ],
       "defaults": {},
@@ -3269,7 +3377,7 @@
           "name": "onValueChange",
           "type": "(value: number | null) => void",
           "required": false,
-          "description": "Callback receiving parsed number or null on input change/blur."
+          "description": "Callback receiving parsed number or null on commit (blur, Enter, step key/button, or form submit)."
         },
         {
           "name": "min",
@@ -3313,6 +3421,60 @@
           "required": false,
           "defaultValue": "false",
           "description": "Renders Todae Field.Decrement and Field.Increment stepper buttons."
+        },
+        {
+          "name": "leadingIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional icon rendered in Field.Icon before the input."
+        },
+        {
+          "name": "prefix",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional prefix text or unit rendered in Field.Affix before the input."
+        },
+        {
+          "name": "suffix",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional suffix text or unit rendered in Field.Affix after the input."
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "Control/shell ID forwarded cleanly whether standalone or inside FormField."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Form submission name and server-error key."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables the numeric input and Field.Root shell cleanly."
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "required": false,
+          "description": "Marks the numeric input and Field.Root shell invalid."
+        },
+        {
+          "name": "customValidity",
+          "type": "string",
+          "required": false,
+          "description": "Custom constraint validation message forwarded to Field.Root."
+        },
+        {
+          "name": "shellClassName",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class applied to the Field.Root shell wrapper."
         }
       ],
       "defaults": {
@@ -3464,7 +3626,7 @@
         },
         {
           "name": "label",
-          "type": "ReactNode",
+          "type": "Exclude<ReactNode, boolean | null | undefined>",
           "required": false,
           "description": "Visible group heading wired via aria-labelledby (mutually exclusive with aria-label/aria-labelledby)."
         },
@@ -3514,7 +3676,7 @@
       "dont": [
         "Do not pass JSX children; declare choices in options."
       ],
-      "example": "<RadioGroup label=\"Audio source\" value={source} onValueChange={setSource} options={[{ value: \"pulpit\", label: \"Pulpit mic\" }, { value: \"board\", label: \"Soundboard\" }]} />"
+      "example": "<RadioGroup label=\"Audio source\" value={source} onValueChange={(next) => next && setSource(next)} options={[{ value: \"pulpit\", label: \"Pulpit mic\" }, { value: \"board\", label: \"Soundboard\" }]} />"
     },
     {
       "name": "Slider",
@@ -3530,31 +3692,44 @@
           "name": "mode",
           "type": "\"single\" | \"range\"",
           "required": false,
+          "defaultValue": "\"single\"",
           "description": "Selects single-thumb numeric slider or dual-thumb range mode."
         },
         {
           "name": "min",
-          "type": "number",
+          "type": "number | string",
           "required": false,
           "description": "Minimum track value."
         },
         {
           "name": "max",
-          "type": "number",
+          "type": "number | string",
           "required": false,
           "description": "Maximum track value."
         },
         {
           "name": "step",
-          "type": "number",
+          "type": "number | string",
           "required": false,
           "description": "Step increment along the slider track."
         },
         {
           "name": "value",
-          "type": "number | SliderRangeValue",
+          "type": "number | Readonly<SliderRangeValue>",
           "required": false,
           "description": "Single numeric value or readonly [start, end] tuple in range mode."
+        },
+        {
+          "name": "defaultValue",
+          "type": "number | Readonly<SliderRangeValue>",
+          "required": false,
+          "description": "Uncontrolled initial slider value or range tuple."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Form submission name for single or range values."
         },
         {
           "name": "onValueChange",
@@ -3605,13 +3780,21 @@
           "name": "items",
           "type": "readonly ToggleGroupItemOption[]",
           "required": true,
-          "description": "Structured toggle items ({ value, label?, icon?, disabled?, \"aria-label\"? })."
+          "description": "Structured toggle items requiring visible label or icon with explicit \"aria-label\"."
         },
         {
           "name": "selectionMode",
           "type": "\"single\" | \"multiple\"",
           "required": false,
+          "defaultValue": "\"single\"",
           "description": "Discriminates single string selection vs multiple string[] selection."
+        },
+        {
+          "name": "orientation",
+          "type": "ToggleGroupOrientation",
+          "required": false,
+          "defaultValue": "\"horizontal\"",
+          "description": "Layout orientation (\"horizontal\" | \"vertical\")."
         },
         {
           "name": "aria-label",
@@ -3620,22 +3803,49 @@
           "description": "Accessible group label (mutually exclusive with aria-labelledby)."
         },
         {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "description": "ID reference labeling the group (mutually exclusive with aria-label)."
+        },
+        {
           "name": "value",
           "type": "string | null | readonly string[]",
           "required": false,
           "description": "Controlled active toggle value(s)."
         },
         {
+          "name": "defaultValue",
+          "type": "string | null | readonly string[]",
+          "required": false,
+          "description": "Uncontrolled initial active toggle value(s)."
+        },
+        {
           "name": "onValueChange",
           "type": "((value: string | null) => void) | ((value: string[]) => void)",
           "required": false,
           "description": "Typed value-change handler matching selectionMode."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables interactive toggle items across the group."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "description": "Prevents clearing the active selection in single mode when true."
         }
       ],
-      "defaults": {},
+      "defaults": {
+        "orientation": "\"horizontal\"",
+        "selectionMode": "\"single\""
+      },
       "slots": [],
       "a11y": [
-        "Enforces aria-label or aria-labelledby on the group root and supports icon-only aria-label per item."
+        "Enforces aria-label or aria-labelledby on the group root and enforces visible label or aria-label per item."
       ],
       "bilingualStrings": [],
       "do": [
@@ -3677,15 +3887,21 @@
           "description": "Accessible listbox name (mutually exclusive with aria-labelledby)."
         },
         {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "description": "ID reference labeling the listbox (mutually exclusive with aria-label)."
+        },
+        {
           "name": "value",
           "type": "string | null | readonly string[]",
-          "required": false,
+          "required": true,
           "description": "Controlled selected value(s)."
         },
         {
           "name": "onValueChange",
           "type": "((value: string) => void) | ((value: string[]) => void)",
-          "required": false,
+          "required": true,
           "description": "Typed selection handler matching selectionMode."
         }
       ],

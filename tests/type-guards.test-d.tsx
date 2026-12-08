@@ -294,12 +294,20 @@ export function verifyCompositeForwarding(): ReactElement[] {
       Extra
     </RadioGroup>,
     <RadioGroup key="rg-ok" label="Audio source" options={[{ value: "a", label: "Mic" }]} />,
+    // @ts-expect-error RadioGroup rejects boolean false label
+    <RadioGroup key="rg-false" label={false} options={[{ value: "a", label: "Mic" }]} />,
     // @ts-expect-error Slider range mode rejects scalar value
     <Slider key="sl-rangescalar" mode="range" startLabel="Min" endLabel="Max" value={10} />,
     // @ts-expect-error Slider range mode requires startLabel and endLabel
-    <Slider key="sl-nolabels" mode="range" value={{ start: 10, end: 50 }} />,
-    // @ts-expect-error Slider single mode rejects range object value
-    <Slider key="sl-singleobj" aria-label="Level" value={{ start: 10, end: 50 }} />,
+    <Slider key="sl-nolabels" mode="range" value={[10, 50]} />,
+    // @ts-expect-error Slider single mode rejects tuple range value
+    <Slider key="sl-singleobj" aria-label="Level" value={[10, 50]} />,
+    // @ts-expect-error Slider single mode bans startValueText
+    <Slider key="sl-svt" aria-label="Level" value={10} startValueText={() => "10"} />,
+    // @ts-expect-error TextInput rejects stepButtons
+    <TextInput key="ti-step" value="" stepButtons />,
+    // @ts-expect-error NumberInput rejects showCounter
+    <NumberInput key="num-counter" value={1} showCounter />,
     <Slider
       key="sl-single-ok"
       aria-label="Level"
@@ -322,6 +330,8 @@ export function verifyCompositeForwarding(): ReactElement[] {
     />,
     // @ts-expect-error ToggleGroup requires aria-label or aria-labelledby
     <ToggleGroup key="tg-noname" items={[{ value: "a", label: "A" }]} />,
+    // @ts-expect-error ToggleGroup icon-only item requires aria-label
+    <ToggleGroup key="tg-no-item-label" aria-label="View" items={[{ value: "a", icon }]} />,
     // @ts-expect-error ToggleGroup disallows children
     <ToggleGroup key="tg-children" aria-label="View" items={[{ value: "a", label: "A" }]}>
       Extra
@@ -341,6 +351,27 @@ export function verifyCompositeForwarding(): ReactElement[] {
       selectionMode="single"
       value={["a"]}
       items={[{ value: "a", label: "A" }]}
+    />,
+    <ToggleGroup
+      key="tg-single-cb"
+      aria-label="View"
+      value="a"
+      onValueChange={(next) => {
+        const checkSingle = (v: string | null) => v;
+        checkSingle(next);
+      }}
+      items={[{ value: "a", icon, "aria-label": "Grid" }]}
+    />,
+    <ToggleGroup
+      key="tg-multi-cb"
+      aria-label="View"
+      selectionMode="multiple"
+      value={["a"]}
+      onValueChange={(next) => {
+        const checkMulti = (v: string[]) => v;
+        checkMulti(next);
+      }}
+      items={[{ value: "a", label: "All" }]}
     />,
     // @ts-expect-error OptionList requires aria-label or aria-labelledby
     <OptionList key="ol-noname" options={[{ value: "a", label: "A" }]} />,
@@ -363,6 +394,28 @@ export function verifyCompositeForwarding(): ReactElement[] {
       selectionMode="single"
       value={["a"]}
       options={[{ value: "a", label: "A" }]}
+    />,
+    <OptionList
+      key="ol-single-cb"
+      aria-label="Scope"
+      selectionMode="single"
+      value="a"
+      onValueChange={(next) => {
+        const checkSingle = (v: string) => v;
+        checkSingle(next);
+      }}
+      options={[{ value: "a", label: "All" }]}
+    />,
+    <OptionList
+      key="ol-multi-cb"
+      aria-label="Scope"
+      selectionMode="multiple"
+      value={["a"]}
+      onValueChange={(next) => {
+        const checkMulti = (v: string[]) => v;
+        checkMulti(next);
+      }}
+      options={[{ value: "a", label: "All" }]}
     />,
   ];
 }

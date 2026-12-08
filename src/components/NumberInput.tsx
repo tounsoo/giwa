@@ -5,7 +5,7 @@ import {
 } from "@tounsoo/todae";
 import type { ReactNode } from "react";
 import { useGiwa } from "../providers/GiwaProvider";
-import { FieldShell, useInsideFormField, type StandaloneFieldProps } from "./fieldShell";
+import { FieldShell, type StandaloneFieldProps } from "./fieldShell";
 
 export type { NumberFormatOptions };
 
@@ -29,34 +29,18 @@ export function NumberInput({
   prefix,
   suffix,
   locale,
-  readOnly,
   className,
-  "aria-disabled": ariaDisabled,
-  "aria-invalid": ariaInvalid,
   ...inputProps
 }: NumberInputProps) {
-  const insideFormField = useInsideFormField();
   const { locale: giwaLocale } = useGiwa();
   const resolvedLocale = locale ?? giwaLocale;
   const rootClassName = ["giwa-number-input", className].filter(Boolean).join(" ");
 
-  const numberElement = insideFormField ? (
+  const numberElement = (
     <TodaeField.NumberInput
       {...inputProps}
       name={name}
       locale={resolvedLocale}
-      readOnly={disabled ? true : readOnly}
-      aria-disabled={disabled ? true : ariaDisabled}
-      aria-invalid={invalid ? true : ariaInvalid}
-      className={rootClassName}
-    />
-  ) : (
-    <TodaeField.NumberInput
-      {...inputProps}
-      locale={resolvedLocale}
-      readOnly={readOnly}
-      aria-disabled={ariaDisabled}
-      aria-invalid={ariaInvalid}
       className={rootClassName}
     />
   );

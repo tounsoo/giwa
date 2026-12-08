@@ -4,7 +4,7 @@ import {
   type FieldTextInputType,
 } from "@tounsoo/todae";
 import type { ReactNode } from "react";
-import { FieldShell, useInsideFormField, type StandaloneFieldProps } from "./fieldShell";
+import { FieldShell, type StandaloneFieldProps } from "./fieldShell";
 
 export type { FieldTextInputType as TextInputType };
 
@@ -29,33 +29,10 @@ export function TextInput({
   prefix,
   suffix,
   showCounter = false,
-  readOnly,
   className,
-  "aria-disabled": ariaDisabled,
-  "aria-invalid": ariaInvalid,
   ...inputProps
 }: TextInputProps) {
-  const insideFormField = useInsideFormField();
   const rootClassName = ["giwa-text-input", className].filter(Boolean).join(" ");
-
-  const inputElement = insideFormField ? (
-    <TodaeField.TextInput
-      {...inputProps}
-      name={name}
-      readOnly={disabled ? true : readOnly}
-      aria-disabled={disabled ? true : ariaDisabled}
-      aria-invalid={invalid ? true : ariaInvalid}
-      className={rootClassName}
-    />
-  ) : (
-    <TodaeField.TextInput
-      {...inputProps}
-      readOnly={readOnly}
-      aria-disabled={ariaDisabled}
-      aria-invalid={ariaInvalid}
-      className={rootClassName}
-    />
-  );
 
   return (
     <FieldShell
@@ -71,7 +48,7 @@ export function TextInput({
       suffix={suffix}
       showCounter={showCounter}
     >
-      {inputElement}
+      <TodaeField.TextInput {...inputProps} name={name} className={rootClassName} />
     </FieldShell>
   );
 }

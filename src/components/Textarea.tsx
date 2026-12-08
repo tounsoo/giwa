@@ -3,7 +3,7 @@ import {
   type FieldTextareaHighlight,
   type FieldTextareaProps,
 } from "@tounsoo/todae";
-import { FieldShell, useInsideFormField, type StandaloneFieldProps } from "./fieldShell";
+import { FieldShell, type StandaloneFieldProps } from "./fieldShell";
 
 export type { FieldTextareaHighlight as TextareaHighlight };
 
@@ -20,33 +20,10 @@ export function Textarea({
   customValidity,
   shellClassName,
   showCounter = false,
-  readOnly,
   className,
-  "aria-disabled": ariaDisabled,
-  "aria-invalid": ariaInvalid,
   ...textareaProps
 }: TextareaProps) {
-  const insideFormField = useInsideFormField();
   const rootClassName = ["giwa-textarea", className].filter(Boolean).join(" ");
-
-  const textareaElement = insideFormField ? (
-    <TodaeField.Textarea
-      {...textareaProps}
-      name={name}
-      readOnly={disabled ? true : readOnly}
-      aria-disabled={disabled ? true : ariaDisabled}
-      aria-invalid={invalid ? true : ariaInvalid}
-      className={rootClassName}
-    />
-  ) : (
-    <TodaeField.Textarea
-      {...textareaProps}
-      readOnly={readOnly}
-      aria-disabled={ariaDisabled}
-      aria-invalid={ariaInvalid}
-      className={rootClassName}
-    />
-  );
 
   return (
     <FieldShell
@@ -58,7 +35,7 @@ export function Textarea({
       shellClassName={shellClassName}
       showCounter={showCounter}
     >
-      {textareaElement}
+      <TodaeField.Textarea {...textareaProps} name={name} className={rootClassName} />
     </FieldShell>
   );
 }

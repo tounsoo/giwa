@@ -8,14 +8,14 @@ todae_access: published-only
 outcome: done-with-workaround
 events:
   - kind: workaround
-    looked_in: dist types | dist js
+    looked_in: dist types | schema
     todae_ref: node_modules/@tounsoo/todae/dist/components/Field.Select.d.ts
-    what: Field.TextInput, Field.Textarea, Field.NumberInput, and Field.Select omit disabled (and Field.Select omits id and name) so Field.Root owns field context, requiring GiwaFieldShellContext and FieldShell to support both standalone rendering and FormField nesting without double-wrapping Field.Root.
+    what: Field.TextInput, Field.Textarea, Field.NumberInput, and Field.Select omit disabled (and Field.Select omits id and name) so Field.Root owns field context, requiring GiwaFieldShellContext and FieldShell to synchronize child StandaloneFieldProps with FormField without double-wrapping Field.Root.
     minutes_lost: 20
     proposed_todae_change: "docs(field): document standalone vs composite Field.Root context detection and disabled/id/name ownership on Field controls"
   - kind: workaround
-    looked_in: dist js
-    todae_ref: node_modules/@tounsoo/todae/dist/index.js
+    looked_in: dist types | docs site
+    todae_ref: node_modules/@tounsoo/todae/dist/components/ToggleGroup.d.ts
     what: Button.Root and ToggleGroup.Item inspect direct React.Children without recursing into React.Fragment, requiring Giwa wrappers to return direct node arrays or children without Fragment wrappers.
     minutes_lost: 10
     proposed_todae_change: "fix(button): flatten React.Fragment children in Button.Root and ToggleGroup.Item icon/label normalization"

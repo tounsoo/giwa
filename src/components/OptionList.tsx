@@ -39,14 +39,18 @@ export type OptionListMultipleModeProps = Omit<
 export type OptionListProps = OptionListSingleModeProps | OptionListMultipleModeProps;
 
 function renderOptionListItems(options: readonly OptionListItem[]): ReactNode {
-  return options.map((item) => (
-    <TodaeOptionList.Option key={item.value} value={item.value} disabled={item.disabled}>
-      {item.label}
-      {hasSlotContent(item.detail) ? (
+  return options.map((item) =>
+    hasSlotContent(item.detail) ? (
+      <TodaeOptionList.Option key={item.value} value={item.value} disabled={item.disabled}>
+        {item.label}
         <TodaeOptionList.OptionDetail>{item.detail}</TodaeOptionList.OptionDetail>
-      ) : null}
-    </TodaeOptionList.Option>
-  ));
+      </TodaeOptionList.Option>
+    ) : (
+      <TodaeOptionList.Option key={item.value} value={item.value} disabled={item.disabled}>
+        {item.label}
+      </TodaeOptionList.Option>
+    ),
+  );
 }
 
 export function OptionList(props: OptionListProps) {

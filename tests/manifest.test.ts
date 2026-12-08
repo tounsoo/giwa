@@ -135,6 +135,44 @@ describe("Giwa manifest.json and agent surfaces", () => {
       ]) {
         expect(compNames).toContain(expectedComp);
       }
+
+      const byName = new Map(componentsList.filter(isRecord).map((c) => [asString(c["name"]), c]));
+      for (const fieldComp of ["TextInput", "Textarea", "Select", "NumberInput"]) {
+        const spec = byName.get(fieldComp);
+        expect(spec).toBeDefined();
+        const propNames =
+          spec && Array.isArray(spec["props"])
+            ? spec["props"].filter(isRecord).map((p) => asString(p["name"]))
+            : [];
+        for (const shellProp of [
+          "id",
+          "name",
+          "disabled",
+          "invalid",
+          "customValidity",
+          "shellClassName",
+        ]) {
+          expect(propNames).toContain(shellProp);
+        }
+      }
+
+      const numSpec = byName.get("NumberInput");
+      const numProps =
+        numSpec && Array.isArray(numSpec["props"])
+          ? numSpec["props"].filter(isRecord).map((p) => asString(p["name"]))
+          : [];
+      expect(numProps).toContain("leadingIcon");
+      expect(numProps).toContain("prefix");
+      expect(numProps).toContain("suffix");
+
+      const olSpec = byName.get("OptionList");
+      const olPropsMap = new Map(
+        olSpec && Array.isArray(olSpec["props"])
+          ? olSpec["props"].filter(isRecord).map((p) => [asString(p["name"]), p])
+          : [],
+      );
+      expect(olPropsMap.get("value")?.["required"]).toBe(true);
+      expect(olPropsMap.get("onValueChange")?.["required"]).toBe(true);
     }
 
     const primitives = parsed["reexportedPrimitives"];
