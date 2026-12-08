@@ -41,15 +41,21 @@ describe("Giwa token layer", () => {
 
     // Explicitly assert APCA contrast for Ceramic Indigo (hue 258) light & dark accent pairs
     const white = oklchToSrgb({ l: 1, c: 0, h: 0 });
-    const lightCanvas = oklchToSrgb({ l: 0.985, c: 0, h: 0 });
-    const gray950 = oklchToSrgb({ l: 0.15, c: 0.005, h: 250 });
+    const lightCanvas = oklchToSrgb({ l: 0.985, c: 0.004, h: 255 });
+    const gray950 = oklchToSrgb({ l: 0.145, c: 0.007, h: 255 });
     const lightAccent = oklchToSrgb({ l: 0.45, c: 0.14, h: 258 });
+    const lightAccentHover = oklchToSrgb({ l: 0.39, c: 0.145, h: 258 });
+    const lightAccentActive = oklchToSrgb({ l: 0.33, c: 0.13, h: 258 });
     const darkAccent = oklchToSrgb({ l: 0.85, c: 0.085, h: 258 });
+    const darkAccentHover = oklchToSrgb({ l: 0.79, c: 0.115, h: 258 });
     const darkAccentActive = oklchToSrgb({ l: 0.76, c: 0.125, h: 258 });
 
     expect(Math.abs(apcaContrast(white, lightAccent))).toBeGreaterThanOrEqual(60);
+    expect(Math.abs(apcaContrast(white, lightAccentHover))).toBeGreaterThanOrEqual(60);
+    expect(Math.abs(apcaContrast(white, lightAccentActive))).toBeGreaterThanOrEqual(60);
     expect(Math.abs(apcaContrast(lightAccent, lightCanvas))).toBeGreaterThanOrEqual(45);
     expect(Math.abs(apcaContrast(gray950, darkAccent))).toBeGreaterThanOrEqual(60);
+    expect(Math.abs(apcaContrast(gray950, darkAccentHover))).toBeGreaterThanOrEqual(60);
     expect(Math.abs(apcaContrast(gray950, darkAccentActive))).toBeGreaterThanOrEqual(60);
     expect(Math.abs(apcaContrast(darkAccent, gray950))).toBeGreaterThanOrEqual(45);
 

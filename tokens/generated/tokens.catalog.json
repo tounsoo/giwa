@@ -1651,7 +1651,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode ceramic indigo active accent."
+      "description": "Ceramic indigo brand accent active tone."
     },
     {
       "path": "color.accent.default",
@@ -1665,7 +1665,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode ceramic indigo brand accent."
+      "description": "Ceramic indigo brand accent default tone."
     },
     {
       "path": "color.accent.hover",
@@ -1679,7 +1679,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode ceramic indigo hover accent."
+      "description": "Ceramic indigo brand accent hover tone."
     },
     {
       "path": "color.accent.soft",
@@ -2267,7 +2267,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Text and icons on the light mode ceramic indigo accent (Lc >= 60)."
+      "description": "Foreground legible over the ceramic indigo brand accent (Lc >= 60)."
     },
     {
       "path": "color.status.critical.bg",
@@ -2449,7 +2449,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode ceramic indigo active accent."
+      "description": "Ceramic indigo brand accent active tone."
     },
     {
       "path": "color.accent.default",
@@ -2463,7 +2463,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode ceramic indigo brand accent."
+      "description": "Ceramic indigo brand accent default tone."
     },
     {
       "path": "color.accent.hover",
@@ -2477,7 +2477,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode ceramic indigo hover accent."
+      "description": "Ceramic indigo brand accent hover tone."
     },
     {
       "path": "color.accent.soft",
@@ -3065,7 +3065,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Text and icons on the light mode ceramic indigo accent (Lc >= 60)."
+      "description": "Foreground legible over the ceramic indigo brand accent (Lc >= 60)."
     },
     {
       "path": "color.status.critical.bg",

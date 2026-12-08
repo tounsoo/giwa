@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { buildCompanyTokens } from "@tounsoo/todae/tokens-builder";
 
 const ROOT = resolve(import.meta.dirname, "..");
@@ -34,6 +35,11 @@ export function rewriteGiwaCatalog(rawJson: string): string {
     if (!isRecord(entry)) return entry;
     const tokenPath = entry["path"];
     const cssVar = entry["cssVar"];
+    const cssValue = entry["cssValue"];
+    const nextCssValue =
+      typeof cssValue === "string"
+        ? cssValue.replace(/(?<![a-zA-Z0-9_-])--todae-giwa-([a-z0-9-]+)/g, "--giwa-$1")
+        : cssValue;
     if (
       typeof tokenPath === "string" &&
       tokenPath.startsWith("giwa.") &&
@@ -42,6 +48,13 @@ export function rewriteGiwaCatalog(rawJson: string): string {
       return {
         ...entry,
         cssVar: cssVar.replace(/^--todae-giwa-/, "--giwa-"),
+        cssValue: nextCssValue,
+      };
+    }
+    if (nextCssValue !== cssValue) {
+      return {
+        ...entry,
+        cssValue: nextCssValue,
       };
     }
     return entry;
@@ -99,6 +112,6 @@ async function main(): Promise<void> {
   console.log("Wrote tokens/generated/{todae-theme.css,tokens.catalog.json,todae-theme.types.ts}");
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   await main();
 }

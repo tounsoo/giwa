@@ -98,7 +98,7 @@ export function FormsAndValidationExample({ locale = "en" }: FormsAndValidationE
             </Alert.Root>
           ) : null}
 
-          <Form.Root onSubmit={handleSubmit}>
+          <Form.Root onSubmit={handleSubmit} onReset={handleReset}>
             <FormSection legend={t.sectionLegend} description={t.sectionDesc}>
               <FormField label={t.termLabel} description={t.termDesc} error={termError}>
                 <Field.TextInput
@@ -127,7 +127,7 @@ export function FormsAndValidationExample({ locale = "en" }: FormsAndValidationE
 
             <FormActions
               secondary={
-                <Button.Root type="button" variant="secondary" onClick={handleReset}>
+                <Button.Root type="reset" variant="secondary">
                   {t.cancel}
                 </Button.Root>
               }

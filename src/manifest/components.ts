@@ -40,7 +40,7 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
         type: "GiwaThemeOverrides",
         required: false,
         description:
-          "Typed dimension/number/fontWeight token overrides checked via THEME_OVERRIDE_TYPES.",
+          "Typed color, fontFamily, dimension, number, and fontWeight token overrides checked via THEME_OVERRIDE_TYPES.",
       },
       {
         name: "strings",
@@ -939,6 +939,7 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
     defaults: {
       searchable: "false",
       selectable: "false",
+      emptyTitleAs: '"h2"',
     },
     slots: [
       { name: "caption", description: "Visible/accessible Table.Caption heading." },

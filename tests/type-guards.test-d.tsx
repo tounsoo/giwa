@@ -5,6 +5,7 @@ import {
   DataTable,
   EmptyState,
   FilterBar,
+  GiwaProvider,
   IconButton,
   StatusBadge,
   Text,
@@ -46,11 +47,48 @@ export function verifyBannedProps(): ReactElement[] {
         { key: "id", header: "ID", cell: (row) => row.id, sortable: true },
       ]}
     />,
+    <GiwaProvider
+      key="8"
+      overrides={{
+        // @ts-expect-error Brand accent overrides require ThemeColorValue, not ThemeDimensionValue
+        "giwa.brand.accent": { value: 2, unit: "rem" },
+      }}
+    >
+      Content
+    </GiwaProvider>,
+    <GiwaProvider
+      key="9"
+      overrides={{
+        // @ts-expect-error Font family overrides require ThemeFontFamilyValue, not number
+        "giwa.brand.font-sans": 400,
+      }}
+    >
+      Content
+    </GiwaProvider>,
+    <GiwaProvider
+      key="10"
+      overrides={{
+        // @ts-expect-error Overridden Todae color tokens stay narrowed to ThemeColorValue
+        "color.accent.default": { value: 1, unit: "rem" },
+      }}
+    >
+      Content
+    </GiwaProvider>,
   ];
 }
 
 export function verifyCompositeForwarding(): ReactElement[] {
   return [
+    <GiwaProvider
+      key="provider"
+      overrides={{
+        "giwa.brand.accent": { colorSpace: "oklch", components: [0.45, 0.14, 258] },
+        "giwa.brand.font-sans": ["IBM Plex Sans", "IBM Plex Sans KR", "sans-serif"],
+        "giwa.layout.page": { value: 2, unit: "rem" },
+      }}
+    >
+      Content
+    </GiwaProvider>,
     <AppShell key="shell" id="main-shell" data-test="ok" brand="Giwa" sidebar={<nav />}>
       Content
     </AppShell>,

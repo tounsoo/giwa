@@ -84,7 +84,7 @@
           "name": "overrides",
           "type": "GiwaThemeOverrides",
           "required": false,
-          "description": "Typed dimension/number/fontWeight token overrides checked via THEME_OVERRIDE_TYPES."
+          "description": "Typed color, fontFamily, dimension, number, and fontWeight token overrides checked via THEME_OVERRIDE_TYPES."
         },
         {
           "name": "strings",
@@ -1140,7 +1140,8 @@
       ],
       "defaults": {
         "searchable": "false",
-        "selectable": "false"
+        "selectable": "false",
+        "emptyTitleAs": "\"h2\""
       },
       "slots": [
         {

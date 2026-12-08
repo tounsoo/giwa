@@ -53,7 +53,7 @@ const DESTRUCTIVE_RE =
   /\b(?:delete|remove|destroy|revoke|archive|purge|erase|reset|permanently)\b|삭제|제거|영구|해지|폐기|초기화/i;
 
 const LAYOUT_ALIAS_RE =
-  /(?<![a-zA-Z0-9-])--(?:(?:space|app|todae-giwa)-)?layout-(tight|inline|group|kicker|card|section|page)(?![a-zA-Z0-9-])/g;
+  /(?<![a-zA-Z0-9_-])--(?:(?:space|app|todae-giwa)-)?layout-(tight|inline|group|kicker|card|section|page)(?![a-zA-Z0-9_-])/g;
 
 function detectTsLang(filePath: string): "ts" | "tsx" | "js" | "jsx" | null {
   const ext = extname(filePath).toLowerCase();

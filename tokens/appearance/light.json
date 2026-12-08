@@ -2,23 +2,23 @@
   "color": {
     "accent": {
       "default": {
-        "$description": "Light mode ceramic indigo brand accent.",
+        "$description": "Ceramic indigo brand accent default tone.",
         "$type": "color",
         "$value": { "$ref": "#/color/giwa/600/$value" }
       },
       "hover": {
-        "$description": "Light mode ceramic indigo hover accent.",
+        "$description": "Ceramic indigo brand accent hover tone.",
         "$type": "color",
         "$value": { "$ref": "#/color/giwa/700/$value" }
       },
       "active": {
-        "$description": "Light mode ceramic indigo active accent.",
+        "$description": "Ceramic indigo brand accent active tone.",
         "$type": "color",
         "$value": { "$ref": "#/color/giwa/800/$value" }
       }
     },
     "on-accent": {
-      "$description": "Text and icons on the light mode ceramic indigo accent (Lc >= 60).",
+      "$description": "Foreground legible over the ceramic indigo brand accent (Lc >= 60).",
       "$type": "color",
       "$value": { "$ref": "#/color/gray/0/$value" }
     }
