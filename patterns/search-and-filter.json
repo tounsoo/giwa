@@ -1,0 +1,32 @@
+{
+  "id": "search-and-filter",
+  "tier": "v1",
+  "title": {
+    "en": "Search & Filter",
+    "ko": "검색과 필터"
+  },
+  "summary": "Interactive collection discovery combining a labeled FormField search input, an OptionList scope selector, multi-facet FilterBar with removable chips, and EmptyState recovery.",
+  "anatomy": [
+    "PageHeader framing the searchable collection and current match status",
+    "FormField wrapping controlled Field.TextInput (type='search') for live keyword filtering",
+    "OptionList scope selector switching target collections cleanly via arrow keys or clicks",
+    "FilterBar with Toolbar facet menus, removable active filter chips, Clear all, and result counts",
+    "Accessible result Card list with StatusBadge states and one-click EmptyState reset fallback"
+  ],
+  "components": [
+    "FilterBar",
+    "FormField",
+    "PageHeader",
+    "StatusBadge",
+    "EmptyState",
+    "Text",
+    "GiwaProvider"
+  ],
+  "rules": ["giwa/no-raw-todae-primitive", "giwa/no-deprecated-api"],
+  "docsPath": {
+    "en": "docs/patterns/en/search-and-filter.md",
+    "ko": "docs/patterns/ko/search-and-filter.md"
+  },
+  "skillPath": "skills/giwa-search-and-filter/SKILL.md",
+  "examplePath": "src/examples/search-and-filter.tsx"
+}

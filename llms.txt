@@ -62,6 +62,12 @@
 - `dialogs-and-confirmation` (`docs/patterns/en/dialogs-and-confirmation.md`, `docs/patterns/ko/dialogs-and-confirmation.md`, `skills/giwa-dialogs-and-confirmation/SKILL.md`)
 - `notifications-and-toasts` (`docs/patterns/en/notifications-and-toasts.md`, `docs/patterns/ko/notifications-and-toasts.md`, `skills/giwa-notifications-and-toasts/SKILL.md`)
 
+## Patterns (v1)
+
+- `search-and-filter` (`docs/patterns/en/search-and-filter.md`, `docs/patterns/ko/search-and-filter.md`, `skills/giwa-search-and-filter/SKILL.md`)
+- `settings` (`docs/patterns/en/settings.md`, `docs/patterns/ko/settings.md`, `skills/giwa-settings/SKILL.md`)
+- `onboarding` (`docs/patterns/en/onboarding.md`, `docs/patterns/ko/onboarding.md`, `skills/giwa-onboarding/SKILL.md`)
+
 ## CLI Commands
 
 - `giwa lint [--fix] [--json] [paths...]`: Runs TS/TSX + CSS rules
