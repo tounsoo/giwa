@@ -1,0 +1,33 @@
+or {
+  `<$tag $attrs>$_</$tag>` as $el where {
+    $tag <: `Dialog.Root`,
+    $attrs <: contains or { `role="alertdialog"`, `role={"alertdialog"}`, `role={'alertdialog'}` },
+    register_diagnostic(span = $el, message = `Use <ConfirmDialog> from @tounsoo/giwa instead of raw <Dialog.Root role="alertdialog">.`, severity = "error")
+  },
+  `<$tag $attrs />` as $el where {
+    $tag <: `Dialog.Root`,
+    $attrs <: contains or { `role="alertdialog"`, `role={"alertdialog"}`, `role={'alertdialog'}` },
+    register_diagnostic(span = $el, message = `Use <ConfirmDialog> from @tounsoo/giwa instead of raw <Dialog.Root role="alertdialog">.`, severity = "error")
+  },
+  `<$tag $attrs>$children</$tag>` as $el where {
+    $tag <: `Field.Group`,
+    $children <: contains `Label.Root`,
+    $children <: contains `Field.Root`,
+    register_diagnostic(span = $el, message = "Use <FormField> from @tounsoo/giwa instead of raw <Field.Group> + <Label.Root> + <Field.Root>.", severity = "error")
+  },
+  `<$tag $attrs>$children</$tag>` as $el where {
+    $tag <: `Button.Root`,
+    $children <: contains `Button.Icon`,
+    not $children <: r"[\s\S]*</Button\.Icon>[\s\S]*\S[\s\S]*",
+    not $children <: r"[\s\S]*\S[\s\S]*<Button\.Icon[\s\S]*",
+    register_diagnostic(span = $el, message = "Use <IconButton> from @tounsoo/giwa instead of raw icon-only <Button.Root> + <Button.Icon>.", severity = "error")
+  },
+  `<$tag $attrs />` as $el where {
+    $tag <: `EmptyState.Root`,
+    register_diagnostic(span = $el, message = "Use <EmptyState> from @tounsoo/giwa instead of raw <EmptyState.Root>.", severity = "error")
+  },
+  `<$tag $attrs>$_</$tag>` as $el where {
+    $tag <: `EmptyState.Root`,
+    register_diagnostic(span = $el, message = "Use <EmptyState> from @tounsoo/giwa instead of raw <EmptyState.Root>.", severity = "error")
+  }
+}

@@ -1,0 +1,18 @@
+or {
+  `<$tag $attrs />` as $el where {
+    $tag <: `IconButton`,
+    or {
+      not $attrs <: contains or { `aria-label="$_"`, `aria-label='$_'`, `aria-label={$_}` },
+      $attrs <: r"(?s)[\s\S]*\baria-label\s*=\s*(?:\"\"|\'\'|\{\s*\"\"|\{\s*\'\'|\{\s*``|\"[ \t]+\"|\'[ \t]+\'|\{\s*\"[ \t]+\"|\{\s*\'[ \t]+\'|\{\s*`[ \t]*`)[\s\S]*"
+    },
+    register_diagnostic(span = $el, message = "Provide a non-empty aria-label on <IconButton> so screen readers can name the button.", severity = "error")
+  },
+  `<$tag $attrs>$children</$tag>` as $el where {
+    $tag <: `IconButton`,
+    or {
+      not $attrs <: contains or { `aria-label="$_"`, `aria-label='$_'`, `aria-label={$_}` },
+      $attrs <: r"(?s)[\s\S]*\baria-label\s*=\s*(?:\"\"|\'\'|\{\s*\"\"|\{\s*\'\'|\{\s*``|\"[ \t]+\"|\'[ \t]+\'|\{\s*\"[ \t]+\"|\{\s*\'[ \t]+\'|\{\s*`[ \t]*`)[\s\S]*"
+    },
+    register_diagnostic(span = $el, message = "Provide a non-empty aria-label on <IconButton> so screen readers can name the button.", severity = "error")
+  }
+}

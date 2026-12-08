@@ -1,0 +1,101 @@
+name: Giwa Consumer CI
+
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        description: Node.js version to install
+        required: false
+        type: string
+        default: "22"
+      pnpm-version:
+        description: Optional pnpm version override (leave empty when packageManager is set in package.json)
+        required: false
+        type: string
+        default: ""
+      lint-path:
+        description: Source path to scan with giwa lint and giwa adopt
+        required: false
+        type: string
+        default: "src"
+      use-vite-plus:
+        description: Whether the consumer uses Vite+ (vp check and vp test)
+        required: false
+        type: boolean
+        default: true
+      lint-script:
+        description: Optional package.json lint script to run for non-Vite+ consumers (e.g., eslint or biome)
+        required: false
+        type: string
+        default: ""
+      run-adopt:
+        description: Whether to print a Giwa adoption summary report
+        required: false
+        type: boolean
+        default: true
+
+jobs:
+  giwa-verify:
+    name: Giwa Consumer Verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm (packageManager field)
+        if: ${{ inputs.pnpm-version == '' }}
+        uses: pnpm/action-setup@v4
+
+      - name: Setup pnpm (explicit version)
+        if: ${{ inputs.pnpm-version != '' }}
+        uses: pnpm/action-setup@v4
+        with:
+          version: ${{ inputs.pnpm-version }}
+
+      - name: Setup Vite+ and Node
+        if: ${{ inputs.use-vite-plus }}
+        uses: voidzero-dev/setup-vp@v1.22.0
+        with:
+          node-version: ${{ inputs.node-version }}
+
+      - name: Setup Node (non-Vite+ consumers)
+        if: ${{ !inputs.use-vite-plus }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node-version }}
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run giwa doctor
+        run: pnpm exec giwa doctor --json
+
+      - name: Run giwa lint (TSX + CSS)
+        env:
+          GIWA_LINT_PATH: ${{ inputs.lint-path }}
+        run: pnpm exec giwa lint "$GIWA_LINT_PATH"
+
+      - name: Run Vite+ check (format, oxlint, typecheck)
+        if: ${{ inputs.use-vite-plus }}
+        run: vp check --deny-warnings
+
+      - name: Run Vite+ tests
+        if: ${{ inputs.use-vite-plus }}
+        run: vp test
+
+      - name: Run consumer lint script (non-Vite+)
+        if: ${{ !inputs.use-vite-plus && inputs.lint-script != '' }}
+        env:
+          GIWA_LINT_SCRIPT: ${{ inputs.lint-script }}
+        run: pnpm run "$GIWA_LINT_SCRIPT"
+
+      - name: Run consumer tests (non-Vite+)
+        if: ${{ !inputs.use-vite-plus }}
+        run: pnpm test
+
+      - name: Print Giwa adoption report
+        if: ${{ inputs.run-adopt }}
+        env:
+          GIWA_LINT_PATH: ${{ inputs.lint-path }}
+        run: pnpm exec giwa adopt "$GIWA_LINT_PATH" --format md

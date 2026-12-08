@@ -2,7 +2,23 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
-import { OXLINT_CAPABILITIES } from "../lint/adapters/capabilities";
+import {
+  formatAdoptionHtml,
+  formatAdoptionJson,
+  formatAdoptionMarkdown,
+  scanAdoption,
+} from "../adoption/index";
+import {
+  CODEMOD_TRANSFORMS,
+  isCodemodTransformId,
+  runCodemodOnFiles,
+  type CodemodSelection,
+} from "../codemod/index";
+import {
+  BIOME_CAPABILITIES,
+  ESLINT_CAPABILITIES,
+  OXLINT_CAPABILITIES,
+} from "../lint/adapters/capabilities";
 import { applyFixes, collectLintFiles, lintText } from "../lint/core/index";
 import type { LintDiagnostic } from "../lint/core/types";
 import { asString, isRecord } from "../utils/isRecord";
@@ -317,12 +333,27 @@ function runDoctorCommand(argv: readonly string[], cwd: string): number {
     }
   }
 
-  const adapters = [OXLINT_CAPABILITIES];
-  checks.push({
-    id: "oxlint-adapter",
-    status: "pass",
-    detail: `Oxlint enforces ${OXLINT_CAPABILITIES.supportedRules.length} TS rules; run giwa lint in CI for CSS coverage.`,
-  });
+  const adapters = [OXLINT_CAPABILITIES, ESLINT_CAPABILITIES, BIOME_CAPABILITIES];
+  const oxlintMissing = OXLINT_CAPABILITIES.unsupportedRules.map((u) => u.ruleId).join(", ");
+  const eslintMissing = ESLINT_CAPABILITIES.unsupportedRules.map((u) => u.ruleId).join(", ");
+  const biomeMissing = BIOME_CAPABILITIES.unsupportedRules.map((u) => u.ruleId).join(", ");
+  checks.push(
+    {
+      id: "oxlint-adapter",
+      status: "pass",
+      detail: `Oxlint enforces ${OXLINT_CAPABILITIES.supportedRules.length} TS rules; use giwa lint for: ${oxlintMissing}.`,
+    },
+    {
+      id: "eslint-adapter",
+      status: "pass",
+      detail: `ESLint enforces ${ESLINT_CAPABILITIES.supportedRules.length} TS rules; use giwa lint for: ${eslintMissing}.`,
+    },
+    {
+      id: "biome-adapter",
+      status: "pass",
+      detail: `Biome enforces ${BIOME_CAPABILITIES.supportedRules.length} GritQL rules (no autofix or giwa-ignore); use giwa lint for: ${biomeMissing}.`,
+    },
+  );
 
   const payload = {
     ok: !hasFailure,
@@ -660,15 +691,136 @@ function runScaffoldCommand(argv: readonly string[], cwd: string, packageRoot: s
   return 0;
 }
 
+function runCodemodCommand(argv: readonly string[], cwd: string): number {
+  const { flags, positionals, unknownFlags } = parseFlags(
+    argv,
+    new Set(["--write", "--json"]),
+    new Set(),
+  );
+  if (flags.has("--help")) {
+    const names = CODEMOD_TRANSFORMS.map((t) => t.id).join(" | ");
+    console.log(`Usage: giwa codemod <all | ${names}> [<paths...>] [--write] [--json]`);
+    return 0;
+  }
+  if (unknownFlags.length > 0) {
+    console.error(`Unknown option(s) for giwa codemod: ${unknownFlags.join(", ")}`);
+    return 1;
+  }
+
+  const selectionRaw = positionals[0];
+  if (!selectionRaw) {
+    const available = ["all", ...CODEMOD_TRANSFORMS.map((t) => t.id)].join(", ");
+    console.error(`Expected codemod transform name. Available: ${available}`);
+    return 1;
+  }
+
+  let selection: CodemodSelection;
+  if (selectionRaw === "all") {
+    selection = "all";
+  } else if (isCodemodTransformId(selectionRaw)) {
+    selection = selectionRaw;
+  } else {
+    const available = ["all", ...CODEMOD_TRANSFORMS.map((t) => t.id)].join(", ");
+    console.error(`Unknown codemod "${selectionRaw}". Available: ${available}`);
+    return 1;
+  }
+
+  const targetArgs = positionals.slice(1);
+  const targets = targetArgs.length > 0 ? targetArgs.map((p) => resolve(cwd, p)) : [cwd];
+  const write = flags.has("--write");
+  const json = flags.has("--json");
+
+  let summary;
+  try {
+    summary = runCodemodOnFiles(targets, { transform: selection, write });
+  } catch (error: unknown) {
+    console.error(error instanceof Error ? error.message : "Failed to run codemod.");
+    return 1;
+  }
+
+  if (json) {
+    console.log(JSON.stringify(summary, null, 2));
+  } else {
+    console.log(
+      `giwa codemod (${selection}): ${String(summary.filesChanged)} of ${String(summary.filesScanned)} file(s) ${write ? "updated" : "would change"}.`,
+    );
+    for (const entry of summary.results) {
+      if (entry.changed) {
+        console.log(`  ${entry.filePath}: ${entry.appliedTransforms.join(", ")}`);
+      }
+    }
+  }
+  return 0;
+}
+
+function runAdoptCommand(argv: readonly string[], cwd: string): number {
+  const { flags, values, positionals, unknownFlags } = parseFlags(
+    argv,
+    new Set(),
+    new Set(["--format", "--out"]),
+  );
+  if (flags.has("--help")) {
+    console.log("Usage: giwa adopt [<paths...>] [--format json|md|html] [--out <file>]");
+    return 0;
+  }
+  if (unknownFlags.length > 0) {
+    console.error(`Unknown option(s) for giwa adopt: ${unknownFlags.join(", ")}`);
+    return 1;
+  }
+
+  const format = values.get("--format") ?? "md";
+  if (format !== "json" && format !== "md" && format !== "html") {
+    console.error(`Unsupported format "${format}". Expected "json", "md", or "html".`);
+    return 1;
+  }
+
+  let report;
+  try {
+    report = scanAdoption(positionals, cwd);
+  } catch (error: unknown) {
+    console.error(error instanceof Error ? error.message : "Failed to scan adoption.");
+    return 1;
+  }
+
+  const formatted =
+    format === "json"
+      ? formatAdoptionJson(report)
+      : format === "html"
+        ? formatAdoptionHtml(report)
+        : formatAdoptionMarkdown(report);
+
+  if (values.has("--out")) {
+    const outArg = values.get("--out")?.trim() ?? "";
+    if (!outArg) {
+      console.error("Expected non-empty path after --out.");
+      return 1;
+    }
+    const outPath = resolve(cwd, outArg);
+    try {
+      mkdirSync(dirname(outPath), { recursive: true });
+      writeFileSync(outPath, formatted, "utf8");
+    } catch (error: unknown) {
+      console.error(error instanceof Error ? error.message : `Failed to write ${outPath}.`);
+      return 1;
+    }
+    console.log(`Adoption report written to ${outPath}`);
+  } else {
+    process.stdout.write(formatted);
+  }
+  return 0;
+}
+
 function printHelp(): void {
   console.log(`giwa CLI (@tounsoo/giwa)
 
 Commands:
-  giwa lint [--fix] [--json] [paths...]   Run Giwa TS/TSX & CSS lint rules
-  giwa doctor [--json]                    Verify Todae pin, CSS layer order, and adapters
-  giwa info <component> [--json]          Show component contract from manifest.json
-  giwa pattern [<id>] [--lang en|ko]      Inspect documented Giwa patterns
-  giwa scaffold <name> [--out <path>]     Generate lint-clean TSX starter code`);
+  giwa lint [--fix] [--json] [paths...]          Run Giwa TS/TSX & CSS lint rules
+  giwa doctor [--json]                           Verify Todae pin, CSS layer order, and adapters
+  giwa info <component> [--json]                 Show component contract from manifest.json
+  giwa pattern [<id>] [--lang en|ko]             Inspect documented Giwa patterns
+  giwa scaffold <name> [--out <path>]            Generate lint-clean TSX starter code
+  giwa codemod <transform|all> [paths...]        Run idempotent migration transforms (--write)
+  giwa adopt [paths...] [--format json|md|html]  Measure Giwa adoption across a codebase`);
 }
 
 export function runCliCommand(argv: readonly string[], cwd = process.cwd()): number {
@@ -686,6 +838,10 @@ export function runCliCommand(argv: readonly string[], cwd = process.cwd()): num
       return runPatternCommand(rest, packageRoot);
     case "scaffold":
       return runScaffoldCommand(rest, cwd, packageRoot);
+    case "codemod":
+      return runCodemodCommand(rest, cwd);
+    case "adopt":
+      return runAdoptCommand(rest, cwd);
     case undefined:
     case "--help":
     case "-h":

@@ -91,6 +91,13 @@ describe("giwa CLI", () => {
     if (!isRecord(parsed)) return;
     expect(parsed["ok"]).toBe(true);
     expect(Array.isArray(parsed["adapters"])).toBe(true);
+    if (Array.isArray(parsed["adapters"])) {
+      const adapterNames = parsed["adapters"]
+        .filter(isRecord)
+        .map((a) => (typeof a["adapter"] === "string" ? a["adapter"] : ""))
+        .sort();
+      expect(adapterNames).toEqual(["biome", "eslint", "oxlint"]);
+    }
 
     const tmp = mkdtempSync(join(tmpdir(), "giwa-cli-doctor-"));
     try {

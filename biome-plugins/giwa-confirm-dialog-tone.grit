@@ -1,0 +1,20 @@
+or {
+  `<$tag $attrs />` as $el where {
+    $tag <: `ConfirmDialog`,
+    not $attrs <: contains or { `confirmTone="critical"`, `confirmTone={"critical"}`, `confirmTone={'critical'}`, `tone="critical"`, `tone={"critical"}`, `tone={'critical'}` },
+    or {
+      $attrs <: r"(?is)[\s\S]*\b(?:title|confirmLabel)\s*=\s*(?:\"[^\"]*(?:\b(?:delete|remove|destroy|revoke|archive|purge|erase|reset|permanently)\b|삭제|제거|영구|폐기|초기화|해지)[^\"]*\"|'[^']*(?:\b(?:delete|remove|destroy|revoke|archive|purge|erase|reset|permanently)\b|삭제|제거|영구|폐기|초기화|해지)[^']*')[\s\S]*",
+      $attrs <: r"(?is)[\s\S]*\b(?:title|confirmLabel)\s*=\s*\{\s*(?:\"[^\"]*(?:\b(?:delete|remove|destroy|revoke|archive|purge|erase|reset|permanently)\b|삭제|제거|영구|폐기|초기화|해지)[^\"]*\"|'[^']*(?:\b(?:delete|remove|destroy|revoke|archive|purge|erase|reset|permanently)\b|삭제|제거|영구|폐기|초기화|해지)[^']*')\s*\}[\s\S]*"
+    },
+    register_diagnostic(span = $el, message = `Use confirmTone="critical" on <ConfirmDialog> for destructive actions.`, severity = "error")
+  },
+  `<$tag $attrs>$_</$tag>` as $el where {
+    $tag <: `ConfirmDialog`,
+    not $attrs <: contains or { `confirmTone="critical"`, `confirmTone={"critical"}`, `confirmTone={'critical'}`, `tone="critical"`, `tone={"critical"}`, `tone={'critical'}` },
+    or {
+      $attrs <: r"(?is)[\s\S]*\b(?:title|confirmLabel)\s*=\s*(?:\"[^\"]*(?:\b(?:delete|remove|destroy|revoke|archive|purge|erase|reset|permanently)\b|삭제|제거|영구|폐기|초기화|해지)[^\"]*\"|'[^']*(?:\b(?:delete|remove|destroy|revoke|archive|purge|erase|reset|permanently)\b|삭제|제거|영구|폐기|초기화|해지)[^']*')[\s\S]*",
+      $attrs <: r"(?is)[\s\S]*\b(?:title|confirmLabel)\s*=\s*\{\s*(?:\"[^\"]*(?:\b(?:delete|remove|destroy|revoke|archive|purge|erase|reset|permanently)\b|삭제|제거|영구|폐기|초기화|해지)[^\"]*\"|'[^']*(?:\b(?:delete|remove|destroy|revoke|archive|purge|erase|reset|permanently)\b|삭제|제거|영구|폐기|초기화|해지)[^']*')\s*\}[\s\S]*"
+    },
+    register_diagnostic(span = $el, message = `Use confirmTone="critical" on <ConfirmDialog> for destructive actions.`, severity = "error")
+  }
+}
