@@ -15,7 +15,7 @@
 - `AppShell` (`@tounsoo/giwa`) — 건너뛰기 링크, Splitter, Drawer, 헤더 토글이 결합된 셸 프레임
 - `IconButton` (`@tounsoo/giwa`) — 필수 `aria-label`을 강제하는 아이콘 버튼
 - `PageHeader`, `Text`, `GiwaProvider` (`@tounsoo/giwa`)
-- `Nav.Root`, `Nav.Group`, `Nav.Item`, `Nav.Link`, `Stack.Root` (`@tounsoo/todae`)
+- `Nav.Root`, `Nav.Group`, `Nav.Item`, `Nav.Link`, `Stack.Root` (`@tounsoo/giwa` 재내보내기 프리미티브)
 
 ## 마이크로카피 (Microcopy)
 

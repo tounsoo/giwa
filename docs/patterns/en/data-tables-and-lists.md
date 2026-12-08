@@ -13,7 +13,7 @@ Collection browsing, multi-facet filtering, sorting, row selection with bulk act
 - `DataTable` (`@tounsoo/giwa`) — sortable, searchable, selectable, paginated data table
 - `FilterBar` (`@tounsoo/giwa`) — multi-facet dropdown menus, removable chips, and focus handoff
 - `StatusBadge`, `PageHeader`, `EmptyState`, `GiwaProvider` (`@tounsoo/giwa`)
-- `Button.Root`, `Stack.Root` (`@tounsoo/todae`)
+- `Button.Root`, `Stack.Root` (re-exported primitives from `@tounsoo/giwa`)
 
 ## Microcopy
 

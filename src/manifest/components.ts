@@ -70,7 +70,7 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
       "All 65 Todae Strings keys plus Giwa skipLink, cancel, confirm, statusLabels, dataTable, emptyLoadingError",
     ],
     do: [
-      "Wrap the app root once in GiwaProvider alongside @tounsoo/todae/todae.css, @tounsoo/giwa/tokens.css, and @tounsoo/giwa/styles.css.",
+      "Wrap the app root once in GiwaProvider alongside @tounsoo/giwa/styles.css (self-contained with Foundation layers and tokens).",
     ],
     dont: [
       "Do not mount redundant nested ThemeProvider + StringsProvider stacks when GiwaProvider already configures them.",

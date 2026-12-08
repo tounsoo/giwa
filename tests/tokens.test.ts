@@ -129,8 +129,16 @@ describe("Giwa token layer", () => {
       expect(distTokens).toContain("--giwa-layout-page");
       expect(distTokens).toContain("--giwa-brand-accent");
       expect(distTokens).not.toMatch(/^[\t ]*--todae-giwa-/m);
+      expect(distStyles).toContain("@layer reset, todae, giwa, app;");
+      expect(distStyles).toContain(
+        "@layer todae.reset, todae.base, todae.components, todae.theme;",
+      );
+      expect(distStyles).toContain("@layer todae.components");
+      expect(distStyles).toContain("@layer todae.theme");
+      expect(distStyles).toContain("--giwa-layout-page");
+      expect(distStyles).toContain("--giwa-brand-accent");
       expect(distStyles).toContain("@layer giwa");
-      expect(distStyles).not.toContain("--todae-giwa-");
+      expect(distStyles).not.toMatch(/^[\t ]*--todae-giwa-/m);
     }
   });
 });

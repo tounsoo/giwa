@@ -1,9 +1,9 @@
-import { Nav } from "@tounsoo/todae";
 import { useState } from "react";
 import {
   AppShell,
   GiwaProvider,
   IconButton,
+  Nav,
   PageHeader,
   StatusBadge,
   Text,

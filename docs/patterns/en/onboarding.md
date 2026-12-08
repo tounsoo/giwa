@@ -13,7 +13,7 @@ Multi-step first-run setup pairing ordered progress steps, dismissible contextua
 
 - `PageHeader`, `FormSection`, `FormField`, `FormActions` (`@tounsoo/giwa`)
 - `StatusBadge`, `Text`, `GiwaProvider` (`@tounsoo/giwa`)
-- `Steps`, `Coachmark`, `Field.TextInput`, `Button.Root`, `Stack.Root` (`@tounsoo/todae`)
+- `Steps`, `Coachmark`, `Field.TextInput`, `Button.Root`, `Stack.Root` (re-exported primitives from `@tounsoo/giwa`)
 
 ## Microcopy
 

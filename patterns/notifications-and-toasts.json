@@ -5,14 +5,14 @@
     "en": "Notifications & Toasts",
     "ko": "알림과 토스트"
   },
-  "summary": "Feedback taxonomy coordinating non-blocking Toaster announcements (createGiwaToaster), inline Alert.Root persistence for errors requiring user action, and StatusBadge state indicators.",
+  "summary": "Feedback taxonomy coordinating non-blocking Toaster announcements (createGiwaToaster), persistent inline Banner notices for issues requiring user action, and StatusBadge state indicators.",
   "anatomy": [
     "Single module-level createGiwaToaster store mounted once in Toaster",
     "StatusBadge indicating persistent record state inside PageHeader or cards",
-    "Inline Alert.Root banner preserving actionable errors and recovery copy",
+    "Inline Banner preserving actionable warnings and recovery copy",
     "Ephemeral toast notifications with optional single Undo/Retry action"
   ],
-  "components": ["Toaster", "PageHeader", "StatusBadge", "Text", "GiwaProvider"],
+  "components": ["Toaster", "Banner", "PageHeader", "StatusBadge", "Text", "GiwaProvider"],
   "rules": ["giwa/no-raw-todae-primitive", "giwa/no-raw-color"],
   "docsPath": {
     "en": "docs/patterns/en/notifications-and-toasts.md",

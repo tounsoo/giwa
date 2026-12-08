@@ -16,7 +16,7 @@ Standard structure for multi-section forms, inline helper text, accessible valid
 - `FormField` (`@tounsoo/giwa`) — accessible label, description, required indicator, and error binding
 - `FormActions` (`@tounsoo/giwa`) — action bar enforcing visual alignment and single primary commit hierarchy
 - `PageHeader`, `Text`, `GiwaProvider` (`@tounsoo/giwa`)
-- `Form.Root`, `Field.TextInput`, `Field.Textarea`, `Alert.Root`, `Button.Root` (`@tounsoo/todae`)
+- `Form.Root`, `Field.TextInput`, `Field.Textarea`, `Alert.Root`, `Button.Root` (re-exported primitives from `@tounsoo/giwa`)
 
 ## Microcopy
 

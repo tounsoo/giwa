@@ -1,10 +1,11 @@
-import { Button, Stack } from "@tounsoo/todae";
 import { useState } from "react";
 import {
+  Button,
   ConfirmDialog,
   createGiwaToaster,
   GiwaProvider,
   PageHeader,
+  Stack,
   Text,
   Toaster,
   type GiwaLocale,

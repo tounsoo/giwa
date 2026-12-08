@@ -1,14 +1,19 @@
-import { Button, Coachmark, Field, Stack, Steps, type StepsStatus } from "@tounsoo/todae";
 import { useRef, useState } from "react";
 import {
+  Button,
+  Coachmark,
+  Field,
   FormActions,
   FormField,
   FormSection,
   GiwaProvider,
   PageHeader,
+  Stack,
   StatusBadge,
+  Steps,
   Text,
   type GiwaLocale,
+  type StepsStatus,
 } from "../index";
 
 export interface OnboardingExampleProps {
