@@ -1370,7 +1370,8 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
         name: "triggerLabel",
         type: "string",
         required: false,
-        description: "Accessible name for icon-only trigger (defaults to strings.moreActions).",
+        description:
+          "Explicit accessible name for Menu.Trigger (defaults to strings.moreActions for icon-only triggers).",
       },
       {
         name: "triggerVariant",
@@ -1384,7 +1385,7 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
         type: "string",
         required: false,
         description:
-          "Accessible label on Menu.Content (defaults to triggerLabel or strings.moreActions).",
+          "Optional aria-label override on Menu.Content; when omitted, Todae links Menu.Content via aria-labelledby to Menu.Trigger.",
       },
       {
         name: "disabled",
@@ -1398,7 +1399,7 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
     slots: [{ name: "trigger", description: "Custom trigger label content." }],
     a11y: [
       "Menu.Trigger owns the accessible button directly (never nests <button> elements).",
-      "Always provides non-empty aria-label on icon-only triggers and Menu.Content.",
+      "Provides localized aria-label on icon-only triggers and inherits Menu.Trigger aria-labelledby on Menu.Content unless label/triggerLabel overrides it.",
     ],
     bilingualStrings: ["strings.moreActions"],
     do: ['Use tone="critical" on destructive menu items such as Delete or Revoke.'],

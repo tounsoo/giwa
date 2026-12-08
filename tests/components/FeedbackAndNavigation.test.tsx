@@ -126,6 +126,8 @@ describe("Feedback, disclosure & menu components (Banner, LoadingState, ErrorSta
     );
 
     expect(errorRef.current).toBeInstanceOf(HTMLDivElement);
+    expect(errorRef.current).toHaveAttribute("role", "alert");
+    expect(errorRef.current).toHaveAttribute("data-tone", "critical");
     expect(screen.getByText("Something went wrong")).toBeInTheDocument();
     expect(screen.getByText("ERR_504")).toBeInTheDocument();
     const retryBtn = screen.getByRole("button", { name: "Try again" });
@@ -217,20 +219,41 @@ describe("Feedback, disclosure & menu components (Banner, LoadingState, ErrorSta
     await user.keyboard(" ");
     expect(summaryC.closest("details")).not.toHaveAttribute("open");
 
-    // Keyboard toggle via Enter and Space
+    // Keyboard toggle via Enter and Space + held repeat prevention
     summaryA.focus();
     await user.keyboard("{Enter}");
     expect(summaryA.closest("details")).toHaveAttribute("open");
+    const enterRepeat = new KeyboardEvent("keydown", {
+      key: "Enter",
+      repeat: true,
+      bubbles: true,
+      cancelable: true,
+    });
+    summaryA.dispatchEvent(enterRepeat);
+    expect(enterRepeat.defaultPrevented).toBe(true);
+    expect(summaryA.closest("details")).toHaveAttribute("open");
+    const spaceRepeat = new KeyboardEvent("keydown", {
+      key: " ",
+      repeat: true,
+      bubbles: true,
+      cancelable: true,
+    });
+    summaryA.dispatchEvent(spaceRepeat);
+    expect(spaceRepeat.defaultPrevented).toBe(true);
+    expect(summaryA.closest("details")).toHaveAttribute("open");
+
     await user.keyboard(" ");
     expect(summaryA.closest("details")).not.toHaveAttribute("open");
 
-    // Simulated external find-in-page native toggle event reconciles open state
+    // Simulated external find-in-page native toggle event reconciles openIds state
     const detailsA = summaryA.closest("details");
     expect(detailsA).not.toBeNull();
     if (detailsA) {
       detailsA.open = true;
       fireEvent(detailsA, new Event("toggle"));
       expect(detailsA).toHaveAttribute("open");
+      await user.click(summaryA);
+      expect(detailsA).not.toHaveAttribute("open");
     }
 
     // collapsible={false} keeps the currently open single-mode item open when clicked again
@@ -324,7 +347,7 @@ describe("Feedback, disclosure & menu components (Banner, LoadingState, ErrorSta
     await user.click(within(menu).getByRole("menuitem", { name: "Locked critical" }));
     expect(onDelete).not.toHaveBeenCalled();
 
-    // Falsy trigger={false} falls back to localized icon-only button
+    // Falsy or whitespace triggers fall back to localized icon-only button
     rerender(
       <GiwaProvider locale="en">
         <main>
@@ -332,6 +355,19 @@ describe("Feedback, disclosure & menu components (Banner, LoadingState, ErrorSta
             key="falsy-trigger"
             trigger={false}
             items={[{ id: "fallback", label: "Fallback", onSelect: onRun }]}
+          />
+        </main>
+      </GiwaProvider>,
+    );
+    expect(screen.getByRole("button", { name: "More actions" })).toBeInTheDocument();
+
+    rerender(
+      <GiwaProvider locale="en">
+        <main>
+          <ActionMenu
+            key="blank-trigger"
+            trigger="   "
+            items={[{ id: "blank", label: "Blank", onSelect: onRun }]}
           />
         </main>
       </GiwaProvider>,

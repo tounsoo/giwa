@@ -23,5 +23,5 @@ import { ActionMenu } from "@tounsoo/giwa";
 
 ## Rules & Accessibility
 
-- Renders an accessible icon-only trigger button (`aria-label={triggerLabel ?? strings.moreActions}`) when `trigger` is omitted, or a labeled button when `trigger` is provided.
-- Supports full `Menu` roving keyboard navigation (`ArrowDown`/`ArrowUp`/`Enter`/`Escape`) and names `Menu.Content` explicitly.
+- Renders an accessible icon-only trigger button (`aria-label={triggerLabel ?? strings.moreActions}`) when `trigger` is omitted or falsy/whitespace, or a labeled button when `trigger` is provided.
+- Supports full `Menu` roving keyboard navigation (`ArrowDown`/`ArrowUp`/`Enter`/`Escape`); `Menu.Content` inherits `aria-labelledby` from `Menu.Trigger` unless overridden by `label` or `triggerLabel`.

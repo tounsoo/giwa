@@ -36,6 +36,7 @@ export type ActionMenuProps = {
   triggerVariant?: ButtonVariant;
   label?: string;
   disabled?: boolean;
+  children?: never;
 } & Omit<MenuRootProps, "children">;
 
 function renderActionItem(item: ActionMenuItem) {
@@ -80,7 +81,7 @@ export function ActionMenu({
           aria-label={triggerLabel}
           disabled={disabled}
         >
-          {triggerIcon ? <Button.Icon>{triggerIcon}</Button.Icon> : null}
+          {hasSlotContent(triggerIcon) ? <Button.Icon>{triggerIcon}</Button.Icon> : null}
           {trigger}
         </Menu.Trigger>
       ) : (
@@ -89,7 +90,9 @@ export function ActionMenu({
           aria-label={resolvedFallbackLabel}
           disabled={disabled}
         >
-          <Button.Icon>{triggerIcon ?? <span aria-hidden="true">⋯</span>}</Button.Icon>
+          <Button.Icon>
+            {hasSlotContent(triggerIcon) ? triggerIcon : <span aria-hidden="true">⋯</span>}
+          </Button.Icon>
         </Menu.Trigger>
       )}
       <Menu.Content

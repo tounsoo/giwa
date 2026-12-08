@@ -145,6 +145,10 @@ export function verifyCompositeForwarding(): ReactElement[] {
         },
       ]}
     />,
+    // @ts-expect-error ActionMenu disallows children
+    <ActionMenu key="action-menu-bad-children" items={[]}>
+      Body
+    </ActionMenu>,
     <ActionMenu key="action-menu" items={[{ id: "run", label: "Run", onSelect: () => {} }]} />,
   ];
 }

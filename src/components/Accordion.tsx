@@ -101,9 +101,9 @@ export function Accordion({
 
   const handleSummaryKeyDown = useCallback(
     (item: AccordionItem, event: KeyboardEvent<HTMLElement>) => {
-      if (event.repeat) return;
       if (event.key === "Enter") {
         event.preventDefault();
+        if (event.repeat) return;
         markKeyboardToggle();
         toggleItem(item);
       } else if (event.key === " ") {
@@ -126,14 +126,23 @@ export function Accordion({
 
   const handleDetailsToggle = useCallback(
     (item: AccordionItem, event: SyntheticEvent<HTMLDetailsElement>) => {
-      if (item.disabled) return;
       const domOpen = event.currentTarget.open;
+      if (item.disabled) {
+        if (domOpen) {
+          event.currentTarget.open = false;
+        }
+        return;
+      }
       const currentlyOpen = openIds.includes(item.id);
       if (domOpen === currentlyOpen) return;
 
       if (domOpen && !currentlyOpen) {
         commitNextIds(type === "single" ? [item.id] : [...openIds, item.id]);
-      } else if (!domOpen && currentlyOpen && (type !== "single" || collapsible)) {
+      } else if (!domOpen && currentlyOpen) {
+        if (type === "single" && !collapsible) {
+          event.currentTarget.open = true;
+          return;
+        }
         commitNextIds(openIds.filter((id) => id !== item.id));
       }
     },
