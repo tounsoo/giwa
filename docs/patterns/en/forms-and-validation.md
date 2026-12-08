@@ -7,7 +7,7 @@ Standard structure for multi-section forms, inline helper text, accessible valid
 1. **Page framing**: `<PageHeader>` establishes context and optional status.
 2. **Error summary (when invalid on submit)**: Top-level `<Alert.Root tone="critical">` listing actionable errors above the form.
 3. **Grouped sections**: One or more `<FormSection>` (`<fieldset>` + `<legend>`) blocks separating logical groups using `--giwa-layout-section`.
-4. **Input fields**: `<FormField>` pairing label, optional description, input control (`Field.TextInput` / `Field.Textarea` / `Select`), and inline error message.
+4. **Input fields**: `<FormField>` pairing label, optional description, input control (`Field.TextInput` / `Field.Textarea` / `Field.Select`), and inline error message.
 5. **Footer actions**: `<FormActions>` placing optional secondary actions alongside one primary commit button.
 
 ## Components
@@ -15,8 +15,8 @@ Standard structure for multi-section forms, inline helper text, accessible valid
 - `FormSection` (`@tounsoo/giwa`) — semantic fieldset grouping with description
 - `FormField` (`@tounsoo/giwa`) — accessible label, description, required indicator, and error binding
 - `FormActions` (`@tounsoo/giwa`) — action bar enforcing visual alignment and single primary commit hierarchy
-- `PageHeader`, `Text`, `GiwaProvider` (`@tounsoo/giwa`)
-- `Form.Root`, `Field.TextInput`, `Field.Textarea`, `Alert.Root`, `Button.Root` (re-exported primitives from `@tounsoo/giwa`)
+- `Button`, `Stack`, `StatusBadge`, `PageHeader`, `GiwaProvider` (`@tounsoo/giwa`)
+- `Form.Root`, `Field.TextInput`, `Field.Textarea`, `Alert.Root` (re-exported primitives from `@tounsoo/giwa`)
 
 ## Microcopy
 

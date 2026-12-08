@@ -117,7 +117,7 @@ export function DataTablesAndListsExample({ locale = "en" }: DataTablesAndListsE
     <GiwaProvider locale={locale}>
       <main>
         <PageHeader title={t.title} description={t.description} />
-        <Stack.Root gap="normal">
+        <Stack gap="normal">
           <FilterBar
             facets={facets}
             value={filters}
@@ -138,17 +138,12 @@ export function DataTablesAndListsExample({ locale = "en" }: DataTablesAndListsE
             selectable
             pageSize={3}
             bulkActions={(selectedKeys, clear) => (
-              <Button.Root
-                type="button"
-                variant="secondary"
-                disabled={selectedKeys.length === 0}
-                onClick={clear}
-              >
+              <Button disabled={selectedKeys.length === 0} onClick={clear}>
                 {t.clearSelection}
-              </Button.Root>
+              </Button>
             )}
           />
-        </Stack.Root>
+        </Stack>
       </main>
     </GiwaProvider>
   );

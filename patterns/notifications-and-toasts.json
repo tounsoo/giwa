@@ -12,7 +12,16 @@
     "Inline Banner preserving actionable warnings and recovery copy",
     "Ephemeral toast notifications with optional single Undo/Retry action"
   ],
-  "components": ["Toaster", "Banner", "PageHeader", "StatusBadge", "Text", "GiwaProvider"],
+  "components": [
+    "Button",
+    "Toaster",
+    "Banner",
+    "PageHeader",
+    "Stack",
+    "StatusBadge",
+    "Text",
+    "GiwaProvider"
+  ],
   "rules": ["giwa/no-raw-todae-primitive", "giwa/no-raw-color"],
   "docsPath": {
     "en": "docs/patterns/en/notifications-and-toasts.md",

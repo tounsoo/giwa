@@ -12,8 +12,7 @@
 ## 구성 컴포넌트 (Components)
 
 - `Toaster`, `createGiwaToaster` (`@tounsoo/giwa`) — 공유 토스트 스토어 및 다국어 닫기 레이블이 적용된 `Toast.Region`
-- `Banner`, `StatusBadge`, `PageHeader`, `Text`, `GiwaProvider` (`@tounsoo/giwa`)
-- `Button.Root`, `Stack.Root` (`@tounsoo/giwa` 재내보내기 프리미티브)
+- `Button`, `Stack`, `Banner`, `StatusBadge`, `PageHeader`, `Text`, `GiwaProvider` (`@tounsoo/giwa`)
 
 ## 마이크로카피 (Microcopy)
 

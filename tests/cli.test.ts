@@ -179,18 +179,28 @@ describe("giwa CLI", () => {
     expect(textRun.stdout).toContain("Do:");
     expect(textRun.stdout).toContain("Don't:");
 
-    const primitiveJsonRun = runCli(["info", "Button", "--json"]);
+    const buttonJsonRun = runCli(["info", "Button", "--json"]);
+    expect(buttonJsonRun.status).toBe(0);
+    const buttonParsed: unknown = JSON.parse(buttonJsonRun.stdout);
+    expect(isRecord(buttonParsed)).toBe(true);
+    if (isRecord(buttonParsed)) {
+      expect(buttonParsed["name"]).toBe("Button");
+      expect(buttonParsed["importPath"]).toBe("@tounsoo/giwa");
+      expect(buttonParsed["docsPath"]).toBe("docs/components/Button.md");
+    }
+
+    const primitiveJsonRun = runCli(["info", "Tabs", "--json"]);
     expect(primitiveJsonRun.status).toBe(0);
     const primParsed: unknown = JSON.parse(primitiveJsonRun.stdout);
     expect(isRecord(primParsed)).toBe(true);
     if (isRecord(primParsed)) {
-      expect(primParsed["name"]).toBe("Button");
+      expect(primParsed["name"]).toBe("Tabs");
       expect(primParsed["importPath"]).toBe("@tounsoo/giwa");
-      expect(primParsed["todaeExport"]).toBe("Button");
+      expect(primParsed["todaeExport"]).toBe("Tabs");
       expect(Array.isArray(primParsed["parts"])).toBe(true);
     }
 
-    const primitiveTextRun = runCli(["info", "Button"]);
+    const primitiveTextRun = runCli(["info", "Tabs"]);
     expect(primitiveTextRun.status).toBe(0);
     expect(primitiveTextRun.stdout).toContain("foundation re-export from @tounsoo/todae");
     expect(primitiveTextRun.stdout).toContain("Parts:");

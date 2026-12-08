@@ -94,7 +94,7 @@ export function FormsAndValidationExample({ locale = "en" }: FormsAndValidationE
           description={t.description}
           actions={saved ? <StatusBadge status="success">{t.savedStatus}</StatusBadge> : null}
         />
-        <Stack.Root gap="spacious">
+        <Stack gap="spacious">
           {hasErrors ? (
             <Alert.Root tone="critical">
               <Alert.Title>{t.summaryTitle}</Alert.Title>
@@ -130,19 +130,15 @@ export function FormsAndValidationExample({ locale = "en" }: FormsAndValidationE
             </FormSection>
 
             <FormActions
-              secondary={
-                <Button.Root type="reset" variant="secondary">
-                  {t.cancel}
-                </Button.Root>
-              }
+              secondary={<Button type="reset">{t.cancel}</Button>}
               primary={
-                <Button.Root type="submit" formNoValidate variant="primary">
+                <Button type="submit" formNoValidate variant="primary">
                   {t.submit}
-                </Button.Root>
+                </Button>
               }
             />
           </Form.Root>
-        </Stack.Root>
+        </Stack>
       </main>
     </GiwaProvider>
   );

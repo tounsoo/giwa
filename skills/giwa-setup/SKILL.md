@@ -23,7 +23,7 @@ Use this skill when initializing or auditing a product application consuming `@t
      return <GiwaProvider locale="en">{children}</GiwaProvider>;
    }
    ```
-   Approved Foundation primitives (`Button`, `Card`, `Dialog`, `Tabs`, `Tooltip`, etc.), hooks, and formatters are re-exported directly from `@tounsoo/giwa` (and `@tounsoo/giwa/primitives`). Superseded primitives (`Text`, `EmptyState`, `Label`, `ThemeProvider`, etc.) remain excluded—always use Giwa's `Text`, `EmptyState`, `FormField`, and `GiwaProvider` instead.
+   Approved Foundation primitives (`Dialog`, `Tabs`, `Tooltip`, `Badge`, `Nav`, etc.), hooks, and formatters remain re-exported directly from `@tounsoo/giwa` (and `@tounsoo/giwa/primitives`). Wrapped/superseded UI pieces (`Button`, `ButtonGroup`, `Link`, `Stack`, `Grid`, `Card`, `Separator`, `ScrollArea`, `Text`, `EmptyState`, `FormField`, `GiwaProvider`) are Giwa Components exported directly from `@tounsoo/giwa`; raw `Label` and `*Provider` primitives remain excluded.
 4. **Enable linting in `vite.config.ts`**:
    ```ts
    import { defineConfig } from "vite-plus";

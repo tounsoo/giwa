@@ -24,7 +24,7 @@
 
 ## Subpath Exports
 
-- `@tounsoo/giwa`: Giwa components, localization utilities, AND approved Foundation UI primitives/hooks/formatters re-exported from `@tounsoo/todae` (excludes superseded `Text`, `EmptyState`, `Label`, and root theme/density/motion/strings providers; aliases Foundation `Toaster` type as `TodaeToaster`)
+- `@tounsoo/giwa`: Giwa components, localization utilities, AND remaining approved Foundation UI primitives/hooks/formatters re-exported from `@tounsoo/todae` (excludes wrapped/superseded `Button`, `ButtonGroup`, `Card`, `EmptyState`, `Grid`, `Label`, `Link`, `ScrollArea`, `Separator`, `Stack`, `Text`, and root theme/density/motion/strings providers; aliases Foundation `Toaster` type as `TodaeToaster`)
 - `@tounsoo/giwa/primitives`: Direct subpath for re-exported Foundation UI primitives, hooks, formatters, and theme utilities
 - `@tounsoo/giwa/tokens.css`: `@layer reset, todae, giwa, app;` declaration + compiled Todae & Giwa DTCG theme variables (`--giwa-brand-*`, `--giwa-layout-*`, `--giwa-type-*`, Ceramic Indigo hue `258` + IBM Plex fonts)
 - `@tounsoo/giwa/styles.css`: Self-contained stylesheet bundling Foundation CSS layers, `@tounsoo/giwa/tokens.css`, and Giwa component & pattern stylesheet inside `@layer reset, todae, giwa, app;`
@@ -66,6 +66,14 @@
 - `Combobox` (`docs/components/Combobox.md`) — searchable single/multi select, async loader/retry, creatable options
 - `CommandPalette` (`docs/components/CommandPalette.md`) — Meta+K/Control+K global hotkey command launcher
 - `FileUpload` (`docs/components/FileUpload.md`) — dropzone, Attachment rows, cumulative maxFiles & size/type validation
+- `Button` (`docs/components/Button.md`) — action button defaulting to `type="button"` and `variant="secondary"` with `icon`, `iconPosition`, `loading`, and `render` support
+- `ButtonGroup` (`docs/components/ButtonGroup.md`) — grouped button strip wrapping Todae `Button.Group`
+- `Link` (`docs/components/Link.md`) — styled anchor wrapper with `external` `target`/`rel` safety
+- `Stack` (`docs/components/Stack.md`) — vertical/horizontal flex stack with density and Giwa semantic layout gaps
+- `Grid` (`docs/components/Grid.md`) — responsive grid with mutually exclusive `columns?: number` or `minItemSize?: string` tracks and Giwa semantic gaps
+- `Card` (`docs/components/Card.md`) — structured surface container with `title`, `description`, `headerActions`, custom `header`, `footer`, and `padding` control
+- `Separator` (`docs/components/Separator.md`) — thematic `<hr>` divider with `decorative` option
+- `ScrollArea` (`docs/components/ScrollArea.md`) — styled scroll container defaulting to `axis="block"`
 
 ## Patterns (v0)
 

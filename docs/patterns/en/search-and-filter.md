@@ -7,14 +7,14 @@ Interactive collection discovery combining live keyword search, a collection sco
 1. **Header**: `<PageHeader>` framing the collection and displaying a live result summary.
 2. **Search input & scope**: `<FormField>` with controlled `<Field.TextInput type="search">` alongside `<OptionList.Root>` inline scope choices (`<Combobox>` from `@tounsoo/giwa` is available when a searchable dropdown picker is needed).
 3. **Facet bar**: `<FilterBar>` managing dropdown facet menus, removable `<ChipList.Root>` pills, Clear all, and polite result count announcements.
-4. **Results & recovery**: `<Card.Root>` result items paired with `<StatusBadge>`, or an `<EmptyState>` with a single reset action when zero items match.
+4. **Results & recovery**: `<Card>` result items paired with `<StatusBadge>`, or an `<EmptyState>` with a single reset action when zero items match.
 
 ## Components
 
 - `FormField` (`@tounsoo/giwa`) — labeled search input (`Field.TextInput`)
 - `FilterBar` (`@tounsoo/giwa`) — multi-facet dropdowns, removable chips, focus handoff
-- `PageHeader`, `StatusBadge`, `EmptyState`, `Text`, `GiwaProvider` (`@tounsoo/giwa`)
-- `Field.TextInput`, `OptionList`, `Card`, `Button.Root`, `Stack.Root` (re-exported primitives from `@tounsoo/giwa`)
+- `Card`, `Button`, `Stack`, `PageHeader`, `StatusBadge`, `EmptyState`, `Text`, `GiwaProvider` (`@tounsoo/giwa`)
+- `Field.TextInput`, `OptionList` (re-exported primitives from `@tounsoo/giwa`)
 
 ## Microcopy
 
@@ -30,7 +30,7 @@ Interactive collection discovery combining live keyword search, a collection sco
 
 ## Responsive behavior
 
-- Arrange the search input and facet bar in a vertical `<Stack.Root gap="normal">` so controls stack without crowding on narrow screens.
+- Arrange the search input and facet bar in a vertical `<Stack gap="normal">` so controls stack without crowding on narrow screens.
 - Active filter chips inside `<FilterBar>` wrap cleanly across lines with `--giwa-layout-tight`.
 
 ## Do / Don't

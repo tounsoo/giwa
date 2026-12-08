@@ -6,14 +6,14 @@
 
 1. **페이지 헤더**: `<PageHeader>`가 설정 제목과 현재 저장 상태를 `<StatusBadge>`로 표시합니다.
 2. **섹션별 설정 폼**: `<Form.Root onSubmit={...}>` 내부에 작업공간 기본 정보(`<FormField>` + `<Field.TextInput>` / `<Field.Select>`)와 자막 자동화 스위치(`<Switch.Root>`)를 `<FormSection>`으로 구분합니다.
-3. **폼 액션 푸터**: `<FormActions>`에 단 하나의 기본 저장 버튼(`Save changes` / `변경 사항 저장`)과 보조 취소 버튼을 배치합니다.
-4. **위험 작업 구역**: 폼 외부 `<Card.Root>`에 분리 배치해 `<ConfirmDialog confirmTone="critical">`과 `<Toaster>` 알림으로 보호합니다.
+3. **폼 액션 푸터**: `<FormActions>`에 단 하나의 기본 저장 버튼(`Save settings` / `설정 저장`)과 보조 초기화 버튼(`Reset defaults` / `기본값 복원`)을 배치합니다.
+4. **위험 작업 구역**: 폼 외부 `<Card>`에 분리 배치해 `<ConfirmDialog confirmTone="critical">`과 `<Toaster>` 알림으로 보호합니다.
 
 ## 구성 컴포넌트 (Components)
 
-- `FormSection`, `FormField`, `FormActions`, `ConfirmDialog`, `Toaster` (`@tounsoo/giwa`)
-- `PageHeader`, `StatusBadge`, `Text`, `GiwaProvider` (`@tounsoo/giwa`)
-- `Form`, `Field.TextInput`, `Field.Select`, `Switch`, `Card`, `Button.Root`, `Alert`, `Stack.Root` (`@tounsoo/giwa` 재내보내기 프리미티브)
+- `FormSection`, `FormField`, `FormActions`, `ConfirmDialog`, `Toaster`, `createGiwaToaster` (`@tounsoo/giwa`)
+- `Card`, `Button`, `Stack`, `PageHeader`, `StatusBadge`, `Text`, `GiwaProvider` (`@tounsoo/giwa`)
+- `Form`, `Field.TextInput`, `Field.Select`, `Switch`, `Alert` (`@tounsoo/giwa` 재내보내기 프리미티브)
 
 ## 마이크로카피 (Microcopy)
 
@@ -29,7 +29,7 @@
 
 ## 반응형 동작 (Responsive behavior)
 
-- 입력 컨트롤과 스위치는 `<Stack.Root gap="normal">`로 세로 배치되어 좁은 화면에서도 여백을 유지합니다.
+- 입력 컨트롤과 스위치는 `<Stack gap="normal">`로 세로 배치되어 좁은 화면에서도 여백을 유지합니다.
 - `<FormActions align="between">`이 취소 버튼과 기본 저장 버튼을 양쪽 끝에 안정적으로 배치합니다.
 
 ## 권장 / 금지 사항 (Do / Don't)

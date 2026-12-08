@@ -107,7 +107,7 @@ export function OnboardingExample({ locale = "en" }: OnboardingExampleProps) {
           actions={<StatusBadge status={completed ? "live" : "staging"} />}
         />
 
-        <Stack.Root gap="spacious">
+        <Stack gap="spacious">
           <Steps.Root variant="progress">
             {t.steps.map((step, index) => (
               <Steps.Item key={step.title} status={stepStatus(index)}>
@@ -117,16 +117,11 @@ export function OnboardingExample({ locale = "en" }: OnboardingExampleProps) {
           </Steps.Root>
 
           <FormSection legend={currentStep.title} description={currentStep.detail}>
-            <Stack.Root gap="normal">
+            <Stack gap="normal">
               <div>
-                <Button.Root
-                  ref={tipButtonRef}
-                  type="button"
-                  variant="secondary"
-                  onClick={() => setTourOpen(true)}
-                >
+                <Button ref={tipButtonRef} onClick={() => setTourOpen(true)}>
                   {t.tipTrigger}
-                </Button.Root>
+                </Button>
                 <Coachmark.Root
                   open={tourOpen}
                   hidden={!tourOpen || undefined}
@@ -148,15 +143,13 @@ export function OnboardingExample({ locale = "en" }: OnboardingExampleProps) {
               </FormField>
 
               {completed ? <Text textRole="body">{t.doneMessage}</Text> : null}
-            </Stack.Root>
+            </Stack>
           </FormSection>
 
           <FormActions
             align="between"
             secondary={
-              <Button.Root
-                type="button"
-                variant="secondary"
+              <Button
                 disabled={stepIndex === 0}
                 onClick={() => {
                   setCompleted(false);
@@ -164,15 +157,15 @@ export function OnboardingExample({ locale = "en" }: OnboardingExampleProps) {
                 }}
               >
                 {t.back}
-              </Button.Root>
+              </Button>
             }
             primary={
-              <Button.Root type="button" variant="primary" onClick={handleAdvance}>
+              <Button variant="primary" onClick={handleAdvance}>
                 {stepIndex === t.steps.length - 1 ? t.finish : t.next}
-              </Button.Root>
+              </Button>
             }
           />
-        </Stack.Root>
+        </Stack>
       </main>
     </GiwaProvider>
   );

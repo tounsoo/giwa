@@ -5,7 +5,7 @@ Consistent page/section header composing Todae `Breadcrumbs`, `kicker`, configur
 ## Import
 
 ```tsx
-import { PageHeader } from "@tounsoo/giwa";
+import { Button, PageHeader } from "@tounsoo/giwa";
 ```
 
 ## Usage
@@ -16,7 +16,7 @@ import { PageHeader } from "@tounsoo/giwa";
   kicker="Dictionary"
   title="Korean Theological Terms"
   description="Standardized target translations across teams."
-  actions={<Button.Root variant="primary">New entry</Button.Root>}
+  actions={<Button variant="primary">New entry</Button>}
 />
 ```
 

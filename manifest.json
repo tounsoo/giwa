@@ -406,7 +406,7 @@
       "dont": [
         "Do not place two primary buttons in the same form."
       ],
-      "example": "<FormActions\n  secondary={<Button.Root variant=\"secondary\">Cancel</Button.Root>}\n  primary={<Button.Root type=\"submit\" variant=\"primary\">Save</Button.Root>}\n/>"
+      "example": "<FormActions\n  secondary={<Button variant=\"secondary\">Cancel</Button>}\n  primary={<Button type=\"submit\" variant=\"primary\">Save</Button>}\n/>"
     },
     {
       "name": "ConfirmDialog",
@@ -599,7 +599,7 @@
       "dont": [
         "Do not render multiple h1 PageHeaders on the same screen."
       ],
-      "example": "<PageHeader\n  kicker=\"Operations\"\n  title=\"Sermon Queue\"\n  description=\"Monitor active translation jobs.\"\n  actions={<Button.Root variant=\"primary\">New job</Button.Root>}\n/>"
+      "example": "<PageHeader\n  kicker=\"Operations\"\n  title=\"Sermon Queue\"\n  description=\"Monitor active translation jobs.\"\n  actions={<Button variant=\"primary\">New job</Button>}\n/>"
     },
     {
       "name": "IconButton",
@@ -791,7 +791,7 @@
       "dont": [
         "Do not pass the deprecated actions prop or render raw <EmptyState.Root>."
       ],
-      "example": "<EmptyState\n  title=\"No glossary entries\"\n  description=\"Add terms to keep translations consistent.\"\n  action={<Button.Root variant=\"primary\">Add term</Button.Root>}\n/>"
+      "example": "<EmptyState\n  title=\"No glossary entries\"\n  description=\"Add terms to keep translations consistent.\"\n  action={<Button variant=\"primary\">Add term</Button>}\n/>"
     },
     {
       "name": "Toaster",
@@ -2472,6 +2472,497 @@
         "Do not hide validation errors outside the FileUpload live alert."
       ],
       "example": "<FileUpload files={files} accept=\".pdf\" maxFiles={3} onFilesAdded={addFiles} onRemove={removeFile} />"
+    },
+    {
+      "name": "Button",
+      "importPath": "@tounsoo/giwa",
+      "category": "action",
+      "summary": "Action button wrapping Todae Button.Root, Button.Icon, and Loader.Root with type=\"button\" and variant=\"secondary\" defaults, icon slots, and focus-preserving loading state.",
+      "docsPath": "docs/components/Button.md",
+      "todaePrimitives": [
+        "Button.Root",
+        "Button.Icon",
+        "Loader.Root"
+      ],
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Button label content (required; use IconButton for icon-only buttons)."
+        },
+        {
+          "name": "variant",
+          "type": "ButtonVariant",
+          "required": false,
+          "defaultValue": "\"secondary\"",
+          "description": "Visual button variant forwarded to Todae Button.Root."
+        },
+        {
+          "name": "type",
+          "type": "\"button\" | \"submit\" | \"reset\"",
+          "required": false,
+          "defaultValue": "\"button\"",
+          "description": "Native button type when render is not passed (prevents accidental form submit)."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional leading or trailing icon rendered inside Todae Button.Icon."
+        },
+        {
+          "name": "iconPosition",
+          "type": "\"start\" | \"end\"",
+          "required": false,
+          "defaultValue": "\"start\"",
+          "description": "Places icon before or after children."
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Shows spinner, sets aria-busy and aria-disabled, suppresses onClick, and keeps focusability."
+        },
+        {
+          "name": "render",
+          "type": "(props: ButtonRenderProps) => ReactElement",
+          "required": false,
+          "description": "Optional render callback for polymorphic rendering (e.g., anchor)."
+        }
+      ],
+      "defaults": {
+        "variant": "\"secondary\"",
+        "type": "\"button\"",
+        "iconPosition": "\"start\"",
+        "loading": "false"
+      },
+      "slots": [
+        {
+          "name": "icon",
+          "description": "Optional button icon hidden when loading is true."
+        }
+      ],
+      "a11y": [
+        "Defaults type=\"button\" so action buttons inside forms never submit accidentally.",
+        "loading sets aria-busy={true} and aria-disabled={true} while keeping the control focusable."
+      ],
+      "bilingualStrings": [],
+      "do": [
+        "Use variant=\"primary\" for at most one primary commit action per view or form."
+      ],
+      "dont": [
+        "Do not use Button with only an icon and no visible label; use IconButton instead."
+      ],
+      "example": "<Button variant=\"primary\" loading={isSaving} onClick={handleSave}>\n  Save changes\n</Button>"
+    },
+    {
+      "name": "ButtonGroup",
+      "importPath": "@tounsoo/giwa",
+      "category": "action",
+      "summary": "Related button strip wrapping Todae Button.Group with .giwa-button-group hook.",
+      "docsPath": "docs/components/ButtonGroup.md",
+      "todaePrimitives": [
+        "Button.Group"
+      ],
+      "props": [
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "description": "Accessible group label forwarded to Todae Button.Group."
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "description": "Element ID referencing an external group heading."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Related Button or IconButton controls rendered in the group."
+        }
+      ],
+      "defaults": {},
+      "slots": [
+        {
+          "name": "children",
+          "description": "Grouped button controls."
+        }
+      ],
+      "a11y": [
+        "Preserves Todae Button.Group role=\"group\" ownership (native role prop is omitted)."
+      ],
+      "bilingualStrings": [],
+      "do": [
+        "Group tightly coupled actions such as segmented view toggles or split buttons."
+      ],
+      "dont": [
+        "Do not cram unrelated page actions into a single ButtonGroup."
+      ],
+      "example": "<ButtonGroup aria-label=\"View interval\">\n  <Button>Day</Button>\n  <Button>Week</Button>\n</ButtonGroup>"
+    },
+    {
+      "name": "Link",
+      "importPath": "@tounsoo/giwa",
+      "category": "action",
+      "summary": "Navigation link wrapping Todae Link.Root with external security defaults (target=\"_blank\" and noopener noreferrer rel merging).",
+      "docsPath": "docs/components/Link.md",
+      "todaePrimitives": [
+        "Link.Root"
+      ],
+      "props": [
+        {
+          "name": "external",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Defaults target to \"_blank\" and merges noopener noreferrer into rel."
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "description": "Destination URL."
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "required": false,
+          "description": "Explicit link target attribute."
+        },
+        {
+          "name": "rel",
+          "type": "string",
+          "required": false,
+          "description": "Link relationship tokens merged case-insensitively with noopener noreferrer when external."
+        },
+        {
+          "name": "render",
+          "type": "(props: LinkRenderProps) => ReactElement",
+          "required": false,
+          "description": "Optional render callback for router links receiving merged anchor props."
+        }
+      ],
+      "defaults": {
+        "external": "false"
+      },
+      "slots": [
+        {
+          "name": "children",
+          "description": "Link text or inline content."
+        }
+      ],
+      "a11y": [
+        "Enforces noopener noreferrer rel tokens on external links opening new tabs."
+      ],
+      "bilingualStrings": [],
+      "do": [
+        "Set external on outbound links leaving the application origin."
+      ],
+      "dont": [
+        "Do not use Link without href for in-page actions; use Button instead."
+      ],
+      "example": "<Link href=\"https://giwa.omsoo.design\" external>\n  Giwa docs\n</Link>"
+    },
+    {
+      "name": "Stack",
+      "importPath": "@tounsoo/giwa",
+      "category": "layout",
+      "summary": "Flex stack wrapping Todae Stack.Root with direction=\"column\", gap=\"normal\" defaults, and Giwa semantic spacing roles.",
+      "docsPath": "docs/components/Stack.md",
+      "todaePrimitives": [
+        "Stack.Root"
+      ],
+      "props": [
+        {
+          "name": "direction",
+          "type": "StackDirection",
+          "required": false,
+          "defaultValue": "\"column\"",
+          "description": "Flex axis direction."
+        },
+        {
+          "name": "gap",
+          "type": "StackGap",
+          "required": false,
+          "defaultValue": "\"normal\"",
+          "description": "Todae density gap or Giwa semantic gap (\"tight\" | \"inline\" | \"group\" | \"section\" | \"card\" | \"page\")."
+        },
+        {
+          "name": "as",
+          "type": "StackAs",
+          "required": false,
+          "description": "Optional semantic container element (div, ul, ol, section, nav, etc.)."
+        },
+        {
+          "name": "align",
+          "type": "StackAlign",
+          "required": false,
+          "description": "Cross-axis flex alignment forwarded to Todae Stack.Root."
+        },
+        {
+          "name": "justify",
+          "type": "StackJustify",
+          "required": false,
+          "description": "Main-axis flex justification forwarded to Todae Stack.Root."
+        },
+        {
+          "name": "wrap",
+          "type": "boolean",
+          "required": false,
+          "description": "Allows stacked items to wrap across lines."
+        }
+      ],
+      "defaults": {
+        "direction": "\"column\"",
+        "gap": "\"normal\""
+      },
+      "slots": [
+        {
+          "name": "children",
+          "description": "Stacked child elements."
+        }
+      ],
+      "a11y": [
+        "Supports semantic container elements via the as prop (e.g., ul, nav, section)."
+      ],
+      "bilingualStrings": [],
+      "do": [
+        "Use Giwa semantic layout gaps (inline, group, section) for consistent spacing rhythm."
+      ],
+      "dont": [
+        "Do not write ad-hoc flex margin utilities when Stack expresses the layout."
+      ],
+      "example": "<Stack gap=\"section\">\n  <Card title=\"General\">Settings</Card>\n</Stack>"
+    },
+    {
+      "name": "Grid",
+      "importPath": "@tounsoo/giwa",
+      "category": "layout",
+      "summary": "Responsive grid wrapping Todae Grid.Root with fixed columns or minItemSize tracks and Giwa semantic gaps.",
+      "docsPath": "docs/components/Grid.md",
+      "todaePrimitives": [
+        "Grid.Root"
+      ],
+      "props": [
+        {
+          "name": "columns",
+          "type": "number",
+          "required": false,
+          "description": "Fixed number of equal columns (integer >= 1) passed to Todae Grid.Root; mutually exclusive with minItemSize."
+        },
+        {
+          "name": "minItemSize",
+          "type": "string",
+          "required": false,
+          "description": "Minimum track width for responsive auto-fit grid columns; mutually exclusive with columns."
+        },
+        {
+          "name": "gap",
+          "type": "GridGap",
+          "required": false,
+          "description": "Giwa semantic spacing role (\"none\" | \"tight\" | \"inline\" | \"group\" | \"section\" | \"card\" | \"page\") applied via data-giwa-gap."
+        }
+      ],
+      "defaults": {},
+      "slots": [
+        {
+          "name": "children",
+          "description": "Grid items."
+        }
+      ],
+      "a11y": [
+        "Maintains logical DOM reading order alongside CSS grid visual placement."
+      ],
+      "bilingualStrings": [],
+      "do": [
+        "Prefer minItemSize for card grids that adapt across mobile and desktop widths."
+      ],
+      "dont": [
+        "Do not hardcode fixed pixel widths on grid items."
+      ],
+      "example": "<Grid minItemSize=\"16rem\" gap=\"card\">\n  <Card title=\"A\">1</Card>\n  <Card title=\"B\">2</Card>\n</Grid>"
+    },
+    {
+      "name": "Card",
+      "importPath": "@tounsoo/giwa",
+      "category": "layout",
+      "summary": "Structured surface container wrapping Todae Card.Root, Header, Body, and Footer with heading hierarchy, falsy-safe slots, and flush body padding.",
+      "docsPath": "docs/components/Card.md",
+      "todaePrimitives": [
+        "Card.Root",
+        "Card.Header",
+        "Card.Body",
+        "Card.Footer"
+      ],
+      "props": [
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Card heading rendered via Text textRole=\"title\"."
+        },
+        {
+          "name": "titleAs",
+          "type": "\"h2\" | \"h3\" | \"h4\" | \"p\"",
+          "required": false,
+          "defaultValue": "\"h2\"",
+          "description": "Heading tag level for card title."
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Muted caption rendered below title."
+        },
+        {
+          "name": "headerActions",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Trailing controls aligned across from title and description."
+        },
+        {
+          "name": "header",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Custom header content overriding title/description/headerActions."
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional footer slot rendered inside Todae Card.Footer."
+        },
+        {
+          "name": "padding",
+          "type": "\"default\" | \"none\"",
+          "required": false,
+          "defaultValue": "\"default\"",
+          "description": "Set \"none\" to remove Card outer padding so body content renders edge-to-edge while preserving header/footer padding."
+        }
+      ],
+      "defaults": {
+        "titleAs": "\"h2\"",
+        "padding": "\"default\""
+      },
+      "slots": [
+        {
+          "name": "header",
+          "description": "Custom Card.Header content."
+        },
+        {
+          "name": "headerActions",
+          "description": "Trailing header actions."
+        },
+        {
+          "name": "children",
+          "description": "Card body content."
+        },
+        {
+          "name": "footer",
+          "description": "Card footer content."
+        }
+      ],
+      "a11y": [
+        "Keeps heading hierarchy accurate via titleAs."
+      ],
+      "bilingualStrings": [],
+      "do": [
+        "Use padding=\"none\" when embedding full-bleed DataTable views inside Card."
+      ],
+      "dont": [
+        "Do not pass clickable click handlers onto non-interactive Card containers."
+      ],
+      "example": "<Card title=\"Summary\" footer=\"Updated now\">\n  <p>Details</p>\n</Card>"
+    },
+    {
+      "name": "Separator",
+      "importPath": "@tounsoo/giwa",
+      "category": "layout",
+      "summary": "Horizontal thematic <hr> divider wrapping Todae Separator.Root with optional decorative aria-hidden mode.",
+      "docsPath": "docs/components/Separator.md",
+      "todaePrimitives": [
+        "Separator.Root"
+      ],
+      "props": [
+        {
+          "name": "decorative",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Hides pure visual dividers from assistive tech via aria-hidden={true}."
+        }
+      ],
+      "defaults": {
+        "decorative": "false"
+      },
+      "slots": [],
+      "a11y": [
+        "Set decorative when the divider carries no structural section boundary."
+      ],
+      "bilingualStrings": [],
+      "do": [
+        "Use decorative for purely ornamental toolbar or inline dividers."
+      ],
+      "dont": [
+        "Do not manually hide non-decorative structural separators from screen readers."
+      ],
+      "example": "<Separator decorative />"
+    },
+    {
+      "name": "ScrollArea",
+      "importPath": "@tounsoo/giwa",
+      "category": "layout",
+      "summary": "Overflow scroll container wrapping Todae ScrollArea.Root with axis=\"block\" default.",
+      "docsPath": "docs/components/ScrollArea.md",
+      "todaePrimitives": [
+        "ScrollArea.Root"
+      ],
+      "props": [
+        {
+          "name": "axis",
+          "type": "ScrollAreaAxis",
+          "required": false,
+          "defaultValue": "\"block\"",
+          "description": "Scrollable logical axis direction (\"block\" | \"inline\" | \"both\")."
+        },
+        {
+          "name": "focusable",
+          "type": "boolean",
+          "required": false,
+          "description": "Makes the scroll viewport keyboard-focusable when content lacks interactive children."
+        },
+        {
+          "name": "arrows",
+          "type": "boolean",
+          "required": false,
+          "description": "Shows pointer edge scroll arrows when content overflows."
+        }
+      ],
+      "defaults": {
+        "axis": "\"block\""
+      },
+      "slots": [
+        {
+          "name": "children",
+          "description": "Scrollable content."
+        }
+      ],
+      "a11y": [
+        "Set focusable when overflowing read-only content needs keyboard scrolling."
+      ],
+      "bilingualStrings": [],
+      "do": [
+        "Constrain ScrollArea height/width via parent layout or CSS containers."
+      ],
+      "dont": [
+        "Do not nest block-axis ScrollAreas inside other block-axis ScrollAreas without need."
+      ],
+      "example": "<ScrollArea focusable>\n  <p>Long content</p>\n</ScrollArea>"
     }
   ],
   "reexportedPrimitives": [
@@ -2550,17 +3041,6 @@
       ]
     },
     {
-      "name": "Button",
-      "importPath": "@tounsoo/giwa",
-      "todaeExport": "Button",
-      "summary": "Native button, or an a through render. Owns variant, type, and disabled. Default type is button. aria-disabled=\"true\" draws it disabled and keeps it focusable; a click then runs no onClick and flips no toggle.",
-      "parts": [
-        "Button.Root",
-        "Button.Group",
-        "Button.Icon"
-      ]
-    },
-    {
       "name": "Calendar",
       "importPath": "@tounsoo/giwa",
       "todaeExport": "Calendar",
@@ -2569,18 +3049,6 @@
         "Calendar.Root",
         "Calendar.Grid",
         "Calendar.Header"
-      ]
-    },
-    {
-      "name": "Card",
-      "importPath": "@tounsoo/giwa",
-      "todaeExport": "Card",
-      "summary": "A bordered surface from the card tokens. A div with no role; takes native div attributes.",
-      "parts": [
-        "Card.Root",
-        "Card.Body",
-        "Card.Footer",
-        "Card.Header"
       ]
     },
     {
@@ -2817,30 +3285,12 @@
       ]
     },
     {
-      "name": "Grid",
-      "importPath": "@tounsoo/giwa",
-      "todaeExport": "Grid",
-      "summary": "CSS grid layout, the two-axis partner to Stack. Gap comes from the grid.gap contract token. Pass at most one of columns or minItemSize; with neither, set gridTemplateColumns yourself.",
-      "parts": [
-        "Grid.Root"
-      ]
-    },
-    {
       "name": "Kbd",
       "importPath": "@tounsoo/giwa",
       "todaeExport": "Kbd",
       "summary": "A native kbd drawn as a key cap from the kbd tokens. One with keys or samp inside stays plain text. Takes native kbd attributes.",
       "parts": [
         "Kbd.Root"
-      ]
-    },
-    {
-      "name": "Link",
-      "importPath": "@tounsoo/giwa",
-      "todaeExport": "Link",
-      "summary": "A link styled from the link tokens. Renders an a, or a router link through render; takes native a attributes.",
-      "parts": [
-        "Link.Root"
       ]
     },
     {
@@ -2989,24 +3439,6 @@
       ]
     },
     {
-      "name": "ScrollArea",
-      "importPath": "@tounsoo/giwa",
-      "todaeExport": "ScrollArea",
-      "summary": "A div that scrolls and keeps the focus rings of what it holds whole: its children sit in a content box padded by a ring's room, and it scroll-pads by the same. Takes native div attributes.",
-      "parts": [
-        "ScrollArea.Root"
-      ]
-    },
-    {
-      "name": "Separator",
-      "importPath": "@tounsoo/giwa",
-      "todaeExport": "Separator",
-      "summary": "A native hr drawn from the separator tokens. It keeps the separator role; takes native hr attributes.",
-      "parts": [
-        "Separator.Root"
-      ]
-    },
-    {
       "name": "Skeleton",
       "importPath": "@tounsoo/giwa",
       "todaeExport": "Skeleton",
@@ -3033,15 +3465,6 @@
         "Splitter.Root",
         "Splitter.Handle",
         "Splitter.Panel"
-      ]
-    },
-    {
-      "name": "Stack",
-      "importPath": "@tounsoo/giwa",
-      "todaeExport": "Stack",
-      "summary": "Flex layout. Each gap step but none reads a contract token: stack.gap-condensed, stack.gap or stack.gap-spacious.",
-      "parts": [
-        "Stack.Root"
       ]
     },
     {
@@ -3177,9 +3600,11 @@
         "Client Pagination controls and localized EmptyState fallback"
       ],
       "components": [
+        "Button",
         "DataTable",
         "FilterBar",
         "PageHeader",
+        "Stack",
         "StatusBadge",
         "GiwaProvider"
       ],
@@ -3209,8 +3634,11 @@
         "Follow-up Toaster confirmation notice after focus restoration"
       ],
       "components": [
+        "Button",
         "ConfirmDialog",
         "PageHeader",
+        "Stack",
+        "Text",
         "Toaster",
         "GiwaProvider"
       ],
@@ -3240,10 +3668,12 @@
         "Actionable EmptyState distinguishing initial empty vs filtered zero matches"
       ],
       "components": [
+        "Button",
         "LoadingState",
         "ErrorState",
         "EmptyState",
         "PageHeader",
+        "Stack",
         "StatusBadge",
         "GiwaProvider"
       ],
@@ -3274,11 +3704,13 @@
         "FormActions bar aligning optional secondary actions with one primary submit button"
       ],
       "components": [
+        "Button",
         "FormField",
         "FormSection",
         "FormActions",
         "PageHeader",
-        "Text",
+        "Stack",
+        "StatusBadge",
         "GiwaProvider"
       ],
       "rules": [
@@ -3312,6 +3744,7 @@
         "AppShell",
         "PageHeader",
         "IconButton",
+        "StatusBadge",
         "Text",
         "GiwaProvider"
       ],
@@ -3341,9 +3774,11 @@
         "Ephemeral toast notifications with optional single Undo/Retry action"
       ],
       "components": [
+        "Button",
         "Toaster",
         "Banner",
         "PageHeader",
+        "Stack",
         "StatusBadge",
         "Text",
         "GiwaProvider"
@@ -3375,10 +3810,12 @@
         "FormActions providing Back and a single primary Continue/Complete button"
       ],
       "components": [
+        "Button",
         "PageHeader",
         "FormSection",
         "FormField",
         "FormActions",
+        "Stack",
         "StatusBadge",
         "Text",
         "GiwaProvider"
@@ -3410,9 +3847,12 @@
         "Accessible result Card list with StatusBadge states and one-click EmptyState reset fallback"
       ],
       "components": [
+        "Button",
+        "Card",
         "FilterBar",
         "FormField",
         "PageHeader",
+        "Stack",
         "StatusBadge",
         "EmptyState",
         "Text",
@@ -3445,11 +3885,14 @@
         "Separated Danger Zone Card triggering ConfirmDialog (confirmTone='critical') and Toaster feedback"
       ],
       "components": [
+        "Button",
+        "Card",
         "FormSection",
         "FormField",
         "FormActions",
         "ConfirmDialog",
         "PageHeader",
+        "Stack",
         "StatusBadge",
         "Toaster",
         "Text",

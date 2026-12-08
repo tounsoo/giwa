@@ -14,10 +14,12 @@
     "FormActions providing Back and a single primary Continue/Complete button"
   ],
   "components": [
+    "Button",
     "PageHeader",
     "FormSection",
     "FormField",
     "FormActions",
+    "Stack",
     "StatusBadge",
     "Text",
     "GiwaProvider"

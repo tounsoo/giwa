@@ -61,12 +61,12 @@ export function DialogsAndConfirmationExample({
     <GiwaProvider locale={locale}>
       <main>
         <PageHeader title={t.pageTitle} description={t.pageDescription} />
-        <Stack.Root gap="normal">
-          <Button.Root type="button" variant="critical" onClick={() => setOpen(true)}>
+        <Stack gap="normal">
+          <Button variant="critical" onClick={() => setOpen(true)}>
             {t.trigger}
-          </Button.Root>
+          </Button>
           {deleted ? <Text textRole="caption">{t.archivedStatus}</Text> : null}
-        </Stack.Root>
+        </Stack>
         <ConfirmDialog
           open={open}
           onOpenChange={setOpen}

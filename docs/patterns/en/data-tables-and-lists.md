@@ -12,8 +12,7 @@ Collection browsing, multi-facet filtering, sorting, row selection with bulk act
 
 - `DataTable` (`@tounsoo/giwa`) — sortable, searchable, selectable, paginated data table
 - `FilterBar` (`@tounsoo/giwa`) — multi-facet dropdown menus, removable chips, and focus handoff
-- `StatusBadge`, `PageHeader`, `EmptyState`, `GiwaProvider` (`@tounsoo/giwa`)
-- `Button.Root`, `Stack.Root` (re-exported primitives from `@tounsoo/giwa`)
+- `Button`, `Stack`, `StatusBadge`, `PageHeader`, `GiwaProvider` (`@tounsoo/giwa`)
 
 ## Microcopy
 
@@ -30,7 +29,7 @@ Collection browsing, multi-facet filtering, sorting, row selection with bulk act
 
 ## Responsive behavior
 
-- `<DataTable>` wraps its table inside horizontal `<ScrollArea.Root axis="inline" focusable>` so dense tables scroll safely on narrow viewports without breaking page width.
+- `<DataTable>` wraps its table inside Todae's horizontal scroll container (`ScrollArea.Root axis="inline" focusable`) so dense tables scroll safely on narrow viewports without breaking page width.
 - Filter bar chips and table toolbars wrap across lines gracefully using flex wrap and `--giwa-layout-inline`.
 
 ## Do / Don't

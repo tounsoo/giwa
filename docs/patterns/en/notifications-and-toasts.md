@@ -12,8 +12,7 @@ Feedback hierarchy deciding between transient `Toaster` notices, persistent inli
 ## Components
 
 - `Toaster`, `createGiwaToaster` (`@tounsoo/giwa`) — stable toast store and localized `Toast.Region` renderer
-- `Banner`, `StatusBadge`, `PageHeader`, `Text`, `GiwaProvider` (`@tounsoo/giwa`)
-- `Button.Root`, `Stack.Root` (re-exported primitives from `@tounsoo/giwa`)
+- `Button`, `Stack`, `Banner`, `StatusBadge`, `PageHeader`, `Text`, `GiwaProvider` (`@tounsoo/giwa`)
 
 ## Microcopy
 

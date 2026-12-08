@@ -13,7 +13,16 @@
     "Accessible FormField inputs with inline error messages",
     "FormActions bar aligning optional secondary actions with one primary submit button"
   ],
-  "components": ["FormField", "FormSection", "FormActions", "PageHeader", "Text", "GiwaProvider"],
+  "components": [
+    "Button",
+    "FormField",
+    "FormSection",
+    "FormActions",
+    "PageHeader",
+    "Stack",
+    "StatusBadge",
+    "GiwaProvider"
+  ],
   "rules": ["giwa/no-raw-todae-primitive", "giwa/single-primary-action", "giwa/no-raw-spacing"],
   "docsPath": {
     "en": "docs/patterns/en/forms-and-validation.md",

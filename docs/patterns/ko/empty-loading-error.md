@@ -12,8 +12,7 @@
 ## 구성 컴포넌트 (Components)
 
 - `LoadingState`, `ErrorState`, `EmptyState` (`@tounsoo/giwa`) — 로딩 자리 표시자, 재시도 오류 경고, 빈 상태 안내
-- `PageHeader`, `StatusBadge`, `GiwaProvider` (`@tounsoo/giwa`)
-- `Stack.Root`, `Button.Root` (`@tounsoo/giwa` 재내보내기 프리미티브)
+- `Button`, `Stack`, `PageHeader`, `StatusBadge`, `GiwaProvider` (`@tounsoo/giwa`)
 
 ## 마이크로카피 (Microcopy)
 

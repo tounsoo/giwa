@@ -12,11 +12,11 @@ import { Button, FormActions } from "@tounsoo/giwa";
 
 ```tsx
 <FormActions
-  secondary={<Button.Root variant="secondary">Cancel</Button.Root>}
+  secondary={<Button variant="secondary">Cancel</Button>}
   primary={
-    <Button.Root type="submit" variant="primary">
+    <Button type="submit" variant="primary">
       Save changes
-    </Button.Root>
+    </Button>
   }
 />
 ```

@@ -5,7 +5,7 @@ App-level notification store and region wrapping Todae `createToaster` and `Toas
 ## Import
 
 ```tsx
-import { createGiwaToaster, Toaster } from "@tounsoo/giwa";
+import { Button, GiwaProvider, Toaster, createGiwaToaster } from "@tounsoo/giwa";
 ```
 
 ## Usage
@@ -16,9 +16,7 @@ const toaster = createGiwaToaster();
 export function AppShell() {
   return (
     <GiwaProvider locale="ko">
-      <Button.Root onClick={() => toaster.add({ tone: "success", title: "Saved" })}>
-        Save
-      </Button.Root>
+      <Button onClick={() => toaster.add({ tone: "success", title: "Saved" })}>Save</Button>
       <Toaster toaster={toaster} placement="bottom-end" />
     </GiwaProvider>
   );

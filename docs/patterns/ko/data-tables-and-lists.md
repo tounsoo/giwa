@@ -12,8 +12,7 @@
 
 - `DataTable` (`@tounsoo/giwa`) — 정렬·검색·선택·페이지네이션이 포함된 데이터 테이블
 - `FilterBar` (`@tounsoo/giwa`) — 다중 패싯 필터 메뉴 및 포커스 복귀 칩 목록
-- `StatusBadge`, `PageHeader`, `EmptyState`, `GiwaProvider` (`@tounsoo/giwa`)
-- `Button.Root`, `Stack.Root` (`@tounsoo/giwa` 재내보내기 프리미티브)
+- `Button`, `Stack`, `StatusBadge`, `PageHeader`, `GiwaProvider` (`@tounsoo/giwa`)
 
 ## 마이크로카피 (Microcopy)
 
@@ -30,7 +29,7 @@
 
 ## 반응형 동작 (Responsive behavior)
 
-- `<DataTable>`은 `<ScrollArea.Root axis="inline" focusable>`로 표를 감싸 좁은 화면에서도 전체 레이아웃을 깨뜨리지 않고 가로 스크롤을 지원합니다.
+- `<DataTable>`은 Todae 가로 스크롤 컨테이너(`ScrollArea.Root axis="inline" focusable`)로 표를 감싸 좁은 화면에서도 전체 레이아웃을 깨뜨리지 않고 가로 스크롤을 지원합니다.
 - 필터 칩과 일괄 작업 툴바는 `--giwa-layout-inline` 간격으로 여러 줄로 자연스럽게 줄바꿈됩니다.
 
 ## 권장 / 금지 사항 (Do / Don't)
