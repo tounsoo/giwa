@@ -29,8 +29,8 @@ describe("single-package @tounsoo/giwa Foundation re-exports", () => {
     expect(GiwaIndex.formatDate).toBe(Todae.formatDate);
 
     expect(GiwaPrimitives.Tabs).toBe(Todae.Tabs);
-    expect(GiwaPrimitives.Field).toBe(Todae.Field);
-    expect(GiwaPrimitives.Form).toBe(Todae.Form);
+    expect(GiwaPrimitives.Alert).toBe(Todae.Alert);
+    expect(GiwaPrimitives.Dialog).toBe(Todae.Dialog);
   });
 
   it("excludes superseded raw primitives and root providers from src/primitives.ts", () => {
@@ -51,6 +51,17 @@ describe("single-package @tounsoo/giwa Foundation re-exports", () => {
       "ScrollArea",
       "Separator",
       "Stack",
+      "Checkbox",
+      "Description",
+      "ErrorMessage",
+      "Field",
+      "Fieldset",
+      "Form",
+      "OptionList",
+      "RadioGroup",
+      "Slider",
+      "Switch",
+      "ToggleGroup",
     ]) {
       expect(exportedKeys.has(forbidden)).toBe(false);
     }
@@ -67,6 +78,17 @@ describe("single-package @tounsoo/giwa Foundation re-exports", () => {
     expect(GiwaIndex.Link).not.toBe(Todae.Link);
     expect(GiwaIndex.Separator).not.toBe(Todae.Separator);
     expect(GiwaIndex.ScrollArea).not.toBe(Todae.ScrollArea);
+    expect(GiwaIndex.Form).not.toBe(Todae.Form);
+    expect(GiwaIndex.TextInput).not.toBe(Todae.Field.TextInput);
+    expect(GiwaIndex.Textarea).not.toBe(Todae.Field.Textarea);
+    expect(GiwaIndex.Select).not.toBe(Todae.Field.Select);
+    expect(GiwaIndex.NumberInput).not.toBe(Todae.Field.NumberInput);
+    expect(GiwaIndex.Checkbox).not.toBe(Todae.Checkbox);
+    expect(GiwaIndex.Switch).not.toBe(Todae.Switch);
+    expect(GiwaIndex.RadioGroup).not.toBe(Todae.RadioGroup);
+    expect(GiwaIndex.Slider).not.toBe(Todae.Slider);
+    expect(GiwaIndex.ToggleGroup).not.toBe(Todae.ToggleGroup);
+    expect(GiwaIndex.OptionList).not.toBe(Todae.OptionList);
   });
 
   it("renders approved Foundation primitives imported solely from @tounsoo/giwa", () => {
@@ -101,8 +123,7 @@ export function Demo() {
     expect(rawIconBtn.map((d) => d.ruleId)).toEqual(["giwa/no-raw-todae-primitive"]);
 
     const rawFieldGroup = lintText(
-      `import { Field } from "@tounsoo/giwa";
-import { Label } from "@tounsoo/todae";
+      `import { Field, Label } from "@tounsoo/todae";
 export function Demo() {
   return (
     <Field.Group>
@@ -120,10 +141,10 @@ export function Demo() {
       `import { Button, Form } from "@tounsoo/giwa";
 export function Demo() {
   return (
-    <Form.Root>
+    <Form>
       <Button variant="primary">Save</Button>
       <Button type="submit">Apply</Button>
-    </Form.Root>
+    </Form>
   );
 }
 `,

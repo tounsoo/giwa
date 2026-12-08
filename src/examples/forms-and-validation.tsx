@@ -2,7 +2,6 @@ import { useState, type FormEvent } from "react";
 import {
   Alert,
   Button,
-  Field,
   Form,
   FormActions,
   FormField,
@@ -11,6 +10,8 @@ import {
   PageHeader,
   Stack,
   StatusBadge,
+  Textarea,
+  TextInput,
   type GiwaLocale,
 } from "../index";
 
@@ -102,10 +103,10 @@ export function FormsAndValidationExample({ locale = "en" }: FormsAndValidationE
             </Alert.Root>
           ) : null}
 
-          <Form.Root onSubmit={handleSubmit} onReset={handleReset}>
+          <Form onSubmit={handleSubmit} onReset={handleReset}>
             <FormSection legend={t.sectionLegend} description={t.sectionDesc}>
               <FormField label={t.termLabel} description={t.termDesc} error={termError}>
-                <Field.TextInput
+                <TextInput
                   aria-required="true"
                   value={term}
                   onChange={(event) => setTerm(event.target.value)}
@@ -113,7 +114,7 @@ export function FormsAndValidationExample({ locale = "en" }: FormsAndValidationE
               </FormField>
 
               <FormField label={t.translationLabel} error={translationError}>
-                <Field.TextInput
+                <TextInput
                   aria-required="true"
                   value={translation}
                   onChange={(event) => setTranslation(event.target.value)}
@@ -121,7 +122,7 @@ export function FormsAndValidationExample({ locale = "en" }: FormsAndValidationE
               </FormField>
 
               <FormField label={t.notesLabel}>
-                <Field.Textarea
+                <Textarea
                   rows={3}
                   value={notes}
                   onChange={(event) => setNotes(event.target.value)}
@@ -137,7 +138,7 @@ export function FormsAndValidationExample({ locale = "en" }: FormsAndValidationE
                 </Button>
               }
             />
-          </Form.Root>
+          </Form>
         </Stack>
       </main>
     </GiwaProvider>

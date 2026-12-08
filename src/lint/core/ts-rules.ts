@@ -367,7 +367,8 @@ function collectPrimaryButtonsInForm(
           const isFormBoundary =
             (resolved.pkg === "intrinsic" && resolved.name === "form") ||
             ((resolved.pkg === "todae" || resolved.pkg === "giwa") &&
-              resolved.name === "Form.Root");
+              resolved.name === "Form.Root") ||
+            (resolved.pkg === "giwa" && resolved.name === "Form");
           if (!isRoot && isFormBoundary) {
             return;
           }
@@ -489,7 +490,11 @@ export function lintTsSource(
             );
           }
 
-          if (resolved.name === "Form.Root" && activeRules.has("giwa/single-primary-action")) {
+          if (
+            (resolved.name === "Form.Root" ||
+              (resolved.pkg === "giwa" && resolved.name === "Form")) &&
+            activeRules.has("giwa/single-primary-action")
+          ) {
             const primaryButtons = collectPrimaryButtonsInForm(node, imports);
             for (const extraOpening of primaryButtons.slice(1)) {
               emit(

@@ -24,7 +24,7 @@
 
 ## Subpath Exports
 
-- `@tounsoo/giwa`: Giwa components, localization utilities, AND remaining approved Foundation UI primitives/hooks/formatters re-exported from `@tounsoo/todae` (excludes wrapped/superseded `Button`, `ButtonGroup`, `Card`, `EmptyState`, `Grid`, `Label`, `Link`, `ScrollArea`, `Separator`, `Stack`, `Text`, and root theme/density/motion/strings providers; aliases Foundation `Toaster` type as `TodaeToaster`)
+- `@tounsoo/giwa`: Giwa components, localization utilities, AND remaining approved Foundation UI primitives/hooks/formatters re-exported from `@tounsoo/todae` (excludes wrapped/superseded `Button`, `ButtonGroup`, `Card`, `Checkbox`, `Description`, `EmptyState`, `ErrorMessage`, `Field`, `Fieldset`, `Form`, `Grid`, `Label`, `Link`, `OptionList`, `RadioGroup`, `ScrollArea`, `Separator`, `Slider`, `Stack`, `Switch`, `Text`, `ToggleGroup`, and root theme/density/motion/strings providers; aliases Foundation `Toaster` type as `TodaeToaster`)
 - `@tounsoo/giwa/primitives`: Direct subpath for re-exported Foundation UI primitives, hooks, formatters, and theme utilities
 - `@tounsoo/giwa/tokens.css`: `@layer reset, todae, giwa, app;` declaration + compiled Todae & Giwa DTCG theme variables (`--giwa-brand-*`, `--giwa-layout-*`, `--giwa-type-*`, Ceramic Indigo hue `258` + IBM Plex fonts)
 - `@tounsoo/giwa/styles.css`: Self-contained stylesheet bundling Foundation CSS layers, `@tounsoo/giwa/tokens.css`, and Giwa component & pattern stylesheet inside `@layer reset, todae, giwa, app;`
@@ -74,6 +74,17 @@
 - `Card` (`docs/components/Card.md`) — structured surface container with `title`, `description`, `headerActions`, custom `header`, `footer`, and `padding` control
 - `Separator` (`docs/components/Separator.md`) — thematic `<hr>` divider with `decorative` option
 - `ScrollArea` (`docs/components/ScrollArea.md`) — styled scroll container defaulting to `axis="block"`
+- `Form` (`docs/components/Form.md`) — constraint-validated form container with optional `showSummary`, `errors`, and reset handling
+- `TextInput` (`docs/components/TextInput.md`) — controlled single-line text input with icon/affix/counter slots and standalone shell
+- `Textarea` (`docs/components/Textarea.md`) — controlled multi-line textarea with `autoGrow`, highlights, and optional counter
+- `Select` (`docs/components/Select.md`) — native select dropdown supporting structured `options` (`group` + `placeholder`) or custom children
+- `NumberInput` (`docs/components/NumberInput.md`) — locale-aware numeric input defaulting to `useGiwa().locale` with optional `stepButtons`
+- `Checkbox` (`docs/components/Checkbox.md`) — accessible checkbox with `indeterminate` support and external `aria-describedby` `description`
+- `Switch` (`docs/components/Switch.md`) — accessible toggle switch (`role="switch"`) with external `aria-describedby` `description`
+- `RadioGroup` (`docs/components/RadioGroup.md`) — structured `options` radio group requiring `label`, `aria-label`, or `aria-labelledby`
+- `Slider` (`docs/components/Slider.md`) — single-thumb or dual-thumb `mode="range"` slider with typed `onValueChange`
+- `ToggleGroup` (`docs/components/ToggleGroup.md`) — single/multiple pressed toggle bar built from structured `items`
+- `OptionList` (`docs/components/OptionList.md`) — Arrow-key listbox selector supporting single/multiple mode and `detail` subtext
 
 ## Patterns (v0)
 

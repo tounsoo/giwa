@@ -5,16 +5,16 @@ Interactive collection discovery combining live keyword search, a collection sco
 ## Anatomy
 
 1. **Header**: `<PageHeader>` framing the collection and displaying a live result summary.
-2. **Search input & scope**: `<FormField>` with controlled `<Field.TextInput type="search">` alongside `<OptionList.Root>` inline scope choices (`<Combobox>` from `@tounsoo/giwa` is available when a searchable dropdown picker is needed).
+2. **Search input & scope**: `<FormField>` with controlled `<TextInput type="search">` alongside `<OptionList>` inline scope choices (`<Combobox>` from `@tounsoo/giwa` is available when a searchable dropdown picker is needed).
 3. **Facet bar**: `<FilterBar>` managing dropdown facet menus, removable `<ChipList.Root>` pills, Clear all, and polite result count announcements.
 4. **Results & recovery**: `<Card>` result items paired with `<StatusBadge>`, or an `<EmptyState>` with a single reset action when zero items match.
 
 ## Components
 
-- `FormField` (`@tounsoo/giwa`) — labeled search input (`Field.TextInput`)
+- `FormField` (`@tounsoo/giwa`) — labeled search input (`TextInput`)
+- `OptionList` (`@tounsoo/giwa`) — accessible inline listbox selector for collection scopes
 - `FilterBar` (`@tounsoo/giwa`) — multi-facet dropdowns, removable chips, focus handoff
-- `Card`, `Button`, `Stack`, `PageHeader`, `StatusBadge`, `EmptyState`, `Text`, `GiwaProvider` (`@tounsoo/giwa`)
-- `Field.TextInput`, `OptionList` (re-exported primitives from `@tounsoo/giwa`)
+- `TextInput`, `Card`, `Button`, `Stack`, `PageHeader`, `StatusBadge`, `EmptyState`, `Text`, `GiwaProvider` (`@tounsoo/giwa`)
 
 ## Microcopy
 
@@ -24,7 +24,7 @@ Interactive collection discovery combining live keyword search, a collection sco
 
 ## Accessibility
 
-- Give `<OptionList.Root>` an explicit accessible name (`aria-label`) so keyboard users navigate scopes with Arrow keys and Enter/Space.
+- Give `<OptionList>` an explicit accessible name (`aria-label`) so keyboard users navigate scopes with Arrow keys and Enter/Space.
 - `<FilterBar>` announces result updates politely via `useAnnouncer` and restores focus cleanly to the first facet button when all active filter chips are removed.
 - Wrap search controls and results inside semantic landmarks (`<section aria-label="...">` / `<main>`).
 

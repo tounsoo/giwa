@@ -648,5 +648,46 @@ export function SafeForm() {
 }
 `;
     expect(lintText(safeFormSource, "src/SafeForm.tsx")).toEqual([]);
+
+    const giwaFormMultiPrimary = `import { Button, Form } from "@tounsoo/giwa";
+export function GiwaDemoForm() {
+  return (
+    <Form onSubmit={() => {}}>
+      <Button variant="primary">Save draft</Button>
+      <Button type="submit">Publish</Button>
+    </Form>
+  );
+}
+`;
+    expect(lintText(giwaFormMultiPrimary, "src/GiwaDemoForm.tsx").map((d) => d.ruleId)).toEqual([
+      "giwa/single-primary-action",
+    ]);
+    const giwaEslintDiags = linter.verify(
+      giwaFormMultiPrimary,
+      [
+        {
+          languageOptions: {
+            ecmaVersion: "latest" as const,
+            sourceType: "module" as const,
+            parserOptions: { ecmaFeatures: { jsx: true } },
+          },
+          ...giwaEslintRecommended,
+        },
+      ],
+      "src/GiwaDemoForm.tsx",
+    );
+    expect(giwaEslintDiags.map((m) => m.ruleId)).toEqual(["giwa/single-primary-action"]);
+
+    const safeGiwaForm = `import { Button, Form } from "@tounsoo/giwa";
+export function SafeGiwaForm() {
+  return (
+    <Form onSubmit={() => {}}>
+      <Button type="reset">Reset</Button>
+      <Button type="submit" variant="primary">Publish</Button>
+    </Form>
+  );
+}
+`;
+    expect(lintText(safeGiwaForm, "src/SafeGiwaForm.tsx")).toEqual([]);
   });
 });

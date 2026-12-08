@@ -7,16 +7,17 @@ Standard structure for multi-section forms, inline helper text, accessible valid
 1. **Page framing**: `<PageHeader>` establishes context and optional status.
 2. **Error summary (when invalid on submit)**: Top-level `<Alert.Root tone="critical">` listing actionable errors above the form.
 3. **Grouped sections**: One or more `<FormSection>` (`<fieldset>` + `<legend>`) blocks separating logical groups using `--giwa-layout-section`.
-4. **Input fields**: `<FormField>` pairing label, optional description, input control (`Field.TextInput` / `Field.Textarea` / `Field.Select`), and inline error message.
+4. **Input fields**: `<FormField>` pairing label, optional description, input control (`TextInput` / `Textarea` / `Select`), and inline error message.
 5. **Footer actions**: `<FormActions>` placing optional secondary actions alongside one primary commit button.
 
 ## Components
 
+- `Form` (`@tounsoo/giwa`) — constraint-validated form container with optional summary and reset support
 - `FormSection` (`@tounsoo/giwa`) — semantic fieldset grouping with description
 - `FormField` (`@tounsoo/giwa`) — accessible label, description, required indicator, and error binding
 - `FormActions` (`@tounsoo/giwa`) — action bar enforcing visual alignment and single primary commit hierarchy
-- `Button`, `Stack`, `StatusBadge`, `PageHeader`, `GiwaProvider` (`@tounsoo/giwa`)
-- `Form.Root`, `Field.TextInput`, `Field.Textarea`, `Alert.Root` (re-exported primitives from `@tounsoo/giwa`)
+- `TextInput`, `Textarea`, `Select`, `Button`, `Stack`, `StatusBadge`, `PageHeader`, `GiwaProvider` (`@tounsoo/giwa`)
+- `Alert.Root` (re-exported primitive from `@tounsoo/giwa`)
 
 ## Microcopy
 
@@ -38,8 +39,8 @@ Standard structure for multi-section forms, inline helper text, accessible valid
 
 ## Do / Don't
 
-- **Do**: Keep exactly one `variant="primary"` / `type="submit"` commit action inside `<Form.Root>` (`giwa/single-primary-action`).
-- **Do**: Use `type="reset"` (or invoke `formRef.current?.reset()`) on Reset buttons inside `<Form.Root>` so Todae clears internal `aria-invalid` state alongside React state.
+- **Do**: Keep exactly one `variant="primary"` / `type="submit"` commit action inside `<Form>` (`giwa/single-primary-action`).
+- **Do**: Use `type="reset"` (or invoke `formRef.current?.reset()`) on Reset buttons inside `<Form>` so internal `aria-invalid` state clears alongside React state.
 - **Do**: Group related controls with `<FormSection>` rather than `<div>` borders.
 - **Don't**: Compose raw `<Field.Group>` + `<Label.Root>` + `<Field.Root>` directly (`giwa/no-raw-todae-primitive`).
-- **Don't**: Place two `variant="primary"` buttons in the same `<Form.Root>`.
+- **Don't**: Place two `variant="primary"` buttons in the same `<Form>`.

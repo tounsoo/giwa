@@ -455,4 +455,16 @@
   .giwa-card__body--flush {
     padding: 0;
   }
+
+  .giwa-selection-field,
+  .giwa-radio-group-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--giwa-layout-tight);
+  }
+
+  .giwa-selection-field__description,
+  .giwa-radio-group-field__description {
+    margin: 0;
+  }
 }

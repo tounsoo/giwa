@@ -7,12 +7,12 @@ import {
   Button,
   Combobox,
   CommandPalette,
-  Field,
   FileUpload,
   FormDialog,
   FormField,
   GiwaProvider,
   ResponsiveSheet,
+  TextInput,
   type ComboboxOption,
   type FileUploadEntry,
 } from "../../src/index";
@@ -65,7 +65,7 @@ describe("Overlays & interactive inputs (FormDialog, ResponsiveSheet, Combobox, 
             }}
           >
             <FormField name="title" label="Display title">
-              <Field.TextInput value={title} onValueChange={setTitle} required />
+              <TextInput value={title} onValueChange={setTitle} required />
             </FormField>
           </FormDialog>
         </main>

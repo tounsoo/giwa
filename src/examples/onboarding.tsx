@@ -2,7 +2,6 @@ import { useRef, useState } from "react";
 import {
   Button,
   Coachmark,
-  Field,
   FormActions,
   FormField,
   FormSection,
@@ -12,6 +11,7 @@ import {
   StatusBadge,
   Steps,
   Text,
+  TextInput,
   type GiwaLocale,
   type StepsStatus,
 } from "../index";
@@ -139,7 +139,7 @@ export function OnboardingExample({ locale = "en" }: OnboardingExampleProps) {
               </div>
 
               <FormField label={currentFieldLabel} id={`onboarding-step-${stepIndex}`}>
-                <Field.TextInput value={currentValue} onValueChange={updateCurrentValue} />
+                <TextInput value={currentValue} onValueChange={updateCurrentValue} />
               </FormField>
 
               {completed ? <Text textRole="body">{t.doneMessage}</Text> : null}

@@ -6,6 +6,7 @@ import {
   Banner,
   Button,
   Card,
+  Checkbox,
   Combobox,
   CommandPalette,
   ConfirmDialog,
@@ -14,18 +15,28 @@ import {
   ErrorState,
   FileUpload,
   FilterBar,
+  Form,
   FormDialog,
   GiwaProvider,
   Grid,
   IconButton,
   Link,
   LoadingState,
+  NumberInput,
+  OptionList,
+  RadioGroup,
   ResponsiveSheet,
   ScrollArea,
+  Select,
   Separator,
+  Slider,
   Stack,
   StatusBadge,
+  Switch,
   Text,
+  Textarea,
+  TextInput,
+  ToggleGroup,
 } from "../src/index";
 
 const icon = <span aria-hidden="true">*</span>;
@@ -250,5 +261,161 @@ export function verifyCompositeForwarding(): ReactElement[] {
     <ScrollArea key="scroll-ok" axis="block" focusable>
       <div />
     </ScrollArea>,
+    <Form key="form-ok" showSummary summaryTitle="Fix errors">
+      <div />
+    </Form>,
+    // @ts-expect-error TextInput rejects type="number" in favor of NumberInput
+    <TextInput key="ti-num" type="number" value="" />,
+    <TextInput key="ti-ok" type="email" value="" showCounter maxLength={40} />,
+    <Textarea key="ta-ok" value="" autoGrow showCounter maxLength={100} />,
+    // @ts-expect-error Select rejects simultaneous options and children
+    <Select key="sel-both" value="a" options={[{ value: "a", label: "A" }]}>
+      <option value="b">B</option>
+    </Select>,
+    // @ts-expect-error Select requires either options or children
+    <Select key="sel-empty" value="a" />,
+    <Select
+      key="sel-ok"
+      value="a"
+      placeholder="Pick one"
+      options={[{ value: "a", label: "Option A", group: "Group" }]}
+    />,
+    <NumberInput key="num-ok" value={10} min={0} max={20} stepButtons />,
+    <Checkbox key="chk-ok" indeterminate description="Helper copy">
+      Agree
+    </Checkbox>,
+    <Switch key="sw-ok" defaultChecked description="Auto behavior">
+      Enable
+    </Switch>,
+    // @ts-expect-error RadioGroup requires label, aria-label, or aria-labelledby
+    <RadioGroup key="rg-noname" options={[{ value: "a", label: "A" }]} />,
+    // @ts-expect-error RadioGroup disallows children
+    <RadioGroup key="rg-children" aria-label="Choice" options={[{ value: "a", label: "A" }]}>
+      Extra
+    </RadioGroup>,
+    <RadioGroup key="rg-ok" label="Audio source" options={[{ value: "a", label: "Mic" }]} />,
+    // @ts-expect-error RadioGroup rejects boolean false label
+    <RadioGroup key="rg-false" label={false} options={[{ value: "a", label: "Mic" }]} />,
+    // @ts-expect-error Slider range mode rejects scalar value
+    <Slider key="sl-rangescalar" mode="range" startLabel="Min" endLabel="Max" value={10} />,
+    // @ts-expect-error Slider range mode requires startLabel and endLabel
+    <Slider key="sl-nolabels" mode="range" value={[10, 50]} />,
+    // @ts-expect-error Slider single mode rejects tuple range value
+    <Slider key="sl-singleobj" aria-label="Level" value={[10, 50]} />,
+    // @ts-expect-error Slider single mode bans startValueText
+    <Slider key="sl-svt" aria-label="Level" value={10} startValueText={() => "10"} />,
+    // @ts-expect-error TextInput rejects stepButtons
+    <TextInput key="ti-step" value="" stepButtons />,
+    // @ts-expect-error NumberInput rejects showCounter
+    <NumberInput key="num-counter" value={1} showCounter />,
+    <Slider
+      key="sl-single-ok"
+      aria-label="Level"
+      value={25}
+      onValueChange={(next) => {
+        const expectNum = (n: number) => n;
+        expectNum(next);
+      }}
+    />,
+    <Slider
+      key="sl-range-ok"
+      mode="range"
+      startLabel="Minimum"
+      endLabel="Maximum"
+      value={[10, 50]}
+      onValueChange={(band) => {
+        const expectStart = (n: number) => n;
+        expectStart(band[0]);
+      }}
+    />,
+    // @ts-expect-error ToggleGroup requires aria-label or aria-labelledby
+    <ToggleGroup key="tg-noname" items={[{ value: "a", label: "A" }]} />,
+    // @ts-expect-error ToggleGroup icon-only item requires aria-label
+    <ToggleGroup key="tg-no-item-label" aria-label="View" items={[{ value: "a", icon }]} />,
+    // @ts-expect-error ToggleGroup disallows children
+    <ToggleGroup key="tg-children" aria-label="View" items={[{ value: "a", label: "A" }]}>
+      Extra
+    </ToggleGroup>,
+    // @ts-expect-error ToggleGroup multiple mode requires readonly string[] value, not string
+    <ToggleGroup
+      key="tg-multistr"
+      aria-label="View"
+      selectionMode="multiple"
+      value="a"
+      items={[{ value: "a", label: "A" }]}
+    />,
+    // @ts-expect-error ToggleGroup single mode rejects string[] value
+    <ToggleGroup
+      key="tg-singlearr"
+      aria-label="View"
+      selectionMode="single"
+      value={["a"]}
+      items={[{ value: "a", label: "A" }]}
+    />,
+    <ToggleGroup
+      key="tg-single-cb"
+      aria-label="View"
+      value="a"
+      onValueChange={(next) => {
+        const checkSingle = (v: string | null) => v;
+        checkSingle(next);
+      }}
+      items={[{ value: "a", icon, "aria-label": "Grid" }]}
+    />,
+    <ToggleGroup
+      key="tg-multi-cb"
+      aria-label="View"
+      selectionMode="multiple"
+      value={["a"]}
+      onValueChange={(next) => {
+        const checkMulti = (v: string[]) => v;
+        checkMulti(next);
+      }}
+      items={[{ value: "a", label: "All" }]}
+    />,
+    // @ts-expect-error OptionList requires aria-label or aria-labelledby
+    <OptionList key="ol-noname" options={[{ value: "a", label: "A" }]} />,
+    // @ts-expect-error OptionList disallows children
+    <OptionList key="ol-children" aria-label="Scope" options={[{ value: "a", label: "A" }]}>
+      Extra
+    </OptionList>,
+    // @ts-expect-error OptionList multiple mode requires readonly string[] value, not string
+    <OptionList
+      key="ol-multistr"
+      aria-label="Scope"
+      selectionMode="multiple"
+      value="a"
+      options={[{ value: "a", label: "A" }]}
+    />,
+    // @ts-expect-error OptionList single mode rejects string[] value
+    <OptionList
+      key="ol-singlearr"
+      aria-label="Scope"
+      selectionMode="single"
+      value={["a"]}
+      options={[{ value: "a", label: "A" }]}
+    />,
+    <OptionList
+      key="ol-single-cb"
+      aria-label="Scope"
+      selectionMode="single"
+      value="a"
+      onValueChange={(next) => {
+        const checkSingle = (v: string) => v;
+        checkSingle(next);
+      }}
+      options={[{ value: "a", label: "All" }]}
+    />,
+    <OptionList
+      key="ol-multi-cb"
+      aria-label="Scope"
+      selectionMode="multiple"
+      value={["a"]}
+      onValueChange={(next) => {
+        const checkMulti = (v: string[]) => v;
+        checkMulti(next);
+      }}
+      options={[{ value: "a", label: "All" }]}
+    />,
   ];
 }
