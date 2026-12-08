@@ -4,14 +4,19 @@ import {
   ActionMenu,
   AppShell,
   Banner,
+  Combobox,
+  CommandPalette,
   ConfirmDialog,
   DataTable,
   EmptyState,
   ErrorState,
+  FileUpload,
   FilterBar,
+  FormDialog,
   GiwaProvider,
   IconButton,
   LoadingState,
+  ResponsiveSheet,
   StatusBadge,
   Text,
 } from "../src/index";
@@ -150,5 +155,49 @@ export function verifyCompositeForwarding(): ReactElement[] {
       Body
     </ActionMenu>,
     <ActionMenu key="action-menu" items={[{ id: "run", label: "Run", onSelect: () => {} }]} />,
+    // @ts-expect-error FormDialog locks role to dialog
+    <FormDialog key="form-dialog-bad" role="alertdialog" title="Edit" onSubmit={() => {}}>
+      Field
+    </FormDialog>,
+    <FormDialog
+      key="form-dialog"
+      open={false}
+      title="Edit item"
+      submitVariant="critical"
+      onSubmit={() => {}}
+    >
+      Field
+    </FormDialog>,
+    // @ts-expect-error ResponsiveSheet restricts presentation union
+    <ResponsiveSheet key="sheet-bad" presentation="modal" title="Inspect">
+      Body
+    </ResponsiveSheet>,
+    <ResponsiveSheet key="sheet" open={false} presentation="drawer" title="Inspect">
+      Body
+    </ResponsiveSheet>,
+    // @ts-expect-error Combobox multiple value requires array, not string
+    <Combobox key="combo-bad" label="Tags" selectionMode="multiple" value="one" />,
+    <Combobox
+      key="combo"
+      label="Member"
+      options={[{ value: "a", label: "Alice" }]}
+      value="a"
+      onValueChange={() => {}}
+    />,
+    // @ts-expect-error CommandPalette disallows children
+    <CommandPalette key="palette-bad" commands={[]}>
+      Extra
+    </CommandPalette>,
+    <CommandPalette
+      key="palette"
+      open={false}
+      shortcut={["Meta+K", "Control+K"]}
+      commands={[{ id: "go", label: "Go", onSelect: () => {} }]}
+    />,
+    // @ts-expect-error FileUpload disallows children
+    <FileUpload key="upload-bad" files={[]}>
+      Extra
+    </FileUpload>,
+    <FileUpload key="upload" data-test="ok" files={[]} accept=".pdf" maxFiles={2} />,
   ];
 }

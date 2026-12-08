@@ -94,4 +94,29 @@ export {
   type ActionMenuProps,
   type ActionMenuSeparator,
 } from "./components/ActionMenu";
+export {
+  FormDialog,
+  type FormDialogProps,
+  type FormDialogSubmitVariant,
+} from "./components/FormDialog";
+export {
+  ResponsiveSheet,
+  type ResponsiveSheetCloseReason,
+  type ResponsiveSheetPresentation,
+  type ResponsiveSheetProps,
+} from "./components/ResponsiveSheet";
+export {
+  Combobox,
+  type ComboboxMultipleProps,
+  type ComboboxPresentation,
+  type ComboboxProps,
+  type ComboboxSingleProps,
+} from "./components/Combobox";
+export {
+  CommandPalette,
+  type CommandPaletteCloseReason,
+  type CommandPaletteItem,
+  type CommandPaletteProps,
+} from "./components/CommandPalette";
+export { FileUpload, type FileUploadEntry, type FileUploadProps } from "./components/FileUpload";
 export * from "./primitives";

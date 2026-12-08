@@ -43,6 +43,7 @@ export interface GiwaStrings {
   readonly browseFiles: string;
   readonly removeFile: (name: string) => string;
   readonly fileRejectedTooLarge: string;
+  readonly fileRejectedTooSmall: string;
   readonly fileRejectedInvalidType: string;
   readonly fileRejectedTooMany: string;
   readonly clearFilters: string;

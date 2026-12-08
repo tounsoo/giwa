@@ -63,6 +63,11 @@
 - `ErrorState` (`docs/components/ErrorState.md`) — critical error alert with errorCode and primary retry action
 - `Accordion` (`docs/components/Accordion.md`) — controlled/uncontrolled native Disclosure sections
 - `ActionMenu` (`docs/components/ActionMenu.md`) — dropdown menu with groups, shortcuts, and critical items
+- `FormDialog` (`docs/components/FormDialog.md`) — modal Dialog form with pending lock and Form.Summary
+- `ResponsiveSheet` (`docs/components/ResponsiveSheet.md`) — wide Drawer / narrow BottomSheet adaptive overlay
+- `Combobox` (`docs/components/Combobox.md`) — searchable single/multi select, async loader/retry, creatable options
+- `CommandPalette` (`docs/components/CommandPalette.md`) — Meta+K/Control+K global hotkey command launcher
+- `FileUpload` (`docs/components/FileUpload.md`) — dropzone, Attachment rows, cumulative maxFiles & size/type validation
 
 ## Patterns (v0)
 
