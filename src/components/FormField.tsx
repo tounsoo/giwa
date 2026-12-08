@@ -1,5 +1,6 @@
 import { Description, ErrorMessage, Field, Label, type FieldGroupProps } from "@tounsoo/todae";
 import { useId, type ReactNode } from "react";
+import { GiwaFieldShellContext } from "./fieldShell";
 import { hasSlotContent } from "./slots";
 
 export type FormFieldProps = {
@@ -56,7 +57,7 @@ export function FormField({
         customValidity={customValidity}
         aria-describedby={describedBy}
       >
-        {children}
+        <GiwaFieldShellContext.Provider value={true}>{children}</GiwaFieldShellContext.Provider>
       </Field.Root>
       {hasDescription ? (
         <Description.Root id={descriptionId}>{description}</Description.Root>

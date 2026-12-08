@@ -5,7 +5,7 @@ Modal form dialog composing Todae `Dialog` (`role="dialog"`) and `Form.Root` wit
 ## Import
 
 ```tsx
-import { FormDialog, FormField, Field } from "@tounsoo/giwa";
+import { FormDialog, FormField, TextInput } from "@tounsoo/giwa";
 ```
 
 ## Usage
@@ -20,7 +20,7 @@ import { FormDialog, FormField, Field } from "@tounsoo/giwa";
   onSubmit={handleSubmit}
 >
   <FormField name="name" label="Workspace name">
-    <Field.TextInput value={name} onValueChange={setName} required />
+    <TextInput value={name} onValueChange={setName} required />
   </FormField>
 </FormDialog>
 ```

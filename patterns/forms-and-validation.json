@@ -15,6 +15,9 @@
   ],
   "components": [
     "Button",
+    "Form",
+    "TextInput",
+    "Textarea",
     "FormField",
     "FormSection",
     "FormActions",

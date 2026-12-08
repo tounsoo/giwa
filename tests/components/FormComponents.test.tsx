@@ -1,19 +1,26 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Button, Field, Form } from "@tounsoo/todae";
 import axe from "axe-core";
 import { createRef, useState } from "react";
 import { describe, expect, it, vi } from "vite-plus/test";
-import { FormActions, FormField, FormSection, GiwaProvider } from "../../src/index";
+import {
+  Button,
+  Form,
+  FormActions,
+  FormField,
+  FormSection,
+  GiwaProvider,
+  TextInput,
+} from "../../src/index";
 
 function ControlledEmailField() {
   const [email, setEmail] = useState("bad");
-  return <Field.TextInput type="email" value={email} onValueChange={setEmail} />;
+  return <TextInput type="email" value={email} onValueChange={setEmail} />;
 }
 
 function ControlledRequiredName() {
   const [name, setName] = useState("");
-  return <Field.TextInput required value={name} onValueChange={setName} />;
+  return <TextInput required value={name} onValueChange={setName} />;
 }
 
 describe("FormField, FormSection, FormActions", () => {
@@ -38,11 +45,15 @@ describe("FormField, FormSection, FormActions", () => {
             <FormActions
               align="between"
               secondary={
-                <Button.Root type="button" variant="secondary">
+                <Button type="button" variant="secondary">
                   Reset
-                </Button.Root>
+                </Button>
               }
-              primary={<Button.Root type="submit">Save</Button.Root>}
+              primary={
+                <Button type="submit" variant="primary">
+                  Save
+                </Button>
+              }
             />
           </FormSection>
         </main>
@@ -61,18 +72,24 @@ describe("FormField, FormSection, FormActions", () => {
     expect(results.violations).toHaveLength(0);
   });
 
-  it("integrates with Todae Form.Root validation scope when no explicit error prop is passed", async () => {
+  it("integrates with Giwa Form validation scope when no explicit error prop is passed", async () => {
     const user = userEvent.setup();
     const onSubmit = vi.fn();
 
     render(
       <GiwaProvider>
-        <Form.Root onSubmit={onSubmit}>
+        <Form onSubmit={onSubmit}>
           <FormField label="Full name" name="fullName" autoError>
             <ControlledRequiredName />
           </FormField>
-          <FormActions primary={<Button.Root type="submit">Save</Button.Root>} />
-        </Form.Root>
+          <FormActions
+            primary={
+              <Button type="submit" variant="primary">
+                Save
+              </Button>
+            }
+          />
+        </Form>
       </GiwaProvider>,
     );
 

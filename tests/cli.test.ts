@@ -189,6 +189,16 @@ describe("giwa CLI", () => {
       expect(buttonParsed["docsPath"]).toBe("docs/components/Button.md");
     }
 
+    const textInputJsonRun = runCli(["info", "TextInput", "--json"]);
+    expect(textInputJsonRun.status).toBe(0);
+    const textInputParsed: unknown = JSON.parse(textInputJsonRun.stdout);
+    expect(isRecord(textInputParsed)).toBe(true);
+    if (isRecord(textInputParsed)) {
+      expect(textInputParsed["name"]).toBe("TextInput");
+      expect(textInputParsed["importPath"]).toBe("@tounsoo/giwa");
+      expect(textInputParsed["docsPath"]).toBe("docs/components/TextInput.md");
+    }
+
     const primitiveJsonRun = runCli(["info", "Tabs", "--json"]);
     expect(primitiveJsonRun.status).toBe(0);
     const primParsed: unknown = JSON.parse(primitiveJsonRun.stdout);

@@ -15,6 +15,7 @@
   ],
   "components": [
     "Button",
+    "TextInput",
     "PageHeader",
     "FormSection",
     "FormField",

@@ -3,7 +3,6 @@ import {
   Button,
   Card,
   EmptyState,
-  Field,
   FilterBar,
   FormField,
   GiwaProvider,
@@ -12,6 +11,7 @@ import {
   Stack,
   StatusBadge,
   Text,
+  TextInput,
   type FilterFacet,
   type FilterValues,
   type GiwaLocale,
@@ -142,7 +142,7 @@ export function SearchAndFilterExample({ locale = "en" }: SearchAndFilterExample
         <PageHeader headingLevel="h1" title={t.pageTitle} description={t.pageDescription} />
         <Stack gap="normal">
           <FormField label={t.searchLabel} id="search-pattern-query">
-            <Field.TextInput
+            <TextInput
               type="search"
               value={query}
               placeholder={t.searchPlaceholder}
@@ -150,19 +150,13 @@ export function SearchAndFilterExample({ locale = "en" }: SearchAndFilterExample
             />
           </FormField>
 
-          <OptionList.Root
+          <OptionList
             aria-label={t.scopeAriaLabel}
             selectionMode="single"
             value={scope}
             onValueChange={setScope}
-          >
-            {t.scopes.map((opt) => (
-              <OptionList.Option key={opt.value} value={opt.value}>
-                {opt.label}
-                <OptionList.OptionDetail>{opt.detail}</OptionList.OptionDetail>
-              </OptionList.Option>
-            ))}
-          </OptionList.Root>
+            options={t.scopes}
+          />
 
           <FilterBar
             facets={facets}

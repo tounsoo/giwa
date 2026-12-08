@@ -5,17 +5,18 @@ import {
   Card,
   ConfirmDialog,
   createGiwaToaster,
-  Field,
   Form,
   FormActions,
   FormField,
   FormSection,
   GiwaProvider,
   PageHeader,
+  Select,
   Stack,
   StatusBadge,
   Switch,
   Text,
+  TextInput,
   Toaster,
   type GiwaLocale,
 } from "../index";
@@ -120,7 +121,7 @@ export function SettingsExample({ locale = "en" }: SettingsExampleProps) {
         />
 
         <Stack gap="spacious">
-          <Form.Root onSubmit={handleSubmit} onReset={handleResetDefaults}>
+          <Form onSubmit={handleSubmit} onReset={handleResetDefaults}>
             <Stack gap="normal">
               {nameError ? (
                 <Alert.Root tone="critical">
@@ -131,26 +132,30 @@ export function SettingsExample({ locale = "en" }: SettingsExampleProps) {
 
               <FormSection legend={t.identityLegend} description={t.identityDesc}>
                 <FormField label={t.nameLabel} error={nameError} id="settings-workspace-name">
-                  <Field.TextInput value={workspaceName} onValueChange={setWorkspaceName} />
+                  <TextInput value={workspaceName} onValueChange={setWorkspaceName} />
                 </FormField>
 
                 <FormField label={t.langLabel} id="settings-target-lang">
-                  <Field.Select value={targetLang} onValueChange={setTargetLang}>
-                    <option value="ko">Korean (한국어)</option>
-                    <option value="en">English</option>
-                    <option value="es">Spanish (Español)</option>
-                  </Field.Select>
+                  <Select
+                    value={targetLang}
+                    onValueChange={setTargetLang}
+                    options={[
+                      { value: "ko", label: "Korean (한국어)" },
+                      { value: "en", label: "English" },
+                      { value: "es", label: "Spanish (Español)" },
+                    ]}
+                  />
                 </FormField>
               </FormSection>
 
               <FormSection legend={t.automationLegend} description={t.automationDesc}>
                 <Stack gap="condensed">
-                  <Switch.Root checked={autoPublish} onCheckedChange={setAutoPublish}>
+                  <Switch checked={autoPublish} onCheckedChange={setAutoPublish}>
                     {t.autoPublishLabel}
-                  </Switch.Root>
-                  <Switch.Root checked={auditLog} onCheckedChange={setAuditLog}>
+                  </Switch>
+                  <Switch checked={auditLog} onCheckedChange={setAuditLog}>
                     {t.auditLogLabel}
-                  </Switch.Root>
+                  </Switch>
                 </Stack>
               </FormSection>
 
@@ -164,7 +169,7 @@ export function SettingsExample({ locale = "en" }: SettingsExampleProps) {
                 }
               />
             </Stack>
-          </Form.Root>
+          </Form>
 
           <Card title={t.dangerTitle} titleAs="h2">
             <Stack gap="normal">

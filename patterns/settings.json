@@ -8,14 +8,18 @@
   "summary": "Grouped workspace preferences composing FormSection fieldsets, FormField text and select controls, Switch toggles, single primary FormActions, Toaster save feedback, and a Danger Zone ConfirmDialog.",
   "anatomy": [
     "PageHeader framing workspace settings with live StatusBadge state",
-    "Form.Root wrapping logical FormSection groups (General workspace identity and Caption automation toggles)",
-    "FormField wrapping controlled Field.TextInput and Field.Select alongside standalone Switch.Root controls",
+    "Form wrapping logical FormSection groups (General workspace identity and Caption automation toggles)",
+    "FormField wrapping controlled TextInput and Select alongside standalone Switch controls",
     "FormActions placing one primary Save settings action and secondary Reset defaults action",
     "Separated Danger Zone Card triggering ConfirmDialog (confirmTone='critical') and Toaster feedback"
   ],
   "components": [
     "Button",
     "Card",
+    "Form",
+    "TextInput",
+    "Select",
+    "Switch",
     "FormSection",
     "FormField",
     "FormActions",

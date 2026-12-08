@@ -11,9 +11,9 @@
 
 ## 구성 컴포넌트 (Components)
 
-- `PageHeader`, `FormSection`, `FormField`, `FormActions` (`@tounsoo/giwa`)
+- `PageHeader`, `FormSection`, `FormField`, `FormActions`, `TextInput` (`@tounsoo/giwa`)
 - `Button`, `Stack`, `StatusBadge`, `Text`, `GiwaProvider` (`@tounsoo/giwa`)
-- `Steps`, `Coachmark`, `Field.TextInput` (`@tounsoo/giwa` 재내보내기 프리미티브)
+- `Steps`, `Coachmark` (`@tounsoo/giwa` 재내보내기 프리미티브)
 
 ## 마이크로카피 (Microcopy)
 

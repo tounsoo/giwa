@@ -625,12 +625,12 @@ export function DestructiveActionStarter() {
   form: `import { useState } from "react";
 import {
   Button,
-  Field,
   Form,
   FormActions,
   FormField,
   FormSection,
   GiwaProvider,
+  TextInput,
 } from "@tounsoo/giwa";
 
 export function ProfileFormStarter() {
@@ -638,10 +638,10 @@ export function ProfileFormStarter() {
 
   return (
     <GiwaProvider locale="en">
-      <Form.Root onSubmit={(event) => event.preventDefault()}>
+      <Form onSubmit={(event) => event.preventDefault()}>
         <FormSection legend="Member Details">
           <FormField label="Full name" description="Shown on translated sermon exports.">
-            <Field.TextInput value={name} onChange={(event) => setName(event.target.value)} />
+            <TextInput value={name} onChange={(event) => setName(event.target.value)} />
           </FormField>
         </FormSection>
         <FormActions
@@ -652,7 +652,7 @@ export function ProfileFormStarter() {
             </Button>
           }
         />
-      </Form.Root>
+      </Form>
     </GiwaProvider>
   );
 }

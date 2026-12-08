@@ -112,7 +112,7 @@ describe("Giwa manifest.json and agent surfaces", () => {
     expect(Array.isArray(componentsList)).toBe(true);
     if (Array.isArray(componentsList)) {
       const compNames = componentsList.filter(isRecord).map((c) => asString(c["name"]));
-      for (const wave1 of [
+      for (const expectedComp of [
         "Button",
         "ButtonGroup",
         "Link",
@@ -121,8 +121,19 @@ describe("Giwa manifest.json and agent surfaces", () => {
         "Card",
         "Separator",
         "ScrollArea",
+        "Form",
+        "TextInput",
+        "Textarea",
+        "Select",
+        "NumberInput",
+        "Checkbox",
+        "Switch",
+        "RadioGroup",
+        "Slider",
+        "ToggleGroup",
+        "OptionList",
       ]) {
-        expect(compNames).toContain(wave1);
+        expect(compNames).toContain(expectedComp);
       }
     }
 
@@ -148,6 +159,17 @@ describe("Giwa manifest.json and agent surfaces", () => {
         "ScrollArea",
         "Separator",
         "Stack",
+        "Checkbox",
+        "Description",
+        "ErrorMessage",
+        "Field",
+        "Fieldset",
+        "Form",
+        "OptionList",
+        "RadioGroup",
+        "Slider",
+        "Switch",
+        "ToggleGroup",
       ]) {
         expect(primNames).not.toContain(excluded);
       }
