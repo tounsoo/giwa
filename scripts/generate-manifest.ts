@@ -2,8 +2,21 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import process from "node:process";
 import { createServer } from "vite-plus";
+import type { GiwaManifest } from "../src/manifest/types";
 
 const ROOT = resolve(import.meta.dirname, "..");
+
+function isRecordValue(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isBuildManifestFn(value: unknown): value is (rootDir: string) => GiwaManifest {
+  return typeof value === "function";
+}
+
+function isSerializeManifestFn(value: unknown): value is (manifest: GiwaManifest) => string {
+  return typeof value === "function";
+}
 
 async function main(): Promise<void> {
   const checkOnly = process.argv.includes("--check");
@@ -15,19 +28,20 @@ async function main(): Promise<void> {
   });
 
   try {
-    const mod: Record<string, unknown> = await server.ssrLoadModule(
-      resolve(ROOT, "src/manifest/build.ts"),
-    );
-    const buildManifest = mod["buildManifest"];
-    const serializeManifest = mod["serializeManifest"];
-    if (typeof buildManifest !== "function" || typeof serializeManifest !== "function") {
+    const loaded: unknown = await server.ssrLoadModule(resolve(ROOT, "src/manifest/build.ts"));
+    if (!isRecordValue(loaded)) {
+      throw new Error("Unexpected module shape from src/manifest/build.ts");
+    }
+    const buildFn = loaded["buildManifest"];
+    const serializeFn = loaded["serializeManifest"];
+    if (!isBuildManifestFn(buildFn) || !isSerializeManifestFn(serializeFn)) {
       throw new Error(
         "Expected buildManifest and serializeManifest functions from src/manifest/build.ts",
       );
     }
 
-    const manifest = buildManifest(ROOT);
-    const expectedText = String(serializeManifest(manifest));
+    const manifest = buildFn(ROOT);
+    const expectedText = serializeFn(manifest);
     const manifestPath = resolve(ROOT, "manifest.json");
 
     if (checkOnly) {

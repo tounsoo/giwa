@@ -101,16 +101,28 @@ export function buildManifest(rootDir: string): GiwaManifest {
   const catalog = readJsonRecord(resolve(rootDir, "tokens/generated/tokens.catalog.json"));
   const tokenList = Array.isArray(catalog["tokens"]) ? catalog["tokens"] : [];
   const layoutRoles: string[] = [];
-  const typeRoles = ["display", "headline", "title", "body", "label", "caption"];
+  const typeRoleSet = new Set<string>(["body", "label"]);
   for (const entry of tokenList) {
     if (!isRecord(entry)) continue;
     const tokenPath = typeof entry["path"] === "string" ? entry["path"] : "";
     const cssVar = typeof entry["cssVar"] === "string" ? entry["cssVar"] : "";
     if (tokenPath.startsWith("giwa.layout.") && cssVar && !layoutRoles.includes(cssVar)) {
       layoutRoles.push(cssVar);
+    } else if (tokenPath.startsWith("giwa.type.")) {
+      const roleSegment = tokenPath.split(".")[2];
+      if (roleSegment) typeRoleSet.add(roleSegment);
     }
   }
   layoutRoles.sort();
+  const preferredOrder = ["display", "headline", "title", "body", "label", "caption"];
+  const typeRoles = [...typeRoleSet].sort((a, b) => {
+    const ai = preferredOrder.indexOf(a);
+    const bi = preferredOrder.indexOf(b);
+    if (ai !== -1 && bi !== -1) return ai - bi;
+    if (ai !== -1) return -1;
+    if (bi !== -1) return 1;
+    return a.localeCompare(b);
+  });
 
   return {
     schemaVersion: 1,

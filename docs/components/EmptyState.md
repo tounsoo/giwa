@@ -20,5 +20,5 @@ import { EmptyState } from "@tounsoo/giwa";
 
 ## Props & Rules
 
-- `title: ReactNode` (required), `description?: ReactNode`, `icon?: ReactNode`, `action?: ReactNode`, `titleAs?: "h2" | "h3" | "h4" | "p"` (default `"h2"`).
+- `title: ReactNode` (required), `description?: ReactNode`, `icon?: ReactNode`, `action?: ReactNode`, `titleAs?: "h2" | "h3" | "h4" | "h5" | "h6" | "p"` (default `"h2"`).
 - Never pass deprecated `actions` (`giwa/no-deprecated-api`).

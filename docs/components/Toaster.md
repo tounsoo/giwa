@@ -29,5 +29,5 @@ export function AppShell() {
 
 - `toaster: GiwaToaster` (required)
 - `placement?: ToastPlacement` (default `"bottom-end"`)
-- `layout?: "stack" | "expand"` (default `"stack"`)
+- `layout?: "list" | "stack"` (default `"stack"`)
 - `renderToast?: (toast: GiwaToastRecord) => ReactNode`

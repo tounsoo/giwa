@@ -1,5 +1,13 @@
 import { execFileSync } from "node:child_process";
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vite-plus/test";
@@ -44,7 +52,7 @@ function runCli(args: readonly string[], cwd = ROOT): CliRunResult {
 }
 
 describe("giwa CLI", () => {
-  it("runs `giwa lint --json` and `giwa lint --fix` via dist binary", () => {
+  it("runs `giwa lint --json`, `giwa lint --fix`, and fails cleanly on missing paths", () => {
     const cliPath = resolveCliPath();
     expect(existsSync(cliPath)).toBe(true);
 
@@ -57,60 +65,89 @@ describe("giwa CLI", () => {
       expect(failRun.status).toBe(1);
       const parsed: unknown = JSON.parse(failRun.stdout);
       expect(isRecord(parsed)).toBe(true);
-      if (isRecord(parsed) && Array.isArray(parsed["diagnostics"])) {
-        expect(parsed["diagnostics"]).toHaveLength(1);
-      }
+      if (!isRecord(parsed)) return;
+      expect(Array.isArray(parsed["diagnostics"])).toBe(true);
+      if (!Array.isArray(parsed["diagnostics"])) return;
+      expect(parsed["diagnostics"]).toHaveLength(1);
 
       const fixRun = runCli(["lint", "--fix", "--json", targetCss], tmp);
       expect(fixRun.status).toBe(0);
       expect(readFileSync(targetCss, "utf8")).toBe(
         readFileSync(resolve(ROOT, "fixtures/lint/no-important/fail.fixed.css"), "utf8"),
       );
+
+      const missingRun = runCli(["lint", join(tmp, "does-not-exist.tsx")], tmp);
+      expect(missingRun.status).toBe(1);
     } finally {
       rmSync(tmp, { recursive: true, force: true });
     }
   });
 
-  it("runs `giwa doctor --json` and detects semver ranges on @tounsoo/todae", () => {
+  it("runs `giwa doctor --json` validating exact @tounsoo/todae pins and CSS stylesheet cascade order", () => {
     const repoCheck = runCli(["doctor", "--json"]);
     expect(repoCheck.status).toBe(0);
     const parsed: unknown = JSON.parse(repoCheck.stdout);
     expect(isRecord(parsed)).toBe(true);
-    if (isRecord(parsed)) {
-      expect(parsed["ok"]).toBe(true);
-      expect(Array.isArray(parsed["adapters"])).toBe(true);
-    }
+    if (!isRecord(parsed)) return;
+    expect(parsed["ok"]).toBe(true);
+    expect(Array.isArray(parsed["adapters"])).toBe(true);
 
     const tmp = mkdtempSync(join(tmpdir(), "giwa-cli-doctor-"));
     try {
+      mkdirSync(join(tmp, "src"), { recursive: true });
+      writeFileSync(
+        join(tmp, "package.json"),
+        JSON.stringify({ name: "good-app", dependencies: { "@tounsoo/todae": "0.13.0" } }),
+      );
+      writeFileSync(
+        join(tmp, "src/main.tsx"),
+        `import "@tounsoo/todae/todae.css";\nimport "@tounsoo/giwa/tokens.css";\nimport "@tounsoo/giwa/styles.css";\n`,
+      );
+      const validApp = runCli(["doctor", "--json"], tmp);
+      expect(validApp.status).toBe(0);
+
+      writeFileSync(
+        join(tmp, "src/main.tsx"),
+        `import "@tounsoo/giwa/styles.css";\nimport "@tounsoo/giwa/tokens.css";\nimport "@tounsoo/todae/todae.css";\n`,
+      );
+      const badOrder = runCli(["doctor", "--json"], tmp);
+      expect(badOrder.status).toBe(1);
+
       writeFileSync(
         join(tmp, "package.json"),
         JSON.stringify({ name: "bad-app", dependencies: { "@tounsoo/todae": "^0.13.0" } }),
       );
-      const badCheck = runCli(["doctor", "--json"], tmp);
-      expect(badCheck.status).toBe(1);
+      const badPin = runCli(["doctor", "--json"], tmp);
+      expect(badPin.status).toBe(1);
     } finally {
       rmSync(tmp, { recursive: true, force: true });
     }
   });
 
-  it("prints component contracts with `giwa info` and fails cleanly for unknown components", () => {
+  it("prints full component contracts with `giwa info` and rejects unknown components", () => {
     const infoRun = runCli(["info", "ConfirmDialog", "--json"]);
     expect(infoRun.status).toBe(0);
     const parsed: unknown = JSON.parse(infoRun.stdout);
     expect(isRecord(parsed)).toBe(true);
-    if (isRecord(parsed)) {
-      expect(parsed["name"]).toBe("ConfirmDialog");
-      expect(parsed["docsPath"]).toBe("docs/components/ConfirmDialog.md");
-    }
+    if (!isRecord(parsed)) return;
+    expect(parsed["name"]).toBe("ConfirmDialog");
+    expect(parsed["docsPath"]).toBe("docs/components/ConfirmDialog.md");
+
+    const textRun = runCli(["info", "ConfirmDialog"]);
+    expect(textRun.status).toBe(0);
+    expect(textRun.stdout).toContain("Props:");
+    expect(textRun.stdout).toContain("A11y:");
 
     const missingRun = runCli(["info", "NonExistentWidget"]);
     expect(missingRun.status).toBe(1);
   });
 
-  it("supports `giwa pattern` and `giwa scaffold` generating lint-clean starter TSX", () => {
+  it("supports `giwa pattern`, rejects path traversal, and generates lint-clean starter TSX with `giwa scaffold`", () => {
     const patternList = runCli(["pattern", "--json"]);
     expect(patternList.status).toBe(0);
+
+    const traversalRun = runCli(["pattern", "../manifest"]);
+    expect(traversalRun.status).toBe(1);
 
     const tmp = mkdtempSync(join(tmpdir(), "giwa-cli-scaffold-"));
     try {

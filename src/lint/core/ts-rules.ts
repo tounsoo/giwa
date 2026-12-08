@@ -1,10 +1,12 @@
+import { extname } from "node:path";
 import { parseSync } from "oxc-parser";
 import { isRecord } from "../../utils/isRecord";
 import {
   computeLineStarts,
+  extractIgnoreDirectives,
   isLineIgnored,
   offsetToLineColumn,
-  parseIgnoreComments,
+  type ParsedCommentToken,
 } from "./ignore";
 import type { GiwaRuleId, LintDiagnostic, LintOptions, TextEdit } from "./types";
 
@@ -19,11 +21,11 @@ interface ImportBinding {
 type LangKind = "ts" | "tsx" | "js" | "jsx";
 
 function detectLang(filePath: string): LangKind {
-  const lower = filePath.toLowerCase();
-  if (lower.endsWith(".tsx")) return "tsx";
-  if (lower.endsWith(".jsx")) return "jsx";
-  if (lower.endsWith(".js") || lower.endsWith(".mjs") || lower.endsWith(".cjs")) return "js";
-  return "tsx";
+  const ext = extname(filePath).toLowerCase();
+  if (ext === ".tsx") return "tsx";
+  if (ext === ".jsx") return "jsx";
+  if (ext === ".js" || ext === ".mjs" || ext === ".cjs") return "js";
+  return "ts";
 }
 
 function getStringProp(node: AstRecord, key: string): string | null {
@@ -405,7 +407,13 @@ export function lintTsSource(
   if (!isRecord(parsed.program)) return [];
 
   const lineStarts = computeLineStarts(source);
-  const ignoredByLine = parseIgnoreComments(source, lineStarts);
+  const commentTokens: ParsedCommentToken[] = Array.isArray(parsed.comments)
+    ? parsed.comments.map((c) => ({
+        body: c.value,
+        endOffset: c.end,
+      }))
+    : [];
+  const ignoredByLine = extractIgnoreDirectives(commentTokens, lineStarts);
   const imports = collectImports(parsed.program);
   const diagnostics: LintDiagnostic[] = [];
 
@@ -510,8 +518,11 @@ export function lintTsSource(
               (labelStr.known && labelStr.value !== null && isDestructiveCopy(labelStr.value));
 
             if (destructive) {
-              const toneAttr = findJsxAttribute(opening, "confirmTone");
-              if (!toneAttr) {
+              const confirmToneAttr = findJsxAttribute(opening, "confirmTone");
+              const deprecatedToneAttr = findJsxAttribute(opening, "tone");
+              const effectiveAttr = confirmToneAttr ?? deprecatedToneAttr;
+
+              if (!effectiveAttr) {
                 const nameNode = opening["name"];
                 const nameEnd = isRecord(nameNode) ? getNumberProp(nameNode, "end") : null;
                 const fix: TextEdit | undefined =
@@ -525,9 +536,9 @@ export function lintTsSource(
                   fix,
                 );
               } else {
-                const toneVal = extractStaticString(toneAttr["value"]);
+                const toneVal = extractStaticString(effectiveAttr["value"]);
                 if (toneVal.known && toneVal.value !== "critical") {
-                  const valNode = toneAttr["value"];
+                  const valNode = effectiveAttr["value"];
                   const valSpan = isRecord(valNode) ? getSpan(valNode) : null;
                   const fix: TextEdit | undefined = valSpan
                     ? { start: valSpan.start, end: valSpan.end, text: '"critical"' }

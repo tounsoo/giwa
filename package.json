@@ -35,6 +35,7 @@
     "./tokens.json": "./tokens/generated/tokens.catalog.json",
     "./manifest.json": "./manifest.json",
     "./llms.txt": "./llms.txt",
+    "./skills/*": "./skills/*",
     "./lint/core": {
       "types": "./dist/lint/core.d.mts",
       "default": "./dist/lint/core.mjs"

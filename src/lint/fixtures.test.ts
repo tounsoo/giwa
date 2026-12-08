@@ -30,13 +30,18 @@ function parseExpectedDiagnostics(jsonPath: string): ExpectedDiagnostic[] {
     throw new Error(`Expected array in ${jsonPath}`);
   }
   return parsed.map((item) => {
-    if (!isRecord(item)) {
-      throw new Error(`Expected diagnostic object in ${jsonPath}`);
+    if (
+      !isRecord(item) ||
+      typeof item["ruleId"] !== "string" ||
+      typeof item["line"] !== "number" ||
+      typeof item["message"] !== "string"
+    ) {
+      throw new Error(`Expected typed diagnostic object in ${jsonPath}`);
     }
     return {
-      ruleId: String(item["ruleId"]),
-      line: Number(item["line"]),
-      message: String(item["message"]),
+      ruleId: item["ruleId"],
+      line: item["line"],
+      message: item["message"],
     };
   });
 }
@@ -265,7 +270,9 @@ describe("Shared lint fixture parity suite", () => {
 
       const parsed: unknown = JSON.parse(rawJson);
       expect(isRecord(parsed)).toBe(true);
-      if (!isRecord(parsed) || !Array.isArray(parsed["diagnostics"])) return;
+      if (!isRecord(parsed)) return;
+      expect(Array.isArray(parsed["diagnostics"])).toBe(true);
+      if (!Array.isArray(parsed["diagnostics"])) return;
 
       for (const entry of targetFiles) {
         const expected = parseExpectedDiagnostics(
@@ -276,9 +283,9 @@ describe("Shared lint fixture parity suite", () => {
             (d): d is Record<string, unknown> => isRecord(d) && d["filePath"] === entry.targetFail,
           )
           .map((d) => ({
-            ruleId: String(d["ruleId"]),
-            line: Number(d["line"]),
-            message: String(d["message"]),
+            ruleId: asString(d["ruleId"]),
+            line: typeof d["line"] === "number" ? d["line"] : 0,
+            message: asString(d["message"]),
           }));
         const passDiags = parsed["diagnostics"].filter(
           (d) => isRecord(d) && d["filePath"] === entry.targetPass,
@@ -287,32 +294,65 @@ describe("Shared lint fixture parity suite", () => {
         expect(passDiags).toEqual([]);
       }
 
-      if (fixPaths.length > 0) {
-        try {
-          execFileSync(process.execPath, [cliPath, "lint", "--fix", "--json", ...fixPaths], {
-            cwd: ROOT,
-            encoding: "utf8",
-            stdio: "pipe",
-          });
-        } catch {
-          // Some non-fixable diagnostics may remain when checking other files.
-        }
-        for (const entry of targetFiles) {
-          if (!entry.hasFix) continue;
-          expect(readFileSync(entry.targetFail, "utf8")).toBe(
-            readFileSync(join(FIXTURES_DIR, entry.dirName, `fail.fixed${entry.ext}`), "utf8"),
-          );
-        }
+      expect(fixPaths.length).toBeGreaterThan(0);
+      execFileSync(process.execPath, [cliPath, "lint", "--fix", "--json", ...fixPaths], {
+        cwd: ROOT,
+        encoding: "utf8",
+        stdio: "pipe",
+      });
+      for (const entry of targetFiles) {
+        if (!entry.hasFix) continue;
+        expect(readFileSync(entry.targetFail, "utf8")).toBe(
+          readFileSync(join(FIXTURES_DIR, entry.dirName, `fail.fixed${entry.ext}`), "utf8"),
+        );
       }
     } finally {
       rmSync(tmp, { recursive: true, force: true });
     }
   }, 15_000);
 
-  it("requires a non-empty reason for giwa-ignore suppression comments", () => {
-    const withoutReason = `// giwa-ignore-next-line giwa/no-important\n.a { color: var(--todae-color-fg-default) !important; }\n`;
-    const withReason = `/* giwa-ignore-next-line giwa/no-important: legacy email table reset */\n.a { color: var(--todae-color-fg-default) !important; }\n`;
-    expect(lintText(withoutReason, "test.css")).toHaveLength(1);
-    expect(lintText(withReason, "test.css")).toHaveLength(0);
+  it("requires a non-empty reason for giwa-ignore suppression and handles JSX apostrophes", () => {
+    const cssWithoutReason = `/* giwa-ignore-next-line giwa/no-important */\n.a { color: var(--todae-color-fg-default) !important; }\n`;
+    const cssWithReason = `/* giwa-ignore-next-line giwa/no-important: legacy email table reset */\n.a { color: var(--todae-color-fg-default) !important; }\n`;
+    expect(lintText(cssWithoutReason, "test.css")).toHaveLength(1);
+    expect(lintText(cssWithReason, "test.css")).toHaveLength(0);
+
+    const tsxWithApostrophe = `import { ConfirmDialog } from "@tounsoo/giwa";
+export function Demo() {
+  return (
+    <div>
+      <p>It's safe below</p>
+      {/* giwa-ignore-next-line giwa/confirm-dialog-tone: approved low-risk copy */}
+      <ConfirmDialog open title="Delete temporary preview?" description="Ok." onConfirm={() => {}} />
+    </div>
+  );
+}
+`;
+    expect(lintText(tsxWithApostrophe, "demo.tsx")).toEqual([]);
+  });
+
+  it("coordinates co-occurring ConfirmDialog autofixes and handles .ts generics and CSS edge cases", () => {
+    const combined = `import { ConfirmDialog } from "@tounsoo/giwa";
+export function Bad() {
+  return <ConfirmDialog open title="Delete item?" description="Permanent." tone="primary" onConfirm={() => {}} />;
+}
+`;
+    const diags = lintText(combined, "combined.tsx");
+    const fixed = applyFixes(combined, diags);
+    expect(fixed.output).toContain('confirmTone="critical"');
+    expect(fixed.output).not.toContain("tone=");
+    expect(lintText(fixed.output, "combined.tsx")).toEqual([]);
+
+    const tsGenerics = `export const identity = <T>(value: T): T => value;\n`;
+    expect(lintText(tsGenerics, "generic.ts")).toEqual([]);
+
+    const cssMixed = `.btn {\n  background-color: color-mix(in oklch, var(--todae-color-accent) 80%, transparent);\n  color: /* !important */ var(--todae-color-fg-default) ! important;\n}\n`;
+    const cssDiags = lintText(cssMixed, "mixed.css");
+    expect(cssDiags).toHaveLength(1);
+    expect(cssDiags[0]?.ruleId).toBe("giwa/no-important");
+    const fixedCss = applyFixes(cssMixed, cssDiags);
+    expect(fixedCss.output).toBe(
+      `.btn {\n  background-color: color-mix(in oklch, var(--todae-color-accent) 80%, transparent);\n  color: /* !important */ var(--todae-color-fg-default);\n}\n`,
+    );
   });
 });

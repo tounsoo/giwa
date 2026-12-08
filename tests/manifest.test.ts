@@ -75,6 +75,7 @@ describe("Giwa manifest.json and agent surfaces", () => {
     }
 
     for (const comp of components) {
+      expect(isRecord(comp)).toBe(true);
       if (!isRecord(comp)) continue;
       const docsPath = comp["docsPath"];
       expect(typeof docsPath).toBe("string");
@@ -90,12 +91,17 @@ describe("Giwa manifest.json and agent surfaces", () => {
 
     const rules = parsed["rules"];
     expect(Array.isArray(rules)).toBe(true);
-    if (Array.isArray(rules)) {
-      const ruleIds = rules
-        .filter(isRecord)
-        .map((r) => String(r["id"]))
-        .sort();
-      expect(ruleIds).toEqual(GIWA_RULES.map((r) => r.id).sort());
+    if (!Array.isArray(rules)) return;
+    const ruleIds = rules
+      .filter(isRecord)
+      .map((r) => String(r["id"]))
+      .sort();
+    expect(ruleIds).toEqual(GIWA_RULES.map((r) => r.id).sort());
+
+    const exportsMap = parsed["exports"];
+    expect(isRecord(exportsMap)).toBe(true);
+    if (isRecord(exportsMap)) {
+      expect(exportsMap["./skills/*"]).toBe("./skills/*");
     }
   });
 

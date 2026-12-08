@@ -10,6 +10,8 @@ export type GiwaRuleId =
 
 export type RuleTarget = "ts" | "css";
 
+export type LintAdapterName = "oxlint" | "eslint" | "biome";
+
 export interface TextEdit {
   readonly start: number;
   readonly end: number;
@@ -42,7 +44,7 @@ export interface UnsupportedRuleEntry {
 }
 
 export interface AdapterCapabilities {
-  readonly adapter: string;
+  readonly adapter: LintAdapterName;
   readonly supportedRules: readonly GiwaRuleId[];
   readonly unsupportedRules: readonly UnsupportedRuleEntry[];
 }

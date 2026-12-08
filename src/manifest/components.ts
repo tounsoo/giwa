@@ -19,7 +19,7 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
       },
       {
         name: "appearance",
-        type: '"light" | "dark" | "auto"',
+        type: '"system" | "light" | "dark"',
         required: false,
         description: "Theme appearance forwarded to Todae ThemeProvider.",
       },
@@ -31,7 +31,7 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
       },
       {
         name: "motion",
-        type: '"standard" | "reduced" | "none"',
+        type: '"standard" | "snappy" | "expressive" | "calm"',
         required: false,
         description: "Motion preset forwarded to Todae MotionProvider.",
       },
@@ -95,19 +95,19 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
       },
       {
         name: "as",
-        type: '"h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p" | "span" | "div" | "label"',
+        type: '"p" | "span" | "strong" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6"',
         required: false,
         description: "Overrides the rendered HTML element while keeping textRole styling.",
       },
       {
         name: "tone",
-        type: '"default" | "muted" | "subtle" | "accent" | "critical"',
+        type: '"default" | "muted" | "accent"',
         required: false,
         description: "Forwarded semantic text tone on Todae Text.Root.",
       },
       {
         name: "weight",
-        type: '"regular" | "medium" | "semibold" | "bold"',
+        type: '"regular" | "medium" | "bold"',
         required: false,
         description: "Optional explicit weight override.",
       },
@@ -175,6 +175,18 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
         type: "boolean",
         required: false,
         description: "Marks the field invalid explicitly.",
+      },
+      {
+        name: "id",
+        type: "string",
+        required: false,
+        description: "Explicit id for label/control/describedBy associations.",
+      },
+      {
+        name: "customValidity",
+        type: "string",
+        required: false,
+        description: "Custom constraint validation message forwarded to Field.Root.",
       },
       {
         name: "name",
@@ -568,7 +580,7 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
       },
       {
         name: "titleAs",
-        type: '"h2" | "h3" | "h4" | "p"',
+        type: '"h2" | "h3" | "h4" | "h5" | "h6" | "p"',
         required: false,
         defaultValue: '"h2"',
         description: "Heading element tag for EmptyState.Title.",
@@ -622,7 +634,7 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
       },
       {
         name: "layout",
-        type: '"stack" | "expand"',
+        type: '"list" | "stack"',
         required: false,
         defaultValue: '"stack"',
         description: "Toast stacking layout.",

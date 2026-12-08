@@ -1,12 +1,12 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
-import { extname, join, resolve } from "node:path";
+import { basename, dirname, extname, join, resolve } from "node:path";
 import { lintCssSource } from "./css-rules";
 import { lintTsSource } from "./ts-rules";
 import type { ApplyFixesResult, LintDiagnostic, LintOptions, TextEdit } from "./types";
 
 const TS_EXTENSIONS = new Set([".ts", ".tsx", ".js", ".jsx", ".mts", ".cts", ".mjs", ".cjs"]);
 const CSS_EXTENSIONS = new Set([".css"]);
-const SKIP_DIRS = new Set(["node_modules", "dist", ".git", "coverage", "tokens"]);
+const SKIP_DIRS = new Set(["node_modules", "dist", ".git", "coverage"]);
 
 export function lintText(
   source: string,
@@ -62,6 +62,7 @@ export function applyFixes(
 }
 
 function collectTargetFiles(targets: readonly string[]): string[] {
+  const seen = new Set<string>();
   const files: string[] = [];
 
   const visit = (entryPath: string, isExplicit: boolean): void => {
@@ -70,26 +71,22 @@ function collectTargetFiles(targets: readonly string[]): string[] {
     try {
       stat = statSync(abs);
     } catch {
+      if (isExplicit) {
+        throw new Error(`Lint target does not exist: ${entryPath}`);
+      }
       return;
     }
 
     if (stat.isDirectory()) {
-      const dirName = abs.split("/").pop() ?? "";
+      const dirName = basename(abs);
       if (!isExplicit && SKIP_DIRS.has(dirName)) {
+        return;
+      }
+      if (dirName === "generated" && basename(dirname(abs)) === "tokens") {
         return;
       }
       const children = readdirSync(abs).sort();
       for (const child of children) {
-        if (child === "tokens" && isExplicit) {
-          // Only descend into non-generated directories unless explicitly named.
-          const childPath = join(abs, child);
-          const generatedPath = join(childPath, "generated");
-          try {
-            if (statSync(generatedPath).isDirectory()) continue;
-          } catch {
-            // ok
-          }
-        }
         visit(join(abs, child), false);
       }
       return;
@@ -97,7 +94,8 @@ function collectTargetFiles(targets: readonly string[]): string[] {
 
     if (stat.isFile()) {
       const ext = extname(abs).toLowerCase();
-      if (TS_EXTENSIONS.has(ext) || CSS_EXTENSIONS.has(ext)) {
+      if ((TS_EXTENSIONS.has(ext) || CSS_EXTENSIONS.has(ext)) && !seen.has(abs)) {
+        seen.add(abs);
         files.push(abs);
       }
     }

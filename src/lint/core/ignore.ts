@@ -1,4 +1,4 @@
-import { GIWA_RULE_MAP, isGiwaRuleId } from "./registry";
+import { isGiwaRuleId } from "./registry";
 import type { GiwaRuleId } from "./types";
 
 export interface LineColumn {
@@ -6,10 +6,22 @@ export interface LineColumn {
   readonly column: number;
 }
 
+export interface ParsedCommentToken {
+  readonly body: string;
+  readonly endOffset: number;
+}
+
 export function computeLineStarts(source: string): readonly number[] {
   const starts: number[] = [0];
   for (let i = 0; i < source.length; i += 1) {
-    if (source.charCodeAt(i) === 10) {
+    const code = source.charCodeAt(i);
+    if (code === 13) {
+      // Handle CRLF as one line break, standalone CR as a line break.
+      if (source.charCodeAt(i + 1) === 10) {
+        i += 1;
+      }
+      starts.push(i + 1);
+    } else if (code === 10 || code === 0x2028 || code === 0x2029) {
       starts.push(i + 1);
     }
   }
@@ -37,84 +49,13 @@ export function offsetToLineColumn(lineStarts: readonly number[], offset: number
   };
 }
 
-interface ScannedComment {
-  readonly body: string;
-  readonly endOffset: number;
-}
-
-function scanComments(source: string): ScannedComment[] {
-  const comments: ScannedComment[] = [];
-  const len = source.length;
-  let i = 0;
-  let inSingle = false;
-  let inDouble = false;
-  let inTemplate = false;
-
-  while (i < len) {
-    const ch = source[i] ?? "";
-    const next = source[i + 1] ?? "";
-
-    if (inSingle || inDouble || inTemplate) {
-      if (ch === "\\") {
-        i += 2;
-        continue;
-      }
-      if (inSingle && ch === "'") inSingle = false;
-      else if (inDouble && ch === '"') inDouble = false;
-      else if (inTemplate && ch === "`") inTemplate = false;
-      i += 1;
-      continue;
-    }
-
-    if (ch === "'") {
-      inSingle = true;
-      i += 1;
-      continue;
-    }
-    if (ch === '"') {
-      inDouble = true;
-      i += 1;
-      continue;
-    }
-    if (ch === "`") {
-      inTemplate = true;
-      i += 1;
-      continue;
-    }
-
-    if (ch === "/" && next === "/") {
-      const start = i + 2;
-      let end = start;
-      while (end < len && source[end] !== "\n") {
-        end += 1;
-      }
-      comments.push({ body: source.slice(start, end), endOffset: end });
-      i = end + 1;
-      continue;
-    }
-
-    if (ch === "/" && next === "*") {
-      const start = i + 2;
-      const closeIndex = source.indexOf("*/", start);
-      const end = closeIndex === -1 ? len : closeIndex;
-      comments.push({ body: source.slice(start, end), endOffset: end });
-      i = closeIndex === -1 ? len : closeIndex + 2;
-      continue;
-    }
-
-    i += 1;
-  }
-
-  return comments;
-}
-
 function normalizeRuleToken(token: string): GiwaRuleId | null {
   const trimmed = token.trim();
   if (isGiwaRuleId(trimmed)) {
     return trimmed;
   }
   const prefixed = `giwa/${trimmed}`;
-  if (isGiwaRuleId(prefixed) && GIWA_RULE_MAP.has(prefixed)) {
+  if (isGiwaRuleId(prefixed)) {
     return prefixed;
   }
   return null;
@@ -122,15 +63,15 @@ function normalizeRuleToken(token: string): GiwaRuleId | null {
 
 const IGNORE_PATTERN = /giwa-ignore-next-line\s+([^:\n]+?)\s*:\s*([^\n]+)$/;
 
-export function parseIgnoreComments(
-  source: string,
-  lineStarts: readonly number[] = computeLineStarts(source),
+export function extractIgnoreDirectives(
+  comments: readonly ParsedCommentToken[],
+  lineStarts: readonly number[],
 ): ReadonlyMap<number, ReadonlySet<GiwaRuleId>> {
   const map = new Map<number, Set<GiwaRuleId>>();
 
-  for (const comment of scanComments(source)) {
+  for (const comment of comments) {
     const commentLine = offsetToLineColumn(lineStarts, comment.endOffset).line;
-    const lines = comment.body.split(/\r?\n/);
+    const lines = comment.body.split(/\r?\n|\r|\u2028|\u2029/);
     for (const rawLine of lines) {
       const cleaned = rawLine.replace(/^\s*\*\s?/, "").trim();
       const match = IGNORE_PATTERN.exec(cleaned);

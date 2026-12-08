@@ -23,4 +23,4 @@ import { Field } from "@tounsoo/todae";
 - `description?: ReactNode`
 - `error?: ReactNode` (automatically sets `invalid={true}` and links `aria-describedby`)
 - `autoError?: boolean` (default `false`; use inside `<Form.Root>` for constraint validation)
-- `disabled?: boolean`, `invalid?: boolean`, `name?: string`, `customValidity?: string`
+- `id?: string`, `disabled?: boolean`, `invalid?: boolean`, `name?: string`, `customValidity?: string`
