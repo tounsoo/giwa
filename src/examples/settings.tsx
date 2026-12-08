@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent } from "react";
 import {
-  Alert,
+  Banner,
   Button,
   Card,
   ConfirmDialog,
@@ -124,10 +124,7 @@ export function SettingsExample({ locale = "en" }: SettingsExampleProps) {
           <Form onSubmit={handleSubmit} onReset={handleResetDefaults}>
             <Stack gap="normal">
               {nameError ? (
-                <Alert.Root tone="critical">
-                  <Alert.Title>{t.errorTitle}</Alert.Title>
-                  <Alert.Description>{t.errorBody}</Alert.Description>
-                </Alert.Root>
+                <Banner tone="critical" title={t.errorTitle} description={t.errorBody} />
               ) : null}
 
               <FormSection legend={t.identityLegend} description={t.identityDesc}>

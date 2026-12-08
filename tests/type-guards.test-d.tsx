@@ -1,16 +1,24 @@
-import type { ReactElement } from "react";
+import { createRef, type ReactElement } from "react";
 import {
   Accordion,
   ActionMenu,
   AppShell,
+  Avatar,
+  Badge,
   Banner,
+  Breadcrumbs,
   Button,
   Card,
   Checkbox,
+  Chip,
+  Coachmark,
+  Code,
   Combobox,
   CommandPalette,
   ConfirmDialog,
+  DataList,
   DataTable,
+  Dialog,
   EmptyState,
   ErrorState,
   FileUpload,
@@ -20,10 +28,17 @@ import {
   GiwaProvider,
   Grid,
   IconButton,
+  Kbd,
   Link,
   LoadingState,
+  Meter,
+  Nav,
   NumberInput,
   OptionList,
+  Pagination,
+  Popover,
+  type PopoverTriggerWire,
+  Progress,
   RadioGroup,
   ResponsiveSheet,
   ScrollArea,
@@ -32,14 +47,19 @@ import {
   Slider,
   Stack,
   StatusBadge,
+  Steps,
   Switch,
+  Tabs,
   Text,
   Textarea,
   TextInput,
   ToggleGroup,
+  Tooltip,
+  VisuallyHidden,
 } from "../src/index";
 
 const icon = <span aria-hidden="true">*</span>;
+const dummyRef = createRef<HTMLElement>();
 
 export function verifyBannedProps(): ReactElement[] {
   return [
@@ -417,5 +437,120 @@ export function verifyCompositeForwarding(): ReactElement[] {
       }}
       options={[{ value: "a", label: "All" }]}
     />,
+    // Wave 3 type guards
+    // @ts-expect-error Tabs rejects simultaneous value and defaultValue
+    <Tabs
+      key="tabs-both"
+      value="a"
+      defaultValue="a"
+      onValueChange={() => {}}
+      items={[{ value: "a", label: "A", content: "Body" }]}
+    />,
+    // @ts-expect-error Tabs disallows children
+    <Tabs key="tabs-children" items={[{ value: "a", label: "A", content: "Body" }]}>
+      Extra
+    </Tabs>,
+    <Tabs key="tabs-ok" listLabel="Views" items={[{ value: "a", label: "A", content: "Body" }]} />,
+    // @ts-expect-error Breadcrumbs disallows children
+    <Breadcrumbs key="bc-children" items={[{ label: "Home" }]}>
+      Extra
+    </Breadcrumbs>,
+    <Breadcrumbs key="bc-ok" items={[{ label: "Home", href: "/" }, { label: "Current" }]} />,
+    // @ts-expect-error Pagination disallows children
+    <Pagination key="pg-children" page={1} totalPages={5} onPageChange={() => {}}>
+      Extra
+    </Pagination>,
+    <Pagination key="pg-ok" page={1} totalPages={5} onPageChange={() => {}} />,
+    // @ts-expect-error Nav rejects simultaneous groups and items
+    <Nav
+      key="nav-both"
+      groups={[{ id: "g", items: [{ id: "i", label: "Item" }] }]}
+      items={[{ id: "i", label: "Item" }]}
+    />,
+    // @ts-expect-error Nav disallows children
+    <Nav key="nav-children" items={[{ id: "i", label: "Item" }]}>
+      Extra
+    </Nav>,
+    <Nav key="nav-ok" items={[{ id: "i", label: "Item", href: "#i", current: true }]} />,
+    // @ts-expect-error Dialog locks role to dialog and rejects alertdialog
+    <Dialog key="dlg-role" role="alertdialog" title="Details">
+      Body
+    </Dialog>,
+    <Dialog key="dlg-ok" open={false} title="Details">
+      Body
+    </Dialog>,
+    // @ts-expect-error Popover rejects simultaneous triggerLabel and renderTrigger
+    <Popover
+      key="pop-both-trigger"
+      triggerLabel="Open"
+      renderTrigger={(wire: PopoverTriggerWire) => <button {...wire}>Open</button>}
+      title="Info"
+    >
+      Body
+    </Popover>,
+    // @ts-expect-error Popover requires title, aria-label, or aria-labelledby
+    <Popover key="pop-noname" triggerLabel="Open">
+      Body
+    </Popover>,
+    // @ts-expect-error Popover locks role
+    <Popover key="pop-role" triggerLabel="Open" title="Info" role="alertdialog">
+      Body
+    </Popover>,
+    <Popover key="pop-ok" triggerLabel="Open" title="Info">
+      Body
+    </Popover>,
+    // @ts-expect-error Tooltip interactive={true} requires aria-label or aria-labelledby
+    <Tooltip key="tip-int-noname" interactive content="Help">
+      {(wire) => <button {...wire}>Help</button>}
+    </Tooltip>,
+    // @ts-expect-error Tooltip non-interactive disallows aria-label
+    <Tooltip key="tip-nonint-name" aria-label="Help" content="Help">
+      {(wire) => <button {...wire}>Help</button>}
+    </Tooltip>,
+    <Tooltip key="tip-ok" content="Help">
+      {(wire) => <button {...wire}>Help</button>}
+    </Tooltip>,
+    <Tooltip key="tip-int-ok" interactive aria-label="Help tip" content="Help">
+      {(wire) => <button {...wire}>Help</button>}
+    </Tooltip>,
+    <Coachmark key="coach-ok" targetRef={dummyRef} title="Tip" description="Guide" open={false} />,
+    <Badge key="badge-ok" tone="neutral">
+      v1
+    </Badge>,
+    // @ts-expect-error Avatar disallows children
+    <Avatar key="avatar-children" label="Ada">
+      Ada
+    </Avatar>,
+    <Avatar key="avatar-ok" label="Ada" />,
+    <Chip key="chip-ok" onRemove={() => {}}>
+      Filter
+    </Chip>,
+    // @ts-expect-error Progress requires label, aria-label, or aria-labelledby
+    <Progress key="prog-noname" value={50} />,
+    // @ts-expect-error Progress disallows children
+    <Progress key="prog-children" aria-label="Progress" value={50}>
+      50%
+    </Progress>,
+    <Progress key="prog-ok" label="Upload" value={50} max={100} />,
+    // @ts-expect-error Meter requires label, aria-label, or aria-labelledby
+    <Meter key="meter-noname" value={50} />,
+    // @ts-expect-error Meter requires numeric value
+    <Meter key="meter-novalue" aria-label="Usage" />,
+    <Meter key="meter-ok" label="Usage" value={50} max={100} />,
+    // @ts-expect-error DataList disallows children
+    <DataList key="dl-children" items={[{ term: "Key", details: "Val" }]}>
+      Extra
+    </DataList>,
+    <DataList key="dl-ok" items={[{ term: "Key", details: "Val" }]} />,
+    // @ts-expect-error Steps disallows children
+    <Steps key="steps-children" steps={[{ label: "Start", status: "current" }]}>
+      Extra
+    </Steps>,
+    <Steps key="steps-ok" steps={[{ label: "Start", status: "current" }]} />,
+    <Code key="code-ok">giwa doctor</Code>,
+    <Kbd key="kbd-ok">Esc</Kbd>,
+    <VisuallyHidden key="vh-ok" focusable>
+      Skip link
+    </VisuallyHidden>,
   ];
 }

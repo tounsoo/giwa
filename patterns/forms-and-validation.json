@@ -8,12 +8,13 @@
   "summary": "Structured form composition using FormSection fieldsets, FormField label/description/error wiring, FormActions single-primary submit placement, and summary validation feedback.",
   "anatomy": [
     "PageHeader framing context",
-    "Summary Alert.Root tone=\"critical\" on failed submission",
+    "Summary Banner tone=\"critical\" on failed submission",
     "Grouped FormSection fieldsets separated by giwa.layout.section",
     "Accessible FormField inputs with inline error messages",
     "FormActions bar aligning optional secondary actions with one primary submit button"
   ],
   "components": [
+    "Banner",
     "Button",
     "Form",
     "TextInput",

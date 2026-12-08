@@ -4,7 +4,7 @@ Incremental guide for migrating an existing `@tounsoo/todae` product application
 
 ## Prerequisites
 
-1. Add standalone `@tounsoo/giwa` (re-exporting all approved Foundation primitives, types, and stylesheets so `@tounsoo/todae` can be removed once migration finishes):
+1. Add standalone `@tounsoo/giwa` (full opinionated component library, localization types, and self-contained stylesheets so `@tounsoo/todae` can be removed once migration finishes):
    ```bash
    pnpm add @tounsoo/giwa
    ```
@@ -54,7 +54,7 @@ Also update direct `<Text.Root>` or raw `<Text variant="...">` typography wrappe
 - Replace local app shells, custom table toolbars, and filter chip bars with Giwa's composite blocks:
 
 ```tsx
-<AppShell brand="Ops Console" sidebar={<Nav.Root aria-label="Primary">...</Nav.Root>}>
+<AppShell brand="Ops Console" sidebar={<Nav aria-label="Primary" items={navItems} />}>
   <PageHeader title="Review Queue" />
   <FilterBar
     facets={facets}

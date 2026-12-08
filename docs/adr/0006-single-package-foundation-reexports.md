@@ -1,6 +1,8 @@
 # Single-Package Foundation Re-exports from `@tounsoo/giwa`
 
-Giwa re-exports approved Foundation UI primitives, hooks, formatters, theme utilities, and TypeScript types directly from `@tounsoo/giwa` (and `@tounsoo/giwa/primitives`), while keeping `@tounsoo/todae` pinned as an explicit peer/dependency for `todae.css` cascade ordering and token builds.
+> Superseded by [ADR-0008](./0008-opinionated-component-surface.md) after Waves 1–3 replaced all temporary `@tounsoo/todae` pass-throughs with Giwa's 61-component opinionated surface and removed `./primitives`.
+
+Giwa originally re-exported approved Foundation UI primitives, hooks, formatters, theme utilities, and TypeScript types directly from `@tounsoo/giwa` (and `@tounsoo/giwa/primitives`), while keeping `@tounsoo/todae` pinned as an explicit peer/dependency for `todae.css` cascade ordering and token builds.
 
 ## Context
 

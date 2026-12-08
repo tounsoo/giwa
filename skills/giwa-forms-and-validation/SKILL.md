@@ -14,5 +14,5 @@ Use this pattern when implementing data-entry forms, profile/workspace editors, 
 3. Place buttons in `<FormActions secondary={...} primary={...} />` inside `<Form>`:
    - Keep **exactly one** `variant="primary"` / `type="submit"` commit action per form (`giwa/single-primary-action`).
    - Use `<Button variant="secondary">` for Cancel navigation buttons, and native `<Button type="reset" variant="secondary">` (or invoke `formRef.current?.reset()` via `onClick`) for Reset controls so internal `aria-invalid` validation state clears cleanly alongside React state.
-4. On submit failure, surface inline field `error` strings and a concise summary `Alert.Root tone="critical"` above the first fieldset.
+4. On submit failure, surface inline field `error` strings and a concise summary `<Banner tone="critical" title={...} description={...} />` above the first fieldset.
 5. Verify with `giwa lint` and `vp test` (`axe-core` 0 violations).

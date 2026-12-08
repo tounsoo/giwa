@@ -5,7 +5,7 @@
 ## 해부 구조 (Anatomy)
 
 1. **페이지 헤더**: `<PageHeader>`가 작업 맥락과 현재 상태를 제시합니다.
-2. **오류 요약(제출 실패 시)**: 상단 `<Alert.Root tone="critical">`로 수정이 필요한 항목을 즉시 알립니다.
+2. **오류 요약(제출 실패 시)**: 상단 `<Banner tone="critical" title={...} description={...} />`로 수정이 필요한 항목을 즉시 알립니다.
 3. **섹션 그룹**: 하나 이상의 `<FormSection>`(`<fieldset>` + `<legend>`)으로 관련 입력을 `--giwa-layout-section` 간격으로 나눕니다.
 4. **입력 필드**: `<FormField>`가 레이블, 설명, 입력 컨트롤(`TextInput` / `Textarea` / `Select`), 인라인 오류 메시지를 연결합니다.
 5. **하단 액션 바**: `<FormActions>`로 보조 액션과 단일 기본 제출 버튼을 정렬합니다.
@@ -16,8 +16,8 @@
 - `FormSection` (`@tounsoo/giwa`) — `<fieldset>` 기반 폼 섹션
 - `FormField` (`@tounsoo/giwa`) — 레이블, 설명, 필수 표시, 오류 자동 연결 래퍼
 - `FormActions` (`@tounsoo/giwa`) — 단일 기본 액션 규칙을 따르는 액션 정렬
+- `Banner` (`@tounsoo/giwa`) — 제출 실패 시 상단 오류 요약을 알리는 `role="alert"` 배너
 - `TextInput`, `Textarea`, `Select`, `Button`, `Stack`, `StatusBadge`, `PageHeader`, `GiwaProvider` (`@tounsoo/giwa`)
-- `Alert.Root` (`@tounsoo/giwa` 재내보내기 프리미티브)
 
 ## 마이크로카피 (Microcopy)
 
@@ -29,7 +29,7 @@
 ## 접근성 (Accessibility)
 
 - `<FormField>`가 `htmlFor`, `aria-describedby`, `aria-invalid`를 자동으로 연결합니다.
-- 상단 오류 요약 `<Alert.Root tone="critical">`은 `role="alert"`를 통해 스크린 리더에 즉시 전달됩니다.
+- 상단 오류 요약 `<Banner tone="critical">`은 `role="alert"`를 통해 스크린 리더에 즉시 전달됩니다.
 - 키보드 `Enter` 제출 시 불필요한 포커스 이동 없이 오류를 검증합니다.
 
 ## 반응형 동작 (Responsive behavior)

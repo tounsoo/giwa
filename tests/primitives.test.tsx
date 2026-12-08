@@ -1,76 +1,77 @@
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import * as Todae from "@tounsoo/todae";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vite-plus/test";
-import { Badge, Button, ButtonGroup, Card, GiwaProvider, Stack, useHotkey } from "../src/index";
+import { Badge, Button, Card, GiwaProvider, Stack } from "../src/index";
 import * as GiwaIndex from "../src/index";
-import * as GiwaPrimitives from "../src/primitives";
 import { lintText } from "../src/lint/core/index";
+import { isRecord } from "./helpers";
 
-function SampleCardHarness() {
-  useHotkey("k", () => {});
-  return (
-    <Card>
-      <Stack gap="normal">
-        <Badge.Root tone="info">Ready</Badge.Root>
-        <Button variant="primary">Save item</Button>
-      </Stack>
-    </Card>
-  );
-}
+const ROOT = resolve(import.meta.dirname, "..");
 
-describe("single-package @tounsoo/giwa Foundation re-exports", () => {
-  it("re-exports approved Foundation UI primitives, hooks, and utilities identically", () => {
-    expect(GiwaIndex.Dialog).toBe(Todae.Dialog);
-    expect(GiwaIndex.Tabs).toBe(Todae.Tabs);
-    expect(GiwaIndex.Tooltip).toBe(Todae.Tooltip);
-    expect(GiwaIndex.Badge).toBe(Todae.Badge);
-    expect(GiwaIndex.GlyphsProvider).toBe(Todae.GlyphsProvider);
-    expect(GiwaIndex.useCombobox).toBe(Todae.useCombobox);
-    expect(GiwaIndex.formatDate).toBe(Todae.formatDate);
+describe("opinionated @tounsoo/giwa surface (zero Todae pass-throughs)", () => {
+  it("removes src/primitives.ts and ./primitives subpath from package.json", () => {
+    expect(existsSync(resolve(ROOT, "src/primitives.ts"))).toBe(false);
 
-    expect(GiwaPrimitives.Tabs).toBe(Todae.Tabs);
-    expect(GiwaPrimitives.Alert).toBe(Todae.Alert);
-    expect(GiwaPrimitives.Dialog).toBe(Todae.Dialog);
+    const pkgRaw: unknown = JSON.parse(readFileSync(resolve(ROOT, "package.json"), "utf8"));
+    expect(isRecord(pkgRaw)).toBe(true);
+    if (isRecord(pkgRaw) && isRecord(pkgRaw["exports"])) {
+      expect(pkgRaw["exports"]["./primitives"]).toBeUndefined();
+    }
   });
 
-  it("excludes superseded raw primitives and root providers from src/primitives.ts", () => {
-    const exportedKeys = new Set(Object.keys(GiwaPrimitives));
-    for (const forbidden of [
-      "Text",
-      "EmptyState",
+  it("excludes all raw Foundation pass-through UI namespaces, hooks, and utilities from src/index.ts", () => {
+    const exportedKeys = new Set(Object.keys(GiwaIndex));
+    for (const removed of [
+      "Alert",
+      "Attachment",
+      "BottomSheet",
+      "Calendar",
+      "ChipList",
+      "CodeBlock",
+      "ColorPicker",
+      "Contents",
+      "Conversation",
+      "Description",
+      "Disclosure",
+      "Drawer",
+      "Drilldown",
+      "ErrorMessage",
+      "Field",
+      "Fieldset",
+      "GlyphsProvider",
       "Label",
+      "Loader",
+      "Menu",
+      "Mention",
+      "MentionText",
+      "Message",
+      "Prose",
+      "Skeleton",
+      "Splitter",
+      "Table",
       "ThemeProvider",
       "DensityProvider",
       "MotionProvider",
       "StringsProvider",
-      "Button",
-      "ButtonGroup",
-      "Card",
-      "Grid",
-      "Link",
-      "ScrollArea",
-      "Separator",
-      "Stack",
-      "Checkbox",
-      "Description",
-      "ErrorMessage",
-      "Field",
-      "Fieldset",
-      "Form",
-      "OptionList",
-      "RadioGroup",
-      "Slider",
-      "Switch",
-      "ToggleGroup",
+      "Toast",
+      "Toolbar",
+      "Tree",
+      "formatDate",
+      "useCombobox",
+      "useDropzone",
+      "useHotkey",
+      "usePopover",
+      "useTooltip",
     ]) {
-      expect(exportedKeys.has(forbidden)).toBe(false);
+      expect(exportedKeys.has(removed), `Unexpected pass-through export: ${removed}`).toBe(false);
     }
 
-    // Giwa's own wrapped/superseded exports keep distinct identities on the main entrypoint.
+    // All Giwa Wave 1-3 wrapped components hold distinct identities from Todae primitives.
     expect(GiwaIndex.Text).not.toBe(Todae.Text);
     expect(GiwaIndex.EmptyState).not.toBe(Todae.EmptyState);
     expect(GiwaIndex.Button).not.toBe(Todae.Button);
-    expect(GiwaIndex.ButtonGroup).toBe(ButtonGroup);
     expect(GiwaIndex.ButtonGroup).not.toBe(Todae.Button.Group);
     expect(GiwaIndex.Card).not.toBe(Todae.Card);
     expect(GiwaIndex.Stack).not.toBe(Todae.Stack);
@@ -89,21 +90,44 @@ describe("single-package @tounsoo/giwa Foundation re-exports", () => {
     expect(GiwaIndex.Slider).not.toBe(Todae.Slider);
     expect(GiwaIndex.ToggleGroup).not.toBe(Todae.ToggleGroup);
     expect(GiwaIndex.OptionList).not.toBe(Todae.OptionList);
+    expect(GiwaIndex.Tabs).not.toBe(Todae.Tabs);
+    expect(GiwaIndex.Breadcrumbs).not.toBe(Todae.Breadcrumbs);
+    expect(GiwaIndex.Pagination).not.toBe(Todae.Pagination);
+    expect(GiwaIndex.Nav).not.toBe(Todae.Nav);
+    expect(GiwaIndex.Dialog).not.toBe(Todae.Dialog);
+    expect(GiwaIndex.Popover).not.toBe(Todae.Popover);
+    expect(GiwaIndex.Tooltip).not.toBe(Todae.Tooltip);
+    expect(GiwaIndex.Coachmark).not.toBe(Todae.Coachmark);
+    expect(GiwaIndex.Badge).not.toBe(Todae.Badge);
+    expect(GiwaIndex.Avatar).not.toBe(Todae.Avatar);
+    expect(GiwaIndex.Chip).not.toBe(Todae.Chip);
+    expect(GiwaIndex.Progress).not.toBe(Todae.Progress);
+    expect(GiwaIndex.Meter).not.toBe(Todae.Meter);
+    expect(GiwaIndex.DataList).not.toBe(Todae.DataList);
+    expect(GiwaIndex.Steps).not.toBe(Todae.Steps);
+    expect(GiwaIndex.Code).not.toBe(Todae.Code);
+    expect(GiwaIndex.Kbd).not.toBe(Todae.Kbd);
+    expect(GiwaIndex.VisuallyHidden).not.toBe(Todae.VisuallyHidden);
   });
 
-  it("renders approved Foundation primitives imported solely from @tounsoo/giwa", () => {
+  it("renders Giwa components imported solely from @tounsoo/giwa", () => {
     render(
       <GiwaProvider locale="en">
-        <SampleCardHarness />
+        <Card>
+          <Stack gap="normal">
+            <Badge tone="info">Ready</Badge>
+            <Button variant="primary">Save item</Button>
+          </Stack>
+        </Card>
       </GiwaProvider>,
     );
     expect(screen.getByText("Ready")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Save item" })).toBeInTheDocument();
   });
 
-  it("enforces raw-primitive and single-primary-action lint rules on @tounsoo/giwa re-exports", () => {
+  it("enforces raw-primitive and single-primary-action lint rules alongside safe Giwa components", () => {
     const rawAlertDialog = lintText(
-      `import { Dialog } from "@tounsoo/giwa";
+      `import { Dialog } from "@tounsoo/todae";
 export function Demo() {
   return <Dialog.Root role="alertdialog" open={false}>x</Dialog.Root>;
 }
@@ -152,19 +176,19 @@ export function Demo() {
     );
     expect(multiPrimary.map((d) => d.ruleId)).toEqual(["giwa/single-primary-action"]);
 
-    const safePrimitives = lintText(
+    const safeGiwa = lintText(
       `import { Button, Card, Dialog } from "@tounsoo/giwa";
 export function Demo() {
   return (
     <Card>
       <Button variant="primary">Create</Button>
-      <Dialog.Root open={false}>Modal content</Dialog.Root>
+      <Dialog open={false} title="Settings">Modal content</Dialog>
     </Card>
   );
 }
 `,
       "src/Demo.tsx",
     );
-    expect(safePrimitives).toEqual([]);
+    expect(safeGiwa).toEqual([]);
   });
 });

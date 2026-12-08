@@ -27,6 +27,7 @@ import { LoadingState } from "./LoadingState";
 import { hasSlotContent } from "./slots";
 import { Text } from "./Text";
 
+export type { ComboboxCloseReason, ComboboxFilterOptions, ComboboxOption };
 export type ComboboxPresentation = "popover" | "sheet" | "auto";
 
 type ComboboxBaseProps = Omit<ComponentPropsWithRef<"div">, "children" | "defaultValue" | "id"> & {

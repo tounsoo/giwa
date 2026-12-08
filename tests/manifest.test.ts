@@ -105,13 +105,14 @@ describe("Giwa manifest.json and agent surfaces", () => {
     expect(isRecord(exportsMap)).toBe(true);
     if (isRecord(exportsMap)) {
       expect(exportsMap["./skills/*"]).toBe("./skills/*");
-      expect(isRecord(exportsMap["./primitives"])).toBe(true);
+      expect(exportsMap["./primitives"]).toBeUndefined();
     }
 
     const componentsList = parsed["components"];
     expect(Array.isArray(componentsList)).toBe(true);
     if (Array.isArray(componentsList)) {
       const compNames = componentsList.filter(isRecord).map((c) => asString(c["name"]));
+      expect(compNames).toHaveLength(61);
       for (const expectedComp of [
         "Button",
         "ButtonGroup",
@@ -132,6 +133,24 @@ describe("Giwa manifest.json and agent surfaces", () => {
         "Slider",
         "ToggleGroup",
         "OptionList",
+        "Tabs",
+        "Breadcrumbs",
+        "Pagination",
+        "Nav",
+        "Dialog",
+        "Popover",
+        "Tooltip",
+        "Coachmark",
+        "Badge",
+        "Avatar",
+        "Chip",
+        "Progress",
+        "Meter",
+        "DataList",
+        "Steps",
+        "Code",
+        "Kbd",
+        "VisuallyHidden",
       ]) {
         expect(compNames).toContain(expectedComp);
       }
@@ -175,43 +194,7 @@ describe("Giwa manifest.json and agent surfaces", () => {
       expect(olPropsMap.get("onValueChange")?.["required"]).toBe(true);
     }
 
-    const primitives = parsed["reexportedPrimitives"];
-    expect(Array.isArray(primitives)).toBe(true);
-    if (Array.isArray(primitives)) {
-      const primNames = primitives.filter(isRecord).map((p) => asString(p["name"]));
-      expect(primNames).toContain("Dialog");
-      expect(primNames).toContain("GlyphsProvider");
-      for (const excluded of [
-        "Text",
-        "EmptyState",
-        "Label",
-        "ThemeProvider",
-        "DensityProvider",
-        "MotionProvider",
-        "StringsProvider",
-        "Button",
-        "ButtonGroup",
-        "Card",
-        "Grid",
-        "Link",
-        "ScrollArea",
-        "Separator",
-        "Stack",
-        "Checkbox",
-        "Description",
-        "ErrorMessage",
-        "Field",
-        "Fieldset",
-        "Form",
-        "OptionList",
-        "RadioGroup",
-        "Slider",
-        "Switch",
-        "ToggleGroup",
-      ]) {
-        expect(primNames).not.toContain(excluded);
-      }
-    }
+    expect(parsed["reexportedPrimitives"]).toEqual([]);
   });
 
   it("ships standalone llms.txt, skills, and consumer docs without direct @tounsoo/todae imports", () => {

@@ -62,10 +62,6 @@
       "types": "./dist/lint/biome.d.mts",
       "default": "./dist/lint/biome.mjs"
     },
-    "./primitives": {
-      "types": "./dist/primitives.d.mts",
-      "default": "./dist/primitives.mjs"
-    },
     "./codemod": {
       "types": "./dist/codemod.d.mts",
       "default": "./dist/codemod.mjs"
