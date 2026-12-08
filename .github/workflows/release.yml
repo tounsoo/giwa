@@ -22,16 +22,18 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: voidzero-dev/setup-vp@v1.22.0
+      - uses: voidzero-dev/setup-vp@cab1ab9eaff52d4857875f4f2c016e36af8f2c76 # v1.22.0
         with:
           node-version: "24"
           cache: false
+          run-install: false
+      - run: vp install --frozen-lockfile --ignore-scripts
       - id: select-mode
-        uses: changesets/action/select-mode@v2
+        uses: changesets/action/select-mode@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2
 
   version:
     name: Version Packages
@@ -43,18 +45,20 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: voidzero-dev/setup-vp@v1.22.0
+      - uses: voidzero-dev/setup-vp@cab1ab9eaff52d4857875f4f2c016e36af8f2c76 # v1.22.0
         with:
           node-version: "24"
           cache: false
+          run-install: false
+      - run: vp install --frozen-lockfile --ignore-scripts
       - name: Create or update Version Packages PR (and sync manifest.json)
-        uses: changesets/action/version@v2
+        uses: changesets/action/version@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2
         with:
-          version-script: pnpm exec changeset version && pnpm run manifest:build
+          script: pnpm run changeset:version
           commit-message: "chore: version packages"
           pr-title: "chore: version packages"
 
@@ -69,14 +73,16 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: voidzero-dev/setup-vp@v1.22.0
+      - uses: voidzero-dev/setup-vp@cab1ab9eaff52d4857875f4f2c016e36af8f2c76 # v1.22.0
         with:
           node-version: "24"
           cache: false
+          run-install: false
+      - run: vp install --frozen-lockfile
       - name: Verify tokens, manifest, lint, types, build, and tests
         run: |
           pnpm exec vp run tokens:check
@@ -85,12 +91,13 @@ jobs:
           pnpm exec vp pack
           pnpm exec vp test
       - id: pack
-        uses: changesets/action/pack@v2
+        uses: changesets/action/pack@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2
         with:
           publish-plan-artifact-id: ${{ needs.select-mode.outputs.publish-plan-artifact-id }}
 
   publish:
     name: Publish (@tounsoo/giwa via npm OIDC)
+    if: needs.pack.result == 'success'
     needs: pack
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -99,21 +106,23 @@ jobs:
       contents: write
       id-token: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: voidzero-dev/setup-vp@v1.22.0
+      - uses: voidzero-dev/setup-vp@cab1ab9eaff52d4857875f4f2c016e36af8f2c76 # v1.22.0
         with:
           node-version: "24"
           cache: false
+          run-install: false
+      - run: vp install --frozen-lockfile --ignore-scripts
       - name: Verify Node, pnpm, and npm versions for OIDC Trusted Publishing
         run: |
           node --version
           pnpm --version
           npm --version
       - name: Publish to npm via OIDC and create GitHub Release
-        uses: changesets/action/publish@v2
+        uses: changesets/action/publish@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2
         with:
           pack-dir-artifact-id: ${{ needs.pack.outputs.pack-dir-artifact-id }}
           create-github-releases: true

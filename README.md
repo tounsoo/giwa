@@ -14,7 +14,7 @@ P0–P3 core build complete on `@tounsoo/todae@0.13.0` (outside-consumer verific
 
 ```sh
 pnpm install
-vp check --deny-warnings
-vp test
-vp pack
+pnpm exec vp check --deny-warnings
+pnpm exec vp test
+pnpm exec vp pack
 ```
