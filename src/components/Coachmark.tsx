@@ -31,6 +31,7 @@ export function Coachmark({
   dismissOnBackdrop = false,
   arrows = true,
   "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
   className,
   children,
   ...rest
@@ -49,12 +50,14 @@ export function Coachmark({
     [onOpenChange, open],
   );
 
-  const resolvedAriaLabel = ariaLabel?.trim()
-    ? ariaLabel
-    : typeof title === "string" && title.trim().length > 0
-      ? title
+  const trimmedAriaLabel = ariaLabel?.trim();
+  const normalizedAriaLabelledBy = ariaLabelledBy?.trim() || undefined;
+  const resolvedAriaLabel = trimmedAriaLabel
+    ? trimmedAriaLabel
+    : normalizedAriaLabelledBy === undefined && typeof title === "string" && title.trim().length > 0
+      ? title.trim()
       : undefined;
-  const resolvedCloseLabel = closeLabel?.trim() ? closeLabel : strings.close;
+  const resolvedCloseLabel = closeLabel?.trim() || strings.close;
   const hasTitle = hasSlotContent(title);
   const rootClassName = ["giwa-coachmark", className].filter(Boolean).join(" ");
   const hasFooter = hasSlotContent(footer) || showCloseButton;
@@ -68,7 +71,8 @@ export function Coachmark({
       dismissOnEscape={dismissOnEscape}
       dismissOnBackdrop={dismissOnBackdrop}
       arrows={arrows}
-      aria-label={resolvedAriaLabel}
+      {...(resolvedAriaLabel ? { "aria-label": resolvedAriaLabel } : {})}
+      {...(normalizedAriaLabelledBy ? { "aria-labelledby": normalizedAriaLabelledBy } : {})}
       hidden={!isOpen || undefined}
       className={rootClassName}
     >

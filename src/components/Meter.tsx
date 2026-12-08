@@ -83,7 +83,7 @@ export function Meter(props: MeterProps) {
       hasVisibleLabel ? (
         <TodaeMeter.Root {...rest} className={rootClassName} aria-labelledby={labelId} />
       ) : (
-        <TodaeMeter.Root {...rest} className={rootClassName} aria-label="" />
+        <TodaeMeter.Root {...rest} className={rootClassName} />
       ),
       label,
       labelId,
@@ -103,9 +103,14 @@ export function Meter(props: MeterProps) {
       children: _c,
       ...rest
     } = props;
+    const trimmedAriaLabel = ariaLabel.trim();
 
     return wrapMeterWithField(
-      <TodaeMeter.Root {...rest} className={rootClassName} aria-label={ariaLabel} />,
+      <TodaeMeter.Root
+        {...rest}
+        className={rootClassName}
+        aria-label={trimmedAriaLabel.length > 0 ? trimmedAriaLabel : undefined}
+      />,
       null,
       labelId,
       false,
@@ -123,9 +128,14 @@ export function Meter(props: MeterProps) {
     children: _c,
     ...rest
   } = props;
+  const trimmedAriaLabelledBy = ariaLabelledBy?.trim() ?? "";
 
   return wrapMeterWithField(
-    <TodaeMeter.Root {...rest} className={rootClassName} aria-labelledby={ariaLabelledBy} />,
+    <TodaeMeter.Root
+      {...rest}
+      className={rootClassName}
+      aria-labelledby={trimmedAriaLabelledBy.length > 0 ? trimmedAriaLabelledBy : undefined}
+    />,
     null,
     labelId,
     false,

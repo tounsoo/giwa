@@ -52,7 +52,7 @@ export type NavLinkItem = NavLinkItemBase &
         readonly onSelect?: () => void;
         readonly onClick?: MouseEventHandler<HTMLAnchorElement>;
         readonly render?: (props: LinkRenderProps) => ReactElement;
-        readonly children: readonly NavLinkItem[];
+        readonly children: readonly [NavLinkItem, ...NavLinkItem[]];
       }
   );
 

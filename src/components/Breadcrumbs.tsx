@@ -20,17 +20,35 @@ export type BreadcrumbsProps = Omit<BreadcrumbsRootProps, "children"> & {
   children?: never;
 };
 
-export function Breadcrumbs({ items, className, children: _children, ...rest }: BreadcrumbsProps) {
+export function Breadcrumbs({
+  items,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
+  className,
+  children: _children,
+  ...rest
+}: BreadcrumbsProps) {
   if (items.length === 0) {
     return null;
   }
 
   const rootClassName = ["giwa-breadcrumbs", className].filter(Boolean).join(" ");
+  const normalizedAriaLabel = ariaLabel?.trim() || undefined;
+  const normalizedAriaLabelledBy = ariaLabelledBy?.trim() || undefined;
+  const explicitCurrentIndex = items.findIndex((entry) => entry.current === true);
 
   return (
-    <TodaeBreadcrumbs.Root className={rootClassName} {...rest}>
+    <TodaeBreadcrumbs.Root
+      className={rootClassName}
+      {...rest}
+      {...(normalizedAriaLabel ? { "aria-label": normalizedAriaLabel } : {})}
+      {...(normalizedAriaLabelledBy ? { "aria-labelledby": normalizedAriaLabelledBy } : {})}
+    >
       {items.map((item, index) => {
-        const isCurrent = item.current ?? index === items.length - 1;
+        const isCurrent =
+          explicitCurrentIndex !== -1
+            ? index === explicitCurrentIndex
+            : (item.current ?? index === items.length - 1);
         const isInteractive =
           !isCurrent &&
           (item.href !== undefined || item.onClick !== undefined || item.render !== undefined);

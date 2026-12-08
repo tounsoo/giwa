@@ -510,6 +510,8 @@ export function verifyCompositeForwarding(): ReactElement[] {
     </Nav>,
     // @ts-expect-error Nav leaf item requires href, onSelect, onClick, or render
     <Nav key="nav-dead-leaf" items={[{ id: "dead", label: "Dead" }]} />,
+    // @ts-expect-error Nav actionless branch requires at least one child item
+    <Nav key="nav-empty-branch" items={[{ id: "empty", label: "Section", children: [] }]} />,
     <Nav key="nav-ok" items={[{ id: "i", label: "Item", href: "#i", current: true }]} />,
     // @ts-expect-error Dialog locks role to dialog and rejects alertdialog
     <Dialog key="dlg-role" role="alertdialog" title="Details">

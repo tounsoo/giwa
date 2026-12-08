@@ -146,6 +146,7 @@ export function Popover(props: PopoverProps) {
 
   const rootClassName = ["giwa-popover", className].filter(Boolean).join(" ");
   const mergedStyle: CSSProperties = style ? { ...popoverWire.style, ...style } : popoverWire.style;
+  const normalizedTriggerAriaLabel = props.triggerAriaLabel?.trim() || undefined;
   const triggerNode =
     props.renderTrigger !== undefined ? (
       props.renderTrigger(popover.getTriggerProps())
@@ -155,7 +156,7 @@ export function Popover(props: PopoverProps) {
         disabled={props.triggerDisabled}
         {...popover.getTriggerProps({
           className: props.triggerClassName,
-          "aria-label": props.triggerAriaLabel,
+          ...(normalizedTriggerAriaLabel ? { "aria-label": normalizedTriggerAriaLabel } : {}),
         })}
       >
         {props.triggerLabel}
@@ -263,7 +264,8 @@ export function Popover(props: PopoverProps) {
       role: _r,
       ...restNative
     } = props;
-    const hasLabelledBy = ariaLabelledBy.trim().length > 0;
+    const trimmedAriaLabelledBy = ariaLabelledBy.trim();
+    const hasLabelledBy = trimmedAriaLabelledBy.length > 0;
 
     return (
       <>
@@ -279,7 +281,7 @@ export function Popover(props: PopoverProps) {
             onClick={popoverWire.onClick}
             arrows={arrows}
             role="dialog"
-            aria-labelledby={ariaLabelledBy}
+            aria-labelledby={trimmedAriaLabelledBy}
             hidden={!popover.open || undefined}
             className={rootClassName}
           >
@@ -332,7 +334,8 @@ export function Popover(props: PopoverProps) {
     role: _r,
     ...restNative
   } = props;
-  const hasAriaLabel = ariaLabel.trim().length > 0;
+  const trimmedAriaLabel = ariaLabel.trim();
+  const hasAriaLabel = trimmedAriaLabel.length > 0;
 
   return (
     <>
@@ -348,7 +351,7 @@ export function Popover(props: PopoverProps) {
           onClick={popoverWire.onClick}
           arrows={arrows}
           role="dialog"
-          aria-label={ariaLabel}
+          aria-label={trimmedAriaLabel}
           hidden={!popover.open || undefined}
           className={rootClassName}
         >

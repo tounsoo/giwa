@@ -79,7 +79,7 @@ export function Progress(props: ProgressProps) {
       hasVisibleLabel ? (
         <TodaeProgress.Root {...rest} className={rootClassName} aria-labelledby={labelId} />
       ) : (
-        <TodaeProgress.Root {...rest} className={rootClassName} aria-label="" />
+        <TodaeProgress.Root {...rest} className={rootClassName} />
       ),
       label,
       labelId,
@@ -99,9 +99,14 @@ export function Progress(props: ProgressProps) {
       children: _c,
       ...rest
     } = props;
+    const trimmedAriaLabel = ariaLabel.trim();
 
     return wrapProgressWithField(
-      <TodaeProgress.Root {...rest} className={rootClassName} aria-label={ariaLabel} />,
+      <TodaeProgress.Root
+        {...rest}
+        className={rootClassName}
+        aria-label={trimmedAriaLabel.length > 0 ? trimmedAriaLabel : undefined}
+      />,
       null,
       labelId,
       false,
@@ -119,9 +124,14 @@ export function Progress(props: ProgressProps) {
     children: _c,
     ...rest
   } = props;
+  const trimmedAriaLabelledBy = ariaLabelledBy?.trim() ?? "";
 
   return wrapProgressWithField(
-    <TodaeProgress.Root {...rest} className={rootClassName} aria-labelledby={ariaLabelledBy} />,
+    <TodaeProgress.Root
+      {...rest}
+      className={rootClassName}
+      aria-labelledby={trimmedAriaLabelledBy.length > 0 ? trimmedAriaLabelledBy : undefined}
+    />,
     null,
     labelId,
     false,
