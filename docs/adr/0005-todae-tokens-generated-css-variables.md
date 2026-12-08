@@ -1,12 +1,20 @@
-# Use `todae-tokens` Generated `--todae-giwa-*` CSS Variables Directly
+# Emit `--giwa-*` CSS Custom Properties from `todae-tokens` Output
 
-Giwa defines its **Layout Roles** (`giwa.layout.*`) and **Type Roles** (`giwa.type.*`) inside its DTCG 2025.10 company resolver built by `todae-tokens build`, and consumes the generated `--todae-giwa-*` CSS custom properties directly inside `@layer giwa` rather than maintaining a parallel `--giwa-*` CSS variable layer.
+Giwa defines its **Brand Palette & Typography** (`color.giwa.*`, `color.accent.*`, `font.family.*`), **Brand Roles** (`giwa.brand.*`), **Layout Roles** (`giwa.layout.*`), and **Type Roles** (`giwa.type.*`) inside its DTCG 2025.10 company resolver built via `@tounsoo/todae/tokens-builder` (`buildCompanyTokens`), and compiles them through [scripts/build-tokens.ts](../../scripts/build-tokens.ts) to emit clean `--giwa-*` public CSS custom properties in `@layer todae.theme`.
 
-## Considered Options
+## Rationale & Mechanism
 
-- **Emit hand-written `--giwa-*` aliases alongside `todae-tokens` output**: Gives shorter variable names, but bypasses `todae-tokens` APCA/layer checks and breaks `ThemeProvider`'s typed `THEME_OVERRIDE_TYPES` overrides unless kept in sync manually.
+- `buildCompanyTokens` validates all light/dark APCA contrast pairs against Todae's merged graph, emits `@layer todae.theme` appearance blocks overriding `--todae-color-accent-*` and `--todae-font-family-*`, and generates `THEME_OVERRIDE_TYPES` for `<GiwaProvider overrides={...}>`.
+- Because upstream `todae-tokens build` hardcodes `--todae-` before custom company tokens (`--todae-giwa-*`), `scripts/build-tokens.ts` rewrites each `--todae-giwa-<name>` declaration into:
+  ```css
+  --giwa-<name>: var(--_giwa-<name>, var(--_todae-giwa-<name>, <fallback>));
+  ```
+  and updates `tokens/generated/tokens.catalog.json` `cssVar` entries to `--giwa-*`.
+- Preserving `--_todae-giwa-*` inside the fallback chain keeps `ThemeProvider` / `GiwaProvider` typed `overrides={{ "giwa.*": ... }}` functional without maintaining a separate runtime style serializer.
+- This upstream company-token prefix gap is logged in [todae-fitness/2026-12-07-05-brand-tokens-and-eval-gaps.md](../../todae-fitness/2026-12-07-05-brand-tokens-and-eval-gaps.md).
 
 ## Consequences
 
-- `ThemeProvider` runtime overrides (`overrideTypes={THEME_OVERRIDE_TYPES}`), light/dark APCA verification, and `tokens.catalog.json` stay single-sourced in `vp run --cache tokens:check` (`todae-tokens build --check`).
-- This naming quirk (`--todae-` prefix on company-namespace tokens) is logged in `todae-fitness/` for potential upstream refinement in `@tounsoo/todae`.
+- Product apps and Giwa's `@layer giwa` stylesheet consume `--giwa-*` tokens (`--giwa-brand-*`, `--giwa-layout-*`, `--giwa-type-*`).
+- Brand accent (`color.giwa.*`, hue `258`) and bilingual IBM Plex fonts flow through Todae's `--todae-color-accent-*` and `--todae-font-family-*` automatically.
+- `vp run tokens:check` enforces deterministic CSS, catalog JSON, override types, and APCA light/dark contrast checks with zero drift.

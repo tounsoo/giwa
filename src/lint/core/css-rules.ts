@@ -126,7 +126,7 @@ export function lintCssSource(
           column,
           endLine,
           endColumn,
-          message: `Replace raw CSS unit "${rawUnit}" on "${decl.prop}" with a Giwa layout token (var(--todae-giwa-layout-*)) or Todae space/font token (var(--todae-space-*)).`,
+          message: `Replace raw CSS unit "${rawUnit}" on "${decl.prop}" with a Giwa layout token (var(--giwa-layout-*)) or Todae space/font token (var(--todae-space-*)).`,
         });
       }
     }

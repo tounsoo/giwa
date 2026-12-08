@@ -46,7 +46,7 @@ Targeted transforms included:
 1. `field-label-to-form-field`: rewrites `<Field.Group>` + `<Label.Root>` + `<Field.Root>` and legacy `<FieldLabel>` wrappers to `<FormField>`.
 2. `alert-dialog-to-confirm-dialog`: rewrites raw `<Dialog.Root role="alertdialog">` blocks to `@tounsoo/giwa`'s `<ConfirmDialog>` (inferring `confirmTone="critical"` on destructive titles/confirm labels).
 3. `icon-button-to-giwa`: rewrites icon-only `<Button.Root><Button.Icon>...</Button.Icon></Button.Root>` to `<IconButton icon={...} />` (`giwa lint` then flags any missing `aria-label`).
-4. `layout-aliases-to-giwa-tokens`: migrates `--layout-*` aliases to `--todae-giwa-layout-*` roles.
+4. `layout-aliases-to-giwa-tokens`: migrates `--layout-*`, `--space-layout-*`, `--app-layout-*`, and legacy `--todae-giwa-layout-*` aliases to `--giwa-layout-*` roles.
 
 Also update direct `<Text.Root>` or raw `<Text variant="...">` typography wrappers to `<Text textRole="display" | "headline" | "title" | "body" | "label" | "caption">` from `@tounsoo/giwa` (`pnpm exec giwa lint --fix` autofixes deprecated `<Text variant>` props).
 

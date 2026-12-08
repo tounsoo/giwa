@@ -2,11 +2,11 @@
   {
     "ruleId": "giwa/no-raw-spacing",
     "line": 2,
-    "message": "Replace raw CSS unit \"16px\" on \"padding\" with a Giwa layout token (var(--todae-giwa-layout-*)) or Todae space/font token (var(--todae-space-*))."
+    "message": "Replace raw CSS unit \"16px\" on \"padding\" with a Giwa layout token (var(--giwa-layout-*)) or Todae space/font token (var(--todae-space-*))."
   },
   {
     "ruleId": "giwa/no-raw-spacing",
     "line": 3,
-    "message": "Replace raw CSS unit \"1.5rem\" on \"margin-block-end\" with a Giwa layout token (var(--todae-giwa-layout-*)) or Todae space/font token (var(--todae-space-*))."
+    "message": "Replace raw CSS unit \"1.5rem\" on \"margin-block-end\" with a Giwa layout token (var(--giwa-layout-*)) or Todae space/font token (var(--todae-space-*))."
   }
 ]

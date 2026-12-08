@@ -50,7 +50,7 @@ Inspected strictly via published surfaces (`@tounsoo/todae@0.13.0` npm tarball +
 ### Newly Discovered Findings on Published `@tounsoo/todae@0.13.0`
 
 10. **`TextVariant` is closed (`'label'`) and not module-augmentable**: Unlike `ButtonVariants`, `Densities`, and `Motions`, `dist/components/Text.d.ts` exports `export type TextVariant = 'label';` with no augmentable interface. Giwa's `Text` wrapper uses `textRole?: 'display' | 'headline' | 'title' | 'body' | 'label' | 'caption'` (avoiding shadowing native ARIA `role`) and applies `@layer giwa` classes over `Text.Root`.
-11. **`todae-tokens build` emits `--todae-` prefix on company tokens**: Verified via MCP `build_tokens`: `giwa.layout.page` emits `--todae-giwa-layout-page` inside `@layer todae.theme` + `THEME_OVERRIDE_TYPES`. Giwa consumes `--todae-giwa-*` directly (ADR-0005) so `ThemeProvider` overrides work without CSS variable drift.
+11. **`todae-tokens build` emits `--todae-` prefix on company tokens**: Verified via MCP `build_tokens`: `giwa.layout.page` emits `--todae-giwa-layout-page` inside `@layer todae.theme` + `THEME_OVERRIDE_TYPES`. Per Decision #2, Giwa rewrites public variables to `--giwa-*` in `scripts/build-tokens.ts` (preserving `--_todae-giwa-*` in the fallback chain for runtime `ThemeProvider` overrides) and logs the default `--todae-giwa-*` behavior in `todae-fitness/`.
 12. **Todae MCP returns `http://localhost:3000/...` for `docsUrl`**: Observed across `list_recipes`, `get_docs_page`, and `scaffold_design_system` responses instead of `https://todae.omsoo.design/...`.
 
 ---

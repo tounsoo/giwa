@@ -20,7 +20,7 @@ All code in `tounsoo/giwa` follows these standards in addition to the automated 
 ## CSS, Tokens & Interaction Craft (Emil Kowalski Standards)
 
 - **Cascade layer discipline**: Place all **Giwa** styles inside `@layer giwa` after `@layer reset, todae, giwa, app;`. Never rely on `!important`.
-- **Tokens only**: Consume `var(--todae-*)` and `var(--todae-giwa-*)` custom properties exclusively. Raw color literals (`#...`, `rgb(...)`, `hsl(...)`, `oklch(...)` outside DTCG JSON) and raw spacing (`px`/`rem` outside zero, hairline `1px` borders, or breakpoint media queries) are forbidden.
+- **Tokens only**: Consume `var(--todae-*)` and `var(--giwa-*)` custom properties exclusively. Raw color literals (`#...`, `rgb(...)`, `hsl(...)`, `oklch(...)` outside DTCG JSON) and raw spacing (`px`/`rem` outside zero, hairline `1px` borders, or breakpoint media queries) are forbidden.
 - **Motion craft**:
   - Never write `transition: all` — list animated properties explicitly (`opacity`, `transform`, `background-color`, `border-color`).
   - Micro-interactions must stay ≤ 300ms with exit faster than enter and `ease-out` / **Foundation** motion tokens (never `ease-in` on UI transitions).

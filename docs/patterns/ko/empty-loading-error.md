@@ -29,7 +29,7 @@
 
 ## 반응형 동작 (Responsive behavior)
 
-- `<Skeleton.Root>` 블록은 유동 너비와 `--todae-giwa-layout-group` 간격으로 배치되어 데이터 로드 후 레이아웃 이동을 줄입니다.
+- `<Skeleton.Root>` 블록은 유동 너비와 `--giwa-layout-group` 간격으로 배치되어 데이터 로드 후 레이아웃 이동을 줄입니다.
 - `<EmptyState>` 액션 버튼은 좁은 화면에서도 넘치지 않고 줄바꿈됩니다.
 
 ## 권장 / 금지 사항 (Do / Don't)

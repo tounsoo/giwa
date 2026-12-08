@@ -114,7 +114,7 @@ export function SettingsExample({ locale = "en" }: SettingsExampleProps) {
         />
 
         <Stack.Root gap="spacious">
-          <Form.Root onSubmit={handleSubmit}>
+          <Form.Root onSubmit={handleSubmit} onReset={handleResetDefaults}>
             <Stack.Root gap="normal">
               {nameError ? (
                 <Alert.Root tone="critical">
@@ -151,7 +151,7 @@ export function SettingsExample({ locale = "en" }: SettingsExampleProps) {
               <FormActions
                 align="between"
                 secondary={
-                  <Button.Root type="button" variant="secondary" onClick={handleResetDefaults}>
+                  <Button.Root type="reset" variant="secondary">
                     {t.discard}
                   </Button.Root>
                 }

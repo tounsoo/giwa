@@ -41,6 +41,11 @@ Use this skill when initializing or auditing a product application consuming `@t
    - `vp check --deny-warnings`
    - `vp test`
 
+## Brand Typography & Tokens
+
+- Load `IBM Plex Sans`, `IBM Plex Sans KR`, and `IBM Plex Mono` (for example via Google Fonts `<link>`) at your HTML entry so Giwa's bilingual Korean/English stack renders as designed.
+- Consume Giwa product custom properties with `--giwa-*` (`--giwa-brand-*`, `--giwa-layout-*`, `--giwa-type-*`).
+
 ## Discovering Components & Patterns
 
 - Run `giwa info <Component>` for exact props, slots, defaults, and accessibility invariants.

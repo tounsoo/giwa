@@ -30,8 +30,13 @@ import "@tounsoo/giwa/styles.css";
 - `appearance?: "system" | "light" | "dark"`: Forwarded to `ThemeProvider`.
 - `density?: "compact" | "comfortable" | "spacious"`: Forwarded to `DensityProvider`.
 - `motion?: "standard" | "snappy" | "expressive" | "calm"`: Forwarded to `MotionProvider`.
-- `overrides?: GiwaThemeOverrides`: Typed token overrides backed by `THEME_OVERRIDE_TYPES`.
+- `overrides?: GiwaThemeOverrides`: Typed token overrides backed by `THEME_OVERRIDE_TYPES` (`giwa.brand.*`, `giwa.layout.*`, `giwa.type.*`, `color.giwa.*`, `font.family.*`, plus Todae semantic tokens).
 - `strings?: Partial<Strings>` & `giwaStrings?: Partial<GiwaStrings>`: Partial localization overrides.
+
+## Brand Palette, Fonts & CSS Variables
+
+- `@tounsoo/giwa/tokens.css` sets Giwa's Ceramic Indigo (`oklch` hue `258`) accent in light/dark mode and configures bilingual typography (`"IBM Plex Sans"`, `"IBM Plex Sans KR"`, `"IBM Plex Mono"`) while emitting `--giwa-*` tokens (`--giwa-brand-*`, `--giwa-layout-*`, `--giwa-type-*`).
+- Load Google Fonts for `IBM Plex Sans`, `IBM Plex Sans KR`, and `IBM Plex Mono` in your document `<head>` when self-hosted fonts are not bundled.
 
 ## Composed Todae Primitives
 

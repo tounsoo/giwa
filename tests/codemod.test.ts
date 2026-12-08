@@ -111,9 +111,10 @@ export function EdgeCases() {
     const firstCss = runCodemod(cssInput, "panel.css", "layout-aliases-to-giwa-tokens");
     expect(firstCss.changed).toBe(true);
     expect(firstCss.output).toContain("/* Do not touch comment var(--layout-card) */");
-    expect(firstCss.output).toContain("var(--todae-giwa-layout-group)");
-    expect(firstCss.output).toContain("var(--todae-giwa-layout-card)");
-    expect(firstCss.output).toContain("var(--todae-giwa-layout-section)");
+    expect(firstCss.output).toContain("var(--giwa-layout-group)");
+    expect(firstCss.output).toContain("var(--giwa-layout-card)");
+    expect(firstCss.output).toContain("var(--giwa-layout-section)");
+    expect(firstCss.output).toContain("var(--giwa-layout-tight)");
 
     const secondCss = runCodemod(firstCss.output, "panel.css", "layout-aliases-to-giwa-tokens");
     expect(secondCss.changed).toBe(false);
@@ -199,6 +200,6 @@ export function Hardened({ name }: { name: string }) {
     const cssRes = runCodemod(cssHardened, "box.css", "layout-aliases-to-giwa-tokens");
     expect(cssRes.changed).toBe(true);
     expect(cssRes.output).toContain("var(--layout-card-bg)");
-    expect(cssRes.output).toContain("gap: /* keep */ var(--todae-giwa-layout-group);");
+    expect(cssRes.output).toContain("gap: /* keep */ var(--giwa-layout-group);");
   });
 });

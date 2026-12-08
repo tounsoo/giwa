@@ -40,7 +40,7 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
         type: "GiwaThemeOverrides",
         required: false,
         description:
-          "Typed dimension/number/fontWeight token overrides checked via THEME_OVERRIDE_TYPES.",
+          "Typed color, fontFamily, dimension, number, and fontWeight token overrides checked via THEME_OVERRIDE_TYPES.",
       },
       {
         name: "strings",
@@ -909,6 +909,14 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
         description: "Secondary message shown inside default EmptyState when zero rows match.",
       },
       {
+        name: "emptyTitleAs",
+        type: "EmptyStateTitleAs",
+        required: false,
+        defaultValue: '"h2"',
+        description:
+          "Heading level used for the default EmptyState title so empty tables preserve document heading order under PageHeader.",
+      },
+      {
         name: "emptyState",
         type: "ReactNode",
         required: false,
@@ -931,6 +939,7 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
     defaults: {
       searchable: "false",
       selectable: "false",
+      emptyTitleAs: '"h2"',
     },
     slots: [
       { name: "caption", description: "Visible/accessible Table.Caption heading." },
