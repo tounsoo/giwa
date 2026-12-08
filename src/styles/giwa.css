@@ -1,0 +1,39 @@
+@layer reset, todae, giwa, app;
+
+@layer giwa {
+  .giwa-text--display {
+    font-size: var(--todae-giwa-type-display-size);
+    line-height: var(--todae-giwa-type-display-leading);
+  }
+
+  .giwa-text--display:not([data-giwa-weight-override]) {
+    font-weight: var(--todae-giwa-type-display-weight);
+  }
+
+  .giwa-text--headline {
+    font-size: var(--todae-giwa-type-headline-size);
+    line-height: var(--todae-giwa-type-headline-leading);
+  }
+
+  .giwa-text--headline:not([data-giwa-weight-override]) {
+    font-weight: var(--todae-giwa-type-headline-weight);
+  }
+
+  .giwa-text--title {
+    font-size: var(--todae-giwa-type-title-size);
+    line-height: var(--todae-giwa-type-title-leading);
+  }
+
+  .giwa-text--title:not([data-giwa-weight-override]) {
+    font-weight: var(--todae-giwa-type-title-weight);
+  }
+
+  .giwa-text--caption {
+    font-size: var(--todae-giwa-type-caption-size);
+    line-height: var(--todae-giwa-type-caption-leading);
+  }
+
+  .giwa-text--caption:not([data-giwa-weight-override]) {
+    font-weight: var(--todae-giwa-type-caption-weight);
+  }
+}

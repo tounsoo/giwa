@@ -2,10 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vite-plus/test";
 import { GIWA_PACKAGE_NAME, GIWA_VERSION } from "../src/index";
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
+import { isRecord } from "./helpers";
 
 describe("@tounsoo/giwa P0 scaffold", () => {
   it("matches package.json name and version", () => {

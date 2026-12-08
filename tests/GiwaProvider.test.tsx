@@ -1,0 +1,98 @@
+import { render, screen } from "@testing-library/react";
+import { useAppearance, useDensity, useMotion, useStrings } from "@tounsoo/todae";
+import axe from "axe-core";
+import { describe, expect, it } from "vite-plus/test";
+import { GiwaProvider, useGiwa } from "../src/index";
+
+function Probe() {
+  const appearance = useAppearance();
+  const density = useDensity();
+  const motion = useMotion();
+  const todaeStrings = useStrings();
+  const giwa = useGiwa();
+
+  return (
+    <div>
+      <span data-testid="appearance">{appearance}</span>
+      <span data-testid="density">{density}</span>
+      <span data-testid="motion">{motion}</span>
+      <span data-testid="locale">{giwa.locale}</span>
+      <span data-testid="todae-close">{todaeStrings.close}</span>
+      <span data-testid="giwa-cancel">{giwa.strings.cancel}</span>
+      <span data-testid="giwa-status-live">{giwa.strings.statusLabels.live}</span>
+    </div>
+  );
+}
+
+describe("GiwaProvider", () => {
+  it("provides default English locale, comfortable density, standard motion, and system appearance", async () => {
+    const { container } = render(
+      <GiwaProvider>
+        <main>
+          <Probe />
+        </main>
+      </GiwaProvider>,
+    );
+
+    expect(screen.getByTestId("density")).toHaveTextContent("comfortable");
+    expect(screen.getByTestId("motion")).toHaveTextContent("standard");
+    expect(screen.getByTestId("locale")).toHaveTextContent("en");
+    expect(screen.getByTestId("todae-close")).toHaveTextContent("Close");
+    expect(screen.getByTestId("giwa-cancel")).toHaveTextContent("Cancel");
+    expect(screen.getByTestId("giwa-status-live")).toHaveTextContent("Live");
+
+    const results = await axe.run(container);
+    expect(results.violations).toHaveLength(0);
+  });
+
+  it("switches Todae and Giwa strings to Korean when locale='ko', including nested switching back to 'en'", async () => {
+    const { container } = render(
+      <GiwaProvider appearance="dark" density="compact" motion="snappy" locale="ko">
+        <main>
+          <Probe />
+          <GiwaProvider locale="en">
+            <span data-testid="nested-en-wrapper">
+              <InnerLocaleProbe />
+            </span>
+          </GiwaProvider>
+        </main>
+      </GiwaProvider>,
+    );
+
+    expect(screen.getByTestId("appearance")).toHaveTextContent("dark");
+    expect(screen.getByTestId("density")).toHaveTextContent("compact");
+    expect(screen.getByTestId("motion")).toHaveTextContent("snappy");
+    expect(screen.getByTestId("locale")).toHaveTextContent("ko");
+    expect(screen.getByTestId("todae-close")).toHaveTextContent("닫기");
+    expect(screen.getByTestId("giwa-cancel")).toHaveTextContent("취소");
+    expect(screen.getByTestId("giwa-status-live")).toHaveTextContent("운영 중");
+    expect(screen.getByTestId("nested-todae-close")).toHaveTextContent("Close");
+    expect(screen.getByTestId("nested-giwa-cancel")).toHaveTextContent("Cancel");
+
+    const results = await axe.run(container);
+    expect(results.violations).toHaveLength(0);
+  });
+
+  it("passes THEME_OVERRIDE_TYPES to ThemeProvider so Giwa token overrides emit CSS custom properties", () => {
+    const { container } = render(
+      <GiwaProvider overrides={{ "giwa.layout.page": { value: 3, unit: "rem" } }}>
+        <span>Themed</span>
+      </GiwaProvider>,
+    );
+
+    const themedEl = container.querySelector("[data-appearance]");
+    expect(themedEl).not.toBeNull();
+    expect(themedEl?.getAttribute("style")).toContain("--_todae-giwa-layout-page: 3rem");
+  });
+});
+
+function InnerLocaleProbe() {
+  const todaeStrings = useStrings();
+  const giwa = useGiwa();
+  return (
+    <>
+      <span data-testid="nested-todae-close">{todaeStrings.close}</span>
+      <span data-testid="nested-giwa-cancel">{giwa.strings.cancel}</span>
+    </>
+  );
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/resolver.json",
+  "name": "giwa",
+  "version": "2025.10",
+  "sets": {
+    "giwaLayout": {
+      "sources": [{ "$ref": "./giwa.layout.json" }],
+      "$extensions": {
+        "dev.todae": {
+          "layer": "contract"
+        }
+      }
+    },
+    "giwaType": {
+      "sources": [{ "$ref": "./giwa.type.json" }],
+      "$extensions": {
+        "dev.todae": {
+          "layer": "contract"
+        }
+      }
+    }
+  },
+  "modifiers": {},
+  "resolutionOrder": [{ "$ref": "#/sets/giwaLayout" }, { "$ref": "#/sets/giwaType" }]
+}
