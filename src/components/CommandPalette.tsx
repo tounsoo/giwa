@@ -2,7 +2,6 @@ import {
   Dialog,
   Field,
   Kbd,
-  VisuallyHidden,
   useHotkey,
   type DialogCloseReason,
   type DialogRootProps,
@@ -98,12 +97,19 @@ export function CommandPalette({
     [isControlled, onOpenChange],
   );
 
+  const normalizedShortcuts = Array.isArray(shortcut)
+    ? shortcut.map((item) => item.trim()).filter((item) => item.length > 0)
+    : typeof shortcut === "string"
+      ? shortcut.trim()
+      : shortcut;
   const hotkeyDisabled =
-    shortcut === null ||
-    (typeof shortcut === "string" && shortcut.trim().length === 0) ||
-    (Array.isArray(shortcut) && shortcut.length === 0);
+    normalizedShortcuts === null ||
+    (typeof normalizedShortcuts === "string" && normalizedShortcuts.length === 0) ||
+    (Array.isArray(normalizedShortcuts) && normalizedShortcuts.length === 0);
   const hotkeys: string | readonly string[] =
-    shortcut === undefined || hotkeyDisabled ? ["Meta+K", "Control+K"] : shortcut;
+    normalizedShortcuts === undefined || normalizedShortcuts === null || hotkeyDisabled
+      ? ["Meta+K", "Control+K"]
+      : normalizedShortcuts;
 
   useHotkey(
     hotkeys,
@@ -127,7 +133,7 @@ export function CommandPalette({
 
     const groupedMap = new Map<string | null, CommandPaletteItem[]>();
     for (const item of filtered) {
-      const groupKey = item.group ?? null;
+      const groupKey = item.group && item.group.trim().length > 0 ? item.group.trim() : null;
       const bucket = groupedMap.get(groupKey);
       if (bucket) {
         bucket.push(item);
@@ -173,7 +179,7 @@ export function CommandPalette({
       if (event.nativeEvent.isComposing || event.keyCode === 229) {
         return;
       }
-      const hasModifier = event.altKey || event.ctrlKey || event.metaKey;
+      const hasModifier = event.altKey || event.ctrlKey || event.metaKey || event.shiftKey;
       if (event.key === "ArrowDown" && !hasModifier) {
         event.preventDefault();
         if (enabledItems.length === 0) return;
@@ -249,15 +255,13 @@ export function CommandPalette({
   return (
     <Dialog.Root
       {...dialogProps}
+      aria-label={resolvedLabel}
       role="dialog"
       open={isOpen}
       initialFocusRef={initialFocusRef ?? inputRef}
       onOpenChange={(nextOpen, reason) => setPaletteOpen(nextOpen, reason)}
       className={rootClassName}
     >
-      <VisuallyHidden.Root>
-        <Dialog.Title>{resolvedLabel}</Dialog.Title>
-      </VisuallyHidden.Root>
       <Dialog.Body className="giwa-command-palette__body">
         <Field.Root className="giwa-command-palette__search">
           <Field.TextInput

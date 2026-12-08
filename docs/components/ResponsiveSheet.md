@@ -23,5 +23,5 @@ import { ResponsiveSheet } from "@tounsoo/giwa";
 
 ## Rules & Accessibility
 
-- Uses `useSheetPresentation` (`<= 640px` narrow threshold by default) or explicit `presentation="drawer" | "sheet"`.
+- Uses `useSheetPresentation` (`< 640px` narrow threshold by default) or explicit `presentation="drawer" | "sheet"`.
 - Renders localized `closeLabel ?? strings.close` on `Drawer.Close` / `BottomSheet.Close`.

@@ -13,7 +13,14 @@ import {
   type ComboboxFilterOptions,
   type ComboboxOption,
 } from "@tounsoo/todae";
-import { useId, type ComponentPropsWithRef, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useState,
+  type ComponentPropsWithRef,
+  type ReactNode,
+} from "react";
 import { useGiwa } from "../providers/GiwaProvider";
 import { ErrorState } from "./ErrorState";
 import { LoadingState } from "./LoadingState";
@@ -100,6 +107,32 @@ export function Combobox(props: ComboboxProps) {
     ...rest
   } = props;
 
+  const [seenLabels, setSeenLabels] = useState<ReadonlyMap<string, string>>(() => new Map());
+
+  const handleCreate = useCallback(
+    (query: string, signal: AbortSignal): string | void | Promise<string | void> => {
+      if (!onCreate) return undefined;
+      const record = (created: string | void) => {
+        const resolvedVal = typeof created === "string" && created.length > 0 ? created : query;
+        setSeenLabels((prev) => {
+          if (prev.get(resolvedVal) === query) return prev;
+          const next = new Map(prev);
+          next.set(resolvedVal, query);
+          return next;
+        });
+        return created;
+      };
+      const isPromiseLike = (val: unknown): val is PromiseLike<string | void> =>
+        typeof val === "object" && val !== null && "then" in val && typeof val.then === "function";
+      const result = onCreate(query, signal);
+      if (isPromiseLike(result)) {
+        return Promise.resolve(result).then(record);
+      }
+      return record(result);
+    },
+    [onCreate],
+  );
+
   const sharedHookOptions = {
     options,
     loadOptions,
@@ -113,7 +146,7 @@ export function Combobox(props: ComboboxProps) {
     defaultInputValue,
     onInputValueChange,
     allowCreate,
-    onCreate,
+    onCreate: onCreate ? handleCreate : undefined,
     createLabel: createLabel ?? strings.createOption,
     disabled,
     id,
@@ -137,6 +170,28 @@ export function Combobox(props: ComboboxProps) {
         },
   );
 
+  useEffect(() => {
+    setSeenLabels((prev) => {
+      const next = new Map(prev);
+      let changed = false;
+      if (options) {
+        for (const opt of options) {
+          if (next.get(opt.value) !== opt.label) {
+            next.set(opt.value, opt.label);
+            changed = true;
+          }
+        }
+      }
+      for (const item of combo.items) {
+        if (item.kind === "option" && next.get(item.option.value) !== item.option.label) {
+          next.set(item.option.value, item.option.label);
+          changed = true;
+        }
+      }
+      return changed ? next : prev;
+    });
+  }, [options, combo.items]);
+
   const hasDesc = hasSlotContent(description);
   const hasErr = Boolean(errorMessage && errorMessage.trim().length > 0);
   const descId = `${baseId}-desc`;
@@ -148,32 +203,46 @@ export function Combobox(props: ComboboxProps) {
   const resolvedPlaceholder = placeholder ?? strings.searchOptions;
   const listboxProps = combo.getListboxProps();
   const hideListbox = combo.loading || Boolean(combo.error) || combo.items.length === 0;
+  const chipInputProps = combo.selectionMode === "multiple" ? combo.getChipInputProps() : null;
 
-  const inputControl =
-    combo.selectionMode === "multiple" ? (
-      <Field.ChipInput
-        {...combo.getChipInputProps()}
-        placeholder={resolvedPlaceholder}
-        required={required}
-        aria-describedby={describedBy}
-      />
-    ) : (
-      <Field.TextInput
-        {...combo.getInputProps()}
-        placeholder={resolvedPlaceholder}
-        required={required}
-        aria-describedby={describedBy}
-      />
-    );
+  const inputControl = chipInputProps ? (
+    <Field.ChipInput
+      {...chipInputProps}
+      placeholder={resolvedPlaceholder}
+      required={required}
+      aria-describedby={describedBy}
+    />
+  ) : (
+    <Field.TextInput
+      {...combo.getInputProps()}
+      placeholder={resolvedPlaceholder}
+      required={required}
+      aria-describedby={describedBy}
+    />
+  );
 
-  const labelMap = new Map((options ?? []).map((opt) => [opt.value, opt.label]));
+  const labelMap = new Map(seenLabels);
+  for (const opt of options ?? []) {
+    labelMap.set(opt.value, opt.label);
+  }
+  for (const item of combo.items) {
+    if (item.kind === "option") {
+      labelMap.set(item.option.value, item.option.label);
+    }
+  }
+
   let sheetTriggerDisplay = resolvedPlaceholder;
   let hasSelectedValue = false;
   if (combo.selectionMode === "multiple") {
-    const selectedList = Array.isArray(combo.value) ? combo.value : [];
-    if (selectedList.length > 0) {
+    if (chipInputProps && chipInputProps.chips.length > 0) {
       hasSelectedValue = true;
-      sheetTriggerDisplay = selectedList.map((val) => labelMap.get(val) ?? val).join(", ");
+      sheetTriggerDisplay = chipInputProps.chips.join(", ");
+    } else {
+      const selectedList = Array.isArray(combo.value) ? combo.value : [];
+      if (selectedList.length > 0) {
+        hasSelectedValue = true;
+        sheetTriggerDisplay = selectedList.map((val) => labelMap.get(val) ?? val).join(", ");
+      }
     }
   } else if (typeof combo.value === "string" && combo.value.length > 0) {
     hasSelectedValue = true;
@@ -242,7 +311,7 @@ export function Combobox(props: ComboboxProps) {
     });
 
     return (
-      <div className={rootClassName} data-giwa-presentation="sheet" {...rest}>
+      <div {...rest} className={rootClassName} data-giwa-presentation="sheet">
         <Label.Root {...combo.getLabelProps()} className="giwa-combobox__label">
           {label}
         </Label.Root>
@@ -282,7 +351,7 @@ export function Combobox(props: ComboboxProps) {
   }
 
   return (
-    <div className={rootClassName} data-giwa-presentation="popover" {...rest}>
+    <div {...rest} className={rootClassName} data-giwa-presentation="popover">
       <Label.Root {...combo.getLabelProps()} className="giwa-combobox__label">
         {label}
       </Label.Root>

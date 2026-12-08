@@ -38,6 +38,7 @@ export type ResponsiveSheetProps = Omit<
   initialFocusRef?: RefObject<HTMLElement | null>;
   restoreFocusRef?: RefObject<HTMLElement | null>;
   children: ReactNode;
+  role?: never;
 };
 
 export function ResponsiveSheet({

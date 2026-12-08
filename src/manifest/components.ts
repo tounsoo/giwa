@@ -1531,12 +1531,18 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
       },
       {
         name: "onSubmit",
-        type: 'ComponentPropsWithRef<"form">["onSubmit"]',
+        type: 'NonNullable<ComponentPropsWithRef<"form">["onSubmit"]>',
         required: true,
         description: "Validated form submission handler.",
       },
     ],
-    defaults: { submitVariant: '"primary"', pending: "false", showFormSummary: "true" },
+    defaults: {
+      submitVariant: '"primary"',
+      pending: "false",
+      showFormSummary: "true",
+      dismissOnEscape: "true",
+      dismissOnBackdrop: "true",
+    },
     slots: [{ name: "children", description: "Form fields rendered inside Form.Root." }],
     a11y: [
       'Locks role="dialog" after prop spreads.',
@@ -1893,6 +1899,12 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
         defaultValue: "false",
         description: "Marks underlying input required for form validation.",
       },
+      {
+        name: "id",
+        type: "string",
+        required: false,
+        description: "Optional base ID forwarded to useCombobox.",
+      },
     ],
     defaults: {
       selectionMode: '"single"',
@@ -1908,13 +1920,12 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
     ],
     bilingualStrings: [
       "strings.searchOptions",
-      "strings.optionsLabel",
       "strings.noOptions",
       "strings.createOption",
       "strings.close",
+      "strings.loading",
       "strings.errorTitle",
       "strings.retry",
-      "strings.save",
     ],
     do: ["Supply loadOptions for large remote datasets and options for small static lists."],
     dont: ["Do not add aria-label on the Popover container when wrapping OptionList."],
@@ -1929,12 +1940,10 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
     docsPath: "docs/components/CommandPalette.md",
     todaePrimitives: [
       "Dialog.Root",
-      "Dialog.Title",
       "Dialog.Body",
       "Field.Root",
       "Field.TextInput",
       "Kbd.Root",
-      "VisuallyHidden.Root",
       "useHotkey",
     ],
     props: [
@@ -2122,7 +2131,8 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
         name: "label",
         type: "string",
         required: false,
-        description: "Dropzone heading text (defaults to strings.dropFilesHere).",
+        description:
+          "Optional dropzone heading rendered above the drop hint (when omitted, no heading renders and the hidden input aria-label falls back to browseLabel ?? strings.browseFiles).",
       },
       {
         name: "description",

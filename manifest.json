@@ -1793,7 +1793,7 @@
         },
         {
           "name": "onSubmit",
-          "type": "ComponentPropsWithRef<\"form\">[\"onSubmit\"]",
+          "type": "NonNullable<ComponentPropsWithRef<\"form\">[\"onSubmit\"]>",
           "required": true,
           "description": "Validated form submission handler."
         }
@@ -1801,7 +1801,9 @@
       "defaults": {
         "submitVariant": "\"primary\"",
         "pending": "false",
-        "showFormSummary": "true"
+        "showFormSummary": "true",
+        "dismissOnEscape": "true",
+        "dismissOnBackdrop": "true"
       },
       "slots": [
         {
@@ -2183,6 +2185,12 @@
           "required": false,
           "defaultValue": "false",
           "description": "Marks underlying input required for form validation."
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "Optional base ID forwarded to useCombobox."
         }
       ],
       "defaults": {
@@ -2199,13 +2207,12 @@
       ],
       "bilingualStrings": [
         "strings.searchOptions",
-        "strings.optionsLabel",
         "strings.noOptions",
         "strings.createOption",
         "strings.close",
+        "strings.loading",
         "strings.errorTitle",
-        "strings.retry",
-        "strings.save"
+        "strings.retry"
       ],
       "do": [
         "Supply loadOptions for large remote datasets and options for small static lists."
@@ -2223,12 +2230,10 @@
       "docsPath": "docs/components/CommandPalette.md",
       "todaePrimitives": [
         "Dialog.Root",
-        "Dialog.Title",
         "Dialog.Body",
         "Field.Root",
         "Field.TextInput",
         "Kbd.Root",
-        "VisuallyHidden.Root",
         "useHotkey"
       ],
       "props": [
@@ -2421,7 +2426,7 @@
           "name": "label",
           "type": "string",
           "required": false,
-          "description": "Dropzone heading text (defaults to strings.dropFilesHere)."
+          "description": "Optional dropzone heading rendered above the drop hint (when omitted, no heading renders and the hidden input aria-label falls back to browseLabel ?? strings.browseFiles)."
         },
         {
           "name": "description",

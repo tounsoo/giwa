@@ -161,6 +161,7 @@ export function verifyCompositeForwarding(): ReactElement[] {
     </FormDialog>,
     <FormDialog
       key="form-dialog"
+      data-test="ok"
       open={false}
       title="Edit item"
       submitVariant="critical"
@@ -170,6 +171,10 @@ export function verifyCompositeForwarding(): ReactElement[] {
     </FormDialog>,
     // @ts-expect-error ResponsiveSheet restricts presentation union
     <ResponsiveSheet key="sheet-bad" presentation="modal" title="Inspect">
+      Body
+    </ResponsiveSheet>,
+    // @ts-expect-error ResponsiveSheet locks role
+    <ResponsiveSheet key="sheet-bad-role" role="alertdialog" title="Inspect">
       Body
     </ResponsiveSheet>,
     <ResponsiveSheet key="sheet" data-test="ok" open={false} presentation="drawer" title="Inspect">
@@ -199,6 +204,7 @@ export function verifyCompositeForwarding(): ReactElement[] {
     <CommandPalette key="palette-bad-role" role="dialog" commands={[]} />,
     <CommandPalette
       key="palette"
+      data-test="ok"
       open={false}
       shortcut={["Meta+K", "Control+K"]}
       commands={[{ id: "go", label: "Go", onSelect: () => {} }]}

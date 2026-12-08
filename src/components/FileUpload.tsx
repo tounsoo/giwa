@@ -124,7 +124,6 @@ export function FileUpload({
   });
 
   const inputProps = getInputProps();
-  fileInputRef.current = inputProps.ref.current;
   const rootProps = getRootProps();
   const resolvedBrowseLabel = browseLabel ?? strings.browseFiles;
   const hasVisibleLabel = typeof label === "string" && label.trim().length > 0;
