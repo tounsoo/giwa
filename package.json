@@ -17,6 +17,7 @@
     "llms.txt",
     "AGENTS.md",
     "skills",
+    "biome-plugins",
     "patterns",
     "docs/components",
     "docs/patterns",
@@ -51,6 +52,18 @@
     "./lint/vite-plus": {
       "types": "./dist/lint/vite-plus.d.mts",
       "default": "./dist/lint/vite-plus.mjs"
+    },
+    "./lint/eslint": {
+      "types": "./dist/lint/eslint.d.mts",
+      "default": "./dist/lint/eslint.mjs"
+    },
+    "./lint/biome": {
+      "types": "./dist/lint/biome.d.mts",
+      "default": "./dist/lint/biome.mjs"
+    },
+    "./codemod": {
+      "types": "./dist/codemod.d.mts",
+      "default": "./dist/codemod.mjs"
     },
     "./package.json": "./package.json"
   },
@@ -90,11 +103,19 @@
     "vite-plus": "1.9.0"
   },
   "peerDependencies": {
+    "@biomejs/biome": ">=2.0.0",
+    "eslint": ">=9.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "vite-plus": ">=1.0.0"
   },
   "peerDependenciesMeta": {
+    "@biomejs/biome": {
+      "optional": true
+    },
+    "eslint": {
+      "optional": true
+    },
     "vite-plus": {
       "optional": true
     }

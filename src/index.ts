@@ -67,3 +67,9 @@ export {
   type GiwaProviderProps,
   type GiwaThemeOverrides,
 } from "./providers/GiwaProvider";
+export {
+  resetDeprecationWarnings,
+  resolveDeprecatedProp,
+  warnDeprecatedOnce,
+  type DeprecatedPropOptions,
+} from "./components/shims";

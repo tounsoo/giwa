@@ -1,0 +1,6 @@
+`<$tag $attrs>$children</$tag>` as $el where {
+  $tag <: `IconButton`,
+  not $children <: r"^\s*\{\s*/\*[\s\S]*\*/\s*\}\s*$",
+  $children <: r"[\s\S]*\S[\s\S]*",
+  register_diagnostic(span = $el, message = "Remove children from <IconButton> and pass the icon via the icon prop instead.", severity = "error")
+}

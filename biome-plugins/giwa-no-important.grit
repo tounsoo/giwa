@@ -1,0 +1,5 @@
+language css;
+
+`$prop: $val !important` as $decl where {
+  register_diagnostic(span = $decl, message = `Remove !important from "$prop" and organize overrides inside @layer app or @layer giwa.`, severity = "error")
+}

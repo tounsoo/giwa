@@ -1,0 +1,32 @@
+or {
+  `<$tag $attrs>$_</$tag>` as $el where {
+    $tag <: `Text`,
+    $attrs <: contains or { `variant="$_"`, `variant='$_'`, `variant={$_}` },
+    register_diagnostic(span = $el, message = "Replace deprecated <Text variant> with <Text textRole>.", severity = "error")
+  },
+  `<$tag $attrs />` as $el where {
+    $tag <: `Text`,
+    $attrs <: contains or { `variant="$_"`, `variant='$_'`, `variant={$_}` },
+    register_diagnostic(span = $el, message = "Replace deprecated <Text variant> with <Text textRole>.", severity = "error")
+  },
+  `<$tag $attrs />` as $el where {
+    $tag <: `ConfirmDialog`,
+    $attrs <: contains or { `tone="$_"`, `tone='$_'`, `tone={$_}` },
+    register_diagnostic(span = $el, message = "Replace deprecated <ConfirmDialog tone> with <ConfirmDialog confirmTone>.", severity = "error")
+  },
+  `<$tag $attrs>$_</$tag>` as $el where {
+    $tag <: `ConfirmDialog`,
+    $attrs <: contains or { `tone="$_"`, `tone='$_'`, `tone={$_}` },
+    register_diagnostic(span = $el, message = "Replace deprecated <ConfirmDialog tone> with <ConfirmDialog confirmTone>.", severity = "error")
+  },
+  `<$tag $attrs />` as $el where {
+    $tag <: `EmptyState`,
+    $attrs <: contains or { `actions="$_"`, `actions='$_'`, `actions={$_}` },
+    register_diagnostic(span = $el, message = "Replace deprecated <EmptyState actions> with <EmptyState action>.", severity = "error")
+  },
+  `<$tag $attrs>$_</$tag>` as $el where {
+    $tag <: `EmptyState`,
+    $attrs <: contains or { `actions="$_"`, `actions='$_'`, `actions={$_}` },
+    register_diagnostic(span = $el, message = "Replace deprecated <EmptyState actions> with <EmptyState action>.", severity = "error")
+  }
+}

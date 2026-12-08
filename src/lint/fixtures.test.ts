@@ -10,8 +10,11 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { Linter } from "eslint";
 import { describe, expect, it } from "vite-plus/test";
 import { asString, isRecord } from "../utils/isRecord";
+import { BIOME_CAPABILITIES, createBiomeConfig } from "./adapters/biome";
+import { ESLINT_CAPABILITIES, giwaEslintRecommended } from "./adapters/eslint";
 import { OXLINT_CAPABILITIES } from "./adapters/oxlint";
 import { applyFixes, GIWA_RULES, lintText } from "./core/index";
 
@@ -369,5 +372,237 @@ export function Bad() {
     expect(fixedCss.output).toBe(
       `.btn {\n  background-color: color-mix(in oklch, var(--todae-color-accent) 80%, transparent);\n  color: /* !important */ var(--todae-color-fg-default);\n}\n`,
     );
+  });
+
+  it("matches real ESLint 10 flat-config diagnostics and autofixes on all TS/TSX fixtures", () => {
+    const linter = new Linter({ configType: "flat" });
+    const tsFixtures = GIWA_RULES.filter((r) => r.target === "ts");
+    expect(ESLINT_CAPABILITIES.supportedRules).toEqual(tsFixtures.map((r) => r.id));
+
+    for (const meta of tsFixtures) {
+      const dirName = meta.id.replace("giwa/", "");
+      const failPath = join(FIXTURES_DIR, dirName, "fail.tsx");
+      const passPath = join(FIXTURES_DIR, dirName, "pass.tsx");
+      const failSource = readFileSync(failPath, "utf8");
+      const passSource = readFileSync(passPath, "utf8");
+      const expected = parseExpectedDiagnostics(join(FIXTURES_DIR, dirName, "fail.expected.json"));
+
+      const flatConfig = [
+        {
+          files: ["**/*.tsx"],
+          languageOptions: {
+            ecmaVersion: "latest" as const,
+            sourceType: "module" as const,
+            parserOptions: { ecmaFeatures: { jsx: true } },
+          },
+          ...giwaEslintRecommended,
+        },
+      ];
+
+      const failMessages = linter.verify(failSource, flatConfig, failPath);
+      const normalizedFail = failMessages
+        .filter((m) => m.ruleId?.startsWith("giwa/"))
+        .map((m) => ({
+          ruleId: m.ruleId ?? "",
+          line: m.line,
+          message: m.message,
+        }));
+      expect(normalizedFail, `ESLint fail mismatch for ${meta.id}`).toEqual(expected);
+
+      const passMessages = linter
+        .verify(passSource, flatConfig, passPath)
+        .filter((m) => m.ruleId?.startsWith("giwa/"));
+      expect(passMessages, `ESLint false positive for ${meta.id}`).toEqual([]);
+
+      const fixedPath = join(FIXTURES_DIR, dirName, "fail.fixed.tsx");
+      if (existsSync(fixedPath)) {
+        const fixedResult = linter.verifyAndFix(failSource, flatConfig, failPath);
+        expect(fixedResult.fixed).toBe(true);
+        expect(fixedResult.output).toBe(readFileSync(fixedPath, "utf8"));
+      }
+    }
+  });
+
+  it("matches real Biome 2.6 GritQL plugin diagnostics across all supported rules", () => {
+    const biomeBin = resolve(ROOT, "node_modules/.bin/biome");
+    const tmp = mkdtempSync(join(tmpdir(), "giwa-biome-parity-"));
+
+    try {
+      const config = createBiomeConfig(ROOT);
+      writeFileSync(join(tmp, "biome.json"), JSON.stringify(config, null, 2), "utf8");
+
+      const supportedDirs = [
+        { dirName: "no-raw-todae-primitive", ext: ".tsx" },
+        { dirName: "confirm-dialog-tone", ext: ".tsx" },
+        { dirName: "icon-button-label", ext: ".tsx" },
+        { dirName: "no-deprecated-api", ext: ".tsx" },
+        { dirName: "no-important", ext: ".css" },
+      ] as const;
+
+      const targetFiles: string[] = [];
+      for (const entry of supportedDirs) {
+        targetFiles.push(
+          join(FIXTURES_DIR, entry.dirName, `fail${entry.ext}`),
+          join(FIXTURES_DIR, entry.dirName, `pass${entry.ext}`),
+        );
+      }
+
+      let rawStdout = "";
+      try {
+        rawStdout = execFileSync(
+          biomeBin,
+          ["lint", "--config-path", tmp, "--reporter=json", ...targetFiles],
+          { cwd: ROOT, encoding: "utf8", stdio: "pipe" },
+        );
+      } catch (error: unknown) {
+        if (isRecord(error) && typeof error["stdout"] === "string") {
+          rawStdout = error["stdout"];
+        } else {
+          throw error;
+        }
+      }
+
+      const jsonLine =
+        rawStdout.split("\n").find((line) => line.trimStart().startsWith('{"summary"')) ??
+        rawStdout.slice(Math.max(0, rawStdout.indexOf("{")));
+      const parsed: unknown = JSON.parse(jsonLine);
+      expect(isRecord(parsed)).toBe(true);
+      if (!isRecord(parsed) || !Array.isArray(parsed["diagnostics"])) {
+        throw new Error("Expected diagnostics array in biome --reporter=json output");
+      }
+
+      const pluginDiags = parsed["diagnostics"]
+        .filter(
+          (d): d is Record<string, unknown> =>
+            isRecord(d) && d["category"] === "plugin" && isRecord(d["location"]),
+        )
+        .map((d) => {
+          const loc = d["location"];
+          const path = isRecord(loc) ? asString(loc["path"]) : "";
+          const start = isRecord(loc) && isRecord(loc["start"]) ? loc["start"] : null;
+          const line = start && typeof start["line"] === "number" ? start["line"] : 0;
+          return {
+            path: resolve(ROOT, path),
+            line,
+            message: asString(d["message"]),
+          };
+        });
+
+      for (const entry of supportedDirs) {
+        const failAbs = resolve(FIXTURES_DIR, entry.dirName, `fail${entry.ext}`);
+        const passAbs = resolve(FIXTURES_DIR, entry.dirName, `pass${entry.ext}`);
+        const expected = parseExpectedDiagnostics(
+          join(FIXTURES_DIR, entry.dirName, "fail.expected.json"),
+        ).map((e) => ({ line: e.line, message: e.message }));
+
+        const actualFail = pluginDiags
+          .filter((d) => d.path === failAbs)
+          .map((d) => ({ line: d.line, message: d.message }))
+          .sort((a, b) => a.line - b.line || a.message.localeCompare(b.message));
+        expect(actualFail, `Biome fail parity mismatch for ${entry.dirName}`).toEqual(
+          [...expected].sort((a, b) => a.line - b.line || a.message.localeCompare(b.message)),
+        );
+
+        const actualPass = pluginDiags.filter((d) => d.path === passAbs);
+        expect(actualPass, `Biome false positive on ${entry.dirName}`).toEqual([]);
+      }
+
+      // Edge-case verification: zero false positives on child props/icon+text/preset/single-quoted expression/description-only, detects archive, apostrophe, Korean 영구, self-closing Text, and IconButton missing label with children
+      const edgeFile = join(tmp, "edge.tsx");
+      writeFileSync(
+        edgeFile,
+        `import { Badge, Button } from "@tounsoo/todae";
+import { ConfirmDialog, IconButton, Text } from "@tounsoo/giwa";
+export function EdgeCases() {
+  return (
+    <div>
+      <Text textRole="body"><Badge variant="solid" /></Text>
+      <ConfirmDialog open title="Apply preset?" description="Permanent." onConfirm={() => {}} />
+      <ConfirmDialog open title="Safe" description="삭제 안내" onConfirm={() => {}} />
+      <ConfirmDialog open title="Delete item?" tone={'critical'} onConfirm={() => {}} />
+      <ConfirmDialog open title="Delete copy?" confirmTone={'critical'} onConfirm={() => {}} />
+      <Button.Root><Button.Icon>*</Button.Icon>Save</Button.Root>
+      <Text variant="label" />
+      <ConfirmDialog open title="Archive project?" description="Can restore." onConfirm={() => {}} />
+      <ConfirmDialog open title="Don't delete?" description="Keep" onConfirm={() => {}} />
+      <ConfirmDialog open title="영구 보관하시겠습니까?" description="주의" onConfirm={() => {}} />
+      <IconButton icon={<span>*</span>}>Edit</IconButton>
+    </div>
+  );
+}
+`,
+        "utf8",
+      );
+      let edgeStdout = "";
+      try {
+        edgeStdout = execFileSync(
+          biomeBin,
+          ["lint", "--config-path", tmp, "--reporter=json", edgeFile],
+          { cwd: ROOT, encoding: "utf8", stdio: "pipe" },
+        );
+      } catch (error: unknown) {
+        if (isRecord(error) && typeof error["stdout"] === "string") {
+          edgeStdout = error["stdout"];
+        } else {
+          throw error;
+        }
+      }
+      const edgeLine =
+        edgeStdout.split("\n").find((line) => line.trimStart().startsWith('{"summary"')) ??
+        edgeStdout.slice(Math.max(0, edgeStdout.indexOf("{")));
+      const edgeParsed: unknown = JSON.parse(edgeLine);
+      if (isRecord(edgeParsed) && Array.isArray(edgeParsed["diagnostics"])) {
+        const edgePluginMessages = edgeParsed["diagnostics"]
+          .filter((d): d is Record<string, unknown> => isRecord(d) && d["category"] === "plugin")
+          .map((d) => asString(d["message"]));
+        expect(edgePluginMessages).toEqual([
+          "Replace deprecated <ConfirmDialog tone> with <ConfirmDialog confirmTone>.",
+          "Replace deprecated <Text variant> with <Text textRole>.",
+          'Use confirmTone="critical" on <ConfirmDialog> for destructive actions.',
+          'Use confirmTone="critical" on <ConfirmDialog> for destructive actions.',
+          'Use confirmTone="critical" on <ConfirmDialog> for destructive actions.',
+          "Provide a non-empty aria-label on <IconButton> so screen readers can name the button.",
+          "Remove children from <IconButton> and pass the icon via the icon prop instead.",
+        ]);
+      } else {
+        throw new Error("Expected diagnostics array in edge Biome run");
+      }
+    } finally {
+      rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+
+  it("matches TSX files when giwaEslintRecommended is passed directly in ESLint flat config", () => {
+    const linter = new Linter({ configType: "flat" });
+    const msgs = linter.verify(
+      `import { Text } from "@tounsoo/giwa";\nexport const A = () => <Text variant="label">Hi</Text>;\n`,
+      [
+        {
+          languageOptions: {
+            ecmaVersion: "latest" as const,
+            sourceType: "module" as const,
+            parserOptions: { ecmaFeatures: { jsx: true } },
+          },
+          ...giwaEslintRecommended,
+        },
+      ],
+      "src/Sample.tsx",
+    );
+    expect(msgs.map((m) => m.ruleId)).toEqual(["giwa/no-deprecated-api"]);
+  });
+
+  it("partitions all 8 Giwa rules cleanly across Oxlint, ESLint, and Biome adapter capabilities", () => {
+    const allRuleIds = GIWA_RULES.map((r) => r.id).sort();
+    for (const cap of [OXLINT_CAPABILITIES, ESLINT_CAPABILITIES, BIOME_CAPABILITIES]) {
+      const supportedSet = new Set(cap.supportedRules);
+      const unsupportedSet = new Set(cap.unsupportedRules.map((u) => u.ruleId));
+      expect(supportedSet.size).toBe(cap.supportedRules.length);
+      expect(unsupportedSet.size).toBe(cap.unsupportedRules.length);
+      for (const id of supportedSet) {
+        expect(unsupportedSet.has(id)).toBe(false);
+      }
+      const union = [...supportedSet, ...unsupportedSet].sort();
+      expect(union).toEqual(allRuleIds);
+    }
   });
 });

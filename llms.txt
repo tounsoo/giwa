@@ -32,6 +32,9 @@
 - `@tounsoo/giwa/lint/core`: Linter-agnostic TS/TSX (`oxc-parser`) and CSS (`postcss`) Rule Core
 - `@tounsoo/giwa/lint/oxlint`: Oxlint JS plugin adapter
 - `@tounsoo/giwa/lint/vite-plus`: Vite+ one-spread lint preset (`giwaLint`)
+- `@tounsoo/giwa/lint/eslint`: ESLint 10 flat-config plugin adapter (`giwaEslintPlugin`, `giwaEslintRecommended`)
+- `@tounsoo/giwa/lint/biome`: Biome 2.6 GritQL adapter (`createBiomeConfig`, `getBiomePluginPaths`)
+- `@tounsoo/giwa/codemod`: Migration codemods (`runCodemod`, `runCodemodOnFiles`, `CODEMOD_TRANSFORMS`)
 
 ## Components
 
@@ -62,10 +65,12 @@
 ## CLI Commands
 
 - `giwa lint [--fix] [--json] [paths...]`: Runs TS/TSX + CSS rules
-- `giwa doctor [--json]`: Verifies stylesheet order, exact `@tounsoo/todae` pin, and linter adapter coverage
+- `giwa doctor [--json]`: Verifies stylesheet order, exact `@tounsoo/todae` pin, and linter adapter coverage (Oxlint, ESLint, Biome)
 - `giwa info <component> [--json]`: Prints component contract, props, defaults, slots, a11y rules, do/don't guidance, and example
 - `giwa pattern [<id>] [--lang en|ko] [--json]`: Lists or prints bilingual patterns
 - `giwa scaffold <pattern> [--out <file>]`: Generates pattern-compliant TypeScript starter markup
+- `giwa codemod <transform|all> [paths...] [--write] [--json]`: Runs idempotent migration codemods (`field-label-to-form-field`, `alert-dialog-to-confirm-dialog`, `icon-button-to-giwa`, `layout-aliases-to-giwa-tokens`)
+- `giwa adopt [paths...] [--format json|md|html] [--out <file>]`: Generates adoption metrics dashboard across TS/TSX and CSS files
 
 ## Rules
 
