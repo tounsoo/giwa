@@ -246,7 +246,7 @@ function hasDirectTodaeDescendant(
         const opening = item["openingElement"];
         if (isRecord(opening)) {
           const resolved = resolveOpeningComponent(opening, imports);
-          if (resolved?.pkg === "todae") {
+          if (resolved?.pkg === "todae" || resolved?.pkg === "giwa") {
             if (resolved.name === targetName) return true;
             if (stopBoundaryName && resolved.name === stopBoundaryName) continue;
           }
@@ -289,7 +289,10 @@ function isIconOnlyButtonRoot(
     } else if (type === "JSXElement") {
       const opening = child["openingElement"];
       const resolved = isRecord(opening) ? resolveOpeningComponent(opening, imports) : null;
-      if (resolved?.pkg === "todae" && resolved.name === "Button.Icon") {
+      if (
+        (resolved?.pkg === "todae" || resolved?.pkg === "giwa") &&
+        resolved.name === "Button.Icon"
+      ) {
         sawButtonIcon = true;
       } else {
         sawOtherVisible = true;
@@ -316,7 +319,7 @@ function isDestructiveCopy(text: string): boolean {
 }
 
 function isPrimaryCommitButton(opening: AstRecord, resolved: ResolvedComponent): boolean {
-  if (resolved.pkg === "todae" && resolved.name === "Button.Root") {
+  if ((resolved.pkg === "todae" || resolved.pkg === "giwa") && resolved.name === "Button.Root") {
     const variantAttr = findJsxAttribute(opening, "variant");
     const variantVal = variantAttr
       ? extractStaticString(variantAttr["value"])
@@ -359,7 +362,8 @@ function collectPrimaryButtonsInForm(
         if (resolved) {
           const isFormBoundary =
             (resolved.pkg === "intrinsic" && resolved.name === "form") ||
-            (resolved.pkg === "todae" && resolved.name === "Form.Root");
+            ((resolved.pkg === "todae" || resolved.pkg === "giwa") &&
+              resolved.name === "Form.Root");
           if (!isRoot && isFormBoundary) {
             return;
           }
@@ -441,7 +445,7 @@ export function lintTsSource(
       const opening = node["openingElement"];
       if (isRecord(opening)) {
         const resolved = resolveOpeningComponent(opening, imports);
-        if (resolved?.pkg === "todae") {
+        if (resolved?.pkg === "todae" || resolved?.pkg === "giwa") {
           if (resolved.name === "Dialog.Root") {
             const roleAttr = findJsxAttribute(opening, "role");
             const roleVal = roleAttr
@@ -473,7 +477,7 @@ export function lintTsSource(
                 "Use <IconButton> from @tounsoo/giwa instead of raw icon-only <Button.Root> + <Button.Icon>.",
               );
             }
-          } else if (resolved.name === "EmptyState.Root") {
+          } else if (resolved.pkg === "todae" && resolved.name === "EmptyState.Root") {
             emit(
               "giwa/no-raw-todae-primitive",
               opening,
@@ -502,7 +506,8 @@ export function lintTsSource(
               );
             }
           }
-        } else if (resolved?.pkg === "giwa") {
+        }
+        if (resolved?.pkg === "giwa") {
           if (resolved.name === "ConfirmDialog" && activeRules.has("giwa/confirm-dialog-tone")) {
             const titleAttr = findJsxAttribute(opening, "title");
             const labelAttr = findJsxAttribute(opening, "confirmLabel");

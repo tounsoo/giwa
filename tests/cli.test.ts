@@ -147,6 +147,22 @@ describe("giwa CLI", () => {
     expect(textRun.stdout).toContain("Do:");
     expect(textRun.stdout).toContain("Don't:");
 
+    const primitiveJsonRun = runCli(["info", "Button", "--json"]);
+    expect(primitiveJsonRun.status).toBe(0);
+    const primParsed: unknown = JSON.parse(primitiveJsonRun.stdout);
+    expect(isRecord(primParsed)).toBe(true);
+    if (isRecord(primParsed)) {
+      expect(primParsed["name"]).toBe("Button");
+      expect(primParsed["importPath"]).toBe("@tounsoo/giwa");
+      expect(primParsed["todaeExport"]).toBe("Button");
+      expect(Array.isArray(primParsed["parts"])).toBe(true);
+    }
+
+    const primitiveTextRun = runCli(["info", "Button"]);
+    expect(primitiveTextRun.status).toBe(0);
+    expect(primitiveTextRun.stdout).toContain("foundation re-export from @tounsoo/todae");
+    expect(primitiveTextRun.stdout).toContain("Parts:");
+
     const missingRun = runCli(["info", "NonExistentWidget"]);
     expect(missingRun.status).toBe(1);
   });

@@ -105,6 +105,28 @@ describe("Giwa manifest.json and agent surfaces", () => {
     expect(isRecord(exportsMap)).toBe(true);
     if (isRecord(exportsMap)) {
       expect(exportsMap["./skills/*"]).toBe("./skills/*");
+      expect(isRecord(exportsMap["./primitives"])).toBe(true);
+    }
+
+    const primitives = parsed["reexportedPrimitives"];
+    expect(Array.isArray(primitives)).toBe(true);
+    if (Array.isArray(primitives)) {
+      const primNames = primitives.filter(isRecord).map((p) => asString(p["name"]));
+      expect(primNames).toContain("Button");
+      expect(primNames).toContain("Card");
+      expect(primNames).toContain("Dialog");
+      expect(primNames).toContain("GlyphsProvider");
+      for (const excluded of [
+        "Text",
+        "EmptyState",
+        "Label",
+        "ThemeProvider",
+        "DensityProvider",
+        "MotionProvider",
+        "StringsProvider",
+      ]) {
+        expect(primNames).not.toContain(excluded);
+      }
     }
   });
 
