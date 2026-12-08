@@ -4,14 +4,19 @@ import {
   ActionMenu,
   AppShell,
   Banner,
+  Combobox,
+  CommandPalette,
   ConfirmDialog,
   DataTable,
   EmptyState,
   ErrorState,
+  FileUpload,
   FilterBar,
+  FormDialog,
   GiwaProvider,
   IconButton,
   LoadingState,
+  ResponsiveSheet,
   StatusBadge,
   Text,
 } from "../src/index";
@@ -150,5 +155,64 @@ export function verifyCompositeForwarding(): ReactElement[] {
       Body
     </ActionMenu>,
     <ActionMenu key="action-menu" items={[{ id: "run", label: "Run", onSelect: () => {} }]} />,
+    // @ts-expect-error FormDialog locks role to dialog
+    <FormDialog key="form-dialog-bad" role="alertdialog" title="Edit" onSubmit={() => {}}>
+      Field
+    </FormDialog>,
+    <FormDialog
+      key="form-dialog"
+      data-test="ok"
+      open={false}
+      title="Edit item"
+      submitVariant="critical"
+      onSubmit={() => {}}
+    >
+      Field
+    </FormDialog>,
+    // @ts-expect-error ResponsiveSheet restricts presentation union
+    <ResponsiveSheet key="sheet-bad" presentation="modal" title="Inspect">
+      Body
+    </ResponsiveSheet>,
+    // @ts-expect-error ResponsiveSheet locks role
+    <ResponsiveSheet key="sheet-bad-role" role="alertdialog" title="Inspect">
+      Body
+    </ResponsiveSheet>,
+    <ResponsiveSheet key="sheet" data-test="ok" open={false} presentation="drawer" title="Inspect">
+      Body
+    </ResponsiveSheet>,
+    // @ts-expect-error Combobox multiple value requires array, not string
+    <Combobox key="combo-bad" label="Tags" selectionMode="multiple" value="one" />,
+    // @ts-expect-error Combobox single value rejects string array
+    <Combobox key="combo-bad-single" label="Tag" value={["one"]} />,
+    // @ts-expect-error Combobox disallows children
+    <Combobox key="combo-bad-children" label="Tag">
+      Extra
+    </Combobox>,
+    <Combobox
+      key="combo"
+      data-test="ok"
+      label="Member"
+      options={[{ value: "a", label: "Alice" }]}
+      value="a"
+      onValueChange={() => {}}
+    />,
+    // @ts-expect-error CommandPalette disallows children
+    <CommandPalette key="palette-bad" commands={[]}>
+      Extra
+    </CommandPalette>,
+    // @ts-expect-error CommandPalette locks role
+    <CommandPalette key="palette-bad-role" role="dialog" commands={[]} />,
+    <CommandPalette
+      key="palette"
+      data-test="ok"
+      open={false}
+      shortcut={["Meta+K", "Control+K"]}
+      commands={[{ id: "go", label: "Go", onSelect: () => {} }]}
+    />,
+    // @ts-expect-error FileUpload disallows children
+    <FileUpload key="upload-bad" files={[]}>
+      Extra
+    </FileUpload>,
+    <FileUpload key="upload" data-test="ok" files={[]} accept=".pdf" maxFiles={2} />,
   ];
 }

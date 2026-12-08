@@ -1668,6 +1668,810 @@
         "Do not pass another clickable <button> inside trigger."
       ],
       "example": "<ActionMenu items={[{ id: \"edit\", label: \"Edit\", onSelect: handleEdit }]} />"
+    },
+    {
+      "name": "FormDialog",
+      "importPath": "@tounsoo/giwa",
+      "category": "overlay",
+      "summary": "Modal form dialog composing Todae Dialog and Form with pending lock, Form.Summary, and single primary submit action.",
+      "docsPath": "docs/components/FormDialog.md",
+      "todaePrimitives": [
+        "Dialog.Root",
+        "Dialog.Header",
+        "Dialog.Title",
+        "Dialog.Description",
+        "Dialog.Body",
+        "Dialog.Footer",
+        "Dialog.Close",
+        "Form.Root",
+        "Form.Summary",
+        "Alert.Root",
+        "Alert.Description",
+        "Button.Root"
+      ],
+      "props": [
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Dialog heading."
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional description below the title."
+        },
+        {
+          "name": "submitLabel",
+          "type": "string",
+          "required": false,
+          "description": "Primary submit button copy (defaults to strings.save)."
+        },
+        {
+          "name": "cancelLabel",
+          "type": "string",
+          "required": false,
+          "description": "Cancel button copy (defaults to strings.cancel)."
+        },
+        {
+          "name": "submitVariant",
+          "type": "\"primary\" | \"critical\"",
+          "required": false,
+          "defaultValue": "\"primary\"",
+          "description": "Visual variant for submit CTA."
+        },
+        {
+          "name": "pending",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Disables buttons, sets aria-busy, and blocks Escape/backdrop dismissal."
+        },
+        {
+          "name": "errorSummary",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional form-level critical alert summary."
+        },
+        {
+          "name": "errors",
+          "type": "FormErrors",
+          "required": false,
+          "description": "Server validation error map forwarded to Form.Root."
+        },
+        {
+          "name": "showFormSummary",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Renders Todae Form.Summary inside the dialog body."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "description": "Controlled open state."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false,
+          "description": "Initial open state when uncontrolled."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean, reason: DialogCloseReason) => void",
+          "required": false,
+          "description": "Callback invoked when open state changes."
+        },
+        {
+          "name": "dismissOnEscape",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Whether Escape closes the dialog while not pending."
+        },
+        {
+          "name": "dismissOnBackdrop",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Whether clicking the backdrop closes the dialog while not pending."
+        },
+        {
+          "name": "initialFocusRef",
+          "type": "RefObject<HTMLElement | null>",
+          "required": false,
+          "description": "Element to focus when the dialog opens."
+        },
+        {
+          "name": "restoreFocusRef",
+          "type": "RefObject<HTMLElement | null>",
+          "required": false,
+          "description": "Element to restore focus to when the dialog closes."
+        },
+        {
+          "name": "onSubmit",
+          "type": "NonNullable<ComponentPropsWithRef<\"form\">[\"onSubmit\"]>",
+          "required": true,
+          "description": "Validated form submission handler."
+        }
+      ],
+      "defaults": {
+        "submitVariant": "\"primary\"",
+        "pending": "false",
+        "showFormSummary": "true",
+        "dismissOnEscape": "true",
+        "dismissOnBackdrop": "true"
+      },
+      "slots": [
+        {
+          "name": "children",
+          "description": "Form fields rendered inside Form.Root."
+        }
+      ],
+      "a11y": [
+        "Locks role=\"dialog\" after prop spreads.",
+        "Locks dismissOnEscape={false} and dismissOnBackdrop={false} while pending is true."
+      ],
+      "bilingualStrings": [
+        "strings.save",
+        "strings.cancel"
+      ],
+      "do": [
+        "Keep FormDialog focused on one cohesive create/edit form."
+      ],
+      "dont": [
+        "Do not pass multiple variant=\"primary\" submit controls inside children."
+      ],
+      "example": "<FormDialog open={open} onOpenChange={setOpen} title=\"Edit item\" onSubmit={save}>\n  <FormField name=\"name\" label=\"Name\"><Field.TextInput value={name} onValueChange={setName} /></FormField>\n</FormDialog>"
+    },
+    {
+      "name": "ResponsiveSheet",
+      "importPath": "@tounsoo/giwa",
+      "category": "overlay",
+      "summary": "Adaptive sheet switching between Todae Drawer on desktop and BottomSheet on narrow viewports.",
+      "docsPath": "docs/components/ResponsiveSheet.md",
+      "todaePrimitives": [
+        "Drawer.Root",
+        "Drawer.Header",
+        "Drawer.Title",
+        "Drawer.Description",
+        "Drawer.Body",
+        "Drawer.Footer",
+        "Drawer.Close",
+        "BottomSheet.Root",
+        "BottomSheet.Grabber",
+        "BottomSheet.Header",
+        "BottomSheet.Title",
+        "BottomSheet.Description",
+        "BottomSheet.Body",
+        "BottomSheet.Footer",
+        "BottomSheet.Close",
+        "useSheetPresentation"
+      ],
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "description": "Controlled open state."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false,
+          "description": "Initial open state when uncontrolled."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean, reason: ResponsiveSheetCloseReason) => void",
+          "required": false,
+          "description": "Callback invoked when open state changes."
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Accessible sheet title."
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional sheet subtitle/context."
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional footer actions slot."
+        },
+        {
+          "name": "closeLabel",
+          "type": "string",
+          "required": false,
+          "description": "Close button accessible name (defaults to strings.close)."
+        },
+        {
+          "name": "presentation",
+          "type": "\"auto\" | \"drawer\" | \"sheet\"",
+          "required": false,
+          "defaultValue": "\"auto\"",
+          "description": "Responsive mode or forced desktop drawer / mobile sheet."
+        },
+        {
+          "name": "narrowWidth",
+          "type": "number",
+          "required": false,
+          "description": "Breakpoint width below which auto presentation renders BottomSheet."
+        },
+        {
+          "name": "side",
+          "type": "\"start\" | \"end\"",
+          "required": false,
+          "defaultValue": "\"end\"",
+          "description": "Edge for wide Drawer mode."
+        },
+        {
+          "name": "snap",
+          "type": "SheetSnap",
+          "required": false,
+          "description": "Controlled snap detent for BottomSheet mode."
+        },
+        {
+          "name": "defaultSnap",
+          "type": "SheetSnap",
+          "required": false,
+          "description": "Initial snap detent for BottomSheet mode."
+        },
+        {
+          "name": "onSnapChange",
+          "type": "(snap: SheetSnap) => void",
+          "required": false,
+          "description": "Callback when BottomSheet snap changes."
+        },
+        {
+          "name": "snapPoints",
+          "type": "readonly SheetSnap[]",
+          "required": false,
+          "description": "Available BottomSheet snap detents."
+        },
+        {
+          "name": "dismissOnEscape",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether Escape closes the sheet."
+        },
+        {
+          "name": "dismissOnBackdrop",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether clicking the backdrop closes the sheet."
+        },
+        {
+          "name": "dismissOnDrag",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether dragging the grabber closes BottomSheet mode."
+        },
+        {
+          "name": "initialFocusRef",
+          "type": "RefObject<HTMLElement | null>",
+          "required": false,
+          "description": "Element focused when sheet opens."
+        },
+        {
+          "name": "restoreFocusRef",
+          "type": "RefObject<HTMLElement | null>",
+          "required": false,
+          "description": "Element focused when sheet closes."
+        }
+      ],
+      "defaults": {
+        "presentation": "\"auto\"",
+        "side": "\"end\""
+      },
+      "slots": [
+        {
+          "name": "children",
+          "description": "Scrollable body content."
+        },
+        {
+          "name": "footer",
+          "description": "Sticky bottom actions."
+        }
+      ],
+      "a11y": [
+        "Renders accessible dialog title and localized close button in both Drawer and BottomSheet modes."
+      ],
+      "bilingualStrings": [
+        "strings.close"
+      ],
+      "do": [
+        "Use ResponsiveSheet for inspect/filter side panels that also work cleanly on mobile."
+      ],
+      "dont": [
+        "Do not use ResponsiveSheet for critical delete confirmations (use ConfirmDialog)."
+      ],
+      "example": "<ResponsiveSheet open={open} onOpenChange={setOpen} title=\"Details\">\n  <p>Panel content</p>\n</ResponsiveSheet>"
+    },
+    {
+      "name": "Combobox",
+      "importPath": "@tounsoo/giwa",
+      "category": "form",
+      "summary": "Searchable single- or multi-select combobox composing useCombobox, Field, Popover/BottomSheet, OptionList, LoadingState, and ErrorState.",
+      "docsPath": "docs/components/Combobox.md",
+      "todaePrimitives": [
+        "useCombobox",
+        "Label.Root",
+        "Field.Root",
+        "Field.TextInput",
+        "Field.ChipInput",
+        "Field.Affix",
+        "Popover.Root",
+        "BottomSheet.Root",
+        "BottomSheet.Header",
+        "BottomSheet.Title",
+        "BottomSheet.Close",
+        "BottomSheet.Body",
+        "OptionList.Root",
+        "OptionList.Option",
+        "Description.Root",
+        "ErrorMessage.Root",
+        "Alert.Root",
+        "Alert.Description",
+        "Button.Root"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Visible label wired via getLabelProps() to name both input and listbox."
+        },
+        {
+          "name": "selectionMode",
+          "type": "\"single\" | \"multiple\"",
+          "required": false,
+          "defaultValue": "\"single\"",
+          "description": "Switches between single text input and multi-select chip input."
+        },
+        {
+          "name": "value",
+          "type": "string | null | readonly string[]",
+          "required": false,
+          "description": "Controlled selected value (or value array in multiple mode)."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | null | readonly string[]",
+          "required": false,
+          "description": "Initial selected value when uncontrolled."
+        },
+        {
+          "name": "onValueChange",
+          "type": "((value: string | null) => void) | ((value: string[]) => void)",
+          "required": false,
+          "description": "Callback invoked when selected value changes."
+        },
+        {
+          "name": "options",
+          "type": "readonly ComboboxOption[]",
+          "required": false,
+          "description": "Static options filtered locally."
+        },
+        {
+          "name": "loadOptions",
+          "type": "(query: string, signal: AbortSignal) => Promise<readonly ComboboxOption[]>",
+          "required": false,
+          "description": "Async option loader with abort and ErrorState retry handling."
+        },
+        {
+          "name": "loadKey",
+          "type": "string | number",
+          "required": false,
+          "description": "Cache/reset key that triggers reload when changed."
+        },
+        {
+          "name": "filterOptions",
+          "type": "ComboboxFilterOptions",
+          "required": false,
+          "description": "Custom client-side filter predicate or override."
+        },
+        {
+          "name": "allowCreate",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Allows creating new options from unmatched search text via onCreate."
+        },
+        {
+          "name": "onCreate",
+          "type": "(label: string, signal: AbortSignal) => string | void | Promise<string | void>",
+          "required": false,
+          "description": "Handler creating a new option from the typed query."
+        },
+        {
+          "name": "createLabel",
+          "type": "(query: string) => string",
+          "required": false,
+          "description": "Custom formatter for the creatable option row label."
+        },
+        {
+          "name": "presentation",
+          "type": "\"popover\" | \"sheet\" | \"auto\"",
+          "required": false,
+          "defaultValue": "\"popover\"",
+          "description": "Desktop popover, always sheet, or responsive BottomSheet presentation."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "description": "Controlled open state."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false,
+          "description": "Initial open state when uncontrolled."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean, reason: ComboboxCloseReason) => void",
+          "required": false,
+          "description": "Callback invoked when listbox opens or closes."
+        },
+        {
+          "name": "inputValue",
+          "type": "string",
+          "required": false,
+          "description": "Controlled search input string."
+        },
+        {
+          "name": "defaultInputValue",
+          "type": "string",
+          "required": false,
+          "description": "Initial search input string when uncontrolled."
+        },
+        {
+          "name": "onInputValueChange",
+          "type": "(value: string) => void",
+          "required": false,
+          "description": "Callback invoked when search query text changes."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "description": "Input placeholder (defaults to strings.searchOptions)."
+        },
+        {
+          "name": "emptyMessage",
+          "type": "string",
+          "required": false,
+          "description": "Empty filter state copy (defaults to strings.noOptions)."
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional field description linked via aria-describedby."
+        },
+        {
+          "name": "errorMessage",
+          "type": "string",
+          "required": false,
+          "description": "Validation error message associated via aria-describedby."
+        },
+        {
+          "name": "triggerLabel",
+          "type": "string",
+          "required": false,
+          "description": "Optional override aria-label for the mobile sheet trigger button."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Disables input and sheet trigger interaction."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Marks underlying input required for form validation."
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "Optional base ID forwarded to useCombobox."
+        }
+      ],
+      "defaults": {
+        "selectionMode": "\"single\"",
+        "allowCreate": "false",
+        "presentation": "\"popover\"",
+        "disabled": "false",
+        "required": "false"
+      },
+      "slots": [],
+      "a11y": [
+        "Follows Todae Popover/BottomSheet contract: omits role and aria-label on container so OptionList and Title own accessible names.",
+        "Supports full keyboard filtering, option highlighting, selection, and Escape dismissal."
+      ],
+      "bilingualStrings": [
+        "strings.searchOptions",
+        "strings.noOptions",
+        "strings.createOption",
+        "strings.close",
+        "strings.loading",
+        "strings.errorTitle",
+        "strings.retry"
+      ],
+      "do": [
+        "Supply loadOptions for large remote datasets and options for small static lists."
+      ],
+      "dont": [
+        "Do not add aria-label on the Popover container when wrapping OptionList."
+      ],
+      "example": "<Combobox label=\"Assignee\" options={members} value={assignee} onValueChange={setAssignee} />"
+    },
+    {
+      "name": "CommandPalette",
+      "importPath": "@tounsoo/giwa",
+      "category": "navigation",
+      "summary": "Keyboard-first command palette composing Todae Dialog, useHotkey (Meta+K / Control+K), Field, and Kbd.",
+      "docsPath": "docs/components/CommandPalette.md",
+      "todaePrimitives": [
+        "Dialog.Root",
+        "Dialog.Body",
+        "Field.Root",
+        "Field.TextInput",
+        "Kbd.Root",
+        "useHotkey"
+      ],
+      "props": [
+        {
+          "name": "commands",
+          "type": "readonly CommandPaletteItem[]",
+          "required": true,
+          "description": "Searchable command items with optional groups, keywords, and shortcuts."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "description": "Controlled open state."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Initial open state when uncontrolled."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean, reason: CommandPaletteCloseReason) => void",
+          "required": false,
+          "description": "Callback invoked when palette opens or closes via hotkey, Escape, backdrop, or item selection."
+        },
+        {
+          "name": "shortcut",
+          "type": "string | readonly string[] | null",
+          "required": false,
+          "defaultValue": "[\"Meta+K\", \"Control+K\"]",
+          "description": "Global hotkey binding passed to useHotkey; pass null to disable."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "Accessible palette title (defaults to strings.commandPaletteLabel)."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "description": "Search input placeholder (defaults to strings.commandPalettePlaceholder)."
+        },
+        {
+          "name": "emptyMessage",
+          "type": "string",
+          "required": false,
+          "description": "Empty filter result message (defaults to strings.commandPaletteEmpty)."
+        },
+        {
+          "name": "dismissOnEscape",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether Escape closes the palette dialog."
+        },
+        {
+          "name": "dismissOnBackdrop",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether clicking the backdrop closes the palette dialog."
+        },
+        {
+          "name": "initialFocusRef",
+          "type": "RefObject<HTMLElement | null>",
+          "required": false,
+          "description": "Overrides initial search input focus when opening."
+        },
+        {
+          "name": "restoreFocusRef",
+          "type": "RefObject<HTMLElement | null>",
+          "required": false,
+          "description": "Element focused when the palette closes."
+        }
+      ],
+      "defaults": {
+        "defaultOpen": "false",
+        "shortcut": "[\"Meta+K\", \"Control+K\"]"
+      },
+      "slots": [],
+      "a11y": [
+        "Pairs role=\"combobox\" search input with aria-activedescendant, listbox groups, and Kbd shortcut hints.",
+        "Closes on Escape and restores focus cleanly."
+      ],
+      "bilingualStrings": [
+        "strings.commandPaletteLabel",
+        "strings.commandPalettePlaceholder",
+        "strings.commandPaletteEmpty"
+      ],
+      "do": [
+        "Group related actions and add keywords for bilingual synonyms."
+      ],
+      "dont": [
+        "Do not use \"mod+k\"; pass Meta+K / Control+K tokens compatible with Todae useHotkey."
+      ],
+      "example": "<CommandPalette commands={[{ id: \"create\", label: \"New glossary\", onSelect: onNew }]} />"
+    },
+    {
+      "name": "FileUpload",
+      "importPath": "@tounsoo/giwa",
+      "category": "form",
+      "summary": "Accessible drag-and-drop and picker file upload field composing useDropzone, Button, Alert, and Attachment.",
+      "docsPath": "docs/components/FileUpload.md",
+      "todaePrimitives": [
+        "useDropzone",
+        "Button.Root",
+        "Alert.Root",
+        "Alert.Description",
+        "Attachment.Root",
+        "Attachment.Name",
+        "Attachment.Meta",
+        "Attachment.Progress",
+        "Attachment.Remove",
+        "formatNumber"
+      ],
+      "props": [
+        {
+          "name": "files",
+          "type": "readonly FileUploadEntry[]",
+          "required": true,
+          "description": "Current attached file entries rendered as Attachment rows."
+        },
+        {
+          "name": "onFilesAdded",
+          "type": "(accepted: File[]) => void",
+          "required": false,
+          "description": "Called with accepted files respecting accept, size, and cumulative maxFiles."
+        },
+        {
+          "name": "onRemove",
+          "type": "(id: string) => void",
+          "required": false,
+          "description": "Enables Attachment.Remove button per file row."
+        },
+        {
+          "name": "onReject",
+          "type": "(rejections: FileRejection[]) => void",
+          "required": false,
+          "description": "Invoked when selected or dropped files violate constraints."
+        },
+        {
+          "name": "accept",
+          "type": "string",
+          "required": false,
+          "description": "Comma-separated extensions or MIME patterns."
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Allows picking or dropping multiple files at once."
+        },
+        {
+          "name": "maxFiles",
+          "type": "number",
+          "required": false,
+          "description": "Maximum total attached files."
+        },
+        {
+          "name": "maxSize",
+          "type": "number",
+          "required": false,
+          "description": "Maximum size per file in bytes."
+        },
+        {
+          "name": "minSize",
+          "type": "number",
+          "required": false,
+          "description": "Minimum size per file in bytes."
+        },
+        {
+          "name": "paste",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Allows pasting files into the dropzone container."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Disables file picker, dropzone, and remove controls."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "Optional dropzone heading rendered above the drop hint (when omitted, no heading renders and the hidden input aria-label falls back to browseLabel ?? strings.browseFiles)."
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Helper instructions rendered inside the dropzone."
+        },
+        {
+          "name": "browseLabel",
+          "type": "string",
+          "required": false,
+          "description": "Browse button label (defaults to strings.browseFiles)."
+        }
+      ],
+      "defaults": {
+        "multiple": "true",
+        "paste": "false",
+        "disabled": "false"
+      },
+      "slots": [
+        {
+          "name": "description",
+          "description": "Helper note inside the dropzone."
+        }
+      ],
+      "a11y": [
+        "Exposes accessible browse button alongside hidden native file input and localized remove buttons.",
+        "Surfaces rejection reasons inside Alert.Root tone=\"critical\"."
+      ],
+      "bilingualStrings": [
+        "strings.dropFilesHere",
+        "strings.browseFiles",
+        "strings.removeFile",
+        "strings.fileRejectedTooLarge",
+        "strings.fileRejectedTooSmall",
+        "strings.fileRejectedInvalidType",
+        "strings.fileRejectedTooMany"
+      ],
+      "do": [
+        "Pass clear accept and maxSize guidance inside description."
+      ],
+      "dont": [
+        "Do not hide validation errors outside the FileUpload live alert."
+      ],
+      "example": "<FileUpload files={files} accept=\".pdf\" maxFiles={3} onFilesAdded={addFiles} onRemove={removeFile} />"
     }
   ],
   "reexportedPrimitives": [

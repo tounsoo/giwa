@@ -99,6 +99,7 @@ export const GIWA_KO_STRINGS: GiwaStrings = {
   browseFiles: "파일 선택",
   removeFile: (name) => `${name} 삭제`,
   fileRejectedTooLarge: "허용된 최대 파일 크기를 초과했습니다",
+  fileRejectedTooSmall: "허용된 최소 파일 크기보다 작습니다",
   fileRejectedInvalidType: "지원되지 않는 파일 형식입니다",
   fileRejectedTooMany: "업로드 가능한 최대 파일 수를 초과했습니다",
   clearFilters: "필터 초기화",

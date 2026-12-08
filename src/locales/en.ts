@@ -101,6 +101,7 @@ export const GIWA_EN_STRINGS: GiwaStrings = {
   browseFiles: "Choose files",
   removeFile: (name) => `Remove ${name}`,
   fileRejectedTooLarge: "File exceeds the maximum allowed size",
+  fileRejectedTooSmall: "File is smaller than the minimum allowed size",
   fileRejectedInvalidType: "File type is not supported",
   fileRejectedTooMany: "Maximum number of files reached",
   clearFilters: "Clear filters",

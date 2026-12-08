@@ -206,4 +206,182 @@
   .giwa-action-menu__item--critical:not([data-disabled]) {
     color: var(--todae-color-status-critical-fg);
   }
+
+  .giwa-form-dialog__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--giwa-layout-group);
+  }
+
+  .giwa-form-dialog__fields {
+    display: flex;
+    flex-direction: column;
+    gap: var(--giwa-layout-group);
+  }
+
+  .giwa-form-dialog__error {
+    margin-block-end: var(--giwa-layout-tight);
+  }
+
+  .giwa-combobox {
+    display: flex;
+    flex-direction: column;
+    gap: var(--giwa-layout-tight);
+  }
+
+  .giwa-combobox__field {
+    display: flex;
+    gap: var(--giwa-layout-tight);
+  }
+
+  .giwa-combobox__popover {
+    min-inline-size: anchor-size(inline);
+    padding: var(--todae-space-popover-padding);
+  }
+
+  .giwa-combobox__state {
+    padding: var(--giwa-layout-inline);
+  }
+
+  .giwa-command-palette__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--giwa-layout-inline);
+  }
+
+  .giwa-command-palette__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--giwa-layout-tight);
+    max-block-size: calc(var(--giwa-layout-page) * 6);
+    overflow-y: auto;
+  }
+
+  .giwa-command-palette__group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--giwa-layout-tight);
+  }
+
+  .giwa-command-palette__group-label {
+    padding-inline: var(--giwa-layout-inline);
+    padding-block-start: var(--giwa-layout-tight);
+    font-size: var(--giwa-type-caption-size);
+    line-height: var(--giwa-type-caption-leading);
+    font-weight: var(--giwa-type-caption-weight);
+    color: var(--todae-color-fg-muted);
+  }
+
+  .giwa-command-palette__option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--giwa-layout-inline);
+    padding: var(--giwa-layout-tight) var(--giwa-layout-inline);
+    border-radius: var(--todae-radius-sm);
+    cursor: pointer;
+  }
+
+  .giwa-command-palette__option[data-active="true"] {
+    background-color: var(--todae-color-bg-selected);
+  }
+
+  .giwa-command-palette__option[data-disabled="true"] {
+    cursor: not-allowed;
+    color: var(--todae-color-fg-muted);
+  }
+
+  .giwa-command-palette__option-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .giwa-command-palette__option-desc {
+    font-size: var(--giwa-type-caption-size);
+    line-height: var(--giwa-type-caption-leading);
+    color: var(--todae-color-fg-muted);
+  }
+
+  .giwa-command-palette__empty {
+    padding: var(--giwa-layout-group);
+    text-align: center;
+  }
+
+  .giwa-file-upload {
+    display: flex;
+    flex-direction: column;
+    gap: var(--giwa-layout-inline);
+  }
+
+  .giwa-file-upload__dropzone {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--giwa-layout-inline);
+    padding: var(--giwa-layout-card);
+    border: 1px dashed var(--todae-color-border-default);
+    border-radius: var(--todae-radius-md);
+    background-color: var(--todae-color-bg-subtle);
+  }
+
+  .giwa-file-upload__dropzone[data-dragging="true"] {
+    border-color: var(--giwa-brand-accent);
+    background-color: var(--todae-color-accent-soft);
+  }
+
+  .giwa-file-upload__dropzone[data-disabled="true"] {
+    cursor: not-allowed;
+    color: var(--todae-color-fg-muted);
+  }
+
+  .giwa-file-upload__input {
+    position: absolute;
+    inline-size: 0;
+    block-size: 0;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .giwa-file-upload__copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--giwa-layout-tight);
+  }
+
+  .giwa-file-upload__rejection-list {
+    margin: 0;
+    padding-inline-start: var(--giwa-layout-group);
+  }
+
+  .giwa-file-upload__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--giwa-layout-tight);
+  }
+
+  .giwa-overlay-header__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--giwa-layout-tight);
+  }
+
+  .giwa-combobox__sheet-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--giwa-layout-inline);
+    inline-size: 100%;
+  }
+
+  .giwa-combobox__sheet-placeholder {
+    color: var(--todae-color-fg-placeholder);
+  }
+
+  .giwa-combobox__sheet-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--giwa-layout-inline);
+  }
 }
