@@ -5,7 +5,7 @@ Flex stack container wrapping Todae `Stack.Root` with `direction="column"`, `gap
 ## Import
 
 ```tsx
-import { Stack } from "@tounsoo/giwa";
+import { Button, Card, Stack } from "@tounsoo/giwa";
 ```
 
 ## Usage

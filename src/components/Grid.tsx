@@ -1,6 +1,7 @@
 import { Grid as TodaeGrid, type GridRootProps } from "@tounsoo/todae";
+import type { GiwaLayoutGap } from "./Stack";
 
-export type GridGap = "none" | "tight" | "inline" | "group" | "section" | "card" | "page";
+export type GridGap = "none" | GiwaLayoutGap;
 
 export type GridProps = GridRootProps & {
   gap?: GridGap;

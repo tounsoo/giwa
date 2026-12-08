@@ -13,7 +13,7 @@
     "Narrow-viewport modal Drawer restoring focus on close",
     "Single <main> workspace panel containing PageHeader and route body"
   ],
-  "components": ["AppShell", "PageHeader", "IconButton", "Text", "GiwaProvider"],
+  "components": ["AppShell", "PageHeader", "IconButton", "StatusBadge", "Text", "GiwaProvider"],
   "rules": ["giwa/icon-button-label", "giwa/no-raw-todae-primitive"],
   "docsPath": {
     "en": "docs/patterns/en/navigation-and-app-shell.md",

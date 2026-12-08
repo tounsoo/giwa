@@ -14,9 +14,12 @@
     "Accessible result Card list with StatusBadge states and one-click EmptyState reset fallback"
   ],
   "components": [
+    "Button",
+    "Card",
     "FilterBar",
     "FormField",
     "PageHeader",
+    "Stack",
     "StatusBadge",
     "EmptyState",
     "Text",

@@ -20,5 +20,5 @@ import { Button, ButtonGroup } from "@tounsoo/giwa";
 
 ## Props & Rules
 
-- Forwards all Todae `Button.Group` props (`children`, `className`, `ref`, native group attributes).
+- Forwards Todae `Button.Group` props (`children`, `aria-label`, `aria-labelledby`, `className`, `ref`, native `div` attributes except `role`, which Todae locks to `"group"`).
 - Use `IconButton` for icon-only controls inside a group.

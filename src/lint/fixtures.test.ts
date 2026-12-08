@@ -606,9 +606,8 @@ export function EdgeCases() {
     }
   });
 
-  it("enforces giwa/single-primary-action for Giwa Button components inside Form.Root", () => {
-    const diags = lintText(
-      `import { Button, Form } from "@tounsoo/giwa";
+  it("enforces giwa/single-primary-action for Giwa Button components across Rule Core and ESLint adapter", () => {
+    const multiPrimarySource = `import { Button, Form } from "@tounsoo/giwa";
 export function DemoForm() {
   return (
     <Form.Root onSubmit={() => {}}>
@@ -617,9 +616,37 @@ export function DemoForm() {
     </Form.Root>
   );
 }
-`,
+`;
+    const coreDiags = lintText(multiPrimarySource, "src/DemoForm.tsx");
+    expect(coreDiags.map((d) => d.ruleId)).toEqual(["giwa/single-primary-action"]);
+
+    const linter = new Linter({ configType: "flat" });
+    const eslintDiags = linter.verify(
+      multiPrimarySource,
+      [
+        {
+          languageOptions: {
+            ecmaVersion: "latest" as const,
+            sourceType: "module" as const,
+            parserOptions: { ecmaFeatures: { jsx: true } },
+          },
+          ...giwaEslintRecommended,
+        },
+      ],
       "src/DemoForm.tsx",
     );
-    expect(diags.map((d) => d.ruleId)).toEqual(["giwa/single-primary-action"]);
+    expect(eslintDiags.map((m) => m.ruleId)).toEqual(["giwa/single-primary-action"]);
+
+    const safeFormSource = `import { Button } from "@tounsoo/giwa";
+export function SafeForm() {
+  return (
+    <form onSubmit={() => {}}>
+      <Button variant="secondary" type="submit">Preview submit</Button>
+      <Button variant="primary">Commit</Button>
+    </form>
+  );
+}
+`;
+    expect(lintText(safeFormSource, "src/SafeForm.tsx")).toEqual([]);
   });
 });

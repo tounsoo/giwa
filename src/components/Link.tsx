@@ -11,10 +11,11 @@ function mergeExternalRel(rel: string | undefined): string {
     .split(/\s+/)
     .map((part) => part.trim())
     .filter(Boolean);
-  if (!tokens.includes("noopener")) {
+  const lower = tokens.map((part) => part.toLowerCase());
+  if (!lower.includes("noopener")) {
     tokens.push("noopener");
   }
-  if (!tokens.includes("noreferrer")) {
+  if (!lower.includes("noreferrer")) {
     tokens.push("noreferrer");
   }
   return tokens.join(" ");

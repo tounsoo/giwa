@@ -4,6 +4,8 @@ import {
   ActionMenu,
   AppShell,
   Banner,
+  Button,
+  Card,
   Combobox,
   CommandPalette,
   ConfirmDialog,
@@ -14,9 +16,14 @@ import {
   FilterBar,
   FormDialog,
   GiwaProvider,
+  Grid,
   IconButton,
+  Link,
   LoadingState,
   ResponsiveSheet,
+  ScrollArea,
+  Separator,
+  Stack,
   StatusBadge,
   Text,
 } from "../src/index";
@@ -214,5 +221,34 @@ export function verifyCompositeForwarding(): ReactElement[] {
       Extra
     </FileUpload>,
     <FileUpload key="upload" data-test="ok" files={[]} accept=".pdf" maxFiles={2} />,
+    // @ts-expect-error Button requires children
+    <Button key="btn-no-children" variant="primary" />,
+    // @ts-expect-error Button render mode rejects native button type prop
+    <Button key="btn-render-type" render={(p) => <a {...p} href="/docs" />} type="submit">
+      Docs
+    </Button>,
+    // @ts-expect-error Grid rejects simultaneous columns and minItemSize
+    <Grid key="grid-both" columns={2} minItemSize="10rem">
+      <div />
+    </Grid>,
+    // @ts-expect-error Grid columns requires number
+    <Grid key="grid-str-col" columns="1fr 1fr">
+      <div />
+    </Grid>,
+    // @ts-expect-error Stack restricts gap union
+    <Stack key="stack-bad-gap" gap="huge">
+      <div />
+    </Stack>,
+    // @ts-expect-error Card restricts padding union
+    <Card key="card-bad-pad" padding="huge">
+      Body
+    </Card>,
+    <Link key="link-ext" href="https://giwa.omsoo.design" external>
+      Docs
+    </Link>,
+    <Separator key="sep-dec" decorative />,
+    <ScrollArea key="scroll-ok" axis="block" focusable>
+      <div />
+    </ScrollArea>,
   ];
 }

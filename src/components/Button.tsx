@@ -23,35 +23,25 @@ export type ButtonNativeProps = Omit<ButtonRootProps, "children"> & GiwaButtonOw
 export type ButtonRenderModeProps = Omit<ButtonRenderedProps, "children"> & GiwaButtonOwnProps;
 export type ButtonProps = ButtonNativeProps | ButtonRenderModeProps;
 
-function renderButtonContent(
-  children: ReactNode,
-  icon: ReactNode,
-  iconPosition: ButtonIconPosition,
-  loading: boolean,
-): ReactNode {
-  const showIcon = !loading && hasSlotContent(icon);
-  return (
-    <>
-      {loading ? (
-        <TodaeButton.Icon>
-          <Loader.Root variant="spinner" aria-hidden="true" />
-        </TodaeButton.Icon>
-      ) : showIcon && iconPosition === "start" ? (
-        <TodaeButton.Icon>{icon}</TodaeButton.Icon>
-      ) : null}
-      {children}
-      {showIcon && iconPosition === "end" ? <TodaeButton.Icon>{icon}</TodaeButton.Icon> : null}
-    </>
-  );
-}
-
 export function Button(props: ButtonProps) {
+  const { icon, iconPosition = "start", loading = false } = props;
+  const showIcon = !loading && hasSlotContent(icon);
+  const leadingSlot = loading ? (
+    <TodaeButton.Icon>
+      <Loader.Root variant="spinner" aria-hidden="true" />
+    </TodaeButton.Icon>
+  ) : showIcon && iconPosition === "start" ? (
+    <TodaeButton.Icon>{icon}</TodaeButton.Icon>
+  ) : null;
+  const trailingSlot =
+    showIcon && iconPosition === "end" ? <TodaeButton.Icon>{icon}</TodaeButton.Icon> : null;
+
   if (props.render !== undefined) {
     const {
       variant = "secondary",
-      icon,
-      iconPosition = "start",
-      loading = false,
+      icon: _icon,
+      iconPosition: _iconPosition,
+      loading: _loading,
       className,
       children,
       onClick,
@@ -70,7 +60,9 @@ export function Button(props: ButtonProps) {
         aria-disabled={loading ? true : ariaDisabled}
         onClick={loading ? undefined : onClick}
       >
-        {renderButtonContent(children, icon, iconPosition, loading)}
+        {leadingSlot}
+        {children}
+        {trailingSlot}
       </TodaeButton.Root>
     );
   }
@@ -78,9 +70,9 @@ export function Button(props: ButtonProps) {
   const {
     variant = "secondary",
     type = "button",
-    icon,
-    iconPosition = "start",
-    loading = false,
+    icon: _icon,
+    iconPosition: _iconPosition,
+    loading: _loading,
     className,
     children,
     onClick,
@@ -100,7 +92,9 @@ export function Button(props: ButtonProps) {
       aria-disabled={loading ? true : ariaDisabled}
       onClick={loading ? undefined : onClick}
     >
-      {renderButtonContent(children, icon, iconPosition, loading)}
+      {leadingSlot}
+      {children}
+      {trailingSlot}
     </TodaeButton.Root>
   );
 }

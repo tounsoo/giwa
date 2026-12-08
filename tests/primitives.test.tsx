@@ -1,7 +1,7 @@
 import * as Todae from "@tounsoo/todae";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vite-plus/test";
-import { Badge, Button, Card, GiwaProvider, Stack, useHotkey } from "../src/index";
+import { Badge, Button, ButtonGroup, Card, GiwaProvider, Stack, useHotkey } from "../src/index";
 import * as GiwaIndex from "../src/index";
 import * as GiwaPrimitives from "../src/primitives";
 import { lintText } from "../src/lint/core/index";
@@ -59,6 +59,8 @@ describe("single-package @tounsoo/giwa Foundation re-exports", () => {
     expect(GiwaIndex.Text).not.toBe(Todae.Text);
     expect(GiwaIndex.EmptyState).not.toBe(Todae.EmptyState);
     expect(GiwaIndex.Button).not.toBe(Todae.Button);
+    expect(GiwaIndex.ButtonGroup).toBe(ButtonGroup);
+    expect(GiwaIndex.ButtonGroup).not.toBe(Todae.Button.Group);
     expect(GiwaIndex.Card).not.toBe(Todae.Card);
     expect(GiwaIndex.Stack).not.toBe(Todae.Stack);
     expect(GiwaIndex.Grid).not.toBe(Todae.Grid);
@@ -89,7 +91,7 @@ export function Demo() {
     expect(rawAlertDialog.map((d) => d.ruleId)).toEqual(["giwa/no-raw-todae-primitive"]);
 
     const rawIconBtn = lintText(
-      `import { Button } from "@tounsoo/giwa";
+      `import { Button } from "@tounsoo/todae";
 export function Demo() {
   return <Button.Root aria-label="Edit"><Button.Icon>+</Button.Icon></Button.Root>;
 }

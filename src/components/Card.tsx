@@ -33,30 +33,37 @@ export function Card({
   const hasTitle = hasSlotContent(title);
   const hasDescription = hasSlotContent(description);
   const hasHeaderActions = hasSlotContent(headerActions);
-  const showHeader = hasCustomHeader || hasTitle || hasDescription || hasHeaderActions;
+  const hasHeaderText = hasTitle || hasDescription;
+  const showHeader = hasCustomHeader || hasHeaderText || hasHeaderActions;
   const showBody = hasSlotContent(children);
   const showFooter = hasSlotContent(footer);
 
   return (
-    <TodaeCard.Root className={rootClassName} {...props}>
+    <TodaeCard.Root
+      className={rootClassName}
+      data-giwa-padding={padding === "none" ? "none" : undefined}
+      {...props}
+    >
       {showHeader ? (
         <TodaeCard.Header className="giwa-card__header">
           {hasCustomHeader ? (
             header
           ) : (
             <>
-              <div className="giwa-card__header-text">
-                {hasTitle ? (
-                  <Text textRole="title" as={titleAs}>
-                    {title}
-                  </Text>
-                ) : null}
-                {hasDescription ? (
-                  <Text textRole="caption" tone="muted">
-                    {description}
-                  </Text>
-                ) : null}
-              </div>
+              {hasHeaderText ? (
+                <div className="giwa-card__header-text">
+                  {hasTitle ? (
+                    <Text textRole="title" as={titleAs}>
+                      {title}
+                    </Text>
+                  ) : null}
+                  {hasDescription ? (
+                    <Text textRole="caption" tone="muted">
+                      {description}
+                    </Text>
+                  ) : null}
+                </div>
+              ) : null}
               {hasHeaderActions ? (
                 <div className="giwa-card__header-actions">{headerActions}</div>
               ) : null}
@@ -65,13 +72,13 @@ export function Card({
         </TodaeCard.Header>
       ) : null}
       {showBody ? (
-        padding === "none" ? (
-          <div className="giwa-card__body--flush">{children}</div>
-        ) : (
-          <TodaeCard.Body>{children}</TodaeCard.Body>
-        )
+        <TodaeCard.Body className={padding === "none" ? "giwa-card__body--flush" : undefined}>
+          {children}
+        </TodaeCard.Body>
       ) : null}
-      {showFooter ? <TodaeCard.Footer>{footer}</TodaeCard.Footer> : null}
+      {showFooter ? (
+        <TodaeCard.Footer className="giwa-card__footer">{footer}</TodaeCard.Footer>
+      ) : null}
     </TodaeCard.Root>
   );
 }

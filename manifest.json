@@ -406,7 +406,7 @@
       "dont": [
         "Do not place two primary buttons in the same form."
       ],
-      "example": "<FormActions\n  secondary={<Button.Root variant=\"secondary\">Cancel</Button.Root>}\n  primary={<Button.Root type=\"submit\" variant=\"primary\">Save</Button.Root>}\n/>"
+      "example": "<FormActions\n  secondary={<Button variant=\"secondary\">Cancel</Button>}\n  primary={<Button type=\"submit\" variant=\"primary\">Save</Button>}\n/>"
     },
     {
       "name": "ConfirmDialog",
@@ -599,7 +599,7 @@
       "dont": [
         "Do not render multiple h1 PageHeaders on the same screen."
       ],
-      "example": "<PageHeader\n  kicker=\"Operations\"\n  title=\"Sermon Queue\"\n  description=\"Monitor active translation jobs.\"\n  actions={<Button.Root variant=\"primary\">New job</Button.Root>}\n/>"
+      "example": "<PageHeader\n  kicker=\"Operations\"\n  title=\"Sermon Queue\"\n  description=\"Monitor active translation jobs.\"\n  actions={<Button variant=\"primary\">New job</Button>}\n/>"
     },
     {
       "name": "IconButton",
@@ -791,7 +791,7 @@
       "dont": [
         "Do not pass the deprecated actions prop or render raw <EmptyState.Root>."
       ],
-      "example": "<EmptyState\n  title=\"No glossary entries\"\n  description=\"Add terms to keep translations consistent.\"\n  action={<Button.Root variant=\"primary\">Add term</Button.Root>}\n/>"
+      "example": "<EmptyState\n  title=\"No glossary entries\"\n  description=\"Add terms to keep translations consistent.\"\n  action={<Button variant=\"primary\">Add term</Button>}\n/>"
     },
     {
       "name": "Toaster",
@@ -2568,6 +2568,18 @@
       ],
       "props": [
         {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "description": "Accessible group label forwarded to Todae Button.Group."
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "description": "Element ID referencing an external group heading."
+        },
+        {
           "name": "children",
           "type": "ReactNode",
           "required": false,
@@ -2582,7 +2594,7 @@
         }
       ],
       "a11y": [
-        "Preserves Todae Button.Group role and group semantics."
+        "Preserves Todae Button.Group role=\"group\" ownership (native role prop is omitted)."
       ],
       "bilingualStrings": [],
       "do": [
@@ -2591,7 +2603,7 @@
       "dont": [
         "Do not cram unrelated page actions into a single ButtonGroup."
       ],
-      "example": "<ButtonGroup>\n  <Button>Day</Button>\n  <Button>Week</Button>\n</ButtonGroup>"
+      "example": "<ButtonGroup aria-label=\"View interval\">\n  <Button>Day</Button>\n  <Button>Week</Button>\n</ButtonGroup>"
     },
     {
       "name": "Link",
@@ -2626,7 +2638,13 @@
           "name": "rel",
           "type": "string",
           "required": false,
-          "description": "Link relationship tokens merged with noopener noreferrer when external."
+          "description": "Link relationship tokens merged case-insensitively with noopener noreferrer when external."
+        },
+        {
+          "name": "render",
+          "type": "(props: LinkRenderProps) => ReactElement",
+          "required": false,
+          "description": "Optional render callback for router links receiving merged anchor props."
         }
       ],
       "defaults": {
@@ -2679,6 +2697,24 @@
           "type": "StackAs",
           "required": false,
           "description": "Optional semantic container element (div, ul, ol, section, nav, etc.)."
+        },
+        {
+          "name": "align",
+          "type": "StackAlign",
+          "required": false,
+          "description": "Cross-axis flex alignment forwarded to Todae Stack.Root."
+        },
+        {
+          "name": "justify",
+          "type": "StackJustify",
+          "required": false,
+          "description": "Main-axis flex justification forwarded to Todae Stack.Root."
+        },
+        {
+          "name": "wrap",
+          "type": "boolean",
+          "required": false,
+          "description": "Allows stacked items to wrap across lines."
         }
       ],
       "defaults": {
@@ -2715,21 +2751,21 @@
       "props": [
         {
           "name": "columns",
-          "type": "number | string",
+          "type": "number",
           "required": false,
-          "description": "Fixed column count or track definition passed to Todae Grid.Root."
+          "description": "Fixed number of equal columns (integer >= 1) passed to Todae Grid.Root; mutually exclusive with minItemSize."
         },
         {
           "name": "minItemSize",
           "type": "string",
           "required": false,
-          "description": "Minimum track width for responsive auto-fit grid columns."
+          "description": "Minimum track width for responsive auto-fit grid columns; mutually exclusive with columns."
         },
         {
           "name": "gap",
-          "type": "\"none\" | \"tight\" | \"inline\" | \"group\" | \"section\" | \"card\" | \"page\"",
+          "type": "GridGap",
           "required": false,
-          "description": "Giwa semantic spacing role applied via data-giwa-gap."
+          "description": "Giwa semantic spacing role (\"none\" | \"tight\" | \"inline\" | \"group\" | \"section\" | \"card\" | \"page\") applied via data-giwa-gap."
         }
       ],
       "defaults": {},
@@ -2806,7 +2842,7 @@
           "type": "\"default\" | \"none\"",
           "required": false,
           "defaultValue": "\"default\"",
-          "description": "Set \"none\" to render edge-to-edge body content without Card.Body padding."
+          "description": "Set \"none\" to remove Card outer padding so body content renders edge-to-edge while preserving header/footer padding."
         }
       ],
       "defaults": {
@@ -2899,6 +2935,12 @@
           "type": "boolean",
           "required": false,
           "description": "Makes the scroll viewport keyboard-focusable when content lacks interactive children."
+        },
+        {
+          "name": "arrows",
+          "type": "boolean",
+          "required": false,
+          "description": "Shows pointer edge scroll arrows when content overflows."
         }
       ],
       "defaults": {
@@ -3558,9 +3600,11 @@
         "Client Pagination controls and localized EmptyState fallback"
       ],
       "components": [
+        "Button",
         "DataTable",
         "FilterBar",
         "PageHeader",
+        "Stack",
         "StatusBadge",
         "GiwaProvider"
       ],
@@ -3590,8 +3634,11 @@
         "Follow-up Toaster confirmation notice after focus restoration"
       ],
       "components": [
+        "Button",
         "ConfirmDialog",
         "PageHeader",
+        "Stack",
+        "Text",
         "Toaster",
         "GiwaProvider"
       ],
@@ -3621,10 +3668,12 @@
         "Actionable EmptyState distinguishing initial empty vs filtered zero matches"
       ],
       "components": [
+        "Button",
         "LoadingState",
         "ErrorState",
         "EmptyState",
         "PageHeader",
+        "Stack",
         "StatusBadge",
         "GiwaProvider"
       ],
@@ -3655,11 +3704,13 @@
         "FormActions bar aligning optional secondary actions with one primary submit button"
       ],
       "components": [
+        "Button",
         "FormField",
         "FormSection",
         "FormActions",
         "PageHeader",
-        "Text",
+        "Stack",
+        "StatusBadge",
         "GiwaProvider"
       ],
       "rules": [
@@ -3693,6 +3744,7 @@
         "AppShell",
         "PageHeader",
         "IconButton",
+        "StatusBadge",
         "Text",
         "GiwaProvider"
       ],
@@ -3722,9 +3774,11 @@
         "Ephemeral toast notifications with optional single Undo/Retry action"
       ],
       "components": [
+        "Button",
         "Toaster",
         "Banner",
         "PageHeader",
+        "Stack",
         "StatusBadge",
         "Text",
         "GiwaProvider"
@@ -3756,10 +3810,12 @@
         "FormActions providing Back and a single primary Continue/Complete button"
       ],
       "components": [
+        "Button",
         "PageHeader",
         "FormSection",
         "FormField",
         "FormActions",
+        "Stack",
         "StatusBadge",
         "Text",
         "GiwaProvider"
@@ -3791,9 +3847,12 @@
         "Accessible result Card list with StatusBadge states and one-click EmptyState reset fallback"
       ],
       "components": [
+        "Button",
+        "Card",
         "FilterBar",
         "FormField",
         "PageHeader",
+        "Stack",
         "StatusBadge",
         "EmptyState",
         "Text",
@@ -3826,11 +3885,14 @@
         "Separated Danger Zone Card triggering ConfirmDialog (confirmTone='critical') and Toaster feedback"
       ],
       "components": [
+        "Button",
+        "Card",
         "FormSection",
         "FormField",
         "FormActions",
         "ConfirmDialog",
         "PageHeader",
+        "Stack",
         "StatusBadge",
         "Toaster",
         "Text",

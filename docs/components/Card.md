@@ -5,7 +5,7 @@ Structured surface container wrapping Todae `Card.Root`, `Card.Header`, `Card.Bo
 ## Import
 
 ```tsx
-import { Card } from "@tounsoo/giwa";
+import { Button, Card, Text } from "@tounsoo/giwa";
 ```
 
 ## Usage

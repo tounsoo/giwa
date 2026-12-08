@@ -13,10 +13,12 @@
     "Actionable EmptyState distinguishing initial empty vs filtered zero matches"
   ],
   "components": [
+    "Button",
     "LoadingState",
     "ErrorState",
     "EmptyState",
     "PageHeader",
+    "Stack",
     "StatusBadge",
     "GiwaProvider"
   ],

@@ -295,7 +295,7 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
     bilingualStrings: [],
     do: ["Place secondary cancel buttons in secondary and the single submit button in primary."],
     dont: ["Do not place two primary buttons in the same form."],
-    example: `<FormActions\n  secondary={<Button.Root variant="secondary">Cancel</Button.Root>}\n  primary={<Button.Root type="submit" variant="primary">Save</Button.Root>}\n/>`,
+    example: `<FormActions\n  secondary={<Button variant="secondary">Cancel</Button>}\n  primary={<Button type="submit" variant="primary">Save</Button>}\n/>`,
   },
   {
     name: "ConfirmDialog",
@@ -445,7 +445,7 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
       'Set headingLevel="h2" when rendering PageHeader inside a sub-panel below an existing h1.',
     ],
     dont: ["Do not render multiple h1 PageHeaders on the same screen."],
-    example: `<PageHeader\n  kicker="Operations"\n  title="Sermon Queue"\n  description="Monitor active translation jobs."\n  actions={<Button.Root variant="primary">New job</Button.Root>}\n/>`,
+    example: `<PageHeader\n  kicker="Operations"\n  title="Sermon Queue"\n  description="Monitor active translation jobs."\n  actions={<Button variant="primary">New job</Button>}\n/>`,
   },
   {
     name: "IconButton",
@@ -599,7 +599,7 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
       "Pair EmptyState with an explicit action when users can resolve the empty condition immediately.",
     ],
     dont: ["Do not pass the deprecated actions prop or render raw <EmptyState.Root>."],
-    example: `<EmptyState\n  title="No glossary entries"\n  description="Add terms to keep translations consistent."\n  action={<Button.Root variant="primary">Add term</Button.Root>}\n/>`,
+    example: `<EmptyState\n  title="No glossary entries"\n  description="Add terms to keep translations consistent."\n  action={<Button variant="primary">Add term</Button>}\n/>`,
   },
   {
     name: "Toaster",
@@ -2249,6 +2249,18 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
     todaePrimitives: ["Button.Group"],
     props: [
       {
+        name: "aria-label",
+        type: "string",
+        required: false,
+        description: "Accessible group label forwarded to Todae Button.Group.",
+      },
+      {
+        name: "aria-labelledby",
+        type: "string",
+        required: false,
+        description: "Element ID referencing an external group heading.",
+      },
+      {
         name: "children",
         type: "ReactNode",
         required: false,
@@ -2257,11 +2269,11 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
     ],
     defaults: {},
     slots: [{ name: "children", description: "Grouped button controls." }],
-    a11y: ["Preserves Todae Button.Group role and group semantics."],
+    a11y: ['Preserves Todae Button.Group role="group" ownership (native role prop is omitted).'],
     bilingualStrings: [],
     do: ["Group tightly coupled actions such as segmented view toggles or split buttons."],
     dont: ["Do not cram unrelated page actions into a single ButtonGroup."],
-    example: `<ButtonGroup>\n  <Button>Day</Button>\n  <Button>Week</Button>\n</ButtonGroup>`,
+    example: `<ButtonGroup aria-label="View interval">\n  <Button>Day</Button>\n  <Button>Week</Button>\n</ButtonGroup>`,
   },
   {
     name: "Link",
@@ -2295,7 +2307,14 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
         name: "rel",
         type: "string",
         required: false,
-        description: "Link relationship tokens merged with noopener noreferrer when external.",
+        description:
+          "Link relationship tokens merged case-insensitively with noopener noreferrer when external.",
+      },
+      {
+        name: "render",
+        type: "(props: LinkRenderProps) => ReactElement",
+        required: false,
+        description: "Optional render callback for router links receiving merged anchor props.",
       },
     ],
     defaults: { external: "false" },
@@ -2336,6 +2355,24 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
         required: false,
         description: "Optional semantic container element (div, ul, ol, section, nav, etc.).",
       },
+      {
+        name: "align",
+        type: "StackAlign",
+        required: false,
+        description: "Cross-axis flex alignment forwarded to Todae Stack.Root.",
+      },
+      {
+        name: "justify",
+        type: "StackJustify",
+        required: false,
+        description: "Main-axis flex justification forwarded to Todae Stack.Root.",
+      },
+      {
+        name: "wrap",
+        type: "boolean",
+        required: false,
+        description: "Allows stacked items to wrap across lines.",
+      },
     ],
     defaults: { direction: '"column"', gap: '"normal"' },
     slots: [{ name: "children", description: "Stacked child elements." }],
@@ -2356,21 +2393,24 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
     props: [
       {
         name: "columns",
-        type: "number | string",
+        type: "number",
         required: false,
-        description: "Fixed column count or track definition passed to Todae Grid.Root.",
+        description:
+          "Fixed number of equal columns (integer >= 1) passed to Todae Grid.Root; mutually exclusive with minItemSize.",
       },
       {
         name: "minItemSize",
         type: "string",
         required: false,
-        description: "Minimum track width for responsive auto-fit grid columns.",
+        description:
+          "Minimum track width for responsive auto-fit grid columns; mutually exclusive with columns.",
       },
       {
         name: "gap",
-        type: '"none" | "tight" | "inline" | "group" | "section" | "card" | "page"',
+        type: "GridGap",
         required: false,
-        description: "Giwa semantic spacing role applied via data-giwa-gap.",
+        description:
+          'Giwa semantic spacing role ("none" | "tight" | "inline" | "group" | "section" | "card" | "page") applied via data-giwa-gap.',
       },
     ],
     defaults: {},
@@ -2432,7 +2472,8 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
         type: '"default" | "none"',
         required: false,
         defaultValue: '"default"',
-        description: 'Set "none" to render edge-to-edge body content without Card.Body padding.',
+        description:
+          'Set "none" to remove Card outer padding so body content renders edge-to-edge while preserving header/footer padding.',
       },
     ],
     defaults: { titleAs: '"h2"', padding: '"default"' },
@@ -2494,6 +2535,12 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
         required: false,
         description:
           "Makes the scroll viewport keyboard-focusable when content lacks interactive children.",
+      },
+      {
+        name: "arrows",
+        type: "boolean",
+        required: false,
+        description: "Shows pointer edge scroll arrows when content overflows.",
       },
     ],
     defaults: { axis: '"block"' },

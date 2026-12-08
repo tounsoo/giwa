@@ -14,7 +14,7 @@ Multi-view workspace architecture with responsive sidebar/drawer switching, skip
 
 - `AppShell` (`@tounsoo/giwa`) — responsive shell frame combining skip link, Splitter, Drawer, and toggle control
 - `IconButton` (`@tounsoo/giwa`) — mandatory `aria-label` header utilities
-- `Stack`, `PageHeader`, `Text`, `GiwaProvider` (`@tounsoo/giwa`)
+- `StatusBadge`, `PageHeader`, `Text`, `GiwaProvider` (`@tounsoo/giwa`)
 - `Nav.Root`, `Nav.Group`, `Nav.Item`, `Nav.Link` (re-exported primitives from `@tounsoo/giwa`)
 
 ## Microcopy

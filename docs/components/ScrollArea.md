@@ -5,7 +5,7 @@ Overflow scroll container wrapping Todae `ScrollArea.Root` with `axis="block"` d
 ## Import
 
 ```tsx
-import { ScrollArea } from "@tounsoo/giwa";
+import { ScrollArea, Stack } from "@tounsoo/giwa";
 ```
 
 ## Usage

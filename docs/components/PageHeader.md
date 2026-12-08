@@ -5,7 +5,7 @@ Consistent page/section header composing Todae `Breadcrumbs`, `kicker`, configur
 ## Import
 
 ```tsx
-import { PageHeader } from "@tounsoo/giwa";
+import { Button, PageHeader } from "@tounsoo/giwa";
 ```
 
 ## Usage

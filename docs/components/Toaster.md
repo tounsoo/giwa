@@ -5,7 +5,7 @@ App-level notification store and region wrapping Todae `createToaster` and `Toas
 ## Import
 
 ```tsx
-import { createGiwaToaster, Toaster } from "@tounsoo/giwa";
+import { Button, GiwaProvider, Toaster, createGiwaToaster } from "@tounsoo/giwa";
 ```
 
 ## Usage

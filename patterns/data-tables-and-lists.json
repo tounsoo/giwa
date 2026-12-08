@@ -13,7 +13,15 @@
     "ScrollArea-wrapped Table with row header column, StatusBadge cells, and sortable columns",
     "Client Pagination controls and localized EmptyState fallback"
   ],
-  "components": ["DataTable", "FilterBar", "PageHeader", "StatusBadge", "GiwaProvider"],
+  "components": [
+    "Button",
+    "DataTable",
+    "FilterBar",
+    "PageHeader",
+    "Stack",
+    "StatusBadge",
+    "GiwaProvider"
+  ],
   "rules": ["giwa/no-raw-todae-primitive", "giwa/no-deprecated-api"],
   "docsPath": {
     "en": "docs/patterns/en/data-tables-and-lists.md",

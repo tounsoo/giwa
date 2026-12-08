@@ -15,7 +15,7 @@
 - `FormSection` (`@tounsoo/giwa`) — `<fieldset>` 기반 폼 섹션
 - `FormField` (`@tounsoo/giwa`) — 레이블, 설명, 필수 표시, 오류 자동 연결 래퍼
 - `FormActions` (`@tounsoo/giwa`) — 단일 기본 액션 규칙을 따르는 액션 정렬
-- `Button`, `PageHeader`, `Text`, `GiwaProvider` (`@tounsoo/giwa`)
+- `Button`, `Stack`, `StatusBadge`, `PageHeader`, `GiwaProvider` (`@tounsoo/giwa`)
 - `Form.Root`, `Field.TextInput`, `Field.Textarea`, `Alert.Root` (`@tounsoo/giwa` 재내보내기 프리미티브)
 
 ## 마이크로카피 (Microcopy)

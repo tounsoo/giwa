@@ -12,7 +12,15 @@
     "Destructive confirmTone=\"critical\" action button with explicit verb",
     "Follow-up Toaster confirmation notice after focus restoration"
   ],
-  "components": ["ConfirmDialog", "PageHeader", "Toaster", "GiwaProvider"],
+  "components": [
+    "Button",
+    "ConfirmDialog",
+    "PageHeader",
+    "Stack",
+    "Text",
+    "Toaster",
+    "GiwaProvider"
+  ],
   "rules": ["giwa/no-raw-todae-primitive", "giwa/confirm-dialog-tone"],
   "docsPath": {
     "en": "docs/patterns/en/dialogs-and-confirmation.md",
