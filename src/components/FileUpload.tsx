@@ -8,7 +8,7 @@ import {
   type FileRejection,
   type FileRejectionReason,
 } from "@tounsoo/todae";
-import { useCallback, useState, type ComponentPropsWithRef, type ReactNode } from "react";
+import { useCallback, useRef, useState, type ComponentPropsWithRef, type ReactNode } from "react";
 import { useGiwa } from "../providers/GiwaProvider";
 import { hasSlotContent } from "./slots";
 import { Text } from "./Text";
@@ -71,43 +71,51 @@ export function FileUpload({
 }: FileUploadProps) {
   const { locale, strings } = useGiwa();
   const [rejections, setRejections] = useState<readonly FileRejection[]>([]);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const resolveRejectionMessage = useCallback(
     (reason: FileRejectionReason): string => {
-      if (reason === "too-large") return strings.fileRejectedTooLarge;
-      if (reason === "too-small") return strings.fileRejectedTooSmall;
-      if (reason === "type") return strings.fileRejectedInvalidType;
-      return strings.fileRejectedTooMany;
+      switch (reason) {
+        case "too-large":
+          return strings.fileRejectedTooLarge;
+        case "too-small":
+          return strings.fileRejectedTooSmall;
+        case "type":
+          return strings.fileRejectedInvalidType;
+        case "too-many":
+          return strings.fileRejectedTooMany;
+        default: {
+          const exhaustive: never = reason;
+          return exhaustive;
+        }
+      }
     },
     [strings],
   );
 
+  const remainingCapacity =
+    maxFiles !== undefined ? Math.max(0, maxFiles - files.length) : undefined;
+
   const handleFiles = useCallback(
     (accepted: File[], hookRejected: FileRejection[]) => {
-      const remaining =
-        maxFiles !== undefined ? Math.max(0, maxFiles - files.length) : accepted.length;
-      const withinLimit = accepted.slice(0, remaining);
-      const overflow: FileRejection[] = accepted.slice(remaining).map((file) => ({
-        file,
-        reasons: ["too-many"],
-      }));
-      const combinedRejections = [...hookRejected, ...overflow];
-
-      setRejections(combinedRejections);
-      if (combinedRejections.length > 0) {
-        onReject?.(combinedRejections);
+      setRejections(hookRejected);
+      if (hookRejected.length > 0) {
+        onReject?.(hookRejected);
       }
-      if (withinLimit.length > 0) {
-        onFilesAdded?.(withinLimit);
+      if (accepted.length > 0) {
+        onFilesAdded?.(accepted);
+      }
+      if (fileInputRef.current) {
+        fileInputRef.current.value = "";
       }
     },
-    [files.length, maxFiles, onFilesAdded, onReject],
+    [onFilesAdded, onReject],
   );
 
   const { dragging, getRootProps, getInputProps } = useDropzone({
     accept,
     multiple,
-    maxFiles,
+    maxFiles: remainingCapacity,
     maxSize,
     minSize,
     paste,
@@ -116,8 +124,10 @@ export function FileUpload({
   });
 
   const inputProps = getInputProps();
+  fileInputRef.current = inputProps.ref.current;
   const rootProps = getRootProps();
   const resolvedBrowseLabel = browseLabel ?? strings.browseFiles;
+  const hasVisibleLabel = typeof label === "string" && label.trim().length > 0;
   const rootClassName = ["giwa-file-upload", className].filter(Boolean).join(" ");
 
   return (
@@ -130,12 +140,20 @@ export function FileUpload({
       >
         <input
           {...inputProps}
-          aria-label={label ?? resolvedBrowseLabel}
+          ref={(el) => {
+            inputProps.ref.current = el;
+            fileInputRef.current = el;
+          }}
+          aria-label={hasVisibleLabel ? label : resolvedBrowseLabel}
           tabIndex={-1}
           className="giwa-file-upload__input"
         />
         <div className="giwa-file-upload__copy">
-          {label ? <Text textRole="title">{label}</Text> : null}
+          {hasVisibleLabel ? (
+            <Text as="p" textRole="title">
+              {label}
+            </Text>
+          ) : null}
           <Text textRole="caption" tone="muted">
             {strings.dropFilesHere}
           </Text>
@@ -184,8 +202,12 @@ export function FileUpload({
               {onRemove ? (
                 <Attachment.Remove
                   type="button"
+                  disabled={disabled}
                   aria-label={strings.removeFile(entry.file.name)}
-                  onClick={() => onRemove(entry.id)}
+                  onClick={() => {
+                    setRejections([]);
+                    onRemove(entry.id);
+                  }}
                 />
               ) : null}
             </Attachment.Root>

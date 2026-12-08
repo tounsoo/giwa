@@ -172,13 +172,20 @@ export function verifyCompositeForwarding(): ReactElement[] {
     <ResponsiveSheet key="sheet-bad" presentation="modal" title="Inspect">
       Body
     </ResponsiveSheet>,
-    <ResponsiveSheet key="sheet" open={false} presentation="drawer" title="Inspect">
+    <ResponsiveSheet key="sheet" data-test="ok" open={false} presentation="drawer" title="Inspect">
       Body
     </ResponsiveSheet>,
     // @ts-expect-error Combobox multiple value requires array, not string
     <Combobox key="combo-bad" label="Tags" selectionMode="multiple" value="one" />,
+    // @ts-expect-error Combobox single value rejects string array
+    <Combobox key="combo-bad-single" label="Tag" value={["one"]} />,
+    // @ts-expect-error Combobox disallows children
+    <Combobox key="combo-bad-children" label="Tag">
+      Extra
+    </Combobox>,
     <Combobox
       key="combo"
+      data-test="ok"
       label="Member"
       options={[{ value: "a", label: "Alice" }]}
       value="a"
@@ -188,6 +195,8 @@ export function verifyCompositeForwarding(): ReactElement[] {
     <CommandPalette key="palette-bad" commands={[]}>
       Extra
     </CommandPalette>,
+    // @ts-expect-error CommandPalette locks role
+    <CommandPalette key="palette-bad-role" role="dialog" commands={[]} />,
     <CommandPalette
       key="palette"
       open={false}

@@ -1,5 +1,5 @@
 import { Alert, Button, Dialog, Form, type DialogRootProps, type FormErrors } from "@tounsoo/todae";
-import type { ComponentPropsWithRef, ReactNode } from "react";
+import { useCallback, type ComponentPropsWithRef, type ReactNode } from "react";
 import { useGiwa } from "../providers/GiwaProvider";
 import { hasSlotContent } from "./slots";
 
@@ -15,7 +15,7 @@ export type FormDialogProps = Omit<DialogRootProps, "role" | "children" | "title
   errorSummary?: ReactNode;
   errors?: FormErrors;
   showFormSummary?: boolean;
-  onSubmit: ComponentPropsWithRef<"form">["onSubmit"];
+  onSubmit: NonNullable<ComponentPropsWithRef<"form">["onSubmit"]>;
   children: ReactNode;
   role?: never;
 };
@@ -40,6 +40,17 @@ export function FormDialog({
   const { strings } = useGiwa();
   const rootClassName = ["giwa-form-dialog", className].filter(Boolean).join(" ");
 
+  const handleFormSubmit: NonNullable<ComponentPropsWithRef<"form">["onSubmit"]> = useCallback(
+    (event) => {
+      if (pending) {
+        event.preventDefault();
+        return;
+      }
+      onSubmit(event);
+    },
+    [onSubmit, pending],
+  );
+
   return (
     <Dialog.Root
       {...dialogProps}
@@ -50,12 +61,14 @@ export function FormDialog({
       className={rootClassName}
     >
       <Dialog.Header>
-        <Dialog.Title>{title}</Dialog.Title>
-        {hasSlotContent(description) ? (
-          <Dialog.Description>{description}</Dialog.Description>
-        ) : null}
+        <div className="giwa-overlay-header__text">
+          <Dialog.Title>{title}</Dialog.Title>
+          {hasSlotContent(description) ? (
+            <Dialog.Description>{description}</Dialog.Description>
+          ) : null}
+        </div>
       </Dialog.Header>
-      <Form.Root errors={errors} onSubmit={onSubmit} className="giwa-form-dialog__form">
+      <Form.Root errors={errors} onSubmit={handleFormSubmit} className="giwa-form-dialog__form">
         <Dialog.Body>
           {hasSlotContent(errorSummary) ? (
             <Alert.Root tone="critical" className="giwa-form-dialog__error">

@@ -1,4 +1,5 @@
 import {
+  Alert,
   BottomSheet,
   Button,
   Description,
@@ -12,7 +13,7 @@ import {
   type ComboboxFilterOptions,
   type ComboboxOption,
 } from "@tounsoo/todae";
-import { useId, type ReactNode } from "react";
+import { useId, type ComponentPropsWithRef, type ReactNode } from "react";
 import { useGiwa } from "../providers/GiwaProvider";
 import { ErrorState } from "./ErrorState";
 import { LoadingState } from "./LoadingState";
@@ -21,7 +22,7 @@ import { Text } from "./Text";
 
 export type ComboboxPresentation = "popover" | "sheet" | "auto";
 
-type ComboboxBaseProps = {
+type ComboboxBaseProps = Omit<ComponentPropsWithRef<"div">, "children" | "defaultValue" | "id"> & {
   label: ReactNode;
   placeholder?: string;
   emptyMessage?: string;
@@ -45,7 +46,6 @@ type ComboboxBaseProps = {
   disabled?: boolean;
   required?: boolean;
   id?: string;
-  className?: string;
   children?: never;
 };
 
@@ -93,6 +93,11 @@ export function Combobox(props: ComboboxProps) {
     required = false,
     id,
     className,
+    selectionMode,
+    value,
+    defaultValue,
+    onValueChange,
+    ...rest
   } = props;
 
   const sharedHookOptions = {
@@ -115,20 +120,20 @@ export function Combobox(props: ComboboxProps) {
   };
 
   const combo = useCombobox(
-    props.selectionMode === "multiple"
+    selectionMode === "multiple"
       ? {
           ...sharedHookOptions,
           selectionMode: "multiple",
-          value: props.value,
-          defaultValue: props.defaultValue,
-          onValueChange: props.onValueChange,
+          value: value as readonly string[] | undefined,
+          defaultValue: defaultValue as readonly string[] | undefined,
+          onValueChange: onValueChange as ((val: string[]) => void) | undefined,
         }
       : {
           ...sharedHookOptions,
           selectionMode: "single",
-          value: props.value,
-          defaultValue: props.defaultValue,
-          onValueChange: props.onValueChange,
+          value: value as string | null | undefined,
+          defaultValue: defaultValue as string | null | undefined,
+          onValueChange: onValueChange as ((val: string | null) => void) | undefined,
         },
   );
 
@@ -140,44 +145,144 @@ export function Combobox(props: ComboboxProps) {
     [hasDesc ? descId : undefined, hasErr ? errId : undefined].filter(Boolean).join(" ") ||
     undefined;
 
+  const resolvedPlaceholder = placeholder ?? strings.searchOptions;
   const listboxProps = combo.getListboxProps();
-  const triggerAriaLabel = triggerLabel ?? strings.optionsLabel;
+  const hideListbox = combo.loading || Boolean(combo.error) || combo.items.length === 0;
 
-  const listContent = combo.loading ? (
-    <div className="giwa-combobox__state">
-      <LoadingState variant="dots" inline />
-    </div>
-  ) : combo.error ? (
-    <div className="giwa-combobox__state">
-      <ErrorState
-        description={
-          combo.error instanceof Error && combo.error.message
-            ? combo.error.message
-            : strings.errorTitle
-        }
-        onRetry={combo.retry}
+  const inputControl =
+    combo.selectionMode === "multiple" ? (
+      <Field.ChipInput
+        {...combo.getChipInputProps()}
+        placeholder={resolvedPlaceholder}
+        required={required}
+        aria-describedby={describedBy}
       />
-    </div>
-  ) : combo.items.length === 0 ? (
-    <div className="giwa-combobox__state">
-      <Text textRole="caption" tone="muted">
-        {emptyMessage ?? strings.noOptions}
-      </Text>
-    </div>
-  ) : (
-    <OptionList.Root {...listboxProps} className="giwa-combobox__listbox">
-      {combo.items.map((item) => (
-        <OptionList.Option key={item.id} {...combo.getOptionProps(item)}>
-          {item.kind === "create" ? item.label : item.option.label}
-        </OptionList.Option>
-      ))}
-    </OptionList.Root>
+    ) : (
+      <Field.TextInput
+        {...combo.getInputProps()}
+        placeholder={resolvedPlaceholder}
+        required={required}
+        aria-describedby={describedBy}
+      />
+    );
+
+  const labelMap = new Map((options ?? []).map((opt) => [opt.value, opt.label]));
+  let sheetTriggerDisplay = resolvedPlaceholder;
+  let hasSelectedValue = false;
+  if (combo.selectionMode === "multiple") {
+    const selectedList = Array.isArray(combo.value) ? combo.value : [];
+    if (selectedList.length > 0) {
+      hasSelectedValue = true;
+      sheetTriggerDisplay = selectedList.map((val) => labelMap.get(val) ?? val).join(", ");
+    }
+  } else if (typeof combo.value === "string" && combo.value.length > 0) {
+    hasSelectedValue = true;
+    sheetTriggerDisplay = labelMap.get(combo.value) ?? combo.value;
+  }
+
+  const listContent = (
+    <>
+      {combo.creating ? (
+        <div className="giwa-combobox__state">
+          <LoadingState variant="dots" inline />
+        </div>
+      ) : null}
+      {combo.createError ? (
+        <div className="giwa-combobox__state">
+          <Alert.Root tone="critical">
+            <Alert.Description>
+              {combo.createError instanceof Error && combo.createError.message
+                ? combo.createError.message
+                : strings.errorTitle}
+            </Alert.Description>
+          </Alert.Root>
+        </div>
+      ) : null}
+      {combo.loading ? (
+        <div className="giwa-combobox__state">
+          <LoadingState variant="dots" inline />
+        </div>
+      ) : combo.error ? (
+        <div className="giwa-combobox__state" onMouseDown={(event) => event.preventDefault()}>
+          <ErrorState
+            description={
+              combo.error instanceof Error && combo.error.message
+                ? combo.error.message
+                : strings.errorTitle
+            }
+            onRetry={combo.retry}
+          />
+        </div>
+      ) : combo.items.length === 0 ? (
+        <div role="status" aria-live="polite" className="giwa-combobox__state">
+          <Text textRole="caption" tone="muted">
+            {emptyMessage ?? strings.noOptions}
+          </Text>
+        </div>
+      ) : null}
+      <OptionList.Root {...listboxProps} hidden={hideListbox} className="giwa-combobox__listbox">
+        {combo.items.map((item) => (
+          <OptionList.Option key={item.id} {...combo.getOptionProps(item)}>
+            {item.kind === "create" ? item.label : item.option.label}
+          </OptionList.Option>
+        ))}
+      </OptionList.Root>
+    </>
   );
 
   const rootClassName = ["giwa-combobox", className].filter(Boolean).join(" ");
 
+  if (combo.isSheet) {
+    const { "aria-label": _unusedSheetLabel, ...sheetProps } = combo.getSheetProps();
+    const sheetTriggerProps = combo.getTriggerProps({
+      variant: "secondary",
+      disabled,
+      className: "giwa-combobox__sheet-trigger",
+      ...(triggerLabel ? { "aria-label": triggerLabel } : {}),
+    });
+
+    return (
+      <div className={rootClassName} data-giwa-presentation="sheet" {...rest}>
+        <Label.Root {...combo.getLabelProps()} className="giwa-combobox__label">
+          {label}
+        </Label.Root>
+        <Button.Root {...sheetTriggerProps} aria-describedby={describedBy}>
+          <span
+            className={
+              hasSelectedValue ? "giwa-combobox__sheet-value" : "giwa-combobox__sheet-placeholder"
+            }
+          >
+            {sheetTriggerDisplay}
+          </span>
+          <span aria-hidden="true">▾</span>
+        </Button.Root>
+        {hasDesc ? <Description.Root id={descId}>{description}</Description.Root> : null}
+        {hasErr ? <ErrorMessage.Root id={errId}>{errorMessage}</ErrorMessage.Root> : null}
+        <BottomSheet.Root {...sheetProps}>
+          <BottomSheet.Header>
+            <div className="giwa-overlay-header__text">
+              <BottomSheet.Title>{label}</BottomSheet.Title>
+            </div>
+            <BottomSheet.Close type="button" aria-label={strings.close} />
+          </BottomSheet.Header>
+          <BottomSheet.Body className="giwa-combobox__sheet-body">
+            <Field.Root
+              {...combo.getAnchorProps()}
+              aria-labelledby={combo.ids.label}
+              invalid={hasErr || undefined}
+              className="giwa-combobox__field"
+            >
+              {inputControl}
+            </Field.Root>
+            {listContent}
+          </BottomSheet.Body>
+        </BottomSheet.Root>
+      </div>
+    );
+  }
+
   return (
-    <div className={rootClassName}>
+    <div className={rootClassName} data-giwa-presentation="popover" {...rest}>
       <Label.Root {...combo.getLabelProps()} className="giwa-combobox__label">
         {label}
       </Label.Root>
@@ -186,50 +291,14 @@ export function Combobox(props: ComboboxProps) {
         invalid={hasErr || undefined}
         className="giwa-combobox__field"
       >
-        {combo.selectionMode === "multiple" ? (
-          <Field.ChipInput
-            {...combo.getChipInputProps()}
-            placeholder={placeholder ?? strings.searchOptions}
-            required={required}
-            aria-describedby={describedBy}
-          />
-        ) : (
-          <Field.TextInput
-            {...combo.getInputProps()}
-            placeholder={placeholder ?? strings.searchOptions}
-            required={required}
-            aria-describedby={describedBy}
-          />
-        )}
-        {combo.isSheet ? (
-          <Button.Root
-            {...combo.getTriggerProps({
-              variant: "ghost",
-              "aria-label": triggerAriaLabel,
-              disabled,
-            })}
-          >
-            <span aria-hidden="true">▾</span>
-          </Button.Root>
-        ) : (
-          <Field.Affix aria-hidden="true">▾</Field.Affix>
-        )}
+        {inputControl}
+        <Field.Affix aria-hidden="true">▾</Field.Affix>
       </Field.Root>
       {hasDesc ? <Description.Root id={descId}>{description}</Description.Root> : null}
       {hasErr ? <ErrorMessage.Root id={errId}>{errorMessage}</ErrorMessage.Root> : null}
-      {combo.isSheet ? (
-        <BottomSheet.Root {...combo.getSheetProps()}>
-          <BottomSheet.Header>
-            <BottomSheet.Title>{label}</BottomSheet.Title>
-            <BottomSheet.Close type="button" aria-label={strings.close} />
-          </BottomSheet.Header>
-          <BottomSheet.Body>{listContent}</BottomSheet.Body>
-        </BottomSheet.Root>
-      ) : (
-        <Popover.Root {...combo.getPopoverProps()} className="giwa-combobox__popover">
-          {listContent}
-        </Popover.Root>
-      )}
+      <Popover.Root {...combo.getPopoverProps()} className="giwa-combobox__popover">
+        {listContent}
+      </Popover.Root>
     </div>
   );
 }

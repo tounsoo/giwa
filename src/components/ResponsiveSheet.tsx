@@ -7,14 +7,17 @@ import {
   type SheetCloseReason,
   type SheetSnap,
 } from "@tounsoo/todae";
-import type { ReactNode, RefObject } from "react";
+import type { ComponentPropsWithRef, ReactNode, RefObject } from "react";
 import { useGiwa } from "../providers/GiwaProvider";
 import { hasSlotContent } from "./slots";
 
 export type ResponsiveSheetCloseReason = DialogCloseReason | SheetCloseReason;
 export type ResponsiveSheetPresentation = "auto" | "drawer" | "sheet";
 
-export type ResponsiveSheetProps = {
+export type ResponsiveSheetProps = Omit<
+  ComponentPropsWithRef<"dialog">,
+  "open" | "role" | "children" | "title"
+> & {
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean, reason: ResponsiveSheetCloseReason) => void;
@@ -34,7 +37,6 @@ export type ResponsiveSheetProps = {
   dismissOnDrag?: boolean;
   initialFocusRef?: RefObject<HTMLElement | null>;
   restoreFocusRef?: RefObject<HTMLElement | null>;
-  className?: string;
   children: ReactNode;
 };
 
@@ -60,6 +62,7 @@ export function ResponsiveSheet({
   restoreFocusRef,
   className,
   children,
+  ...rest
 }: ResponsiveSheetProps) {
   const { strings } = useGiwa();
   const { isSheet } = useSheetPresentation({
@@ -73,6 +76,7 @@ export function ResponsiveSheet({
   if (isSheet) {
     return (
       <BottomSheet.Root
+        {...rest}
         open={open}
         defaultOpen={defaultOpen}
         onOpenChange={onOpenChange}
@@ -90,10 +94,12 @@ export function ResponsiveSheet({
       >
         <BottomSheet.Grabber />
         <BottomSheet.Header>
-          <BottomSheet.Title>{title}</BottomSheet.Title>
-          {hasSlotContent(description) ? (
-            <BottomSheet.Description>{description}</BottomSheet.Description>
-          ) : null}
+          <div className="giwa-overlay-header__text">
+            <BottomSheet.Title>{title}</BottomSheet.Title>
+            {hasSlotContent(description) ? (
+              <BottomSheet.Description>{description}</BottomSheet.Description>
+            ) : null}
+          </div>
           <BottomSheet.Close type="button" aria-label={resolvedCloseLabel} />
         </BottomSheet.Header>
         <BottomSheet.Body>{children}</BottomSheet.Body>
@@ -104,6 +110,7 @@ export function ResponsiveSheet({
 
   return (
     <Drawer.Root
+      {...rest}
       open={open}
       defaultOpen={defaultOpen}
       onOpenChange={onOpenChange}
@@ -116,10 +123,12 @@ export function ResponsiveSheet({
       data-giwa-presentation="drawer"
     >
       <Drawer.Header>
-        <Drawer.Title>{title}</Drawer.Title>
-        {hasSlotContent(description) ? (
-          <Drawer.Description>{description}</Drawer.Description>
-        ) : null}
+        <div className="giwa-overlay-header__text">
+          <Drawer.Title>{title}</Drawer.Title>
+          {hasSlotContent(description) ? (
+            <Drawer.Description>{description}</Drawer.Description>
+          ) : null}
+        </div>
         <Drawer.Close type="button" aria-label={resolvedCloseLabel} />
       </Drawer.Header>
       <Drawer.Body>{children}</Drawer.Body>

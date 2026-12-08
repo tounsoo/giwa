@@ -25,9 +25,17 @@ describe("Overlays & interactive inputs (FormDialog, ResponsiveSheet, Combobox, 
     function FormDialogHarness({
       pending = false,
       errorSummary,
+      errors,
+      submitLabel,
+      cancelLabel,
+      submitVariant = "primary",
     }: {
       pending?: boolean;
       errorSummary?: string;
+      errors?: Record<string, string>;
+      submitLabel?: string;
+      cancelLabel?: string;
+      submitVariant?: "primary" | "critical";
     }) {
       const [open, setOpen] = useState(false);
       const [title, setTitle] = useState("Sunday Sermon");
@@ -46,6 +54,10 @@ describe("Overlays & interactive inputs (FormDialog, ResponsiveSheet, Combobox, 
             description="Update the display title before publishing."
             pending={pending}
             errorSummary={errorSummary}
+            errors={errors}
+            submitLabel={submitLabel}
+            cancelLabel={cancelLabel}
+            submitVariant={submitVariant}
             onSubmit={(event) => {
               event.preventDefault();
               onSubmitted(title);
@@ -88,8 +100,26 @@ describe("Overlays & interactive inputs (FormDialog, ResponsiveSheet, Combobox, 
     await user.click(screen.getByRole("button", { name: "Save" }));
     expect(onSubmitted).toHaveBeenCalledWith("Sunday Sermon");
 
-    // Reopen in pending + errorSummary mode in Korean: Escape/Cancel disabled
+    // Reopen with Form.Summary server error + custom labels + critical variant
     await user.click(openBtn);
+    rerender(
+      <GiwaProvider locale="en">
+        <FormDialogHarness
+          errors={{ title: "Title cannot contain profanity" }}
+          submitLabel="Archive entry"
+          cancelLabel="Keep entry"
+          submitVariant="critical"
+        />
+      </GiwaProvider>,
+    );
+    const customDialog = await screen.findByRole("dialog", { name: "Edit translation" });
+    expect(within(customDialog).getByRole("button", { name: "Archive entry" })).toBeInTheDocument();
+    expect(within(customDialog).getByRole("button", { name: "Keep entry" })).toBeInTheDocument();
+    expect(
+      within(customDialog).getAllByText(/Title cannot contain profanity/).length,
+    ).toBeGreaterThanOrEqual(1);
+
+    // Reopen in pending + errorSummary mode in Korean: Escape, backdrop click, Cancel, and submit blocked
     rerender(
       <GiwaProvider locale="ko">
         <FormDialogHarness pending errorSummary="저장에 실패했습니다." />
@@ -102,76 +132,126 @@ describe("Overlays & interactive inputs (FormDialog, ResponsiveSheet, Combobox, 
     expect(within(koDialog).getByRole("button", { name: "취소" })).toBeDisabled();
 
     await user.keyboard("{Escape}");
+    fireEvent.click(koDialog);
+    const submitCallsBefore = onSubmitted.mock.calls.length;
+    const form = koDialog.querySelector("form");
+    expect(form).toBeInstanceOf(HTMLFormElement);
+    if (form) fireEvent.submit(form);
+    expect(onSubmitted).toHaveBeenCalledTimes(submitCallsBefore);
     expect(screen.getByRole("dialog", { name: "Edit translation" })).toBeInTheDocument();
     expect((await axe.run(container)).violations).toHaveLength(0);
   });
 
-  it("switches ResponsiveSheet between Drawer and BottomSheet presentations with localized close and 0 axe violations", async () => {
+  it("switches ResponsiveSheet between Drawer and BottomSheet presentations with auto matchMedia, ref/data-test forwarding, Escape focus restore, and 0 axe violations", async () => {
     const user = userEvent.setup();
+    const originalMatchMedia = window.matchMedia;
+    let narrowMatches = false;
+    window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+      matches: narrowMatches,
+      media: query,
+      onchange: null,
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    }));
 
-    function SheetHarness({ presentation }: { presentation: "drawer" | "sheet" }) {
-      const [open, setOpen] = useState(false);
-      const triggerRef = useRef<HTMLButtonElement>(null);
-      return (
-        <main>
-          <Button.Root ref={triggerRef} type="button" onClick={() => setOpen(true)}>
-            Inspect row
-          </Button.Root>
-          <ResponsiveSheet
-            open={open}
-            onOpenChange={setOpen}
-            restoreFocusRef={triggerRef}
-            presentation={presentation}
-            side="start"
-            title="Inspection details"
-            description="Review audit trail"
-            footer={
-              <Button.Root type="button" variant="primary" onClick={() => setOpen(false)}>
-                Done
-              </Button.Root>
-            }
-          >
-            <p>Row body details</p>
-          </ResponsiveSheet>
-        </main>
+    try {
+      let latestSheetEl: HTMLDialogElement | null = null;
+
+      function SheetHarness({
+        presentation,
+        closeLabel,
+      }: {
+        presentation: "auto" | "drawer" | "sheet";
+        closeLabel?: string;
+      }) {
+        const [open, setOpen] = useState(false);
+        const triggerRef = useRef<HTMLButtonElement>(null);
+        return (
+          <main>
+            <Button.Root ref={triggerRef} type="button" onClick={() => setOpen(true)}>
+              Inspect row
+            </Button.Root>
+            <ResponsiveSheet
+              ref={(node) => {
+                latestSheetEl = node;
+              }}
+              data-test="ok"
+              open={open}
+              onOpenChange={setOpen}
+              restoreFocusRef={triggerRef}
+              presentation={presentation}
+              narrowWidth={640}
+              side="start"
+              closeLabel={closeLabel}
+              title="Inspection details"
+              description="Review audit trail"
+              footer={
+                <Button.Root type="button" variant="primary" onClick={() => setOpen(false)}>
+                  Done
+                </Button.Root>
+              }
+            >
+              <p>Row body details</p>
+            </ResponsiveSheet>
+          </main>
+        );
+      }
+
+      const { container, rerender } = render(
+        <GiwaProvider locale="en">
+          <SheetHarness presentation="auto" closeLabel="Dismiss panel" />
+        </GiwaProvider>,
       );
+
+      const openBtn = screen.getByRole("button", { name: "Inspect row" });
+      await user.click(openBtn);
+
+      const autoDrawer = await screen.findByRole("dialog", { name: "Inspection details" });
+      expect(autoDrawer).toHaveAttribute("data-giwa-presentation", "drawer");
+      expect(autoDrawer).toHaveAttribute("data-test", "ok");
+      expect(latestSheetEl).toBe(autoDrawer);
+      expect(within(autoDrawer).getByRole("button", { name: "Dismiss panel" })).toBeInTheDocument();
+      expect((await axe.run(container)).violations).toHaveLength(0);
+
+      // Escape closes and restores focus
+      await user.keyboard("{Escape}");
+      await waitFor(() => {
+        expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+      });
+      expect(openBtn).toHaveFocus();
+
+      // Reopen in narrow auto matchMedia -> switches to BottomSheet in Korean
+      narrowMatches = true;
+      await user.click(openBtn);
+      rerender(
+        <GiwaProvider locale="ko">
+          <SheetHarness presentation="auto" />
+        </GiwaProvider>,
+      );
+      const sheetDialog = await screen.findByRole("dialog", { name: "Inspection details" });
+      expect(sheetDialog).toHaveAttribute("data-giwa-presentation", "sheet");
+      expect(within(sheetDialog).getByRole("button", { name: "닫기" })).toBeInTheDocument();
+      expect((await axe.run(container)).violations).toHaveLength(0);
+
+      await user.click(within(sheetDialog).getByRole("button", { name: "닫기" }));
+      await waitFor(() => {
+        expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+      });
+    } finally {
+      window.matchMedia = originalMatchMedia;
     }
-
-    const { container, rerender } = render(
-      <GiwaProvider locale="en">
-        <SheetHarness presentation="drawer" />
-      </GiwaProvider>,
-    );
-
-    const openBtn = screen.getByRole("button", { name: "Inspect row" });
-    await user.click(openBtn);
-
-    const drawerDialog = await screen.findByRole("dialog", { name: "Inspection details" });
-    expect(drawerDialog).toHaveAttribute("data-giwa-presentation", "drawer");
-    expect(within(drawerDialog).getByRole("button", { name: "Close" })).toBeInTheDocument();
-    expect((await axe.run(container)).violations).toHaveLength(0);
-
-    // Narrow sheet mode in Korean
-    rerender(
-      <GiwaProvider locale="ko">
-        <SheetHarness presentation="sheet" />
-      </GiwaProvider>,
-    );
-    const sheetDialog = await screen.findByRole("dialog", { name: "Inspection details" });
-    expect(sheetDialog).toHaveAttribute("data-giwa-presentation", "sheet");
-    expect(within(sheetDialog).getByRole("button", { name: "닫기" })).toBeInTheDocument();
-    expect((await axe.run(container)).violations).toHaveLength(0);
-
-    await user.click(within(sheetDialog).getByRole("button", { name: "닫기" }));
-    await waitFor(() => {
-      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-    });
   });
 
-  it("supports Combobox single/multiple selection, creatable options, async error+retry, and 0 axe violations", async () => {
+  it("supports Combobox single/multiple selection, sheet presentation, description/errorMessage, empty status, async retry, and 0 console warnings or axe violations", async () => {
     const user = userEvent.setup();
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     const onSingleChange = vi.fn();
     const onMultiChange = vi.fn();
+    const onSheetChange = vi.fn();
     const onCreate = vi.fn((label: string) => `created-${label}`);
 
     let attempt = 0;
@@ -187,132 +267,206 @@ describe("Overlays & interactive inputs (FormDialog, ResponsiveSheet, Combobox, 
       return query ? base.filter((o) => o.label.toLowerCase().includes(query.toLowerCase())) : base;
     });
 
-    const { container } = render(
-      <GiwaProvider locale="en">
-        <main>
-          <Combobox
-            label="Target language"
-            options={[
-              { value: "ko", label: "Korean" },
-              { value: "en", label: "English" },
-              { value: "ja", label: "Japanese" },
-            ]}
-            allowCreate
-            onCreate={onCreate}
-            onValueChange={onSingleChange}
-          />
-          <Combobox
-            label="Reviewers"
-            selectionMode="multiple"
-            loadOptions={loadOptions}
-            onValueChange={onMultiChange}
-          />
-        </main>
-      </GiwaProvider>,
-    );
+    try {
+      let comboRefNode: HTMLDivElement | null = null;
+      const { container } = render(
+        <GiwaProvider locale="en">
+          <main>
+            <Combobox
+              ref={(node) => {
+                comboRefNode = node;
+              }}
+              data-test="ok"
+              label="Target language"
+              description="Choose primary translation output language."
+              errorMessage="Selection is required"
+              options={[
+                { value: "ko", label: "Korean" },
+                { value: "en", label: "English" },
+                { value: "ja", label: "Japanese" },
+              ]}
+              allowCreate
+              onCreate={onCreate}
+              onValueChange={onSingleChange}
+            />
+            <Combobox
+              label="Reviewers"
+              selectionMode="multiple"
+              loadOptions={loadOptions}
+              onValueChange={onMultiChange}
+            />
+            <Combobox
+              label="Mobile locale"
+              presentation="sheet"
+              options={[
+                { value: "ko", label: "Korean" },
+                { value: "en", label: "English" },
+              ]}
+              onValueChange={onSheetChange}
+            />
+          </main>
+        </GiwaProvider>,
+      );
 
-    // Single select: open, pick option
-    const singleInput = screen.getByLabelText("Target language");
-    await user.click(singleInput);
-    const listbox = await screen.findByRole("listbox", { name: "Target language" });
-    await user.click(within(listbox).getByRole("option", { name: "Korean" }));
-    expect(onSingleChange).toHaveBeenCalledWith("ko");
+      expect(comboRefNode).toBeInstanceOf(HTMLDivElement);
+      expect(comboRefNode).toHaveAttribute("data-test", "ok");
 
-    // Creatable option when typing unmatched string
-    await user.clear(singleInput);
-    await user.type(singleInput, "Spanish");
-    const createOption = await screen.findByRole("option", { name: 'Create "Spanish"' });
-    await user.click(createOption);
-    expect(onCreate).toHaveBeenCalledWith("Spanish", expect.any(AbortSignal));
+      // Single select: open, verify description + error, pick option
+      const singleInput = screen.getByLabelText("Target language");
+      expect(singleInput).toHaveAccessibleDescription(
+        /Choose primary translation output language.*Selection is required/,
+      );
+      await user.click(singleInput);
+      const listbox = await screen.findByRole("listbox", { name: "Target language" });
+      await user.click(within(listbox).getByRole("option", { name: "Korean" }));
+      expect(onSingleChange).toHaveBeenCalledWith("ko");
 
-    // Async combobox error state & retry recovery
-    const reviewersInput = screen.getByLabelText("Reviewers");
-    await user.click(reviewersInput);
-    await screen.findByText("Directory unreachable");
-    await user.click(screen.getByRole("button", { name: "Try again" }));
+      // Empty filter status on sheet combobox without allowCreate
+      const mobileTrigger = screen.getByRole("button", { name: /Mobile locale/ });
+      await user.click(mobileTrigger);
+      const sheetDialog = await screen.findByRole("dialog", { name: "Mobile locale" });
+      const sheetInput = within(sheetDialog).getByRole("combobox", { name: "Mobile locale" });
+      await user.type(sheetInput, "zzzz");
+      expect(within(sheetDialog).getByRole("status")).toHaveTextContent("No matching options");
+      await user.clear(sheetInput);
+      await user.type(sheetInput, "Kor");
+      await user.click(within(sheetDialog).getByRole("option", { name: "Korean" }));
+      expect(onSheetChange).toHaveBeenCalledWith("ko");
+      await waitFor(() => {
+        expect(screen.queryByRole("dialog", { name: "Mobile locale" })).not.toBeInTheDocument();
+      });
 
-    const asyncListbox = await screen.findByRole("listbox", { name: "Reviewers" });
-    await user.click(within(asyncListbox).getByRole("option", { name: "English" }));
-    expect(onMultiChange).toHaveBeenCalledWith(["en"]);
+      // Creatable option when typing unmatched string
+      await user.clear(singleInput);
+      await user.type(singleInput, "Spanish");
+      const createOption = await screen.findByRole("option", { name: 'Create "Spanish"' });
+      await user.click(createOption);
+      expect(onCreate).toHaveBeenCalledWith("Spanish", expect.any(AbortSignal));
 
-    expect((await axe.run(container)).violations).toHaveLength(0);
+      // Async combobox error state & retry recovery
+      const reviewersInput = screen.getByLabelText("Reviewers");
+      await user.click(reviewersInput);
+      await screen.findByText("Directory unreachable");
+      await user.click(screen.getByRole("button", { name: "Try again" }));
+
+      const asyncListbox = await screen.findByRole("listbox", { name: "Reviewers" });
+      await user.click(within(asyncListbox).getByRole("option", { name: "English" }));
+      expect(onMultiChange).toHaveBeenCalledWith(["en"]);
+
+      expect((await axe.run(container)).violations).toHaveLength(0);
+      expect(warnSpy).not.toHaveBeenCalled();
+      expect(errorSpy).not.toHaveBeenCalled();
+    } finally {
+      warnSpy.mockRestore();
+      errorSpy.mockRestore();
+    }
   });
 
-  it("supports CommandPalette Meta+K/Control+K hotkey, search filtering, keyboard navigation, disabled option skipping, and 0 axe violations", async () => {
+  it("supports CommandPalette auto-focus, Home/End/ArrowUp, IME composition guard, Escape restore, shortcut={null}, and 0 axe violations", async () => {
     const user = userEvent.setup();
     const onNew = vi.fn();
     const onExport = vi.fn();
     const onDisabled = vi.fn();
 
+    const commands = [
+      {
+        id: "new",
+        label: "New project",
+        description: "Create a translation project",
+        group: "Workspace",
+        keywords: ["create", "add"],
+        shortcut: ["⌘", "N"],
+        onSelect: onNew,
+      },
+      {
+        id: "locked",
+        label: "Billing settings",
+        group: "Workspace",
+        disabled: true,
+        onSelect: onDisabled,
+      },
+      {
+        id: "export",
+        label: "Export CSV",
+        group: "Data",
+        shortcut: ["⌘", "E"],
+        onSelect: onExport,
+      },
+    ];
+
+    function PaletteHarness({ shortcut }: { shortcut?: string | readonly string[] | null }) {
+      const triggerRef = useRef<HTMLButtonElement>(null);
+      return (
+        <main>
+          <Button.Root ref={triggerRef} type="button">
+            Workspace trigger
+          </Button.Root>
+          <CommandPalette commands={commands} shortcut={shortcut} restoreFocusRef={triggerRef} />
+        </main>
+      );
+    }
+
     const { container, rerender } = render(
       <GiwaProvider locale="en">
-        <main>
-          <Button.Root type="button">Workspace trigger</Button.Root>
-          <CommandPalette
-            commands={[
-              {
-                id: "new",
-                label: "New project",
-                description: "Create a translation project",
-                group: "Workspace",
-                keywords: ["create", "add"],
-                shortcut: ["⌘", "N"],
-                onSelect: onNew,
-              },
-              {
-                id: "locked",
-                label: "Billing settings",
-                group: "Workspace",
-                disabled: true,
-                onSelect: onDisabled,
-              },
-              {
-                id: "export",
-                label: "Export CSV",
-                group: "Data",
-                shortcut: ["⌘", "E"],
-                onSelect: onExport,
-              },
-            ]}
-          />
-        </main>
+        <PaletteHarness />
       </GiwaProvider>,
     );
 
     const anchorBtn = screen.getByRole("button", { name: "Workspace trigger" });
     anchorBtn.focus();
 
-    // Open with Control+K
+    // Open with Control+K -> input receives automatic initial focus
     await user.keyboard("{Control>}k{/Control}");
     const palette = await screen.findByRole("dialog", { name: "Command palette" });
-    expect(palette).toBeInTheDocument();
+    const searchInput = within(palette).getByRole("combobox", { name: "Command palette" });
+    expect(searchInput).toHaveFocus();
     expect((await axe.run(container)).violations).toHaveLength(0);
 
-    // ArrowDown skips disabled item ("Billing settings") and reaches "Export CSV"
-    const searchInput = within(palette).getByRole("combobox", { name: "Command palette" });
-    searchInput.focus();
-    await user.keyboard("{ArrowDown}{Enter}");
+    // Korean IME composing Enter must NOT trigger selection
+    fireEvent.keyDown(searchInput, { key: "Enter", isComposing: true, keyCode: 229 });
+    expect(onNew).not.toHaveBeenCalled();
+
+    // End -> last ("Export CSV"), Home -> first ("New project"), ArrowUp -> wraps to "Export CSV"
+    await user.keyboard("{End}");
+    expect(searchInput).toHaveAttribute(
+      "aria-activedescendant",
+      within(palette).getByRole("option", { name: /Export CSV/ }).id,
+    );
+    await user.keyboard("{Home}");
+    expect(searchInput).toHaveAttribute(
+      "aria-activedescendant",
+      within(palette).getByRole("option", { name: /New project/ }).id,
+    );
+    await user.keyboard("{ArrowUp}{Enter}");
     expect(onExport).toHaveBeenCalledTimes(1);
     expect(onDisabled).not.toHaveBeenCalled();
     await waitFor(() => {
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     });
+    expect(anchorBtn).toHaveFocus();
 
-    // Open with Meta+K, filter to empty in Korean
+    // Reopen via Meta+K, close with Escape and confirm focus restored
+    await user.keyboard("{Meta>}k{/Meta}");
+    await screen.findByRole("dialog", { name: "Command palette" });
+    await user.keyboard("{Escape}");
+    await waitFor(() => {
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    });
+    expect(anchorBtn).toHaveFocus();
+
+    // shortcut={null} disables global hotkey
     rerender(
       <GiwaProvider locale="ko">
-        <main>
-          <Button.Root type="button">Workspace trigger</Button.Root>
-          <CommandPalette
-            commands={[
-              {
-                id: "new",
-                label: "New project",
-                onSelect: onNew,
-              },
-            ]}
-          />
-        </main>
+        <PaletteHarness shortcut={null} />
+      </GiwaProvider>,
+    );
+    await user.keyboard("{Control>}k{/Control}");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+
+    // Open in Korean via controlled shortcut and verify empty copy
+    rerender(
+      <GiwaProvider locale="ko">
+        <PaletteHarness />
       </GiwaProvider>,
     );
     await user.keyboard("{Meta>}k{/Meta}");
@@ -323,16 +477,18 @@ describe("Overlays & interactive inputs (FormDialog, ResponsiveSheet, Combobox, 
     expect((await axe.run(container)).violations).toHaveLength(0);
   });
 
-  it("handles FileUpload valid uploads, maxFiles overflow, maxSize and accept rejections in en/ko, attachment removal, and 0 axe violations", async () => {
+  it("handles FileUpload valid uploads, minSize/maxSize/maxFiles/accept rejections, onReject, uploading progress, disabled mode, alert clearing on remove, and 0 axe violations", async () => {
     const user = userEvent.setup();
     const onRemove = vi.fn();
+    const onReject = vi.fn();
 
-    function UploadHarness() {
+    function UploadHarness({ disabled = false }: { disabled?: boolean }) {
       const [entries, setEntries] = useState<FileUploadEntry[]>([
         {
           id: "existing-1",
           file: new File(["seed"], "existing.txt", { type: "text/plain" }),
-          status: "ready",
+          status: "uploading",
+          progress: 45,
         },
       ]);
 
@@ -340,10 +496,12 @@ describe("Overlays & interactive inputs (FormDialog, ResponsiveSheet, Combobox, 
         <main>
           <FileUpload
             label="Import glossaries"
-            description="Upload up to 2 UTF-8 text files (max 50 bytes each)."
+            description="Upload up to 2 UTF-8 text files (5–50 bytes each)."
             accept=".txt,text/plain"
             maxFiles={2}
+            minSize={5}
             maxSize={50}
+            disabled={disabled}
             files={entries}
             onFilesAdded={(accepted) => {
               setEntries((prev) => [
@@ -355,6 +513,7 @@ describe("Overlays & interactive inputs (FormDialog, ResponsiveSheet, Combobox, 
                 })),
               ]);
             }}
+            onReject={onReject}
             onRemove={(id) => {
               onRemove(id);
               setEntries((prev) => prev.filter((item) => item.id !== id));
@@ -371,28 +530,35 @@ describe("Overlays & interactive inputs (FormDialog, ResponsiveSheet, Combobox, 
     );
 
     expect(screen.getByRole("button", { name: "Choose files" })).toBeInTheDocument();
+    expect(screen.getByRole("progressbar")).toHaveAttribute("value", "45");
     const fileInput = container.querySelector('input[type="file"]');
     expect(fileInput).toBeInstanceOf(HTMLInputElement);
     if (!(fileInput instanceof HTMLInputElement)) return;
 
-    // Upload 1 valid file + 1 oversized file + 1 overflow file (maxFiles=2 with 1 existing)
-    const goodFile = new File(["ok"], "glossary.txt", { type: "text/plain" });
-    const overflowFile = new File(["extra"], "extra.txt", { type: "text/plain" });
+    // Upload 1 valid file + 1 too-small file + 1 oversized file + 1 overflow file
+    const goodFile = new File(["valid-bytes"], "glossary.txt", { type: "text/plain" });
+    const tinyFile = new File(["ok"], "tiny.txt", { type: "text/plain" });
+    const overflowFile = new File(["extra-bytes"], "extra.txt", { type: "text/plain" });
     const largeFile = new File(["x".repeat(80)], "huge.txt", { type: "text/plain" });
-    const badTypeFile = new File(["%PDF"], "doc.pdf", { type: "application/pdf" });
+    const badTypeFile = new File(["%PDF-1.7"], "doc.pdf", { type: "application/pdf" });
 
     fireEvent.change(fileInput, {
-      target: { files: [goodFile, largeFile, overflowFile] },
+      target: { files: [goodFile, tinyFile, largeFile, overflowFile] },
     });
 
     expect(await screen.findByText("glossary.txt")).toBeInTheDocument();
     expect(screen.queryByText("extra.txt")).not.toBeInTheDocument();
+    expect(screen.getByText(/File is smaller than the minimum allowed size/)).toBeInTheDocument();
     expect(screen.getByText(/File exceeds the maximum allowed size/)).toBeInTheDocument();
     expect(screen.getByText(/Maximum number of files reached/)).toBeInTheDocument();
+    expect(onReject).toHaveBeenCalled();
 
-    // Remove accepted file cleanly
+    // Remove accepted file clears stale rejection alert
     await user.click(screen.getByRole("button", { name: "Remove glossary.txt" }));
     expect(onRemove).toHaveBeenCalledWith("added-1");
+    expect(
+      screen.queryByText(/File is smaller than the minimum allowed size/),
+    ).not.toBeInTheDocument();
 
     // Drag and drop validates accept rules via useDropzone
     const dropzone = container.querySelector(".giwa-file-upload__dropzone");
@@ -401,21 +567,23 @@ describe("Overlays & interactive inputs (FormDialog, ResponsiveSheet, Combobox, 
     fireEvent.drop(dropzone, {
       dataTransfer: {
         types: ["Files"],
-        files: [badTypeFile, largeFile],
+        files: [badTypeFile, tinyFile, largeFile],
       },
     });
     expect(screen.getByText(/File type is not supported/)).toBeInTheDocument();
+    expect(screen.getByText(/File is smaller than the minimum allowed size/)).toBeInTheDocument();
     expect(screen.getByText(/File exceeds the maximum allowed size/)).toBeInTheDocument();
     expect((await axe.run(container)).violations).toHaveLength(0);
 
-    // Verify Korean rejection and labels
+    // Disabled state disables both browse and attachment remove buttons
     rerender(
       <GiwaProvider locale="ko">
-        <UploadHarness />
+        <UploadHarness disabled />
       </GiwaProvider>,
     );
-    expect(screen.getByRole("button", { name: "파일 선택" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "existing.txt 삭제" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "파일 선택" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "existing.txt 삭제" })).toBeDisabled();
+    expect(screen.getByText(/허용된 최소 파일 크기보다 작습니다/)).toBeInTheDocument();
     expect(screen.getByText(/허용된 최대 파일 크기를 초과했습니다/)).toBeInTheDocument();
     expect(screen.getByText(/지원되지 않는 파일 형식입니다/)).toBeInTheDocument();
     expect((await axe.run(container)).violations).toHaveLength(0);

@@ -8,13 +8,13 @@ todae_access: published-only
 outcome: done-with-workaround
 events:
   - kind: misread-types
-    looked_in: dist types | dist index.js
+    looked_in: dist types | schema
     todae_ref: node_modules/@tounsoo/todae/dist/hooks/useHotkey.d.ts
-    what: useHotkey runtime parser accepts alt/option/ctrl/control/meta/cmd/command/shift modifiers only and rejects "mod+k" (logging a dev warning and disabling the hotkey) despite common cross-platform shortcut notation.
+    what: useHotkey runtime parser accepts alt/option/ctrl/control/meta/cmd/command/shift modifiers only and rejects "mod+k" (logging console.error and disabling the hotkey) despite common cross-platform shortcut notation.
     minutes_lost: 5
     proposed_todae_change: "feat(useHotkey): support cross-platform mod modifier alias (Meta on macOS, Control elsewhere) and document supported modifier tokens in JSDoc"
 metrics:
   turns: 2
   lint_or_type_errors_from_todae: 0
-  lines_in_giwa_wrapper: 980
+  lines_in_giwa_wrapper: 1073
 ```

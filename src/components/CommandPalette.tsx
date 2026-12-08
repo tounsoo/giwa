@@ -7,7 +7,16 @@ import {
   type DialogCloseReason,
   type DialogRootProps,
 } from "@tounsoo/todae";
-import { useCallback, useId, useMemo, useState, type KeyboardEvent, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
 import { useGiwa } from "../providers/GiwaProvider";
 import { Text } from "./Text";
 
@@ -54,17 +63,26 @@ export function CommandPalette({
   label,
   placeholder,
   emptyMessage,
+  initialFocusRef,
   className,
   ...dialogProps
 }: CommandPaletteProps) {
   const { strings } = useGiwa();
   const listboxId = useId();
+  const inputRef = useRef<HTMLInputElement>(null);
   const isControlled = openProp !== undefined;
   const [internalOpen, setInternalOpen] = useState(defaultOpen);
   const [query, setQuery] = useState("");
   const [activeId, setActiveId] = useState<string | null>(null);
 
   const isOpen = isControlled ? openProp : internalOpen;
+
+  useEffect(() => {
+    if (!isOpen) {
+      setQuery("");
+      setActiveId(null);
+    }
+  }, [isOpen]);
 
   const setPaletteOpen = useCallback(
     (nextOpen: boolean, reason: CommandPaletteCloseReason) => {
@@ -80,9 +98,12 @@ export function CommandPalette({
     [isControlled, onOpenChange],
   );
 
-  const hotkeyDisabled = shortcut === null;
+  const hotkeyDisabled =
+    shortcut === null ||
+    (typeof shortcut === "string" && shortcut.trim().length === 0) ||
+    (Array.isArray(shortcut) && shortcut.length === 0);
   const hotkeys: string | readonly string[] =
-    shortcut === undefined || shortcut === null ? ["Meta+K", "Control+K"] : shortcut;
+    shortcut === undefined || hotkeyDisabled ? ["Meta+K", "Control+K"] : shortcut;
 
   useHotkey(
     hotkeys,
@@ -149,27 +170,32 @@ export function CommandPalette({
 
   const handleInputKeyDown = useCallback(
     (event: KeyboardEvent<HTMLInputElement>) => {
-      if (event.key === "ArrowDown") {
+      if (event.nativeEvent.isComposing || event.keyCode === 229) {
+        return;
+      }
+      const hasModifier = event.altKey || event.ctrlKey || event.metaKey;
+      if (event.key === "ArrowDown" && !hasModifier) {
         event.preventDefault();
         if (enabledItems.length === 0) return;
         const idx = enabledItems.findIndex((item) => item.id === effectiveActiveId);
         const next = enabledItems[(idx + 1) % enabledItems.length];
         if (next) setActiveId(next.id);
-      } else if (event.key === "ArrowUp") {
+      } else if (event.key === "ArrowUp" && !hasModifier) {
         event.preventDefault();
         if (enabledItems.length === 0) return;
         const idx = enabledItems.findIndex((item) => item.id === effectiveActiveId);
         const next = enabledItems[(idx - 1 + enabledItems.length) % enabledItems.length];
         if (next) setActiveId(next.id);
-      } else if (event.key === "Home") {
+      } else if (event.key === "Home" && !hasModifier) {
         event.preventDefault();
         const first = enabledItems[0];
         if (first) setActiveId(first.id);
-      } else if (event.key === "End") {
+      } else if (event.key === "End" && !hasModifier) {
         event.preventDefault();
         const last = enabledItems[enabledItems.length - 1];
         if (last) setActiveId(last.id);
-      } else if (event.key === "Enter") {
+      } else if (event.key === "Enter" && !hasModifier) {
+        if (event.repeat) return;
         if (!effectiveActiveId) return;
         const target = enabledItems.find((item) => item.id === effectiveActiveId);
         if (target) {
@@ -211,8 +237,8 @@ export function CommandPalette({
         </div>
         {item.shortcut && item.shortcut.length > 0 ? (
           <Kbd.Root aria-hidden="true" className="giwa-command-palette__shortcut">
-            {item.shortcut.map((keyLabel) => (
-              <Kbd.Root key={keyLabel}>{keyLabel}</Kbd.Root>
+            {item.shortcut.map((keyLabel, index) => (
+              <Kbd.Root key={`${keyLabel}-${String(index)}`}>{keyLabel}</Kbd.Root>
             ))}
           </Kbd.Root>
         ) : null}
@@ -225,6 +251,7 @@ export function CommandPalette({
       {...dialogProps}
       role="dialog"
       open={isOpen}
+      initialFocusRef={initialFocusRef ?? inputRef}
       onOpenChange={(nextOpen, reason) => setPaletteOpen(nextOpen, reason)}
       className={rootClassName}
     >
@@ -234,6 +261,7 @@ export function CommandPalette({
       <Dialog.Body className="giwa-command-palette__body">
         <Field.Root className="giwa-command-palette__search">
           <Field.TextInput
+            ref={inputRef}
             value={query}
             onValueChange={(next) => {
               setQuery(next);
