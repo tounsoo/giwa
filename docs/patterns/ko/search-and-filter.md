@@ -31,7 +31,7 @@
 ## 반응형 동작 (Responsive behavior)
 
 - 검색 입력과 필터 바를 `<Stack.Root gap="normal">`로 세로 배치해 모바일 화면에서도 겹치지 않도록 합니다.
-- 활성 필터 칩 목록은 `--todae-giwa-layout-tight` 간격으로 자동 줄바꿈됩니다.
+- 활성 필터 칩 목록은 `--giwa-layout-tight` 간격으로 자동 줄바꿈됩니다.
 
 ## 권장 / 금지 사항 (Do / Don't)
 

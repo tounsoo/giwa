@@ -9,6 +9,7 @@ import {
   DataTable,
   FilterBar,
   GiwaProvider,
+  PageHeader,
   StatusBadge,
   type DataTableColumn,
   type FilterFacet,
@@ -334,5 +335,46 @@ describe("Composite blocks (AppShell, DataTable, FilterBar)", () => {
 
     const results = await axe.run(container);
     expect(results.violations).toHaveLength(0);
+  });
+
+  it("renders empty DataTable under PageHeader with h2 heading order (0 axe violations) and supports custom emptyTitleAs", async () => {
+    const columns: readonly DataTableColumn<{ id: string; name: string }>[] = [
+      { key: "name", header: "Name", cell: (row) => row.name, isRowHeader: true },
+    ];
+
+    const { container, rerender } = render(
+      <GiwaProvider>
+        <main>
+          <PageHeader title="Audit Log" />
+          <DataTable caption="Events" rows={[]} getRowKey={(row) => row.id} columns={columns} />
+        </main>
+      </GiwaProvider>,
+    );
+
+    expect(screen.getByRole("heading", { level: 1, name: "Audit Log" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 2, name: "No matching results" }),
+    ).toBeInTheDocument();
+    const results = await axe.run(container);
+    expect(results.violations).toHaveLength(0);
+
+    rerender(
+      <GiwaProvider>
+        <main>
+          <PageHeader title="Audit Log" />
+          <h2>Filtered Events</h2>
+          <DataTable
+            caption="Events"
+            rows={[]}
+            getRowKey={(row) => row.id}
+            columns={columns}
+            emptyTitleAs="h3"
+          />
+        </main>
+      </GiwaProvider>,
+    );
+    expect(
+      screen.getByRole("heading", { level: 3, name: "No matching results" }),
+    ).toBeInTheDocument();
   });
 });

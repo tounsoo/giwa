@@ -6,7 +6,7 @@ Standard structure for multi-section forms, inline helper text, accessible valid
 
 1. **Page framing**: `<PageHeader>` establishes context and optional status.
 2. **Error summary (when invalid on submit)**: Top-level `<Alert.Root tone="critical">` listing actionable errors above the form.
-3. **Grouped sections**: One or more `<FormSection>` (`<fieldset>` + `<legend>`) blocks separating logical groups using `--todae-giwa-layout-section`.
+3. **Grouped sections**: One or more `<FormSection>` (`<fieldset>` + `<legend>`) blocks separating logical groups using `--giwa-layout-section`.
 4. **Input fields**: `<FormField>` pairing label, optional description, input control (`Field.TextInput` / `Field.Textarea` / `Select`), and inline error message.
 5. **Footer actions**: `<FormActions>` placing optional secondary actions alongside one primary commit button.
 
@@ -33,12 +33,13 @@ Standard structure for multi-section forms, inline helper text, accessible valid
 
 ## Responsive behavior
 
-- Fields stack vertically inside a single readable column constrained by form section width (`--todae-giwa-layout-section` between sections, `--todae-giwa-layout-group` between fields).
+- Fields stack vertically inside a single readable column constrained by form section width (`--giwa-layout-section` between sections, `--giwa-layout-group` between fields).
 - `<FormActions>` wraps secondary and primary buttons cleanly on narrow screens while keeping the primary commit action clear.
 
 ## Do / Don't
 
 - **Do**: Keep exactly one `variant="primary"` / `type="submit"` commit action inside `<Form.Root>` (`giwa/single-primary-action`).
+- **Do**: Use `type="reset"` (or invoke `formRef.current?.reset()`) on Reset buttons inside `<Form.Root>` so Todae clears internal `aria-invalid` state alongside React state.
 - **Do**: Group related controls with `<FormSection>` rather than `<div>` borders.
 - **Don't**: Compose raw `<Field.Group>` + `<Label.Root>` + `<Field.Root>` directly (`giwa/no-raw-todae-primitive`).
 - **Don't**: Place two `variant="primary"` buttons in the same `<Form.Root>`.

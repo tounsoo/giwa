@@ -72,8 +72,8 @@
     "access": "public"
   },
   "scripts": {
-    "tokens:build": "todae-tokens build --resolver ./tokens/resolver.json --css ./tokens/generated/todae-theme.css --catalog ./tokens/generated/tokens.catalog.json --types ./tokens/generated/todae-theme.types.ts",
-    "tokens:check": "todae-tokens build --resolver ./tokens/resolver.json --css ./tokens/generated/todae-theme.css --catalog ./tokens/generated/tokens.catalog.json --types ./tokens/generated/todae-theme.types.ts --check",
+    "tokens:build": "node --experimental-strip-types --no-warnings scripts/build-tokens.ts",
+    "tokens:check": "node --experimental-strip-types --no-warnings scripts/build-tokens.ts --check",
     "manifest:build": "node --experimental-strip-types --no-warnings scripts/generate-manifest.ts",
     "manifest:check": "node --experimental-strip-types --no-warnings scripts/generate-manifest.ts --check",
     "check": "vp check --deny-warnings",

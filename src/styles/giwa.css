@@ -2,46 +2,48 @@
 
 @layer giwa {
   .giwa-text--display {
-    font-size: var(--todae-giwa-type-display-size);
-    line-height: var(--todae-giwa-type-display-leading);
+    font-size: var(--giwa-type-display-size);
+    line-height: var(--giwa-type-display-leading);
+    text-wrap: balance;
   }
 
   .giwa-text--display:not([data-giwa-weight-override]) {
-    font-weight: var(--todae-giwa-type-display-weight);
+    font-weight: var(--giwa-type-display-weight);
   }
 
   .giwa-text--headline {
-    font-size: var(--todae-giwa-type-headline-size);
-    line-height: var(--todae-giwa-type-headline-leading);
+    font-size: var(--giwa-type-headline-size);
+    line-height: var(--giwa-type-headline-leading);
+    text-wrap: balance;
   }
 
   .giwa-text--headline:not([data-giwa-weight-override]) {
-    font-weight: var(--todae-giwa-type-headline-weight);
+    font-weight: var(--giwa-type-headline-weight);
   }
 
   .giwa-text--title {
-    font-size: var(--todae-giwa-type-title-size);
-    line-height: var(--todae-giwa-type-title-leading);
+    font-size: var(--giwa-type-title-size);
+    line-height: var(--giwa-type-title-leading);
   }
 
   .giwa-text--title:not([data-giwa-weight-override]) {
-    font-weight: var(--todae-giwa-type-title-weight);
+    font-weight: var(--giwa-type-title-weight);
   }
 
   .giwa-text--caption {
-    font-size: var(--todae-giwa-type-caption-size);
-    line-height: var(--todae-giwa-type-caption-leading);
+    font-size: var(--giwa-type-caption-size);
+    line-height: var(--giwa-type-caption-leading);
   }
 
   .giwa-text--caption:not([data-giwa-weight-override]) {
-    font-weight: var(--todae-giwa-type-caption-weight);
+    font-weight: var(--giwa-type-caption-weight);
   }
 
   .giwa-page-header {
     display: flex;
     flex-direction: column;
-    gap: var(--todae-giwa-layout-kicker);
-    margin-block-end: var(--todae-giwa-layout-section);
+    gap: var(--giwa-layout-kicker);
+    margin-block-end: var(--giwa-layout-section);
   }
 
   .giwa-page-header__row {
@@ -49,17 +51,17 @@
     flex-wrap: wrap;
     align-items: flex-start;
     justify-content: space-between;
-    gap: var(--todae-giwa-layout-group);
+    gap: var(--giwa-layout-group);
   }
 
   .giwa-form-section {
     display: flex;
     flex-direction: column;
-    gap: var(--todae-giwa-layout-group);
+    gap: var(--giwa-layout-group);
   }
 
   .giwa-form-actions {
-    padding-block-start: var(--todae-giwa-layout-inline);
+    padding-block-start: var(--giwa-layout-inline);
   }
 
   .giwa-app-shell {
@@ -69,13 +71,16 @@
     inline-size: 100%;
     background-color: var(--todae-color-bg-canvas);
     color: var(--todae-color-fg-default);
+    font-family: var(--giwa-brand-font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   .giwa-app-shell__header {
     display: flex;
     align-items: center;
-    gap: var(--todae-giwa-layout-inline);
-    padding: var(--todae-giwa-layout-group) var(--todae-giwa-layout-card);
+    gap: var(--giwa-layout-inline);
+    padding: var(--giwa-layout-group) var(--giwa-layout-card);
     border-block-end: 1px solid var(--todae-color-border-subtle);
     background-color: var(--todae-color-bg-surface);
   }
@@ -84,15 +89,15 @@
     margin-inline-start: auto;
     display: flex;
     align-items: center;
-    gap: var(--todae-giwa-layout-tight);
+    gap: var(--giwa-layout-tight);
   }
 
   .giwa-app-shell__sidebar {
-    padding: var(--todae-giwa-layout-group);
+    padding: var(--giwa-layout-group);
   }
 
   .giwa-app-shell__main {
-    padding: var(--todae-giwa-layout-card);
+    padding: var(--giwa-layout-card);
     outline: none;
   }
 
@@ -101,17 +106,18 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--todae-giwa-layout-inline);
+    gap: var(--giwa-layout-inline);
   }
 
   .giwa-data-table__cell--end {
     text-align: end;
+    font-variant-numeric: tabular-nums;
   }
 
   .giwa-filter-bar__chips {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--todae-giwa-layout-tight);
+    gap: var(--giwa-layout-tight);
   }
 }

@@ -1,0 +1,26 @@
+{
+  "giwa": {
+    "brand": {
+      "accent": {
+        "$description": "Semantic Giwa brand accent alias resolved to active light/dark ceramic indigo appearance.",
+        "$type": "color",
+        "$value": { "$ref": "#/color/accent/default/$value" }
+      },
+      "on-accent": {
+        "$description": "Semantic foreground color legible over the Giwa brand accent.",
+        "$type": "color",
+        "$value": { "$ref": "#/color/on-accent/$value" }
+      },
+      "font-sans": {
+        "$description": "Primary sans-serif font stack with IBM Plex Sans and IBM Plex Sans KR.",
+        "$type": "fontFamily",
+        "$value": { "$ref": "#/font/family/sans/$value" }
+      },
+      "font-mono": {
+        "$description": "Monospace font stack with IBM Plex Mono.",
+        "$type": "fontFamily",
+        "$value": { "$ref": "#/font/family/mono/$value" }
+      }
+    }
+  }
+}

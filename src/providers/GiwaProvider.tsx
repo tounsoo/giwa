@@ -7,7 +7,9 @@ import {
   type Density,
   type Motion,
   type Strings,
+  type ThemeColorValue,
   type ThemeDimensionValue,
+  type ThemeFontFamilyValue,
   type ThemeOverride,
 } from "@tounsoo/todae";
 import { createContext, useContext, useMemo, type ComponentProps, type ReactNode } from "react";
@@ -21,9 +23,13 @@ type GiwaOverrideValueFor<TType extends (typeof THEME_OVERRIDE_TYPES)[GiwaOverri
     ? ThemeDimensionValue
     : TType extends "number" | "fontWeight"
       ? number
-      : never;
+      : TType extends "color"
+        ? ThemeColorValue
+        : TType extends "fontFamily"
+          ? ThemeFontFamilyValue
+          : never;
 
-export type GiwaThemeOverrides = ThemeOverride & {
+export type GiwaThemeOverrides = Omit<ThemeOverride, GiwaOverrideKey> & {
   [K in GiwaOverrideKey]?: GiwaOverrideValueFor<(typeof THEME_OVERRIDE_TYPES)[K]>;
 };
 

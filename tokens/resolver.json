@@ -3,6 +3,22 @@
   "name": "giwa",
   "version": "2025.10",
   "sets": {
+    "core": {
+      "sources": [{ "$ref": "./giwa.brand.json" }],
+      "$extensions": {
+        "dev.todae": {
+          "layer": "core"
+        }
+      }
+    },
+    "giwaBrand": {
+      "sources": [{ "$ref": "./giwa.brand-roles.json" }],
+      "$extensions": {
+        "dev.todae": {
+          "layer": "contract"
+        }
+      }
+    },
     "giwaLayout": {
       "sources": [{ "$ref": "./giwa.layout.json" }],
       "$extensions": {
@@ -20,6 +36,28 @@
       }
     }
   },
-  "modifiers": {},
-  "resolutionOrder": [{ "$ref": "#/sets/giwaLayout" }, { "$ref": "#/sets/giwaType" }]
+  "modifiers": {
+    "appearance": {
+      "default": "light",
+      "contexts": {
+        "light": [{ "$ref": "./appearance/light.json" }],
+        "dark": [{ "$ref": "./appearance/dark.json" }]
+      },
+      "$extensions": {
+        "dev.todae": {
+          "layer": "appearance",
+          "attribute": "data-appearance",
+          "root": true,
+          "colorScheme": true
+        }
+      }
+    }
+  },
+  "resolutionOrder": [
+    { "$ref": "#/sets/core" },
+    { "$ref": "#/modifiers/appearance" },
+    { "$ref": "#/sets/giwaBrand" },
+    { "$ref": "#/sets/giwaLayout" },
+    { "$ref": "#/sets/giwaType" }
+  ]
 }

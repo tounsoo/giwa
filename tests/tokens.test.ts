@@ -2,20 +2,56 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
-import { buildCompanyTokens, contrastResults, resolveEntries } from "@tounsoo/todae/tokens-builder";
+import {
+  apcaContrast,
+  buildCompanyTokens,
+  contrastResults,
+  oklchToSrgb,
+  resolveEntries,
+} from "@tounsoo/todae/tokens-builder";
 import { describe, expect, it } from "vite-plus/test";
+import { generateGiwaTokens } from "../scripts/build-tokens";
 import { isRecord } from "./helpers";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const require = createRequire(import.meta.url);
 
 describe("Giwa token layer", () => {
-  it("passes todae-tokens build --check and APCA light/dark contrast checks", async () => {
-    const result = await buildCompanyTokens({
+  it("builds --giwa-* CSS custom properties, brand accent & IBM Plex fonts, and passes APCA light/dark contrast checks", async () => {
+    const companyResult = await buildCompanyTokens({
       resolver: resolve(ROOT, "tokens/resolver.json"),
     });
-    expect(result.css).toContain("--todae-giwa-layout-page");
-    expect(result.overrideTypes).toContain("'giwa.layout.page': 'dimension'");
+    expect(companyResult.overrideTypes).toContain("'giwa.layout.page': 'dimension'");
+    expect(companyResult.overrideTypes).toContain("'giwa.brand.accent': 'color'");
+    expect(companyResult.overrideTypes).toContain("'giwa.brand.font-sans': 'fontFamily'");
+    expect(companyResult.overrideTypes).toContain("'color.giwa.600': 'color'");
+    expect(companyResult.overrideTypes).toContain("'font.family.sans': 'fontFamily'");
+
+    const giwaBuilt = await generateGiwaTokens();
+    expect(giwaBuilt.css).toContain("--giwa-layout-page");
+    expect(giwaBuilt.css).toContain("--giwa-brand-accent");
+    expect(giwaBuilt.css).toContain("--giwa-brand-font-sans");
+    expect(giwaBuilt.css).toContain("--giwa-brand-font-mono");
+    expect(giwaBuilt.css).toContain("--_giwa-layout-page");
+    expect(giwaBuilt.css).toContain("--_todae-giwa-layout-page");
+    expect(giwaBuilt.css).toContain("--todae-color-giwa-600: oklch(0.45 0.14 258)");
+    expect(giwaBuilt.css).toContain('"IBM Plex Sans", "IBM Plex Sans KR"');
+    expect(giwaBuilt.css).toContain('"IBM Plex Mono"');
+    expect(giwaBuilt.css).not.toMatch(/^[\t ]*--todae-giwa-/m);
+
+    // Explicitly assert APCA contrast for Ceramic Indigo (hue 258) light & dark accent pairs
+    const white = oklchToSrgb({ l: 1, c: 0, h: 0 });
+    const lightCanvas = oklchToSrgb({ l: 0.985, c: 0, h: 0 });
+    const gray950 = oklchToSrgb({ l: 0.15, c: 0.005, h: 250 });
+    const lightAccent = oklchToSrgb({ l: 0.45, c: 0.14, h: 258 });
+    const darkAccent = oklchToSrgb({ l: 0.85, c: 0.085, h: 258 });
+    const darkAccentActive = oklchToSrgb({ l: 0.76, c: 0.125, h: 258 });
+
+    expect(Math.abs(apcaContrast(white, lightAccent))).toBeGreaterThanOrEqual(60);
+    expect(Math.abs(apcaContrast(lightAccent, lightCanvas))).toBeGreaterThanOrEqual(45);
+    expect(Math.abs(apcaContrast(gray950, darkAccent))).toBeGreaterThanOrEqual(60);
+    expect(Math.abs(apcaContrast(gray950, darkAccentActive))).toBeGreaterThanOrEqual(60);
+    expect(Math.abs(apcaContrast(darkAccent, gray950))).toBeGreaterThanOrEqual(45);
 
     const todaeTokensDir = dirname(require.resolve("@tounsoo/todae/tokens.json"));
     const entries = await resolveEntries(todaeTokensDir);
@@ -31,7 +67,7 @@ describe("Giwa token layer", () => {
     });
   });
 
-  it("documents every giwa.* token with a non-empty $description in tokens.catalog.json", () => {
+  it("documents every giwa.* and brand token with a non-empty $description and --giwa-* cssVar in tokens.catalog.json", () => {
     const raw: unknown = JSON.parse(
       readFileSync(resolve(ROOT, "tokens/generated/tokens.catalog.json"), "utf8"),
     );
@@ -47,15 +83,26 @@ describe("Giwa token layer", () => {
         isRecord(entry) && typeof entry["path"] === "string" && entry["path"].startsWith("giwa."),
     );
 
-    expect(giwaTokens.length).toBe(19);
+    expect(giwaTokens.length).toBe(23);
     for (const token of giwaTokens) {
       expect(typeof token["description"]).toBe("string");
       expect(String(token["description"]).trim().length).toBeGreaterThan(0);
-      expect(String(token["cssVar"])).toMatch(/^--todae-giwa-/);
+      expect(String(token["cssVar"])).toMatch(/^--giwa-/);
+    }
+
+    const brandPaletteTokens = tokens.filter(
+      (entry): entry is Record<string, unknown> =>
+        isRecord(entry) &&
+        typeof entry["path"] === "string" &&
+        entry["path"].startsWith("color.giwa."),
+    );
+    expect(brandPaletteTokens.length).toBe(11);
+    for (const token of brandPaletteTokens) {
+      expect(String(token["description"]).trim().length).toBeGreaterThan(0);
     }
   });
 
-  it("ships self-contained CSS layers with zero raw literals or !important in src/styles/giwa.css and dist outputs", () => {
+  it("ships self-contained CSS layers with zero raw literals, zero --todae-giwa-* declarations, and zero !important", () => {
     const stylesCssPath = resolve(ROOT, "src/styles/giwa.css");
     expect(existsSync(stylesCssPath)).toBe(true);
     const stylesCss = readFileSync(stylesCssPath, "utf8");
@@ -63,6 +110,7 @@ describe("Giwa token layer", () => {
     expect(stylesCss).toContain("@layer reset, todae, giwa, app;");
     expect(stylesCss).toContain("@layer giwa");
     expect(stylesCss).not.toContain("!important");
+    expect(stylesCss).not.toContain("--todae-giwa-");
     expect(stylesCss).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
     expect(stylesCss).not.toMatch(/\btransition:\s*all\b/);
 
@@ -72,8 +120,11 @@ describe("Giwa token layer", () => {
       const distTokens = readFileSync(distTokensPath, "utf8");
       const distStyles = readFileSync(distStylesPath, "utf8");
       expect(distTokens).toContain("@layer reset, todae, giwa, app;");
-      expect(distTokens).toContain("--todae-giwa-layout-page");
+      expect(distTokens).toContain("--giwa-layout-page");
+      expect(distTokens).toContain("--giwa-brand-accent");
+      expect(distTokens).not.toMatch(/^[\t ]*--todae-giwa-/m);
       expect(distStyles).toContain("@layer giwa");
+      expect(distStyles).not.toContain("--todae-giwa-");
     }
   });
 });

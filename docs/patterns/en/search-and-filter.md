@@ -31,7 +31,7 @@ Interactive collection discovery combining live keyword search, a collection sco
 ## Responsive behavior
 
 - Arrange the search input and facet bar in a vertical `<Stack.Root gap="normal">` so controls stack without crowding on narrow screens.
-- Active filter chips inside `<FilterBar>` wrap cleanly across lines with `--todae-giwa-layout-tight`.
+- Active filter chips inside `<FilterBar>` wrap cleanly across lines with `--giwa-layout-tight`.
 
 ## Do / Don't
 

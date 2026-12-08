@@ -909,6 +909,14 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
         description: "Secondary message shown inside default EmptyState when zero rows match.",
       },
       {
+        name: "emptyTitleAs",
+        type: "EmptyStateTitleAs",
+        required: false,
+        defaultValue: '"h2"',
+        description:
+          "Heading level used for the default EmptyState title so empty tables preserve document heading order under PageHeader.",
+      },
+      {
         name: "emptyState",
         type: "ReactNode",
         required: false,

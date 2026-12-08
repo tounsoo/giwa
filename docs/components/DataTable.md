@@ -17,5 +17,5 @@ import { DataTable, type DataTableColumn } from "@tounsoo/giwa";
 - `selectable?: boolean`, `selectedKeys?: readonly K[]`, `onSelectedKeysChange?: (keys: K[]) => void`, `getRowLabel?: (row: T) => string`.
 - `bulkActions?: (selectedKeys: readonly K[], clear: () => void) => ReactNode` (omits the toolbar wrapper when rendering empty/null).
 - `pageSize?: number`, `initialSort?: DataTableSort`.
-- `emptyTitle?: ReactNode`, `emptyDescription?: ReactNode`, `emptyState?: ReactNode`.
+- `emptyTitle?: ReactNode`, `emptyDescription?: ReactNode`, `emptyTitleAs?: EmptyStateTitleAs` (defaults to `"h2"` so it nests cleanly beneath `PageHeader`'s `<h1>`), `emptyState?: ReactNode`.
 - `aria-label?: string` (overrides default `caption`-linked scroll region label) plus all native `Stack.Root` container props (`ref`, `id`, `data-*`).

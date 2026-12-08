@@ -1113,6 +1113,13 @@
           "description": "Secondary message shown inside default EmptyState when zero rows match."
         },
         {
+          "name": "emptyTitleAs",
+          "type": "EmptyStateTitleAs",
+          "required": false,
+          "defaultValue": "\"h2\"",
+          "description": "Heading level used for the default EmptyState title so empty tables preserve document heading order under PageHeader."
+        },
+        {
           "name": "emptyState",
           "type": "ReactNode",
           "required": false,
@@ -1625,7 +1632,7 @@
       "target": "css",
       "fixable": false,
       "summary": "Disallow raw px or rem spacing values in CSS outside hairline borders and media queries.",
-      "fixHint": "Use var(--todae-giwa-layout-*) or var(--todae-space-*) tokens instead of raw px/rem values.",
+      "fixHint": "Use var(--giwa-layout-*) or var(--todae-space-*) tokens instead of raw px/rem values.",
       "docsPath": "CODING_STANDARDS.md"
     },
     {
@@ -1650,13 +1657,13 @@
     "cssSubpath": "@tounsoo/giwa/tokens.css",
     "stylesSubpath": "@tounsoo/giwa/styles.css",
     "layoutRoles": [
-      "--todae-giwa-layout-card",
-      "--todae-giwa-layout-group",
-      "--todae-giwa-layout-inline",
-      "--todae-giwa-layout-kicker",
-      "--todae-giwa-layout-page",
-      "--todae-giwa-layout-section",
-      "--todae-giwa-layout-tight"
+      "--giwa-layout-card",
+      "--giwa-layout-group",
+      "--giwa-layout-inline",
+      "--giwa-layout-kicker",
+      "--giwa-layout-page",
+      "--giwa-layout-section",
+      "--giwa-layout-tight"
     ],
     "typeRoles": [
       "display",
@@ -1666,6 +1673,6 @@
       "label",
       "caption"
     ],
-    "totalTokens": 1403
+    "totalTokens": 1418
   }
 }

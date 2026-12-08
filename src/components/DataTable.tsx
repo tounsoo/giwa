@@ -10,6 +10,7 @@ import {
   useAnnouncer,
   useSelection,
   VisuallyHidden,
+  type EmptyStateTitleAs,
   type StackRootProps,
   type TableSort,
 } from "@tounsoo/todae";
@@ -62,6 +63,7 @@ export type DataTableProps<T, K extends string | number = string> = {
   readonly initialSort?: DataTableSort;
   readonly emptyTitle?: ReactNode;
   readonly emptyDescription?: ReactNode;
+  readonly emptyTitleAs?: EmptyStateTitleAs;
   readonly emptyState?: ReactNode;
 } & Omit<StackRootProps, "children" | "gap">;
 
@@ -89,6 +91,7 @@ export function DataTable<T, K extends string | number = string>({
   initialSort,
   emptyTitle,
   emptyDescription,
+  emptyTitleAs = "h2",
   emptyState,
   className,
   "aria-label": ariaLabel,
@@ -303,7 +306,7 @@ export function DataTable<T, K extends string | number = string>({
                     <EmptyState
                       title={emptyTitle ?? strings.noResults}
                       description={emptyDescription}
-                      titleAs="h3"
+                      titleAs={emptyTitleAs}
                     />
                   )}
                 </Table.Cell>

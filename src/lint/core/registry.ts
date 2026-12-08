@@ -50,7 +50,7 @@ export const GIWA_RULES: readonly GiwaRuleMeta[] = [
     summary:
       "Disallow raw px or rem spacing values in CSS outside hairline borders and media queries.",
     fixHint:
-      "Use var(--todae-giwa-layout-*) or var(--todae-space-*) tokens instead of raw px/rem values.",
+      "Use var(--giwa-layout-*) or var(--todae-space-*) tokens instead of raw px/rem values.",
     docsPath: "CODING_STANDARDS.md",
   },
   {

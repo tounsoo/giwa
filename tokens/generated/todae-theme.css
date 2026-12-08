@@ -1,28 +1,85 @@
 @layer todae.reset, todae.base, todae.components, todae.theme;
 
 @layer todae.theme {
+:root {
+  --todae-color-giwa-50: oklch(0.97 0.015 258);
+  --todae-color-giwa-100: oklch(0.93 0.035 258);
+  --todae-color-giwa-200: oklch(0.85 0.085 258);
+  --todae-color-giwa-300: oklch(0.79 0.115 258);
+  --todae-color-giwa-400: oklch(0.76 0.125 258);
+  --todae-color-giwa-500: oklch(0.56 0.14 258);
+  --todae-color-giwa-600: oklch(0.45 0.14 258);
+  --todae-color-giwa-700: oklch(0.39 0.145 258);
+  --todae-color-giwa-800: oklch(0.33 0.13 258);
+  --todae-color-giwa-900: oklch(0.27 0.1 258);
+  --todae-color-giwa-950: oklch(0.21 0.075 258);
+  --todae-font-family-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", "Menlo", "Consolas", monospace;
+  --todae-font-family-sans: "IBM Plex Sans", "IBM Plex Sans KR", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+}
+
+:root:not([data-appearance]),
+[data-appearance="light"] {
+  --todae-color-accent-active: var(--todae-color-giwa-800);
+  --todae-color-accent-default: var(--todae-color-giwa-600);
+  --todae-color-accent-hover: var(--todae-color-giwa-700);
+  --todae-color-on-accent: var(--todae-color-gray-0);
+  color-scheme: light;
+}
+
+@media not (prefers-color-scheme: dark) {
+  [data-appearance="system"] {
+    --todae-color-accent-active: var(--todae-color-giwa-800);
+    --todae-color-accent-default: var(--todae-color-giwa-600);
+    --todae-color-accent-hover: var(--todae-color-giwa-700);
+    --todae-color-on-accent: var(--todae-color-gray-0);
+    color-scheme: light;
+  }
+}
+
+[data-appearance="dark"] {
+  --todae-color-accent-active: var(--todae-color-giwa-400);
+  --todae-color-accent-default: var(--todae-color-giwa-200);
+  --todae-color-accent-hover: var(--todae-color-giwa-300);
+  --todae-color-on-accent: var(--todae-color-gray-950);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-appearance="system"] {
+    --todae-color-accent-active: var(--todae-color-giwa-400);
+    --todae-color-accent-default: var(--todae-color-giwa-200);
+    --todae-color-accent-hover: var(--todae-color-giwa-300);
+    --todae-color-on-accent: var(--todae-color-gray-950);
+    color-scheme: dark;
+  }
+}
+
 :root:not([data-appearance]):not([data-density]):not([data-motion]),
 [data-appearance],
 [data-density],
 [data-motion] {
-  --todae-giwa-layout-card: var(--_todae-giwa-layout-card, var(--todae-space-5));
-  --todae-giwa-layout-group: var(--_todae-giwa-layout-group, var(--todae-space-3));
-  --todae-giwa-layout-inline: var(--_todae-giwa-layout-inline, var(--todae-space-2));
-  --todae-giwa-layout-kicker: var(--_todae-giwa-layout-kicker, var(--todae-space-1));
-  --todae-giwa-layout-page: var(--_todae-giwa-layout-page, var(--todae-space-8));
-  --todae-giwa-layout-section: var(--_todae-giwa-layout-section, var(--todae-space-6));
-  --todae-giwa-layout-tight: var(--_todae-giwa-layout-tight, var(--todae-space-1));
-  --todae-giwa-type-caption-leading: var(--_todae-giwa-type-caption-leading, var(--todae-font-leading-default));
-  --todae-giwa-type-caption-size: var(--_todae-giwa-type-caption-size, var(--todae-font-size-1));
-  --todae-giwa-type-caption-weight: var(--_todae-giwa-type-caption-weight, var(--todae-font-weight-regular));
-  --todae-giwa-type-display-leading: var(--_todae-giwa-type-display-leading, var(--todae-font-leading-tight));
-  --todae-giwa-type-display-size: var(--_todae-giwa-type-display-size, var(--todae-font-size-6));
-  --todae-giwa-type-display-weight: var(--_todae-giwa-type-display-weight, var(--todae-font-weight-bold));
-  --todae-giwa-type-headline-leading: var(--_todae-giwa-type-headline-leading, var(--todae-font-leading-tight));
-  --todae-giwa-type-headline-size: var(--_todae-giwa-type-headline-size, var(--todae-font-size-5));
-  --todae-giwa-type-headline-weight: var(--_todae-giwa-type-headline-weight, var(--todae-font-weight-bold));
-  --todae-giwa-type-title-leading: var(--_todae-giwa-type-title-leading, var(--todae-font-leading-snug));
-  --todae-giwa-type-title-size: var(--_todae-giwa-type-title-size, var(--todae-font-size-4));
-  --todae-giwa-type-title-weight: var(--_todae-giwa-type-title-weight, var(--todae-font-weight-medium));
+  --giwa-brand-accent: var(--_giwa-brand-accent, var(--_todae-giwa-brand-accent, var(--todae-color-accent-default)));
+  --giwa-brand-font-mono: var(--_giwa-brand-font-mono, var(--_todae-giwa-brand-font-mono, var(--todae-font-family-mono)));
+  --giwa-brand-font-sans: var(--_giwa-brand-font-sans, var(--_todae-giwa-brand-font-sans, var(--todae-font-family-sans)));
+  --giwa-brand-on-accent: var(--_giwa-brand-on-accent, var(--_todae-giwa-brand-on-accent, var(--todae-color-on-accent)));
+  --giwa-layout-card: var(--_giwa-layout-card, var(--_todae-giwa-layout-card, var(--todae-space-5)));
+  --giwa-layout-group: var(--_giwa-layout-group, var(--_todae-giwa-layout-group, var(--todae-space-3)));
+  --giwa-layout-inline: var(--_giwa-layout-inline, var(--_todae-giwa-layout-inline, var(--todae-space-2)));
+  --giwa-layout-kicker: var(--_giwa-layout-kicker, var(--_todae-giwa-layout-kicker, var(--todae-space-1)));
+  --giwa-layout-page: var(--_giwa-layout-page, var(--_todae-giwa-layout-page, var(--todae-space-8)));
+  --giwa-layout-section: var(--_giwa-layout-section, var(--_todae-giwa-layout-section, var(--todae-space-6)));
+  --giwa-layout-tight: var(--_giwa-layout-tight, var(--_todae-giwa-layout-tight, var(--todae-space-1)));
+  --giwa-type-caption-leading: var(--_giwa-type-caption-leading, var(--_todae-giwa-type-caption-leading, var(--todae-font-leading-default)));
+  --giwa-type-caption-size: var(--_giwa-type-caption-size, var(--_todae-giwa-type-caption-size, var(--todae-font-size-1)));
+  --giwa-type-caption-weight: var(--_giwa-type-caption-weight, var(--_todae-giwa-type-caption-weight, var(--todae-font-weight-regular)));
+  --giwa-type-display-leading: var(--_giwa-type-display-leading, var(--_todae-giwa-type-display-leading, var(--todae-font-leading-tight)));
+  --giwa-type-display-size: var(--_giwa-type-display-size, var(--_todae-giwa-type-display-size, var(--todae-font-size-6)));
+  --giwa-type-display-weight: var(--_giwa-type-display-weight, var(--_todae-giwa-type-display-weight, var(--todae-font-weight-bold)));
+  --giwa-type-headline-leading: var(--_giwa-type-headline-leading, var(--_todae-giwa-type-headline-leading, var(--todae-font-leading-tight)));
+  --giwa-type-headline-size: var(--_giwa-type-headline-size, var(--_todae-giwa-type-headline-size, var(--todae-font-size-5)));
+  --giwa-type-headline-weight: var(--_giwa-type-headline-weight, var(--_todae-giwa-type-headline-weight, var(--todae-font-weight-bold)));
+  --giwa-type-title-leading: var(--_giwa-type-title-leading, var(--_todae-giwa-type-title-leading, var(--todae-font-leading-snug)));
+  --giwa-type-title-size: var(--_giwa-type-title-size, var(--_todae-giwa-type-title-size, var(--todae-font-size-4)));
+  --giwa-type-title-weight: var(--_giwa-type-title-weight, var(--_todae-giwa-type-title-weight, var(--todae-font-weight-medium)));
 }
 }

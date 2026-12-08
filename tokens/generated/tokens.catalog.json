@@ -803,7 +803,7 @@
       "path": "font.family.mono",
       "type": "fontFamily",
       "cssVar": "--todae-font-family-mono",
-      "cssValue": "ui-monospace, \"SFMono-Regular\", \"Menlo\", \"Consolas\", monospace",
+      "cssValue": "\"IBM Plex Mono\", ui-monospace, \"SFMono-Regular\", \"Menlo\", \"Consolas\", monospace",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -811,13 +811,13 @@
         "kind": "set",
         "name": "core"
       },
-      "description": null
+      "description": "Monospace font stack pairing IBM Plex Mono with system fallbacks."
     },
     {
       "path": "font.family.sans",
       "type": "fontFamily",
       "cssVar": "--todae-font-family-sans",
-      "cssValue": "ui-sans-serif, system-ui, \"Segoe UI\", \"Roboto\", sans-serif",
+      "cssValue": "\"IBM Plex Sans\", \"IBM Plex Sans KR\", ui-sans-serif, system-ui, \"Segoe UI\", sans-serif",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -825,7 +825,7 @@
         "kind": "set",
         "name": "core"
       },
-      "description": null
+      "description": "Bilingual Korean/English sans-serif font stack pairing IBM Plex Sans and IBM Plex Sans KR."
     },
     {
       "path": "font.leading.default",
@@ -1486,46 +1486,200 @@
       "description": null
     },
     {
+      "path": "color.giwa.50",
+      "type": "color",
+      "cssVar": "--todae-color-giwa-50",
+      "cssValue": "oklch(0.97 0.015 258)",
+      "ref": null,
+      "layer": "core",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "core"
+      },
+      "description": "Ceramic indigo 50 tint."
+    },
+    {
+      "path": "color.giwa.100",
+      "type": "color",
+      "cssVar": "--todae-color-giwa-100",
+      "cssValue": "oklch(0.93 0.035 258)",
+      "ref": null,
+      "layer": "core",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "core"
+      },
+      "description": "Ceramic indigo 100 tint."
+    },
+    {
+      "path": "color.giwa.200",
+      "type": "color",
+      "cssVar": "--todae-color-giwa-200",
+      "cssValue": "oklch(0.85 0.085 258)",
+      "ref": null,
+      "layer": "core",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "core"
+      },
+      "description": "Ceramic indigo 200 tone (dark mode default accent)."
+    },
+    {
+      "path": "color.giwa.300",
+      "type": "color",
+      "cssVar": "--todae-color-giwa-300",
+      "cssValue": "oklch(0.79 0.115 258)",
+      "ref": null,
+      "layer": "core",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "core"
+      },
+      "description": "Ceramic indigo 300 tone (dark mode hover accent)."
+    },
+    {
+      "path": "color.giwa.400",
+      "type": "color",
+      "cssVar": "--todae-color-giwa-400",
+      "cssValue": "oklch(0.76 0.125 258)",
+      "ref": null,
+      "layer": "core",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "core"
+      },
+      "description": "Ceramic indigo 400 tone (dark mode active accent)."
+    },
+    {
+      "path": "color.giwa.500",
+      "type": "color",
+      "cssVar": "--todae-color-giwa-500",
+      "cssValue": "oklch(0.56 0.14 258)",
+      "ref": null,
+      "layer": "core",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "core"
+      },
+      "description": "Ceramic indigo 500 midtone."
+    },
+    {
+      "path": "color.giwa.600",
+      "type": "color",
+      "cssVar": "--todae-color-giwa-600",
+      "cssValue": "oklch(0.45 0.14 258)",
+      "ref": null,
+      "layer": "core",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "core"
+      },
+      "description": "Ceramic indigo 600 tone (light mode default accent)."
+    },
+    {
+      "path": "color.giwa.700",
+      "type": "color",
+      "cssVar": "--todae-color-giwa-700",
+      "cssValue": "oklch(0.39 0.145 258)",
+      "ref": null,
+      "layer": "core",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "core"
+      },
+      "description": "Ceramic indigo 700 tone (light mode hover accent)."
+    },
+    {
+      "path": "color.giwa.800",
+      "type": "color",
+      "cssVar": "--todae-color-giwa-800",
+      "cssValue": "oklch(0.33 0.13 258)",
+      "ref": null,
+      "layer": "core",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "core"
+      },
+      "description": "Ceramic indigo 800 tone (light mode active accent)."
+    },
+    {
+      "path": "color.giwa.900",
+      "type": "color",
+      "cssVar": "--todae-color-giwa-900",
+      "cssValue": "oklch(0.27 0.1 258)",
+      "ref": null,
+      "layer": "core",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "core"
+      },
+      "description": "Ceramic indigo 900 shade."
+    },
+    {
+      "path": "color.giwa.950",
+      "type": "color",
+      "cssVar": "--todae-color-giwa-950",
+      "cssValue": "oklch(0.21 0.075 258)",
+      "ref": null,
+      "layer": "core",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "core"
+      },
+      "description": "Ceramic indigo 950 shade."
+    },
+    {
       "path": "color.accent.active",
       "type": "color",
       "cssVar": "--todae-color-accent-active",
-      "cssValue": "var(--todae-color-gray-950)",
-      "ref": "color.gray.950",
+      "cssValue": "var(--todae-color-giwa-800)",
+      "ref": "color.giwa.800",
       "layer": "appearance",
       "context": "light",
       "entry": {
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "The accent while pressed."
+      "description": "Light mode ceramic indigo active accent."
     },
     {
       "path": "color.accent.default",
       "type": "color",
       "cssVar": "--todae-color-accent-default",
-      "cssValue": "var(--todae-color-gray-900)",
-      "ref": "color.gray.900",
+      "cssValue": "var(--todae-color-giwa-600)",
+      "ref": "color.giwa.600",
       "layer": "appearance",
       "context": "light",
       "entry": {
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "The brand accent: primary buttons, checked controls and the focus ring. Set with hover, active and on-accent."
+      "description": "Light mode ceramic indigo brand accent."
     },
     {
       "path": "color.accent.hover",
       "type": "color",
       "cssVar": "--todae-color-accent-hover",
-      "cssValue": "var(--todae-color-gray-800)",
-      "ref": "color.gray.800",
+      "cssValue": "var(--todae-color-giwa-700)",
+      "ref": "color.giwa.700",
       "layer": "appearance",
       "context": "light",
       "entry": {
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "The accent while hovered."
+      "description": "Light mode ceramic indigo hover accent."
     },
     {
       "path": "color.accent.soft",
@@ -2113,7 +2267,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Text and icons on the accent. Lc 60 or more on accent default, hover and active."
+      "description": "Text and icons on the light mode ceramic indigo accent (Lc >= 60)."
     },
     {
       "path": "color.status.critical.bg",
@@ -2287,43 +2441,43 @@
       "path": "color.accent.active",
       "type": "color",
       "cssVar": "--todae-color-accent-active",
-      "cssValue": "var(--todae-color-gray-300)",
-      "ref": "color.gray.300",
+      "cssValue": "var(--todae-color-giwa-400)",
+      "ref": "color.giwa.400",
       "layer": "appearance",
       "context": "dark",
       "entry": {
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "The accent while pressed."
+      "description": "Light mode ceramic indigo active accent."
     },
     {
       "path": "color.accent.default",
       "type": "color",
       "cssVar": "--todae-color-accent-default",
-      "cssValue": "var(--todae-color-gray-100)",
-      "ref": "color.gray.100",
+      "cssValue": "var(--todae-color-giwa-200)",
+      "ref": "color.giwa.200",
       "layer": "appearance",
       "context": "dark",
       "entry": {
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "The brand accent: primary buttons, checked controls and the focus ring. Set with hover, active and on-accent."
+      "description": "Light mode ceramic indigo brand accent."
     },
     {
       "path": "color.accent.hover",
       "type": "color",
       "cssVar": "--todae-color-accent-hover",
-      "cssValue": "var(--todae-color-gray-200)",
-      "ref": "color.gray.200",
+      "cssValue": "var(--todae-color-giwa-300)",
+      "ref": "color.giwa.300",
       "layer": "appearance",
       "context": "dark",
       "entry": {
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "The accent while hovered."
+      "description": "Light mode ceramic indigo hover accent."
     },
     {
       "path": "color.accent.soft",
@@ -2911,7 +3065,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Text and icons on the accent. Lc 60 or more on accent default, hover and active."
+      "description": "Text and icons on the light mode ceramic indigo accent (Lc >= 60)."
     },
     {
       "path": "color.status.critical.bg",
@@ -19446,9 +19600,65 @@
       "description": "Drilldown.Viewport and Drilldown.Back: the slide and height change between views, a focused view's ring, and the back glyph."
     },
     {
+      "path": "giwa.brand.accent",
+      "type": "color",
+      "cssVar": "--giwa-brand-accent",
+      "cssValue": "var(--todae-color-accent-default)",
+      "ref": "color.accent.default",
+      "layer": "contract",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "giwaBrand"
+      },
+      "description": "Semantic Giwa brand accent alias resolved to active light/dark ceramic indigo appearance."
+    },
+    {
+      "path": "giwa.brand.font-mono",
+      "type": "fontFamily",
+      "cssVar": "--giwa-brand-font-mono",
+      "cssValue": "var(--todae-font-family-mono)",
+      "ref": "font.family.mono",
+      "layer": "contract",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "giwaBrand"
+      },
+      "description": "Monospace font stack with IBM Plex Mono."
+    },
+    {
+      "path": "giwa.brand.font-sans",
+      "type": "fontFamily",
+      "cssVar": "--giwa-brand-font-sans",
+      "cssValue": "var(--todae-font-family-sans)",
+      "ref": "font.family.sans",
+      "layer": "contract",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "giwaBrand"
+      },
+      "description": "Primary sans-serif font stack with IBM Plex Sans and IBM Plex Sans KR."
+    },
+    {
+      "path": "giwa.brand.on-accent",
+      "type": "color",
+      "cssVar": "--giwa-brand-on-accent",
+      "cssValue": "var(--todae-color-on-accent)",
+      "ref": "color.on-accent",
+      "layer": "contract",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "giwaBrand"
+      },
+      "description": "Semantic foreground color legible over the Giwa brand accent."
+    },
+    {
       "path": "giwa.layout.card",
       "type": "dimension",
-      "cssVar": "--todae-giwa-layout-card",
+      "cssVar": "--giwa-layout-card",
       "cssValue": "var(--todae-space-5)",
       "ref": "space.5",
       "layer": "contract",
@@ -19462,7 +19672,7 @@
     {
       "path": "giwa.layout.group",
       "type": "dimension",
-      "cssVar": "--todae-giwa-layout-group",
+      "cssVar": "--giwa-layout-group",
       "cssValue": "var(--todae-space-3)",
       "ref": "space.3",
       "layer": "contract",
@@ -19476,7 +19686,7 @@
     {
       "path": "giwa.layout.inline",
       "type": "dimension",
-      "cssVar": "--todae-giwa-layout-inline",
+      "cssVar": "--giwa-layout-inline",
       "cssValue": "var(--todae-space-2)",
       "ref": "space.2",
       "layer": "contract",
@@ -19490,7 +19700,7 @@
     {
       "path": "giwa.layout.kicker",
       "type": "dimension",
-      "cssVar": "--todae-giwa-layout-kicker",
+      "cssVar": "--giwa-layout-kicker",
       "cssValue": "var(--todae-space-1)",
       "ref": "space.1",
       "layer": "contract",
@@ -19504,7 +19714,7 @@
     {
       "path": "giwa.layout.page",
       "type": "dimension",
-      "cssVar": "--todae-giwa-layout-page",
+      "cssVar": "--giwa-layout-page",
       "cssValue": "var(--todae-space-8)",
       "ref": "space.8",
       "layer": "contract",
@@ -19518,7 +19728,7 @@
     {
       "path": "giwa.layout.section",
       "type": "dimension",
-      "cssVar": "--todae-giwa-layout-section",
+      "cssVar": "--giwa-layout-section",
       "cssValue": "var(--todae-space-6)",
       "ref": "space.6",
       "layer": "contract",
@@ -19532,7 +19742,7 @@
     {
       "path": "giwa.layout.tight",
       "type": "dimension",
-      "cssVar": "--todae-giwa-layout-tight",
+      "cssVar": "--giwa-layout-tight",
       "cssValue": "var(--todae-space-1)",
       "ref": "space.1",
       "layer": "contract",
@@ -19546,7 +19756,7 @@
     {
       "path": "giwa.type.caption.leading",
       "type": "number",
-      "cssVar": "--todae-giwa-type-caption-leading",
+      "cssVar": "--giwa-type-caption-leading",
       "cssValue": "var(--todae-font-leading-default)",
       "ref": "font.leading.default",
       "layer": "contract",
@@ -19560,7 +19770,7 @@
     {
       "path": "giwa.type.caption.size",
       "type": "dimension",
-      "cssVar": "--todae-giwa-type-caption-size",
+      "cssVar": "--giwa-type-caption-size",
       "cssValue": "var(--todae-font-size-1)",
       "ref": "font.size.1",
       "layer": "contract",
@@ -19574,7 +19784,7 @@
     {
       "path": "giwa.type.caption.weight",
       "type": "fontWeight",
-      "cssVar": "--todae-giwa-type-caption-weight",
+      "cssVar": "--giwa-type-caption-weight",
       "cssValue": "var(--todae-font-weight-regular)",
       "ref": "font.weight.regular",
       "layer": "contract",
@@ -19588,7 +19798,7 @@
     {
       "path": "giwa.type.display.leading",
       "type": "number",
-      "cssVar": "--todae-giwa-type-display-leading",
+      "cssVar": "--giwa-type-display-leading",
       "cssValue": "var(--todae-font-leading-tight)",
       "ref": "font.leading.tight",
       "layer": "contract",
@@ -19602,7 +19812,7 @@
     {
       "path": "giwa.type.display.size",
       "type": "dimension",
-      "cssVar": "--todae-giwa-type-display-size",
+      "cssVar": "--giwa-type-display-size",
       "cssValue": "var(--todae-font-size-6)",
       "ref": "font.size.6",
       "layer": "contract",
@@ -19616,7 +19826,7 @@
     {
       "path": "giwa.type.display.weight",
       "type": "fontWeight",
-      "cssVar": "--todae-giwa-type-display-weight",
+      "cssVar": "--giwa-type-display-weight",
       "cssValue": "var(--todae-font-weight-bold)",
       "ref": "font.weight.bold",
       "layer": "contract",
@@ -19630,7 +19840,7 @@
     {
       "path": "giwa.type.headline.leading",
       "type": "number",
-      "cssVar": "--todae-giwa-type-headline-leading",
+      "cssVar": "--giwa-type-headline-leading",
       "cssValue": "var(--todae-font-leading-tight)",
       "ref": "font.leading.tight",
       "layer": "contract",
@@ -19644,7 +19854,7 @@
     {
       "path": "giwa.type.headline.size",
       "type": "dimension",
-      "cssVar": "--todae-giwa-type-headline-size",
+      "cssVar": "--giwa-type-headline-size",
       "cssValue": "var(--todae-font-size-5)",
       "ref": "font.size.5",
       "layer": "contract",
@@ -19658,7 +19868,7 @@
     {
       "path": "giwa.type.headline.weight",
       "type": "fontWeight",
-      "cssVar": "--todae-giwa-type-headline-weight",
+      "cssVar": "--giwa-type-headline-weight",
       "cssValue": "var(--todae-font-weight-bold)",
       "ref": "font.weight.bold",
       "layer": "contract",
@@ -19672,7 +19882,7 @@
     {
       "path": "giwa.type.title.leading",
       "type": "number",
-      "cssVar": "--todae-giwa-type-title-leading",
+      "cssVar": "--giwa-type-title-leading",
       "cssValue": "var(--todae-font-leading-snug)",
       "ref": "font.leading.snug",
       "layer": "contract",
@@ -19686,7 +19896,7 @@
     {
       "path": "giwa.type.title.size",
       "type": "dimension",
-      "cssVar": "--todae-giwa-type-title-size",
+      "cssVar": "--giwa-type-title-size",
       "cssValue": "var(--todae-font-size-4)",
       "ref": "font.size.4",
       "layer": "contract",
@@ -19700,7 +19910,7 @@
     {
       "path": "giwa.type.title.weight",
       "type": "fontWeight",
-      "cssVar": "--todae-giwa-type-title-weight",
+      "cssVar": "--giwa-type-title-weight",
       "cssValue": "var(--todae-font-weight-medium)",
       "ref": "font.weight.medium",
       "layer": "contract",

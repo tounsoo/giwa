@@ -75,7 +75,12 @@ describe("GiwaProvider", () => {
 
   it("passes THEME_OVERRIDE_TYPES to ThemeProvider so Giwa token overrides emit CSS custom properties", () => {
     const { container } = render(
-      <GiwaProvider overrides={{ "giwa.layout.page": { value: 3, unit: "rem" } }}>
+      <GiwaProvider
+        overrides={{
+          "giwa.layout.page": { value: 3, unit: "rem" },
+          "giwa.brand.accent": { colorSpace: "oklch", components: [0.45, 0.14, 258] },
+        }}
+      >
         <span>Themed</span>
       </GiwaProvider>,
     );
@@ -83,6 +88,9 @@ describe("GiwaProvider", () => {
     const themedEl = container.querySelector("[data-appearance]");
     expect(themedEl).not.toBeNull();
     expect(themedEl?.getAttribute("style")).toContain("--_todae-giwa-layout-page: 3rem");
+    expect(themedEl?.getAttribute("style")).toContain(
+      "--_todae-giwa-brand-accent: oklch(0.45 0.14 258)",
+    );
   });
 });
 

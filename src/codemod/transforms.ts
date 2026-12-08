@@ -36,7 +36,7 @@ export const CODEMOD_TRANSFORMS: readonly CodemodTransformMeta[] = [
   {
     id: "layout-aliases-to-giwa-tokens",
     summary:
-      "Rewrites local --layout-* / --space-layout-* CSS custom properties into --todae-giwa-layout-* tokens.",
+      "Rewrites local --layout-*, --space-layout-*, --app-layout-*, and legacy --todae-giwa-layout-* CSS custom properties into --giwa-layout-* tokens.",
     target: "both",
   },
 ];
@@ -53,7 +53,7 @@ const DESTRUCTIVE_RE =
   /\b(?:delete|remove|destroy|revoke|archive|purge|erase|reset|permanently)\b|삭제|제거|영구|해지|폐기|초기화/i;
 
 const LAYOUT_ALIAS_RE =
-  /(?<![a-zA-Z0-9-])--(?:(?:space|app)-)?layout-(tight|inline|group|kicker|card|section|page)(?![a-zA-Z0-9-])/g;
+  /(?<![a-zA-Z0-9-])--(?:(?:space|app|todae-giwa)-)?layout-(tight|inline|group|kicker|card|section|page)(?![a-zA-Z0-9-])/g;
 
 function detectTsLang(filePath: string): "ts" | "tsx" | "js" | "jsx" | null {
   const ext = extname(filePath).toLowerCase();
@@ -601,9 +601,7 @@ export function transformLayoutAliasesToGiwaTokens(source: string, filePath: str
       const replacedValue = valuePart
         .split(/(\/\*[\s\S]*?\*\/)/g)
         .map((segment) =>
-          segment.startsWith("/*")
-            ? segment
-            : segment.replace(LAYOUT_ALIAS_RE, "--todae-giwa-layout-$1"),
+          segment.startsWith("/*") ? segment : segment.replace(LAYOUT_ALIAS_RE, "--giwa-layout-$1"),
         )
         .join("");
       if (replacedValue !== valuePart) {
@@ -631,7 +629,7 @@ export function transformLayoutAliasesToGiwaTokens(source: string, filePath: str
       const span = getSpan(node);
       if (!span) return;
       const originalSlice = source.slice(span.start, span.end);
-      const nextSlice = originalSlice.replace(LAYOUT_ALIAS_RE, "--todae-giwa-layout-$1");
+      const nextSlice = originalSlice.replace(LAYOUT_ALIAS_RE, "--giwa-layout-$1");
       if (nextSlice !== originalSlice) {
         edits.push({ start: span.start, end: span.end, text: nextSlice });
       }

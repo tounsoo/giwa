@@ -1,6 +1,6 @@
 @media (min-width: 48rem) {
   .card {
-    padding: var(--todae-giwa-layout-card);
+    padding: var(--giwa-layout-card);
     border-width: 1px;
     margin-block-end: 0;
   }

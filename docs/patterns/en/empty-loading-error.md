@@ -29,7 +29,7 @@ Consistent tri-state view handling for asynchronous fetches, permission blocks, 
 
 ## Responsive behavior
 
-- `<Skeleton.Root>` blocks occupy fluid inline width with stack spacing (`--todae-giwa-layout-group`) so layout shifts are minimized when loaded data arrives.
+- `<Skeleton.Root>` blocks occupy fluid inline width with stack spacing (`--giwa-layout-group`) so layout shifts are minimized when loaded data arrives.
 - `<EmptyState>` actions wrap cleanly on small viewports without overflowing horizontally.
 
 ## Do / Don't
