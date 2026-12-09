@@ -3,7 +3,7 @@
 An opinionated, agent-ready product design system layered on `@tounsoo/todae` (**Foundation**).
 
 - **Docs & Theme Playground**: [giwa.omsoo.design](https://giwa.omsoo.design)
-- **Versioning**: `0.x` semver managed by Changesets and automated GitHub Actions npm OIDC publishing; deprecation shims (`warnDeprecatedOnce`) and `@tounsoo/giwa/codemod` transforms remain supported for one minor release before removal.
+- **Versioning**: `0.x` semver managed by Changesets and automated GitHub Actions npm OIDC publishing; deprecation shims (`warnDeprecatedOnce`) and `@tounsoo/giwa/codemod` transforms remain supported for one minor release before removal. See [RELEASING.md](./RELEASING.md) for one-time npm bootstrap and automated release steps.
 - **Workflow Skills**: Uses upstream `mattpocock/skills` and `emilkowalski/skills` (intentionally does not use `tounsoo/home`).
 
 ## Status
