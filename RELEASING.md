@@ -4,7 +4,9 @@
 
 ## One-Time npm Bootstrap (First Publish of `@tounsoo/giwa`)
 
-Because `@tounsoo/giwa` does not exist on npm yet (`404`), npm has no package settings page where a Trusted Publisher can be registered. Run this one-time bootstrap locally after this release-fix PR merges to `main`:
+Because `@tounsoo/giwa` does not exist on npm yet (`404`), npm has no package settings page where a Trusted Publisher can be registered. Run this one-time bootstrap locally after this release-fix setup is on `main`:
+
+> **Note on merge ordering:** Pushing/merging to `main` triggers `.github/workflows/release.yml` (`Version Packages`) immediately. Enable **"Allow GitHub Actions to create and approve pull requests"** (Step 4) **before** merging to avoid an immediate `403` when creating the `"chore: version packages"` PR (or re-run the `Release` workflow after enabling it).
 
 ### 1. Clone merged `main`, install dependencies, verify, and build `dist/`
 
@@ -30,7 +32,7 @@ From the repository root (`giwa/`):
 npm pack --dry-run
 ```
 
-Confirm the tarball summary reports `@tounsoo/giwa` version **`0.0.1`** (`tounsoo-giwa-0.0.1.tgz`, `167` files including `dist/index.mjs`, `dist/index.d.mts`, `dist/cli.mjs`, `dist/tokens.css`, `dist/styles.css`, `manifest.json`, `llms.txt`, `patterns/*`, `skills/*`, and `tokens/generated/tokens.catalog.json`).
+Confirm the tarball summary reports `@tounsoo/giwa` version **`0.0.1`** (`tounsoo-giwa-0.0.1.tgz`, verified at `167` files / `398.3 kB` packed / `2.5 MB` unpacked at `0.0.1` — the exact file count may change if other PRs merge beforehand) containing `dist/index.mjs`, `dist/index.d.mts`, `dist/cli.mjs`, `dist/tokens.css`, `dist/styles.css`, `manifest.json`, `llms.txt`, `patterns/*`, `skills/*`, and `tokens/generated/tokens.catalog.json`, and excluding `RELEASING.md` / `tests/` / `apps/`.
 
 ### 3. Log in and publish `0.0.1` once manually
 
@@ -63,11 +65,11 @@ npm publish --access public
   - `.changeset/tier1-standard-components.md`
 - **Do not** delete or edit those pending changesets, **do not** run `pnpm run changeset:version` locally during the `0.0.1` bootstrap, and **do not** merge the automated `"chore: version packages"` PR (`0.1.0`) until both the manual `0.0.1` publish (Step 3) and Trusted Publisher + `npm-release` setup (Step 4) are complete.
 - Because the manual bootstrap publishes **`0.0.1`** and the pending changesets bump `0.0.1 -> 0.1.0`, the first automated OIDC release after merging `"chore: version packages"` publishes **`0.1.0`** cleanly with **zero version collision**.
-- **Follow-up code note before merging `"chore: version packages"` (`0.1.0`)**: `GIWA_VERSION` in `src/index.ts` (and `version` in `src/lint/adapters/eslint.ts`) is currently `"0.0.1"`, which `tests/smoke.test.ts` asserts matches `package.json`. Once `changeset version` bumps `package.json` to `0.1.0`, `tests/smoke.test.ts` will fail in CI/`pack` until `GIWA_VERSION` reads from `package.json` or is updated to match `0.1.0`.
+- **Follow-up code note before merging `"chore: version packages"` (`0.1.0`)**: `GIWA_VERSION` in `src/index.ts` (`"0.0.1"`) is checked against `package.json` by `tests/smoke.test.ts` (and `version` in `src/lint/adapters/eslint.ts` also carries `"0.0.1"`). Once `changeset version` bumps `package.json` to `0.1.0`, `tests/smoke.test.ts` will fail in CI/`pack` until `GIWA_VERSION` is synced in a browser-safe way (for example, static JSON import or build-time/version-script sync — not runtime `node:fs`, since `src/index.ts` is bundled into browser apps).
 - Optional cleanup after `0.1.0` publishes: `npm deprecate @tounsoo/giwa@0.0.1 "Initial OIDC bootstrap; use >=0.1.0"`.
 
 ## Ongoing Automated Release Flow
 
-1. Feature PRs adding user-facing changes include a changeset created with `pnpm exec changeset`.
+1. Feature PRs adding user-facing changes include a changeset created with `pnpm exec changeset`, followed by `pnpm exec vp fmt --write .changeset/*.md` (since `"format": false` disables Changesets' built-in formatter and CI enforces `vp check --deny-warnings` formatting across `.changeset/*.md`).
 2. Merging a PR with pending changesets to `main` runs `.github/workflows/release.yml` (`Version Packages`), which executes `pnpm run changeset:version` (`changeset version && pnpm run manifest:build && vp fmt --write --no-error-on-unmatched-pattern CHANGELOG.md package.json`) and opens/updates the `"chore: version packages"` PR.
 3. Merging `"chore: version packages"` to `main` (with zero pending changesets) triggers `Verify, Pack & Test (@tounsoo/giwa)` followed by `Publish (@tounsoo/giwa via npm OIDC)`.
