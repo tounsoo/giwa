@@ -706,4 +706,168 @@ describe("Wave 3 Navigation, Overlays & Data Display components", () => {
     expect(vhRef.current).toBeInstanceOf(HTMLSpanElement);
     expect((await axe.run(container)).violations).toEqual([]);
   });
+
+  it("omits blank ARIA attributes, trims whitespace labels, avoids empty Dialog title heading, and enforces single Breadcrumbs current marker", async () => {
+    const coachAnchorRef = createRef<HTMLButtonElement>();
+
+    render(
+      <GiwaProvider locale="ko">
+        <main>
+          <Progress label="" value={10} max={100} data-testid="prog-empty-label" />
+          <Progress label="   " value={20} max={100} data-testid="prog-ws-label" />
+          <Progress aria-label="   " value={30} max={100} data-testid="prog-ws-al" />
+          <Progress aria-labelledby="   " value={40} max={100} data-testid="prog-ws-alb" />
+          <Progress aria-label="  Sync progress  " value={50} max={100} data-testid="prog-trim" />
+
+          <Meter label="" value={10} max={100} data-testid="meter-empty-label" />
+          <Meter label="   " value={20} max={100} data-testid="meter-ws-label" />
+          <Meter aria-label="   " value={30} max={100} data-testid="meter-ws-al" />
+          <Meter aria-labelledby="   " value={40} max={100} data-testid="meter-ws-alb" />
+          <Meter aria-label="  Storage gauge  " value={50} max={100} data-testid="meter-trim" />
+
+          <Breadcrumbs
+            aria-label="   "
+            aria-labelledby="   "
+            items={[
+              { id: "home", label: "홈", href: "/" },
+              { id: "mid", label: "현재 단계", current: true },
+              { id: "tail", label: "다음 링크", href: "/next" },
+            ]}
+          />
+
+          <Pagination
+            page={2}
+            totalPages={5}
+            onPageChange={() => {}}
+            aria-label="   "
+            aria-labelledby="   "
+            previousLabel="   "
+            nextLabel="   "
+          />
+
+          <Dialog open title="" aria-label="  Fallback dialog  " onOpenChange={() => {}}>
+            <p>Fallback dialog body</p>
+          </Dialog>
+
+          <Dialog
+            open
+            title="Primary Title Dialog"
+            aria-label="   "
+            aria-labelledby="   "
+            onOpenChange={() => {}}
+          >
+            <p>Named dialog body</p>
+          </Dialog>
+
+          <Popover
+            defaultOpen
+            triggerLabel="Display panel"
+            triggerAriaLabel="   "
+            aria-label="  Panel Details  "
+          >
+            <p>Panel content</p>
+          </Popover>
+
+          <Tooltip
+            interactive
+            aria-label="   "
+            content="Non-dialog blank label fallback"
+            defaultOpen
+          >
+            {(wire) => <Button {...wire}>Blank AL Tip</Button>}
+          </Tooltip>
+          <Tooltip
+            interactive
+            aria-labelledby="   "
+            content="Non-dialog blank labelled fallback"
+            defaultOpen
+          >
+            {(wire) => <Button {...wire}>Blank ALB Tip</Button>}
+          </Tooltip>
+          <Tooltip interactive aria-label="  Shortcut help  " content="Press Cmd+K" defaultOpen>
+            {(wire) => <Button {...wire}>Trimmed Tip</Button>}
+          </Tooltip>
+
+          <Button ref={coachAnchorRef}>Tip anchor</Button>
+          <Coachmark
+            defaultOpen
+            targetRef={coachAnchorRef}
+            title="Broadcast Tip"
+            aria-label="   "
+            aria-labelledby="   "
+            description="Coachmark body"
+          />
+        </main>
+      </GiwaProvider>,
+    );
+
+    // 1. Progress & Meter: no aria-label="", no whitespace aria-label/aria-labelledby, trimmed valid labels
+    for (const id of [
+      "prog-empty-label",
+      "prog-ws-label",
+      "prog-ws-al",
+      "prog-ws-alb",
+      "meter-empty-label",
+      "meter-ws-label",
+      "meter-ws-al",
+      "meter-ws-alb",
+    ]) {
+      const node = screen.getByTestId(id);
+      expect(node).not.toHaveAttribute("aria-label");
+      expect(node).not.toHaveAttribute("aria-labelledby");
+    }
+    expect(screen.getByTestId("prog-trim")).toHaveAttribute("aria-label", "Sync progress");
+    expect(screen.getByTestId("meter-trim")).toHaveAttribute("aria-label", "Storage gauge");
+
+    // 2. Breadcrumbs: only one aria-current="page", tail stays link, fallback landmark name in KO
+    const breadcrumbNav = screen.getByRole("navigation", { name: "탐색 경로" });
+    expect(breadcrumbNav).not.toHaveAttribute("aria-label", "   ");
+    expect(breadcrumbNav).not.toHaveAttribute("aria-labelledby", "   ");
+    const currentItems = breadcrumbNav.querySelectorAll('[aria-current="page"]');
+    expect(currentItems).toHaveLength(1);
+    expect(currentItems[0]).toHaveTextContent("현재 단계");
+    expect(within(breadcrumbNav).getByRole("link", { name: "다음 링크" })).toHaveAttribute(
+      "href",
+      "/next",
+    );
+
+    // 3. Pagination: fallback landmark name and trimmed KO prev/next labels
+    const pageNav = screen.getByRole("navigation", { name: "페이지 탐색" });
+    expect(pageNav).not.toHaveAttribute("aria-label", "   ");
+    expect(pageNav).not.toHaveAttribute("aria-labelledby", "   ");
+    expect(within(pageNav).getByRole("button", { name: "이전" })).toBeInTheDocument();
+    expect(within(pageNav).getByRole("button", { name: "다음" })).toBeInTheDocument();
+
+    // 4. Dialog: empty title omits empty heading; blank aria-label/labelledby do not clobber Dialog.Title
+    const fallbackDialog = screen.getByRole("dialog", { name: "Fallback dialog" });
+    expect(within(fallbackDialog).queryByRole("heading")).toBeNull();
+    const namedDialog = screen.getByRole("dialog", { name: "Primary Title Dialog" });
+    expect(namedDialog).not.toHaveAttribute("aria-label", "   ");
+    expect(namedDialog).not.toHaveAttribute("aria-labelledby", "   ");
+
+    // 5. Popover: blank triggerAriaLabel omitted so visible triggerLabel names button; aria-label trimmed
+    const popTrigger = screen.getByRole("button", { name: "Display panel" });
+    expect(popTrigger).not.toHaveAttribute("aria-label");
+    expect(screen.getByRole("dialog", { name: "Panel Details" })).toHaveAttribute(
+      "aria-label",
+      "Panel Details",
+    );
+
+    // 6. Tooltip: blank interactive ARIA falls back to non-dialog role="tooltip" without blank attrs; valid aria-label trims
+    expect(screen.getByRole("dialog", { name: "Shortcut help" })).toHaveAttribute(
+      "aria-label",
+      "Shortcut help",
+    );
+    const blankTipEl = screen.getByText("Non-dialog blank label fallback");
+    expect(blankTipEl).toHaveAttribute("role", "tooltip");
+    expect(blankTipEl).not.toHaveAttribute("aria-label");
+    const blankAlbTipEl = screen.getByText("Non-dialog blank labelled fallback");
+    expect(blankAlbTipEl).toHaveAttribute("role", "tooltip");
+    expect(blankAlbTipEl).not.toHaveAttribute("aria-labelledby");
+
+    // 7. Coachmark: blank aria-label/aria-labelledby do not override title's accessible name
+    const coachDialog = screen.getByRole("dialog", { name: "Broadcast Tip" });
+    expect(coachDialog).not.toHaveAttribute("aria-label", "   ");
+    expect(coachDialog).not.toHaveAttribute("aria-labelledby", "   ");
+  });
 });

@@ -27,12 +27,18 @@ export function Dialog({
   closeLabel,
   dismissOnBackdrop = true,
   dismissOnEscape = true,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
   className,
   children,
   ...dialogProps
 }: DialogProps) {
   const { strings } = useGiwa();
   const rootClassName = ["giwa-dialog", className].filter(Boolean).join(" ");
+  const normalizedAriaLabel = ariaLabel?.trim() || undefined;
+  const normalizedAriaLabelledBy = ariaLabelledBy?.trim() || undefined;
+  const hasTitle = hasSlotContent(title);
+  const hasDescription = hasSlotContent(description);
 
   return (
     <TodaeDialog.Root
@@ -40,22 +46,25 @@ export function Dialog({
       role="dialog"
       dismissOnBackdrop={dismissOnBackdrop}
       dismissOnEscape={dismissOnEscape}
+      {...(normalizedAriaLabel ? { "aria-label": normalizedAriaLabel } : {})}
+      {...(normalizedAriaLabelledBy ? { "aria-labelledby": normalizedAriaLabelledBy } : {})}
       className={rootClassName}
     >
-      <TodaeDialog.Header>
-        <div className="giwa-overlay-header__text">
-          <TodaeDialog.Title>{title}</TodaeDialog.Title>
-          {hasSlotContent(description) ? (
-            <TodaeDialog.Description>{description}</TodaeDialog.Description>
+      {hasTitle || hasDescription || showCloseButton ? (
+        <TodaeDialog.Header>
+          {hasTitle || hasDescription ? (
+            <div className="giwa-overlay-header__text">
+              {hasTitle ? <TodaeDialog.Title>{title}</TodaeDialog.Title> : null}
+              {hasDescription ? (
+                <TodaeDialog.Description>{description}</TodaeDialog.Description>
+              ) : null}
+            </div>
           ) : null}
-        </div>
-        {showCloseButton ? (
-          <TodaeDialog.Close
-            type="button"
-            aria-label={closeLabel?.trim() ? closeLabel : strings.close}
-          />
-        ) : null}
-      </TodaeDialog.Header>
+          {showCloseButton ? (
+            <TodaeDialog.Close type="button" aria-label={closeLabel?.trim() || strings.close} />
+          ) : null}
+        </TodaeDialog.Header>
+      ) : null}
       <TodaeDialog.Body>{children}</TodaeDialog.Body>
       {hasSlotContent(footer) ? <TodaeDialog.Footer>{footer}</TodaeDialog.Footer> : null}
     </TodaeDialog.Root>

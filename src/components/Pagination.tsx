@@ -24,6 +24,8 @@ export function Pagination({
   boundaries,
   previousLabel,
   nextLabel,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
   className,
   children: _children,
   ...rest
@@ -52,16 +54,25 @@ export function Pagination({
   }
 
   const rootClassName = ["giwa-pagination", className].filter(Boolean).join(" ");
+  const normalizedAriaLabel = ariaLabel?.trim() || undefined;
+  const normalizedAriaLabelledBy = ariaLabelledBy?.trim() || undefined;
+  const resolvedPreviousLabel = previousLabel?.trim() || strings.previousPage;
+  const resolvedNextLabel = nextLabel?.trim() || strings.nextPage;
 
   return (
-    <TodaePagination.Root className={rootClassName} {...rest}>
+    <TodaePagination.Root
+      className={rootClassName}
+      {...rest}
+      {...(normalizedAriaLabel ? { "aria-label": normalizedAriaLabel } : {})}
+      {...(normalizedAriaLabelledBy ? { "aria-labelledby": normalizedAriaLabelledBy } : {})}
+    >
       <TodaePagination.Item>
         <button
           type="button"
           aria-disabled={currentPage <= 1 ? "true" : undefined}
           onClick={() => goTo(currentPage - 1)}
         >
-          {previousLabel ?? strings.previousPage}
+          {resolvedPreviousLabel}
         </button>
       </TodaePagination.Item>
 
@@ -87,7 +98,7 @@ export function Pagination({
           aria-disabled={currentPage >= total ? "true" : undefined}
           onClick={() => goTo(currentPage + 1)}
         >
-          {nextLabel ?? strings.nextPage}
+          {resolvedNextLabel}
         </button>
       </TodaePagination.Item>
     </TodaePagination.Root>

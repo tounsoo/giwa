@@ -196,26 +196,43 @@ function InteractiveTooltip(props: TooltipInteractiveProps) {
       "aria-labelledby": _alb,
       ...nativeProps
     } = props;
+    const trimmedAriaLabel = ariaLabel.trim();
 
     return (
       <>
         {children(tooltip.getTriggerProps())}
-        <TodaeTooltip.Root
-          {...nativeProps}
-          id={wire.id}
-          open={wire.open}
-          warm={wire.warm}
-          interactive={wire.interactive}
-          ref={mergedRef}
-          style={mergedStyle}
-          onPointerEnter={wire.onPointerEnter}
-          onPointerLeave={wire.onPointerLeave}
-          aria-label={ariaLabel}
-          hidden={!wire.open || undefined}
-          className={rootClassName}
-        >
-          {content}
-        </TodaeTooltip.Root>
+        {trimmedAriaLabel.length > 0 ? (
+          <TodaeTooltip.Root
+            {...nativeProps}
+            id={wire.id}
+            open={wire.open}
+            warm={wire.warm}
+            interactive={wire.interactive}
+            ref={mergedRef}
+            style={mergedStyle}
+            onPointerEnter={wire.onPointerEnter}
+            onPointerLeave={wire.onPointerLeave}
+            aria-label={trimmedAriaLabel}
+            hidden={!wire.open || undefined}
+            className={rootClassName}
+          >
+            {content}
+          </TodaeTooltip.Root>
+        ) : (
+          <TodaeTooltip.Root
+            {...nativeProps}
+            id={wire.id}
+            open={wire.open}
+            warm={wire.warm}
+            interactive={false}
+            ref={mergedRef}
+            style={mergedStyle}
+            hidden={!wire.open || undefined}
+            className={rootClassName}
+          >
+            {content}
+          </TodaeTooltip.Root>
+        )}
       </>
     );
   }
@@ -239,26 +256,43 @@ function InteractiveTooltip(props: TooltipInteractiveProps) {
     "aria-labelledby": ariaLabelledBy,
     ...nativeProps
   } = props;
+  const trimmedAriaLabelledBy = ariaLabelledBy?.trim() ?? "";
 
   return (
     <>
       {children(tooltip.getTriggerProps())}
-      <TodaeTooltip.Root
-        {...nativeProps}
-        id={wire.id}
-        open={wire.open}
-        warm={wire.warm}
-        interactive={wire.interactive}
-        ref={mergedRef}
-        style={mergedStyle}
-        onPointerEnter={wire.onPointerEnter}
-        onPointerLeave={wire.onPointerLeave}
-        aria-labelledby={ariaLabelledBy}
-        hidden={!wire.open || undefined}
-        className={rootClassName}
-      >
-        {content}
-      </TodaeTooltip.Root>
+      {trimmedAriaLabelledBy.length > 0 ? (
+        <TodaeTooltip.Root
+          {...nativeProps}
+          id={wire.id}
+          open={wire.open}
+          warm={wire.warm}
+          interactive={wire.interactive}
+          ref={mergedRef}
+          style={mergedStyle}
+          onPointerEnter={wire.onPointerEnter}
+          onPointerLeave={wire.onPointerLeave}
+          aria-labelledby={trimmedAriaLabelledBy}
+          hidden={!wire.open || undefined}
+          className={rootClassName}
+        >
+          {content}
+        </TodaeTooltip.Root>
+      ) : (
+        <TodaeTooltip.Root
+          {...nativeProps}
+          id={wire.id}
+          open={wire.open}
+          warm={wire.warm}
+          interactive={false}
+          ref={mergedRef}
+          style={mergedStyle}
+          hidden={!wire.open || undefined}
+          className={rootClassName}
+        >
+          {content}
+        </TodaeTooltip.Root>
+      )}
     </>
   );
 }
