@@ -1,14 +1,15 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Button, Nav } from "@tounsoo/todae";
 import axe from "axe-core";
 import { useState } from "react";
 import { describe, expect, it } from "vite-plus/test";
 import {
   AppShell,
+  Button,
   DataTable,
   FilterBar,
   GiwaProvider,
+  Nav,
   PageHeader,
   StatusBadge,
   type DataTableColumn,
@@ -111,17 +112,18 @@ describe("Composite blocks (AppShell, DataTable, FilterBar)", () => {
           <AppShell
             data-testid="giwa-shell"
             brand="Giwa Studio"
-            headerActions={<Button.Root variant="secondary">Account</Button.Root>}
+            headerActions={<Button variant="secondary">Account</Button>}
             sidebar={
-              <Nav.Root aria-label="Workspace">
-                <Nav.Group label="Content">
-                  <Nav.Item>
-                    <Nav.Link href="#sermons" aria-current="page">
-                      Sermons
-                    </Nav.Link>
-                  </Nav.Item>
-                </Nav.Group>
-              </Nav.Root>
+              <Nav
+                aria-label="Workspace"
+                groups={[
+                  {
+                    id: "content",
+                    label: "Content",
+                    items: [{ id: "sermons", label: "Sermons", href: "#sermons", current: true }],
+                  },
+                ]}
+              />
             }
           >
             <h1>Sermon Queue</h1>
@@ -161,15 +163,10 @@ describe("Composite blocks (AppShell, DataTable, FilterBar)", () => {
           <AppShell
             brand="기와 콘솔"
             sidebar={
-              <Nav.Root aria-label="주 탐색">
-                <Nav.Group>
-                  <Nav.Item>
-                    <Nav.Link href="#home" aria-current="page">
-                      홈
-                    </Nav.Link>
-                  </Nav.Item>
-                </Nav.Group>
-              </Nav.Root>
+              <Nav
+                aria-label="주 탐색"
+                items={[{ id: "home", label: "홈", href: "#home", current: true }]}
+              />
             }
           >
             <h1>작업 현황</h1>
@@ -230,9 +227,9 @@ describe("Composite blocks (AppShell, DataTable, FilterBar)", () => {
             pageSize={2}
             bulkActions={(selectedKeys, clear) =>
               selectedKeys.length > 0 ? (
-                <Button.Root variant="secondary" onClick={clear}>
+                <Button variant="secondary" onClick={clear}>
                   {`Clear (${selectedKeys.length})`}
-                </Button.Root>
+                </Button>
               ) : null
             }
           />

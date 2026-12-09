@@ -23,7 +23,7 @@ Use this skill when initializing or auditing a product application consuming `@t
      return <GiwaProvider locale="en">{children}</GiwaProvider>;
    }
    ```
-   All 61 Giwa components (providers, typography, layout, actions, forms, feedback, navigation, overlays, and data display) and essential provider types (`Appearance`, `Density`, `Motion`, `Strings`, `ThemeOverride`) are exported directly from `@tounsoo/giwa` with zero raw `@tounsoo/todae` pass-through namespaces.
+   All 61 Giwa components (providers, typography, layout, actions, forms, feedback, navigation, overlays, and data display) and essential contract types (`Appearance`, `Density`, `Motion`, `Strings`, `ThemeOverride`, `ThemeColorValue`, `ThemeDimensionValue`, `ThemeFontFamilyValue`, `ComboboxFilterOptions`, `ComboboxCloseReason`) are exported directly from `@tounsoo/giwa` with zero raw `@tounsoo/todae` pass-through namespaces.
 4. **Enable linting in `vite.config.ts`**:
    ```ts
    import { defineConfig } from "vite-plus";

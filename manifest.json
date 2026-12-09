@@ -4967,7 +4967,7 @@
         },
         {
           "name": "max",
-          "type": "number",
+          "type": "number | string",
           "required": false,
           "description": "Maximum completion bound."
         },
@@ -5028,13 +5028,13 @@
         },
         {
           "name": "min",
-          "type": "number",
+          "type": "number | string",
           "required": false,
           "description": "Lower gauge bound."
         },
         {
           "name": "max",
-          "type": "number",
+          "type": "number | string",
           "required": false,
           "description": "Upper gauge bound."
         },

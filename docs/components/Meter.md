@@ -17,4 +17,4 @@ import { Meter } from "@tounsoo/giwa";
 ## Props & Rules
 
 - `value: number` (required) and requires exactly one of `label`, `aria-label`, or `aria-labelledby` (direct `children` disallowed).
-- Supports native `<meter>` bounds: `min`, `max`, `low`, `high`, `optimum`, plus optional `valueLabel?: ReactNode`.
+- Supports native `<meter>` bounds: `min?: number | string`, `max?: number | string`, `low?: number`, `high?: number`, `optimum?: number`, plus optional `valueLabel?: ReactNode`.
