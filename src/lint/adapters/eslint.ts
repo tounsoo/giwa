@@ -1,4 +1,5 @@
 import type { ESLint, Linter, Rule } from "eslint";
+import { GIWA_PACKAGE_NAME, GIWA_VERSION } from "../../version";
 import { GIWA_RULES } from "../core/registry";
 import { lintTsSource } from "../core/ts-rules";
 import type { GiwaRuleId, GiwaRuleMeta } from "../core/types";
@@ -55,8 +56,8 @@ for (const meta of TS_RULES) {
 
 export const giwaEslintPlugin: ESLint.Plugin = {
   meta: {
-    name: "@tounsoo/giwa",
-    version: "0.0.1",
+    name: GIWA_PACKAGE_NAME,
+    version: GIWA_VERSION,
   },
   rules: ruleEntries,
 };

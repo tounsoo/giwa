@@ -32,7 +32,7 @@ From the repository root (`giwa/`):
 npm pack --dry-run
 ```
 
-Confirm the tarball summary reports `@tounsoo/giwa` version **`0.0.1`** (`tounsoo-giwa-0.0.1.tgz`, verified at `167` files / `398.3 kB` packed / `2.5 MB` unpacked at `0.0.1` — the exact file count may change if other PRs merge beforehand) containing `dist/index.mjs`, `dist/index.d.mts`, `dist/cli.mjs`, `dist/tokens.css`, `dist/styles.css`, `manifest.json`, `llms.txt`, `patterns/*`, `skills/*`, and `tokens/generated/tokens.catalog.json`, and excluding `RELEASING.md` / `tests/` / `apps/`.
+Confirm the tarball summary reports `@tounsoo/giwa` version **`0.0.1`** (`tounsoo-giwa-0.0.1.tgz`, verified at `169` files / `396.9 kB` packed / `2.5 MB` unpacked at `0.0.1` — the exact file count may change if other PRs merge beforehand) containing `dist/index.mjs`, `dist/index.d.mts`, `dist/cli.mjs`, `dist/tokens.css`, `dist/styles.css`, `manifest.json`, `llms.txt`, `patterns/*`, `skills/*`, and `tokens/generated/tokens.catalog.json`, and excluding `RELEASING.md` / `tests/` / `apps/`.
 
 ### 3. Log in and publish `0.0.1` once manually
 
@@ -65,7 +65,7 @@ npm publish --access public
   - `.changeset/tier1-standard-components.md`
 - **Do not** delete or edit those pending changesets, **do not** run `pnpm run changeset:version` locally during the `0.0.1` bootstrap, and **do not** merge the automated `"chore: version packages"` PR (`0.1.0`) until both the manual `0.0.1` publish (Step 3) and Trusted Publisher + `npm-release` setup (Step 4) are complete.
 - Because the manual bootstrap publishes **`0.0.1`** and the pending changesets bump `0.0.1 -> 0.1.0`, the first automated OIDC release after merging `"chore: version packages"` publishes **`0.1.0`** cleanly with **zero version collision**.
-- **Follow-up code note before merging `"chore: version packages"` (`0.1.0`)**: `GIWA_VERSION` in `src/index.ts` (`"0.0.1"`) is checked against `package.json` by `tests/smoke.test.ts` (and `version` in `src/lint/adapters/eslint.ts` also carries `"0.0.1"`). Once `changeset version` bumps `package.json` to `0.1.0`, `tests/smoke.test.ts` will fail in CI/`pack` until `GIWA_VERSION` is synced in a browser-safe way (for example, static JSON import or build-time/version-script sync — not runtime `node:fs`, since `src/index.ts` is bundled into browser apps).
+- **Version sync guarantee**: `GIWA_VERSION` (`src/index.ts`) and `giwaEslintPlugin.meta.version` (`src/lint/adapters/eslint.ts`) are derived from `package.json` via `src/version.ts` (tree-shaken by Rolldown into plain string constants with zero runtime `package.json` bloat) and verified against `package.json` by `tests/smoke.test.ts`, so bumping to `0.1.0` requires no manual version edits.
 - Optional cleanup after `0.1.0` publishes: `npm deprecate @tounsoo/giwa@0.0.1 "Initial OIDC bootstrap; use >=0.1.0"`.
 
 ## Ongoing Automated Release Flow

@@ -1,5 +1,4 @@
-export const GIWA_PACKAGE_NAME = "@tounsoo/giwa";
-export const GIWA_VERSION = "0.0.1";
+export { GIWA_PACKAGE_NAME, GIWA_VERSION } from "./version";
 
 export { AppShell, type AppShellProps } from "./components/AppShell";
 export {
