@@ -22,4 +22,5 @@ events:
 metrics:
   turns: 1
   lint_or_type_errors_from_todae: 1
+  lines_in_giwa_wrapper: 0
 ```

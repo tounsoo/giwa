@@ -21,7 +21,7 @@ import {
   TextInput,
   type GiwaLocale,
 } from "@tounsoo/giwa";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { formatOklchCss } from "../lib/apca";
 import {
   buildCssExport,
@@ -71,6 +71,29 @@ export function ThemePlayground({ locale, appearance }: ThemePlaygroundProps) {
   const [exportTab, setExportTab] = useState<ExportFormat>("dtcg");
   const [sampleText, setSampleText] = useState("Ceramic Indigo — 기와 디자인 시스템");
   const [sampleSwitch, setSampleSwitch] = useState(true);
+  const hasManualLocaleRef = useRef(false);
+  const hasManualAppearanceRef = useRef(false);
+  const revokeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    if (locale === undefined && !hasManualLocaleRef.current) {
+      setPreviewLocale(docs.locale);
+    }
+  }, [docs.locale, locale]);
+
+  useEffect(() => {
+    if (appearance === undefined && !hasManualAppearanceRef.current) {
+      setPreviewAppearance(docs.resolvedAppearance);
+    }
+  }, [appearance, docs.resolvedAppearance]);
+
+  useEffect(() => {
+    return () => {
+      if (revokeTimerRef.current !== null) {
+        clearTimeout(revokeTimerRef.current);
+      }
+    };
+  }, []);
 
   const scale = useMemo(
     () => generateBrandScale(state.accentHue, state.accentChroma),
@@ -105,43 +128,56 @@ export function ThemePlayground({ locale, appearance }: ThemePlaygroundProps) {
     }));
   }
 
+  const downloadFilename = `giwa-tokens-${state.presetId}.json`;
+
   function handleDownloadDtcg() {
     const blob = new Blob([`${dtcgJson}\n`], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `giwa-tokens-${state.presetId}.json`;
+    link.download = downloadFilename;
     document.body.append(link);
     link.click();
     link.remove();
-    URL.revokeObjectURL(url);
+    if (revokeTimerRef.current !== null) {
+      clearTimeout(revokeTimerRef.current);
+    }
+    revokeTimerRef.current = setTimeout(() => {
+      URL.revokeObjectURL(url);
+      revokeTimerRef.current = null;
+    }, 1000);
   }
+
+  const isKo = previewLocale === "ko";
 
   return (
     <Stack gap="section">
       <Grid minItemSize="22rem" gap="section">
         <Stack gap="card">
           <Card
-            title={
-              previewLocale === "ko" ? "브랜드 프리셋 & 색상 스케일" : "Brand Presets & OKLCH Scale"
-            }
+            title={isKo ? "브랜드 프리셋 & 색상 스케일" : "Brand Presets & OKLCH Scale"}
             headerActions={
               <Button
                 type="button"
                 variant="secondary"
                 onClick={() => setState(DEFAULT_PLAYGROUND_STATE)}
               >
-                Reset tokens
+                {isKo ? "토큰 초기화" : "Reset tokens"}
               </Button>
             }
           >
             <Stack gap="normal">
-              <div className="giwa-docs-preset-row" role="group" aria-label="Theme presets">
+              <div
+                className="giwa-docs-preset-row"
+                role="group"
+                aria-label={isKo ? "테마 프리셋" : "Theme presets"}
+              >
                 {PLAYGROUND_PRESETS.map((preset) => (
                   <Button
                     key={preset.id}
                     type="button"
                     variant={state.presetId === preset.id ? "primary" : "secondary"}
+                    aria-pressed={state.presetId === preset.id}
                     onClick={() =>
                       setState((prev) => ({
                         ...prev,
@@ -152,7 +188,7 @@ export function ThemePlayground({ locale, appearance }: ThemePlaygroundProps) {
                       }))
                     }
                   >
-                    {preset.name}
+                    {isKo ? `${preset.koName} (${preset.name})` : preset.name}
                   </Button>
                 ))}
               </div>
@@ -160,14 +196,14 @@ export function ThemePlayground({ locale, appearance }: ThemePlaygroundProps) {
               <div className="giwa-docs-slider-group">
                 <div className="giwa-docs-slider-header">
                   <Text textRole="label" as="span">
-                    Brand Hue (OKLCH)
+                    {isKo ? "브랜드 색상 (OKLCH Hue)" : "Brand Hue (OKLCH)"}
                   </Text>
                   <Text textRole="caption" as="span" className="giwa-docs-mono">
                     {`${String(state.accentHue)}°`}
                   </Text>
                 </div>
                 <Slider
-                  aria-label="Brand Hue (OKLCH)"
+                  aria-label={isKo ? "브랜드 색상 (OKLCH Hue)" : "Brand Hue (OKLCH)"}
                   min={0}
                   max={360}
                   step={1}
@@ -179,14 +215,14 @@ export function ThemePlayground({ locale, appearance }: ThemePlaygroundProps) {
               <div className="giwa-docs-slider-group">
                 <div className="giwa-docs-slider-header">
                   <Text textRole="label" as="span">
-                    Brand Chroma
+                    {isKo ? "브랜드 채도 (OKLCH Chroma)" : "Brand Chroma"}
                   </Text>
                   <Text textRole="caption" as="span" className="giwa-docs-mono">
                     {state.accentChroma.toFixed(3)}
                   </Text>
                 </div>
                 <Slider
-                  aria-label="Brand Chroma"
+                  aria-label={isKo ? "브랜드 채도 (OKLCH Chroma)" : "Brand Chroma"}
                   min={0.02}
                   max={0.2}
                   step={0.005}
@@ -198,11 +234,17 @@ export function ThemePlayground({ locale, appearance }: ThemePlaygroundProps) {
               <GiwaProvider appearance={previewAppearance} overrides={overrides}>
                 <div
                   className="giwa-docs-swatch-strip"
-                  aria-label="Generated 11-step --todae-color-giwa scale"
+                  role="list"
+                  aria-label={
+                    isKo
+                      ? "생성된 11단계 --todae-color-giwa 스케일"
+                      : "Generated 11-step --todae-color-giwa scale"
+                  }
                 >
                   {SCALE_STEPS.map((step) => (
                     <div
                       key={step}
+                      role="listitem"
                       className={`giwa-docs-swatch giwa-docs-swatch--${step}`}
                       title={`--todae-color-giwa-${step}: ${formatOklchCss(scale[step])}`}
                     >
@@ -223,9 +265,18 @@ export function ThemePlayground({ locale, appearance }: ThemePlaygroundProps) {
             </Stack>
           </Card>
 
-          <Card title="Typography & Layout Tokens (--giwa-brand-*, --giwa-type-*, --giwa-layout-*)">
+          <Card
+            title={
+              isKo
+                ? "타이포그래피 & 레이아웃 토큰 (--giwa-brand-*, --giwa-type-*, --giwa-layout-*)"
+                : "Typography & Layout Tokens (--giwa-brand-*, --giwa-type-*, --giwa-layout-*)"
+            }
+          >
             <Stack gap="normal">
-              <FormField label="Korean / English Font Pairing" name="font-preset">
+              <FormField
+                label={isKo ? "한글 / 영문 글꼴 조합" : "Korean / English Font Pairing"}
+                name="font-preset"
+              >
                 <Select
                   value={state.fontPreset}
                   onValueChange={(next) => {
@@ -241,7 +292,10 @@ export function ThemePlayground({ locale, appearance }: ThemePlaygroundProps) {
                 />
               </FormField>
 
-              <FormField label="Layout Role Scale" name="layout-scale">
+              <FormField
+                label={isKo ? "레이아웃 여백 스케일" : "Layout Role Scale"}
+                name="layout-scale"
+              >
                 <Select
                   value={state.layoutScale}
                   onValueChange={(next) => {
@@ -267,7 +321,7 @@ export function ThemePlayground({ locale, appearance }: ThemePlaygroundProps) {
                   </Text>
                 </div>
                 <Slider
-                  aria-label="Layout card spacing (rem)"
+                  aria-label={isKo ? "카드 간격 (rem)" : "Layout card spacing (rem)"}
                   min={0.75}
                   max={2}
                   step={0.125}
@@ -286,7 +340,7 @@ export function ThemePlayground({ locale, appearance }: ThemePlaygroundProps) {
                   </Text>
                 </div>
                 <Slider
-                  aria-label="Layout section spacing (rem)"
+                  aria-label={isKo ? "섹션 간격 (rem)" : "Layout section spacing (rem)"}
                   min={1}
                   max={2.5}
                   step={0.125}
@@ -307,7 +361,7 @@ export function ThemePlayground({ locale, appearance }: ThemePlaygroundProps) {
                   </Text>
                 </div>
                 <Slider
-                  aria-label="Headline font size (rem)"
+                  aria-label={isKo ? "헤드라인 글꼴 크기 (rem)" : "Headline font size (rem)"}
                   min={1.25}
                   max={2.25}
                   step={0.125}
@@ -320,25 +374,39 @@ export function ThemePlayground({ locale, appearance }: ThemePlaygroundProps) {
         </Stack>
 
         <Card
-          title="Live @tounsoo/giwa Preview"
-          description="Rendered inside <GiwaProvider overrides={...}> without leaving docs shell context."
+          title={isKo ? "실시간 @tounsoo/giwa 미리보기" : "Live @tounsoo/giwa Preview"}
+          description={
+            isKo
+              ? "문서 셸 컨텍스트를 유지한 채 <GiwaProvider overrides={...}>로 격리 렌더링됩니다."
+              : "Rendered inside <GiwaProvider overrides={...}> without leaving docs shell context."
+          }
           headerActions={
             <div className="giwa-docs-canvas-controls">
               <Button
                 type="button"
                 variant="secondary"
-                onClick={() => setPreviewLocale((prev) => (prev === "en" ? "ko" : "en"))}
+                onClick={() => {
+                  hasManualLocaleRef.current = true;
+                  setPreviewLocale((prev) => (prev === "en" ? "ko" : "en"));
+                }}
               >
                 {previewLocale === "en" ? "한국어 (KO)" : "English (EN)"}
               </Button>
               <Button
                 type="button"
                 variant="secondary"
-                onClick={() =>
-                  setPreviewAppearance((prev) => (prev === "light" ? "dark" : "light"))
-                }
+                onClick={() => {
+                  hasManualAppearanceRef.current = true;
+                  setPreviewAppearance((prev) => (prev === "light" ? "dark" : "light"));
+                }}
               >
-                {previewAppearance === "light" ? "Switch to Dark" : "Switch to Light"}
+                {previewAppearance === "light"
+                  ? isKo
+                    ? "다크 모드로 전환"
+                    : "Switch to Dark"
+                  : isKo
+                    ? "라이트 모드로 전환"
+                    : "Switch to Light"}
               </Button>
             </div>
           }
@@ -352,12 +420,10 @@ export function ThemePlayground({ locale, appearance }: ThemePlaygroundProps) {
             <Stack gap="normal">
               <PageHeader
                 headingLevel="h2"
-                kicker={previewLocale === "ko" ? "토큰 미리보기" : "TOKEN PREVIEW"}
-                title={
-                  previewLocale === "ko" ? "기와 (Giwa) 실시간 테마" : "Bilingual Giwa Surface"
-                }
+                kicker={isKo ? "토큰 미리보기" : "TOKEN PREVIEW"}
+                title={isKo ? "기와 (Giwa) 실시간 테마" : "Bilingual Giwa Surface"}
                 description={
-                  previewLocale === "ko"
+                  isKo
                     ? "IBM Plex Sans 및 IBM Plex Sans KR과 --giwa-* 레이아웃 토큰이 즉시 반영됩니다."
                     : "IBM Plex Sans + IBM Plex Sans KR typography and --giwa-* spacing roles update live."
                 }
@@ -366,22 +432,18 @@ export function ThemePlayground({ locale, appearance }: ThemePlaygroundProps) {
 
               <Banner
                 tone="info"
-                title={
-                  previewLocale === "ko"
-                    ? "브랜드 액센트 & APCA 검증"
-                    : "Brand Accent & APCA Contrast"
-                }
+                title={isKo ? "브랜드 액센트 & APCA 검증" : "Brand Accent & APCA Contrast"}
                 description={
-                  previewLocale === "ko"
+                  isKo
                     ? `현재 ${previewAppearance === "dark" ? "다크" : "라이트"} 모드 대비 점수: ${(previewAppearance === "dark" ? contrast.dark.lc : contrast.light.lc).toFixed(1)} Lc`
                     : `Active ${previewAppearance} mode contrast ratio: ${(previewAppearance === "dark" ? contrast.dark.lc : contrast.light.lc).toFixed(1)} Lc`
                 }
               />
 
               <FormField
-                label={previewLocale === "ko" ? "이중 언어 샘플 텍스트" : "Bilingual Sample Text"}
+                label={isKo ? "이중 언어 샘플 텍스트" : "Bilingual Sample Text"}
                 description={
-                  previewLocale === "ko"
+                  isKo
                     ? "한글과 영문 자간 및 행간 균형을 확인합니다."
                     : "Verify Hangul and Latin optical balance."
                 }
@@ -390,13 +452,11 @@ export function ThemePlayground({ locale, appearance }: ThemePlaygroundProps) {
               </FormField>
 
               <Switch checked={sampleSwitch} onCheckedChange={setSampleSwitch}>
-                {previewLocale === "ko"
-                  ? "엄격한 APCA 대비 검사 활성화"
-                  : "Enable strict APCA contrast check"}
+                {isKo ? "엄격한 APCA 대비 검사 활성화" : "Enable strict APCA contrast check"}
               </Switch>
 
               <Progress
-                label={previewLocale === "ko" ? "토큰 커버리지" : "Token coverage"}
+                label={isKo ? "토큰 커버리지" : "Token coverage"}
                 value={100}
                 max={100}
                 valueLabel="100%"
@@ -404,13 +464,13 @@ export function ThemePlayground({ locale, appearance }: ThemePlaygroundProps) {
 
               <div className="giwa-docs-preview-actions">
                 <Button type="button" variant="primary">
-                  {previewLocale === "ko" ? "기본 액션 (Primary)" : "Primary Action"}
+                  {isKo ? "기본 액션 (Primary)" : "Primary Action"}
                 </Button>
                 <Button type="button" variant="secondary">
-                  {previewLocale === "ko" ? "보조 액션" : "Secondary Action"}
+                  {isKo ? "보조 액션" : "Secondary Action"}
                 </Button>
                 <Button type="button" variant="critical">
-                  {previewLocale === "ko" ? "위험 액션" : "Critical Action"}
+                  {isKo ? "위험 액션" : "Critical Action"}
                 </Button>
               </div>
 
@@ -441,18 +501,28 @@ export function ThemePlayground({ locale, appearance }: ThemePlaygroundProps) {
       </Grid>
 
       <Card
-        title="Token Export (DTCG 2025.10 / --giwa-* CSS / GiwaProvider)"
+        title={
+          isKo
+            ? "토큰 내보내기 (DTCG 2025.10 / --giwa-* CSS / GiwaProvider)"
+            : "Token Export (DTCG 2025.10 / --giwa-* CSS / GiwaProvider)"
+        }
         headerActions={
           <div className="giwa-docs-canvas-controls">
-            <CopyButton text={activeExportText} label="Copy export" ariaLabel="Copy token export" />
+            <CopyButton
+              text={activeExportText}
+              label={isKo ? "토큰 내보내기 복사" : "Copy token export"}
+              ariaLabel={isKo ? "토큰 내보내기 복사" : "Copy token export"}
+              copiedLabel={isKo ? "복사됨" : "Copied"}
+              failedLabel={isKo ? "복사 실패" : "Copy failed"}
+            />
             <Button type="button" variant="primary" onClick={handleDownloadDtcg}>
-              Download giwa-tokens.json
+              {isKo ? `${downloadFilename} 다운로드` : `Download ${downloadFilename}`}
             </Button>
           </div>
         }
       >
         <Tabs
-          listLabel="Token export format"
+          listLabel={isKo ? "토큰 내보내기 형식" : "Token export format"}
           value={exportTab}
           onValueChange={(next) => {
             if (isExportFormat(next)) {

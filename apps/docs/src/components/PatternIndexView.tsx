@@ -2,10 +2,11 @@
 
 import { Badge, Card, Grid, Link, PageHeader, Stack, Text } from "@tounsoo/giwa";
 import NextLink from "next/link";
+import type { ExampleId } from "../lib/exampleRegistry";
 import { useDocs } from "./DocsShell";
 
 export interface PatternSummaryItem {
-  readonly id: string;
+  readonly id: ExampleId;
   readonly tier: "v0" | "v1";
   readonly title: { readonly en: string; readonly ko: string };
   readonly summary: string;

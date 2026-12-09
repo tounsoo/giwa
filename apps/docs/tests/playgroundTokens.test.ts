@@ -69,15 +69,29 @@ describe("Theme Playground token engine", () => {
     expect(dtcg.giwa.type.display.weight.$type).toBe("fontWeight");
   });
 
-  it("emits --giwa-* CSS variables and GiwaProvider JSX snippet", () => {
-    const css = buildCssExport(DEFAULT_PLAYGROUND_STATE);
+  it("emits --giwa-* / --_giwa-* CSS variables and strict TypeScript GiwaProvider snippet", () => {
+    const css = buildCssExport({
+      ...DEFAULT_PLAYGROUND_STATE,
+      fontPreset: "system",
+    });
+    expect(css).toContain("--_giwa-layout-section:");
+    expect(css).toContain("[data-density],");
+    expect(css).toContain("[data-motion] {");
     expect(css).toContain("--giwa-brand-accent:");
     expect(css).toContain("--giwa-layout-section:");
     expect(css).toContain("--giwa-type-headline-size:");
+    expect(css).toContain("--todae-font-family-sans:");
+    expect(css).toContain(", -apple-system,");
+    expect(css).not.toContain('"-apple-system"');
     expect(css).not.toContain("--todae-giwa-");
 
     const snippet = buildProviderSnippet(DEFAULT_PLAYGROUND_STATE, "light");
-    expect(snippet).toContain('import { GiwaProvider } from "@tounsoo/giwa"');
+    expect(snippet).toContain(
+      'import { GiwaProvider, type GiwaThemeOverrides } from "@tounsoo/giwa"',
+    );
+    expect(snippet).toContain('import type { ReactNode } from "react"');
+    expect(snippet).toContain("const themeOverrides: GiwaThemeOverrides =");
+    expect(snippet).toContain("readonly children: ReactNode");
     expect(snippet).toContain("<GiwaProvider");
     expect(snippet).toContain('"giwa.layout.section"');
   });

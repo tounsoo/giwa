@@ -106,7 +106,7 @@
 
   .giwa-docs-swatch-strip {
     display: grid;
-    grid-template-columns: repeat(11, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(var(--giwa-layout-page), 1fr));
     gap: var(--giwa-layout-tight);
   }
 

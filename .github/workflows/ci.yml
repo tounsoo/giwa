@@ -35,6 +35,7 @@ jobs:
           cache: true
       - run: pnpm exec vp pack
       - run: node dist/cli.mjs lint apps/docs/src
+      - run: pnpm --filter @tounsoo/giwa-docs lint
       - run: pnpm --filter @tounsoo/giwa-docs typecheck
       - run: pnpm --filter @tounsoo/giwa-docs exec vp test
       - run: pnpm --filter @tounsoo/giwa-docs build
@@ -52,7 +53,7 @@ jobs:
           cache: true
       - run: |
           LATEST=$(npm view @tounsoo/todae version)
-          pnpm add --save-exact "@tounsoo/todae@${LATEST}"
+          pnpm add -w --save-exact "@tounsoo/todae@${LATEST}"
       - run: pnpm exec vp run --cache tokens:build
       - run: pnpm exec vp run --cache manifest:build
       - run: pnpm exec vp check --deny-warnings

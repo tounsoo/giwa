@@ -5,6 +5,13 @@ const DOCS_DIR = import.meta.dirname;
 const GIWA_ROOT = resolve(DOCS_DIR, "../..");
 
 export default defineConfig({
+  lint: {
+    ignorePatterns: [".next/**", "out/**", ".wrangler/**", "next-env.d.ts", "public/**"],
+    options: {
+      typeAware: true,
+      typeCheck: true,
+    },
+  },
   plugins: [
     {
       name: "giwa-examples-entry-alias",

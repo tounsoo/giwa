@@ -4,6 +4,7 @@ import {
   AppShell,
   Button,
   GiwaProvider,
+  Link,
   Nav,
   Select,
   Text,
@@ -60,7 +61,7 @@ const COPY = {
     examples: "Examples Gallery",
     playground: "Theme Playground",
     localeToggle: "한국어 (KO)",
-    localeAria: "Switch documentation language to Korean",
+    localeAria: "한국어 (KO) — Switch documentation language to Korean",
     appearanceLabel: "Appearance",
     appearanceSystem: "System",
     appearanceLight: "Light",
@@ -79,7 +80,7 @@ const COPY = {
     examples: "실행 예제 갤러리",
     playground: "테마 플레이그라운드",
     localeToggle: "English (EN)",
-    localeAria: "Switch documentation language to English",
+    localeAria: "English (EN) — 문서 언어를 영어로 전환",
     appearanceLabel: "화면 테마",
     appearanceSystem: "시스템 기본",
     appearanceLight: "라이트",
@@ -113,7 +114,8 @@ function syncDocumentTheme(appearance: Appearance, locale: GiwaLocale): void {
 }
 
 export function DocsShell({ children }: { readonly children: ReactNode }) {
-  const pathname = usePathname() || "/";
+  const rawPathname = usePathname() || "/";
+  const pathname = rawPathname === "/" ? "/" : rawPathname.replace(/\/+$/, "") || "/";
   const [locale, setLocaleState] = useState<GiwaLocale>("en");
   const [appearance, setAppearanceState] = useState<Appearance>("system");
   const [systemDark, setSystemDark] = useState(false);
@@ -265,14 +267,18 @@ export function DocsShell({ children }: { readonly children: ReactNode }) {
       <GiwaProvider appearance={appearance} locale={locale} className="giwa-docs-root">
         <AppShell
           brand={
-            <NextLink href="/" className="giwa-docs-brand">
+            <Link
+              href="/"
+              className="giwa-docs-brand"
+              render={(props) => <NextLink {...props} href="/" />}
+            >
               <Text textRole="title" as="span">
                 {t.brand}
               </Text>
               <Text textRole="caption" as="span" tone="muted">
                 @tounsoo/giwa
               </Text>
-            </NextLink>
+            </Link>
           }
           drawerTitle={t.drawerTitle}
           sidebar={<Nav aria-label={t.navLabel} groups={navGroups} />}

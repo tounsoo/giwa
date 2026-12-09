@@ -49,8 +49,12 @@ export function ComponentDocView({
         actions={
           <CopyButton
             text={importSnippet}
-            label="Copy import"
-            ariaLabel={`Copy import statement for ${name}`}
+            label={locale === "ko" ? "import 복사" : "Copy import"}
+            ariaLabel={
+              locale === "ko" ? `${name} import 복사` : `Copy import statement for ${name}`
+            }
+            copiedLabel={locale === "ko" ? "복사됨" : "Copied"}
+            failedLabel={locale === "ko" ? "복사 실패" : "Copy failed"}
           />
         }
       />

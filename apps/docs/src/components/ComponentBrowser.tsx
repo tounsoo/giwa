@@ -68,6 +68,7 @@ export function ComponentBrowser({ components }: ComponentBrowserProps) {
           <Button
             type="button"
             variant={selectedCategory === "all" ? "primary" : "secondary"}
+            aria-pressed={selectedCategory === "all"}
             onClick={() => setSelectedCategory("all")}
           >
             {allLabel}
@@ -77,6 +78,7 @@ export function ComponentBrowser({ components }: ComponentBrowserProps) {
               key={category}
               type="button"
               variant={selectedCategory === category ? "primary" : "secondary"}
+              aria-pressed={selectedCategory === category}
               onClick={() => setSelectedCategory(category)}
             >
               {`${category} (${String(count)})`}

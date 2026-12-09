@@ -1,6 +1,15 @@
 "use client";
 
-import { Badge, Button, Card, Link, Stack, Text, type GiwaLocale } from "@tounsoo/giwa";
+import {
+  Badge,
+  Button,
+  Card,
+  GiwaProvider,
+  Link,
+  Stack,
+  Text,
+  type GiwaLocale,
+} from "@tounsoo/giwa";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { renderExampleById, type ExampleEntry } from "../lib/exampleRegistry";
 import { CopyButton } from "./CopyButton";
@@ -63,9 +72,12 @@ export function ExampleCanvas({
     return () => window.removeEventListener("message", handleReady);
   }, [inline, syncIframe]);
 
+  const activeTitle = localLocale === "ko" ? example.title.ko : example.title.en;
+  const copyLabel = localLocale === "ko" ? "TSX 복사" : "Copy TSX";
+
   return (
     <Card
-      title={localLocale === "ko" ? example.title.ko : example.title.en}
+      title={activeTitle}
       description={example.summary}
       headerActions={
         <div className="giwa-docs-canvas-controls">
@@ -83,7 +95,13 @@ export function ExampleCanvas({
               variant="secondary"
               onClick={() => setLocalAppearance((prev) => (prev === "light" ? "dark" : "light"))}
             >
-              {localAppearance === "light" ? "Dark preview" : "Light preview"}
+              {localAppearance === "light"
+                ? localLocale === "ko"
+                  ? "다크 미리보기"
+                  : "Dark preview"
+                : localLocale === "ko"
+                  ? "라이트 미리보기"
+                  : "Light preview"}
             </Button>
           ) : null}
           <Button
@@ -92,12 +110,20 @@ export function ExampleCanvas({
             aria-expanded={showCode}
             onClick={() => setShowCode((prev) => !prev)}
           >
-            {showCode ? "Hide source" : "View source"}
+            {showCode
+              ? localLocale === "ko"
+                ? "소스 숨기기"
+                : "Hide source"
+              : localLocale === "ko"
+                ? "소스 보기"
+                : "View source"}
           </Button>
           <CopyButton
             text={example.code}
-            label="Copy TSX"
-            ariaLabel={`Copy source for ${example.title.en}`}
+            label={copyLabel}
+            ariaLabel={`${copyLabel}: ${activeTitle}`}
+            copiedLabel={localLocale === "ko" ? "복사됨" : "Copied"}
+            failedLabel={localLocale === "ko" ? "복사 실패" : "Copy failed"}
           />
         </div>
       }
@@ -108,7 +134,7 @@ export function ExampleCanvas({
           </Text>
           {!inline ? (
             <Link href={`/preview/${example.id}`} external>
-              Open standalone preview
+              {localLocale === "ko" ? "새 탭에서 미리보기" : "Open standalone preview"}
             </Link>
           ) : null}
         </div>
@@ -116,15 +142,23 @@ export function ExampleCanvas({
     >
       <Stack gap="normal">
         {inline ? (
-          <div className="giwa-docs-example-inline" data-appearance={localAppearance}>
+          <GiwaProvider
+            appearance={localAppearance}
+            locale={localLocale}
+            className="giwa-docs-example-inline"
+          >
             {renderExampleById(example.id, localLocale)}
-          </div>
+          </GiwaProvider>
         ) : (
           <iframe
             ref={iframeRef}
             className="giwa-docs-preview-frame"
             src={`/preview/${example.id}`}
-            title={`${example.title.en} live preview`}
+            title={
+              localLocale === "ko"
+                ? `${example.title.ko} 라이브 미리보기`
+                : `${example.title.en} live preview`
+            }
             onLoad={syncIframe}
           />
         )}

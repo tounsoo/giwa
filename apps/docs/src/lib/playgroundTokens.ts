@@ -669,52 +669,90 @@ export function buildDtcgExport(state: PlaygroundState) {
   };
 }
 
+function formatFontStackCss(fonts: readonly string[]): string {
+  const genericKeywords = new Set([
+    "sans-serif",
+    "serif",
+    "monospace",
+    "ui-sans-serif",
+    "ui-monospace",
+    "system-ui",
+    "-apple-system",
+    "BlinkMacSystemFont",
+  ]);
+  return fonts.map((f) => (genericKeywords.has(f) ? f : `"${f}"`)).join(", ");
+}
+
 export function buildCssExport(state: PlaygroundState): string {
   const scale = generateBrandScale(state.accentHue, state.accentChroma);
   const fonts = FONT_STACKS[state.fontPreset];
-  const sansCss = fonts.sans
-    .map((f) =>
-      ["sans-serif", "serif", "monospace", "ui-sans-serif", "ui-monospace", "system-ui"].includes(f)
-        ? f
-        : `"${f}"`,
-    )
-    .join(", ");
-  const monoCss = fonts.mono
-    .map((f) =>
-      ["sans-serif", "serif", "monospace", "ui-sans-serif", "ui-monospace", "system-ui"].includes(f)
-        ? f
-        : `"${f}"`,
-    )
-    .join(", ");
-  const pageRem = roundRem(state.layoutSectionRem + 0.5);
+  const sansCss = formatFontStackCss(fonts.sans);
+  const monoCss = formatFontStackCss(fonts.mono);
+  const tightRem = `${String(roundRem(state.layoutTightRem))}rem`;
+  const inlineRem = `${String(roundRem(state.layoutInlineRem))}rem`;
+  const groupRem = `${String(roundRem(state.layoutGroupRem))}rem`;
+  const kickerRem = "0.25rem";
+  const cardRem = `${String(roundRem(state.layoutCardRem))}rem`;
+  const sectionRem = `${String(roundRem(state.layoutSectionRem))}rem`;
+  const pageRem = `${String(roundRem(state.layoutSectionRem + 0.5))}rem`;
+  const displayRem = `${String(roundRem(state.typeDisplayRem))}rem`;
+  const displayWeight = String(state.typeDisplayWeight);
+  const headlineRem = `${String(roundRem(state.typeHeadlineRem))}rem`;
+  const titleRem = `${String(roundRem(state.typeTitleRem))}rem`;
+  const captionRem = `${String(roundRem(state.typeCaptionRem))}rem`;
 
   return [
     "@layer reset, todae, giwa, app;",
     "",
     "@layer app {",
+    "  :root {",
+    ...SCALE_STEPS.map((step) => `    --todae-color-giwa-${step}: ${formatOklchCss(scale[step])};`),
+    `    --todae-font-family-sans: ${sansCss};`,
+    `    --todae-font-family-mono: ${monoCss};`,
+    `    --_giwa-brand-font-sans: ${sansCss};`,
+    `    --_giwa-brand-font-mono: ${monoCss};`,
+    `    --_giwa-layout-tight: ${tightRem};`,
+    `    --_giwa-layout-inline: ${inlineRem};`,
+    `    --_giwa-layout-group: ${groupRem};`,
+    `    --_giwa-layout-kicker: ${kickerRem};`,
+    `    --_giwa-layout-card: ${cardRem};`,
+    `    --_giwa-layout-section: ${sectionRem};`,
+    `    --_giwa-layout-page: ${pageRem};`,
+    `    --_giwa-type-display-size: ${displayRem};`,
+    `    --_giwa-type-display-weight: ${displayWeight};`,
+    `    --_giwa-type-headline-size: ${headlineRem};`,
+    `    --_giwa-type-title-size: ${titleRem};`,
+    `    --_giwa-type-caption-size: ${captionRem};`,
+    "  }",
+    "",
+    "  :root,",
+    "  [data-appearance],",
+    "  [data-density],",
+    "  [data-motion] {",
+    `    --giwa-brand-font-sans: ${sansCss};`,
+    `    --giwa-brand-font-mono: ${monoCss};`,
+    `    --giwa-layout-tight: ${tightRem};`,
+    `    --giwa-layout-inline: ${inlineRem};`,
+    `    --giwa-layout-group: ${groupRem};`,
+    `    --giwa-layout-kicker: ${kickerRem};`,
+    `    --giwa-layout-card: ${cardRem};`,
+    `    --giwa-layout-section: ${sectionRem};`,
+    `    --giwa-layout-page: ${pageRem};`,
+    `    --giwa-type-display-size: ${displayRem};`,
+    `    --giwa-type-display-weight: ${displayWeight};`,
+    `    --giwa-type-headline-size: ${headlineRem};`,
+    `    --giwa-type-title-size: ${titleRem};`,
+    `    --giwa-type-caption-size: ${captionRem};`,
+    "  }",
+    "",
     "  :root,",
     '  [data-appearance="light"] {',
-    ...SCALE_STEPS.map((step) => `    --todae-color-giwa-${step}: ${formatOklchCss(scale[step])};`),
     "    --todae-color-accent-default: var(--todae-color-giwa-600);",
     "    --todae-color-accent-hover: var(--todae-color-giwa-700);",
     "    --todae-color-accent-active: var(--todae-color-giwa-800);",
     "    --todae-color-on-accent: var(--todae-color-gray-0);",
     "    --giwa-brand-accent: var(--todae-color-accent-default);",
     "    --giwa-brand-on-accent: var(--todae-color-on-accent);",
-    `    --giwa-brand-font-sans: ${sansCss};`,
-    `    --giwa-brand-font-mono: ${monoCss};`,
-    `    --giwa-layout-tight: ${String(roundRem(state.layoutTightRem))}rem;`,
-    `    --giwa-layout-inline: ${String(roundRem(state.layoutInlineRem))}rem;`,
-    `    --giwa-layout-group: ${String(roundRem(state.layoutGroupRem))}rem;`,
-    "    --giwa-layout-kicker: 0.25rem;",
-    `    --giwa-layout-card: ${String(roundRem(state.layoutCardRem))}rem;`,
-    `    --giwa-layout-section: ${String(roundRem(state.layoutSectionRem))}rem;`,
-    `    --giwa-layout-page: ${String(pageRem)}rem;`,
-    `    --giwa-type-display-size: ${String(roundRem(state.typeDisplayRem))}rem;`,
-    `    --giwa-type-display-weight: ${String(state.typeDisplayWeight)};`,
-    `    --giwa-type-headline-size: ${String(roundRem(state.typeHeadlineRem))}rem;`,
-    `    --giwa-type-title-size: ${String(roundRem(state.typeTitleRem))}rem;`,
-    `    --giwa-type-caption-size: ${String(roundRem(state.typeCaptionRem))}rem;`,
     "  }",
     "",
     '  [data-appearance="dark"] {',
@@ -722,6 +760,8 @@ export function buildCssExport(state: PlaygroundState): string {
     "    --todae-color-accent-hover: var(--todae-color-giwa-300);",
     "    --todae-color-accent-active: var(--todae-color-giwa-400);",
     "    --todae-color-on-accent: var(--todae-color-gray-950);",
+    "    --giwa-brand-accent: var(--todae-color-accent-default);",
+    "    --giwa-brand-on-accent: var(--todae-color-on-accent);",
     "  }",
     "}",
   ].join("\n");
@@ -734,11 +774,12 @@ export function buildProviderSnippet(
   const overrides = buildGiwaThemeOverrides(state, appearance);
   return [
     'import "@tounsoo/giwa/styles.css";',
-    'import { GiwaProvider } from "@tounsoo/giwa";',
+    'import { GiwaProvider, type GiwaThemeOverrides } from "@tounsoo/giwa";',
+    'import type { ReactNode } from "react";',
     "",
-    "const themeOverrides = " + JSON.stringify(overrides, null, 2) + ";",
+    `const themeOverrides: GiwaThemeOverrides = ${JSON.stringify(overrides, null, 2)};`,
     "",
-    "export function App({ children }: { children: React.ReactNode }) {",
+    "export function App({ children }: { readonly children: ReactNode }) {",
     "  return (",
     `    <GiwaProvider appearance="${appearance}" overrides={themeOverrides}>`,
     "      {children}",

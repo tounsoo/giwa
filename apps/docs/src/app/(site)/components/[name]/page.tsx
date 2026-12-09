@@ -41,7 +41,7 @@ export default async function ComponentDetailPage({
       name={doc.name}
       category={doc.category}
       summary={doc.summary}
-      rules={doc.rules}
+      rules={doc.relatedRules}
       requiredProps={doc.requiredProps}
       docHtml={doc.docHtml}
     />

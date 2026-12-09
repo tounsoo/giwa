@@ -1,13 +1,12 @@
 "use client";
 
-import { Badge, Breadcrumbs, Card, PageHeader, Stack, Tabs, Text } from "@tounsoo/giwa";
+import { Badge, Breadcrumbs, Card, Link, PageHeader, Stack, Tabs, Text } from "@tounsoo/giwa";
 import NextLink from "next/link";
 import type { ExampleEntry } from "../lib/exampleRegistry";
 import { useDocs } from "./DocsShell";
 import { ExampleCanvas } from "./ExampleCanvas";
 
 export interface PatternDocViewProps {
-  readonly id: string;
   readonly tier: "v0" | "v1";
   readonly title: { readonly en: string; readonly ko: string };
   readonly summary: string;
@@ -57,9 +56,14 @@ export function PatternDocView({
         <Stack gap="normal">
           <div className="giwa-docs-tag-row">
             {components.map((comp) => (
-              <NextLink key={comp} href={`/components/${comp}`} className="giwa-docs-tag-link">
+              <Link
+                key={comp}
+                href={`/components/${comp}`}
+                className="giwa-docs-tag-link"
+                render={(props) => <NextLink {...props} href={`/components/${comp}`} />}
+              >
                 <Badge tone="neutral">{comp}</Badge>
-              </NextLink>
+              </Link>
             ))}
           </div>
           <div className="giwa-docs-tag-row">

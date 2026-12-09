@@ -39,6 +39,7 @@ export function ExampleShowcase({
             key={item.id}
             type="button"
             variant={item.id === activeExample.id ? "primary" : "secondary"}
+            aria-pressed={item.id === activeExample.id}
             onClick={() => setSelectedId(item.id)}
           >
             {activeLocale === "ko" ? item.title.ko : item.title.en}

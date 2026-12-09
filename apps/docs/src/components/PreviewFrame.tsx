@@ -1,6 +1,6 @@
 "use client";
 
-import type { GiwaLocale } from "@tounsoo/giwa";
+import { GiwaProvider, type GiwaLocale } from "@tounsoo/giwa";
 import { useEffect, useState } from "react";
 import { renderExampleById, type ExampleId } from "../lib/exampleRegistry";
 
@@ -18,6 +18,21 @@ function applyPreviewTheme(appearance: "light" | "dark", locale: GiwaLocale): vo
   }
 }
 
+interface PreviewSyncPayload {
+  readonly type: "giwa-preview-sync";
+  readonly locale: GiwaLocale;
+  readonly appearance: "light" | "dark";
+}
+
+function isPreviewSyncMessage(data: unknown): data is PreviewSyncPayload {
+  if (typeof data !== "object" || data === null) return false;
+  if (!("type" in data) || data.type !== "giwa-preview-sync") return false;
+  const hasLocale = "locale" in data && (data.locale === "en" || data.locale === "ko");
+  const hasAppearance =
+    "appearance" in data && (data.appearance === "light" || data.appearance === "dark");
+  return hasLocale && hasAppearance;
+}
+
 export function PreviewFrame({ id }: PreviewFrameProps) {
   const [locale, setLocale] = useState<GiwaLocale>("en");
   const [appearance, setAppearance] = useState<"light" | "dark">("light");
@@ -33,32 +48,29 @@ export function PreviewFrame({ id }: PreviewFrameProps) {
       }
     })();
     const paramAppearance = params.get("appearance");
+    const systemDark =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches;
     const initialAppearance: "light" | "dark" =
-      paramAppearance === "dark" || storedAppearance === "dark" ? "dark" : "light";
+      paramAppearance === "light" || paramAppearance === "dark"
+        ? paramAppearance
+        : storedAppearance === "light" || storedAppearance === "dark"
+          ? storedAppearance
+          : systemDark
+            ? "dark"
+            : "light";
 
     setLocale(initialLocale);
     setAppearance(initialAppearance);
     applyPreviewTheme(initialAppearance, initialLocale);
 
-    function isPreviewSyncMessage(
-      data: unknown,
-    ): data is { type: "giwa-preview-sync"; locale?: unknown; appearance?: unknown } {
-      return (
-        typeof data === "object" &&
-        data !== null &&
-        "type" in data &&
-        data.type === "giwa-preview-sync"
-      );
-    }
-
     function handleMessage(event: MessageEvent<unknown>) {
       if (event.origin !== window.location.origin) return;
+      if (window.parent && window.parent !== window && event.source !== window.parent) return;
       if (!isPreviewSyncMessage(event.data)) return;
-      const nextLocale: GiwaLocale = event.data.locale === "ko" ? "ko" : "en";
-      const nextAppearance: "light" | "dark" = event.data.appearance === "dark" ? "dark" : "light";
-      setLocale(nextLocale);
-      setAppearance(nextAppearance);
-      applyPreviewTheme(nextAppearance, nextLocale);
+      setLocale(event.data.locale);
+      setAppearance(event.data.appearance);
+      applyPreviewTheme(event.data.appearance, event.data.locale);
     }
 
     window.addEventListener("message", handleMessage);
@@ -69,8 +81,8 @@ export function PreviewFrame({ id }: PreviewFrameProps) {
   }, []);
 
   return (
-    <div className="giwa-docs-standalone-preview" data-appearance={appearance}>
+    <GiwaProvider appearance={appearance} locale={locale} className="giwa-docs-standalone-preview">
       {renderExampleById(id, locale)}
-    </div>
+    </GiwaProvider>
   );
 }

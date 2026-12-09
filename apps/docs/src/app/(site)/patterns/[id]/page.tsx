@@ -38,7 +38,6 @@ export default async function PatternDetailPage({
 
   return (
     <PatternDocView
-      id={doc.id}
       tier={doc.tier}
       title={doc.title}
       summary={doc.summary}

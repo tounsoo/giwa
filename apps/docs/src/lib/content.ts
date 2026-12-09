@@ -26,19 +26,29 @@ function resolveRepoRoot(): string {
 
 const REPO_ROOT = resolveRepoRoot();
 
+export interface ManifestPropEntry {
+  readonly name: string;
+  readonly type: string;
+  readonly required: boolean;
+  readonly defaultValue?: string;
+  readonly description: string;
+}
+
+export interface ManifestSlotEntry {
+  readonly name: string;
+  readonly description: string;
+}
+
 export interface ManifestComponentEntry {
   readonly name: string;
   readonly importPath: string;
   readonly category: string;
   readonly summary: string;
   readonly docsPath: string;
-  readonly todaePrimitives?: readonly string[];
-  readonly requiredProps?: readonly string[];
-  readonly optionalProps?: readonly string[];
-  readonly slots?: readonly string[];
-  readonly accessibility?: readonly string[];
-  readonly rules?: readonly string[];
-  readonly examples?: readonly string[];
+  readonly todaePrimitives: readonly string[];
+  readonly props: readonly ManifestPropEntry[];
+  readonly slots: readonly ManifestSlotEntry[];
+  readonly a11y: readonly string[];
 }
 
 export interface ManifestPatternEntry {
@@ -90,6 +100,8 @@ export interface GiwaManifest {
 }
 
 export interface ComponentDocItem extends ManifestComponentEntry {
+  readonly requiredProps: readonly string[];
+  readonly relatedRules: readonly string[];
   readonly rawMarkdown: string;
   readonly docHtml: string;
 }
@@ -111,10 +123,18 @@ export interface ExampleDocItem {
   readonly code: string;
 }
 
-export function rewriteDocHref(href: string): string {
+function hasControlChars(text: string): boolean {
+  for (let i = 0; i < text.length; i += 1) {
+    const code = text.charCodeAt(i);
+    if (code < 32 || code === 127) return true;
+  }
+  return false;
+}
+
+export function rewriteDocHref(href: string): string | null {
   const trimmed = href.trim();
-  if (/^(https?:|mailto:|#)/.test(trimmed)) {
-    return trimmed;
+  if (!trimmed || hasControlChars(trimmed)) {
+    return null;
   }
 
   const componentMatch =
@@ -135,7 +155,24 @@ export function rewriteDocHref(href: string): string {
     return `/patterns/${relativePatternMatch[1]}${relativePatternMatch[2] ?? ""}`;
   }
 
-  return trimmed;
+  if (/^(https?:|mailto:)/i.test(trimmed)) {
+    return trimmed;
+  }
+  if (trimmed.startsWith("#")) {
+    return trimmed;
+  }
+  if (trimmed.startsWith("/") && !trimmed.startsWith("//")) {
+    return trimmed;
+  }
+
+  return null;
+}
+
+function isSafeImageSrc(href: string): boolean {
+  const trimmed = href.trim();
+  if (!trimmed || hasControlChars(trimmed)) return false;
+  if (/^https?:\/\//i.test(trimmed)) return true;
+  return trimmed.startsWith("/") && !trimmed.startsWith("//");
 }
 
 function escapeHtml(text: string): string {
@@ -146,19 +183,49 @@ function escapeHtml(text: string): string {
     .replaceAll('"', "&quot;");
 }
 
-export function renderMarkdownToHtml(markdown: string): string {
+export interface RenderMarkdownOptions {
+  readonly stripLeadingH1?: boolean;
+  readonly headingLevelOffset?: number;
+}
+
+export function renderMarkdownToHtml(
+  markdown: string,
+  options: RenderMarkdownOptions = {},
+): string {
+  const stripLeadingH1 = options.stripLeadingH1 ?? true;
+  const headingLevelOffset = options.headingLevelOffset ?? 0;
+  const source = stripLeadingH1 ? markdown.replace(/^\uFEFF?# [^\n]+\r?\n+/, "") : markdown;
+
   const renderer = new Renderer();
+  renderer.html = function ({ text }) {
+    return escapeHtml(text);
+  };
+  renderer.heading = function ({ tokens, depth }) {
+    const level = Math.min(6, Math.max(1, depth + headingLevelOffset));
+    const inner = this.parser.parseInline(tokens);
+    return `<h${String(level)}>${inner}</h${String(level)}>\n`;
+  };
+  renderer.image = function ({ href, title, text }) {
+    if (!href || !isSafeImageSrc(href)) {
+      return escapeHtml(text);
+    }
+    const titleAttr = title ? ` title="${escapeHtml(title)}"` : "";
+    return `<img src="${escapeHtml(href.trim())}" alt="${escapeHtml(text)}"${titleAttr} />`;
+  };
   renderer.link = function ({ href, title, tokens }) {
     const label = this.parser.parseInline(tokens);
-    const resolved = href ? rewriteDocHref(href) : "";
+    const resolved = href ? rewriteDocHref(href) : null;
+    if (!resolved) {
+      return label;
+    }
     const titleAttr = title ? ` title="${escapeHtml(title)}"` : "";
-    const isExternal = /^https?:\/\//.test(resolved);
+    const isExternal = /^https?:\/\//i.test(resolved);
     const externalAttrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : "";
     return `<a href="${escapeHtml(resolved)}"${titleAttr}${externalAttrs}>${label}</a>`;
   };
 
   const instance = new Marked({ gfm: true, breaks: false, renderer });
-  const parsed = instance.parse(markdown);
+  const parsed = instance.parse(source);
   if (typeof parsed !== "string") {
     throw new Error("Expected synchronous markdown output from marked");
   }
@@ -173,6 +240,10 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 function isStringArray(value: unknown): value is readonly string[] {
   return Array.isArray(value) && value.every((item) => typeof item === "string");
+}
+
+function isOptionalString(value: unknown): value is string | undefined {
+  return value === undefined || typeof value === "string";
 }
 
 function isExampleId(value: unknown): value is ExampleId {
@@ -192,6 +263,23 @@ function isExampleId(value: unknown): value is ExampleId {
   }
 }
 
+function isManifestPropEntry(value: unknown): value is ManifestPropEntry {
+  return (
+    isRecord(value) &&
+    typeof value["name"] === "string" &&
+    typeof value["type"] === "string" &&
+    typeof value["required"] === "boolean" &&
+    isOptionalString(value["defaultValue"]) &&
+    typeof value["description"] === "string"
+  );
+}
+
+function isManifestSlotEntry(value: unknown): value is ManifestSlotEntry {
+  return (
+    isRecord(value) && typeof value["name"] === "string" && typeof value["description"] === "string"
+  );
+}
+
 function isManifestComponentEntry(value: unknown): value is ManifestComponentEntry {
   return (
     isRecord(value) &&
@@ -199,7 +287,13 @@ function isManifestComponentEntry(value: unknown): value is ManifestComponentEnt
     typeof value["importPath"] === "string" &&
     typeof value["category"] === "string" &&
     typeof value["summary"] === "string" &&
-    typeof value["docsPath"] === "string"
+    typeof value["docsPath"] === "string" &&
+    isStringArray(value["todaePrimitives"]) &&
+    Array.isArray(value["props"]) &&
+    value["props"].every(isManifestPropEntry) &&
+    Array.isArray(value["slots"]) &&
+    value["slots"].every(isManifestSlotEntry) &&
+    isStringArray(value["a11y"])
   );
 }
 
@@ -230,7 +324,9 @@ function isManifestRuleEntry(value: unknown): value is ManifestRuleEntry {
     typeof value["id"] === "string" &&
     typeof value["target"] === "string" &&
     typeof value["fixable"] === "boolean" &&
-    typeof value["summary"] === "string"
+    typeof value["summary"] === "string" &&
+    isOptionalString(value["fixHint"]) &&
+    isOptionalString(value["docsPath"])
   );
 }
 
@@ -272,14 +368,29 @@ export function getManifest(): GiwaManifest {
   return cachedManifest;
 }
 
+function escapeRegExp(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 export function getAllComponents(): readonly ComponentDocItem[] {
   const manifest = getManifest();
   return manifest.components.map((entry) => {
     const rawMarkdown = readFileSync(resolve(REPO_ROOT, entry.docsPath), "utf8");
+    const nameRegex = new RegExp(`\\b${escapeRegExp(entry.name)}\\b`);
+    const relatedRules = manifest.rules
+      .filter(
+        (rule) =>
+          rule.docsPath === entry.docsPath ||
+          (typeof rule.fixHint === "string" && nameRegex.test(rule.fixHint)),
+      )
+      .map((rule) => rule.id);
+    const requiredProps = entry.props.filter((prop) => prop.required).map((prop) => prop.name);
     return {
       ...entry,
+      requiredProps,
+      relatedRules,
       rawMarkdown,
-      docHtml: renderMarkdownToHtml(rawMarkdown),
+      docHtml: renderMarkdownToHtml(rawMarkdown, { stripLeadingH1: true }),
     };
   });
 }
@@ -299,8 +410,8 @@ export function getAllPatterns(): readonly PatternDocItem[] {
       ...entry,
       enMarkdown,
       koMarkdown,
-      enHtml: renderMarkdownToHtml(enMarkdown),
-      koHtml: renderMarkdownToHtml(koMarkdown),
+      enHtml: renderMarkdownToHtml(enMarkdown, { stripLeadingH1: true, headingLevelOffset: 1 }),
+      koHtml: renderMarkdownToHtml(koMarkdown, { stripLeadingH1: true, headingLevelOffset: 1 }),
       exampleCode,
     };
   });

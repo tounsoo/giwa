@@ -9,6 +9,7 @@
     "build": "node --experimental-strip-types --no-warnings scripts/sync-static.ts && next build",
     "cf:dev": "pnpm build && wrangler dev",
     "cf:dry-run": "wrangler deploy --dry-run",
+    "lint": "vp lint --deny-warnings",
     "typecheck": "tsc --noEmit",
     "test": "vp test",
     "clean": "rm -rf .next out .wrangler"

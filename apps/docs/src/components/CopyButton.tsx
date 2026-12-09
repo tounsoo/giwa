@@ -61,12 +61,14 @@ export function CopyButton({
     }
   }
 
+  const normalizedAriaLabel = ariaLabel?.trim() || undefined;
+
   return (
     <span className="giwa-docs-copy">
       <Button
         type="button"
         variant="secondary"
-        aria-label={ariaLabel}
+        aria-label={normalizedAriaLabel}
         aria-describedby={statusMessage ? statusId : undefined}
         data-copied={copyState === "copied" ? "" : undefined}
         data-failed={copyState === "failed" ? "" : undefined}

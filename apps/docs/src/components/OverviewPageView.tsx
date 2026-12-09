@@ -39,7 +39,9 @@ export function OverviewPageView({ stats }: { readonly stats: OverviewStats }) {
           <CopyButton
             text={installCommand}
             label={locale === "ko" ? "설치 명령 복사" : "Copy install"}
-            ariaLabel="Copy install command"
+            ariaLabel={locale === "ko" ? "설치 명령 복사" : "Copy install command"}
+            copiedLabel={locale === "ko" ? "복사됨" : "Copied"}
+            failedLabel={locale === "ko" ? "복사 실패" : "Copy failed"}
           />
         }
       />
