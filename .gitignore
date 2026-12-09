@@ -8,3 +8,10 @@ coverage/
 .env
 .env.*
 .DS_Store
+apps/docs/.next/
+apps/docs/out/
+apps/docs/.wrangler/
+apps/docs/next-env.d.ts
+apps/docs/public/llms.txt
+apps/docs/public/manifest.json
+apps/docs/public/tokens.catalog.json

@@ -7,7 +7,7 @@ const ROOT = import.meta.dirname;
 
 export default defineConfig({
   lint: {
-    ignorePatterns: ["dist/**", "tokens/generated/**", "fixtures/**"],
+    ignorePatterns: ["dist/**", "tokens/generated/**", "fixtures/**", "apps/docs/**"],
     options: {
       typeAware: true,
       typeCheck: true,
@@ -20,6 +20,13 @@ export default defineConfig({
       "fixtures/**",
       "docs/concept.md",
       "manifest.json",
+      "apps/docs/.next/**",
+      "apps/docs/out/**",
+      "apps/docs/.wrangler/**",
+      "apps/docs/next-env.d.ts",
+      "apps/docs/public/llms.txt",
+      "apps/docs/public/manifest.json",
+      "apps/docs/public/tokens.catalog.json",
     ],
   },
   test: {

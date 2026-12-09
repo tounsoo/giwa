@@ -81,7 +81,10 @@
     "pack:lib": "vp pack",
     "changeset:version": "changeset version && pnpm run manifest:build",
     "release": "vp run tokens:check && vp run manifest:check && vp check --deny-warnings && vp pack && vp test && changeset publish",
-    "ci": "vp run --cache tokens:check && vp run --cache manifest:check && vp run --cache check && vp run --cache pack:lib && vp run --cache test"
+    "ci": "vp run --cache tokens:check && vp run --cache manifest:check && vp run --cache check && vp run --cache pack:lib && vp run --cache test",
+    "docs:dev": "pnpm --filter @tounsoo/giwa-docs dev",
+    "docs:build": "pnpm run pack:lib && pnpm --filter @tounsoo/giwa-docs build",
+    "docs:check": "pnpm --filter @tounsoo/giwa-docs typecheck && pnpm --filter @tounsoo/giwa-docs test"
   },
   "dependencies": {
     "@tounsoo/todae": "0.13.0",

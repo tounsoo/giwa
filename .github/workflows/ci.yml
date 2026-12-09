@@ -22,6 +22,24 @@ jobs:
       - run: pnpm exec vp pack
       - run: pnpm exec vp test
 
+  docs:
+    name: Docs Build, Test, Dry-Run
+    runs-on: ubuntu-latest
+    env:
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: voidzero-dev/setup-vp@v1.22.0
+        with:
+          node-version: "22"
+          cache: true
+      - run: pnpm exec vp pack
+      - run: node dist/cli.mjs lint apps/docs/src
+      - run: pnpm --filter @tounsoo/giwa-docs typecheck
+      - run: pnpm --filter @tounsoo/giwa-docs exec vp test
+      - run: pnpm --filter @tounsoo/giwa-docs build
+      - run: pnpm --filter @tounsoo/giwa-docs exec wrangler deploy --dry-run
+
   todae-latest-canary:
     name: Todae Latest Canary
     runs-on: ubuntu-latest
