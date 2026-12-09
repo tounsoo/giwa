@@ -1,0 +1,275 @@
+@layer reset, todae, giwa, app;
+
+@layer app {
+  :root {
+    color-scheme: light dark;
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-block-size: 100dvh;
+    background-color: var(--todae-color-bg-canvas);
+    color: var(--todae-color-fg-default);
+    font-family: var(--giwa-brand-font-sans);
+  }
+
+  .giwa-docs-root {
+    min-block-size: 100dvh;
+  }
+
+  .giwa-docs-brand {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--giwa-layout-inline);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .giwa-docs-header-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--giwa-layout-inline);
+  }
+
+  .giwa-docs-main-container {
+    inline-size: 100%;
+    max-inline-size: min(100%, calc(var(--giwa-layout-page) * 32));
+    margin-inline: auto;
+  }
+
+  .giwa-docs-filter-controls,
+  .giwa-docs-slider-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--giwa-layout-inline);
+  }
+
+  .giwa-docs-slider-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--giwa-layout-inline);
+  }
+
+  .giwa-docs-mono {
+    font-family: var(--giwa-brand-font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .giwa-docs-category-bar,
+  .giwa-docs-preset-row,
+  .giwa-docs-contrast-row,
+  .giwa-docs-canvas-controls,
+  .giwa-docs-tag-row,
+  .giwa-docs-preview-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--giwa-layout-inline);
+  }
+
+  .giwa-docs-tag-link {
+    text-decoration: none;
+  }
+
+  .giwa-docs-canvas-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--giwa-layout-inline);
+  }
+
+  .giwa-docs-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--giwa-layout-tight);
+  }
+
+  .giwa-docs-copy__status {
+    font-size: var(--giwa-type-caption-size);
+    line-height: var(--giwa-type-caption-leading);
+    color: var(--todae-color-fg-muted);
+    min-inline-size: var(--giwa-layout-section);
+  }
+
+  .giwa-docs-swatch-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(var(--giwa-layout-page), 1fr));
+    gap: var(--giwa-layout-tight);
+  }
+
+  .giwa-docs-swatch {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-block-size: calc(var(--giwa-layout-section) * 1.75);
+    padding: var(--giwa-layout-tight);
+    border: 1px solid var(--todae-color-border-subtle);
+    border-radius: var(--todae-radius-sm, var(--giwa-layout-kicker));
+    font-family: var(--giwa-brand-font-mono);
+    font-size: var(--giwa-type-caption-size);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .giwa-docs-swatch__label {
+    color: var(--todae-color-fg-default);
+    background-color: var(--todae-color-bg-surface);
+    padding-inline: var(--giwa-layout-tight);
+    border-radius: var(--giwa-layout-kicker);
+  }
+
+  .giwa-docs-swatch--50 {
+    background-color: var(--todae-color-giwa-50);
+  }
+  .giwa-docs-swatch--100 {
+    background-color: var(--todae-color-giwa-100);
+  }
+  .giwa-docs-swatch--200 {
+    background-color: var(--todae-color-giwa-200);
+  }
+  .giwa-docs-swatch--300 {
+    background-color: var(--todae-color-giwa-300);
+  }
+  .giwa-docs-swatch--400 {
+    background-color: var(--todae-color-giwa-400);
+  }
+  .giwa-docs-swatch--500 {
+    background-color: var(--todae-color-giwa-500);
+  }
+  .giwa-docs-swatch--600 {
+    background-color: var(--todae-color-giwa-600);
+  }
+  .giwa-docs-swatch--700 {
+    background-color: var(--todae-color-giwa-700);
+  }
+  .giwa-docs-swatch--800 {
+    background-color: var(--todae-color-giwa-800);
+  }
+  .giwa-docs-swatch--900 {
+    background-color: var(--todae-color-giwa-900);
+  }
+  .giwa-docs-swatch--950 {
+    background-color: var(--todae-color-giwa-950);
+  }
+
+  .giwa-docs-playground-stage {
+    padding: var(--giwa-layout-card);
+    border: 1px solid var(--todae-color-border-subtle);
+    border-radius: var(--giwa-layout-inline);
+    background-color: var(--todae-color-bg-canvas);
+    color: var(--todae-color-fg-default);
+  }
+
+  .giwa-docs-preview-frame {
+    inline-size: 100%;
+    min-block-size: calc(var(--giwa-layout-page) * 14);
+    border: 1px solid var(--todae-color-border-subtle);
+    border-radius: var(--giwa-layout-inline);
+    background-color: var(--todae-color-bg-canvas);
+  }
+
+  .giwa-docs-standalone-preview {
+    min-block-size: 100dvh;
+    padding: var(--giwa-layout-card);
+    background-color: var(--todae-color-bg-canvas);
+    color: var(--todae-color-fg-default);
+  }
+
+  .giwa-docs-example-inline {
+    padding: var(--giwa-layout-card);
+    border: 1px solid var(--todae-color-border-subtle);
+    border-radius: var(--giwa-layout-inline);
+    background-color: var(--todae-color-bg-canvas);
+  }
+
+  .giwa-docs-code-block {
+    margin: 0;
+    padding: var(--giwa-layout-card);
+    border: 1px solid var(--todae-color-border-subtle);
+    border-radius: var(--giwa-layout-inline);
+    background-color: var(--todae-color-bg-subtle);
+    color: var(--todae-color-fg-default);
+    font-family: var(--giwa-brand-font-mono);
+    font-size: var(--giwa-type-caption-size);
+    line-height: var(--giwa-type-caption-leading);
+    overflow-x: auto;
+  }
+
+  .giwa-docs-prose {
+    display: flex;
+    flex-direction: column;
+    gap: var(--giwa-layout-group);
+    color: var(--todae-color-fg-default);
+    font-family: var(--giwa-brand-font-sans);
+  }
+
+  .giwa-docs-prose h1,
+  .giwa-docs-prose h2,
+  .giwa-docs-prose h3 {
+    margin-block: var(--giwa-layout-inline) 0;
+    text-wrap: balance;
+    color: var(--todae-color-fg-default);
+  }
+
+  .giwa-docs-prose h1 {
+    font-size: var(--giwa-type-headline-size);
+    line-height: var(--giwa-type-headline-leading);
+  }
+
+  .giwa-docs-prose h2 {
+    font-size: var(--giwa-type-title-size);
+    line-height: var(--giwa-type-title-leading);
+  }
+
+  .giwa-docs-prose p,
+  .giwa-docs-prose ul,
+  .giwa-docs-prose ol {
+    margin: 0;
+  }
+
+  .giwa-docs-prose ul,
+  .giwa-docs-prose ol {
+    padding-inline-start: var(--giwa-layout-section);
+    display: flex;
+    flex-direction: column;
+    gap: var(--giwa-layout-tight);
+  }
+
+  .giwa-docs-prose a {
+    color: var(--giwa-brand-accent);
+  }
+
+  .giwa-docs-prose pre {
+    margin: 0;
+    padding: var(--giwa-layout-card);
+    border: 1px solid var(--todae-color-border-subtle);
+    border-radius: var(--giwa-layout-inline);
+    background-color: var(--todae-color-bg-subtle);
+    font-family: var(--giwa-brand-font-mono);
+    font-size: var(--giwa-type-caption-size);
+    overflow-x: auto;
+  }
+
+  .giwa-docs-prose code {
+    font-family: var(--giwa-brand-font-mono);
+    font-size: var(--giwa-type-caption-size);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .giwa-docs-root * {
+      scroll-behavior: auto;
+    }
+  }
+}

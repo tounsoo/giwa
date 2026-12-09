@@ -15,6 +15,7 @@ Build **Giwa** (`@tounsoo/giwa`) in its own **Outside Consumer** repository (`to
 3. **Patterns Layer**: Documented bilingual (en/ko) **Pattern** specifications with anatomy, component mapping, microcopy, accessibility, responsive behavior, do/don't rules, machine-readable pattern manifests, agent skills, and `axe-core`-tested canonical examples (6 v0 patterns + 3 v1 patterns).
 4. **Agent-Ready Metadata & Linter-Agnostic Tooling**: Generated `manifest.json`, `llms.txt`, component/pattern markdown docs, agent `skills/`, a standalone `giwa` CLI (`lint`, `doctor`, `info`, `pattern`, `scaffold`, `codemod`, `adopt`), a single linter-agnostic **Rule Core** (TS/TSX via `oxc-parser`, CSS via `postcss`) feeding thin Oxlint/Vite+, ESLint, and Biome **Linter Adapters** verified against a shared **Fixture Suite**, plus deprecation shims, `@tounsoo/giwa/codemod`, an adoption scanner/dashboard, and a reusable consumer CI workflow.
 5. **Empirical Feedback Loops**: A structured `todae-fitness/` log enforcing the **Published-Only Rule** in `tounsoo/giwa`, and a real **Outside Consumer** app (`tounsoo/giwa-test-app`) installing packed `@tounsoo/giwa` from tarball/npm to prove end-to-end adoption and execute a pre-registered, frozen-judge **Agent-Readiness Eval**.
+6. **Hosted Docs & Theme Playground (`apps/docs`)**: A Next.js static export deployed via Cloudflare Workers Builds and served at `https://giwa.omsoo.design` through Cloudflare Workers Static Assets (worker `giwa`, requested by Ben Dec 8, 2026, MIK-108), publishing all 61 component references, 9 bilingual EN/KO patterns, 9 isolated live example previews, and an interactive `--giwa-*` Theme Playground with light/dark APCA Lc checks and DTCG 2025.10 / CSS / TSX export.
 
 ## User Stories
 
@@ -57,11 +58,11 @@ Tests verify external behavior strictly at public seams without inspecting priva
 3. **Rule Core & Multi-Linter Fixture Parity Seam**: Executing the shared **Fixture Suite** (`fixtures/lint/`) against **Rule Core**, `giwa lint`, Vite+ Oxlint (`vp lint`), ESLint 10, and Biome 2.6, asserting exact `ruleId`, `line`, `message`, and autofix output equivalence (or explicit unsupported-rule reporting).
 4. **CLI Subprocess & Codemod Idempotency Seam**: Invoking the built `dist/cli.js` binary (`lint`, `doctor`, `info`, `pattern`, `scaffold`, `codemod`, `adopt`) via subprocesses and asserting exit codes, JSON/text stdout, scaffold validity, and codemod idempotency.
 5. **Outside-Consumer Tarball & Frozen-Judge Eval Seam**: Packing `@tounsoo/giwa` into an npm tarball, installing the `.tgz` into `tounsoo/giwa-test-app`, running `vp check --deny-warnings`, `vp test`, `giwa lint`, `giwa doctor`, and scoring blinded candidate outputs with `evals/agent-readiness/judge.ts`.
+6. **Hosted Docs Static Export & Worker Asset Seam**: Building Next.js static output (`apps/docs/out/`) and verifying all 61 component pages, 9 bilingual patterns, 9 isolated `/preview/[id]` routes (with frameable `_headers`), Theme Playground `--giwa-*` DTCG/CSS/TSX exports, `llms.txt`, `manifest.json`, `tokens.catalog.json`, and `404.html` locally under `wrangler`.
 
 ## Out of Scope
 
 - Running `npm publish` directly from local/agent shells (releases publish through GitHub Actions npm OIDC Trusted Publishing `.github/workflows/release.yml` once Ben configures npm trusted publishing).
-- Deploying the hosted interactive docs and Theme Playground web application at `https://giwa.omsoo.design` (markdown component/pattern docs, runnable `src/examples/`, and DTCG export ship in `@tounsoo/giwa`).
 - Sermon-translator migration (explicitly dropped from Giwa's scope by Ben on Dec 7, 2026; generic migration lives in `docs/migration/from-todae.md`).
 - Running an HTTP/stdio MCP server for **Giwa** in v0 (CLI + `manifest.json` + `llms.txt` + `skills/` ship first per `docs/concept.md`).
 - Splitting `@tounsoo/giwa-tokens` or `@tounsoo/giwa-codemod` into separate npm packages before a real non-React or standalone codemod consumer requires it.
