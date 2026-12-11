@@ -7043,8 +7043,8 @@
       "path": "button.secondary.border.disabled",
       "type": "color",
       "cssVar": "--todae-button-secondary-border-disabled",
-      "cssValue": "var(--todae-color-border-default)",
-      "ref": "color.border.default",
+      "cssValue": "var(--todae-color-border-subtle)",
+      "ref": "color.border.subtle",
       "layer": "contract",
       "context": "secondary",
       "entry": {
@@ -7052,7 +7052,7 @@
         "name": "buttonVariant",
         "context": "secondary"
       },
-      "description": "The secondary Button.Root variant: an outlined action beside a primary one. Colors per state."
+      "description": "Secondary buttons keep a subtle hairline border when disabled."
     },
     {
       "path": "button.secondary.border.focus",

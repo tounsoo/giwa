@@ -101,6 +101,7 @@
   --todae-button-secondary-bg-focus: var(--_todae-button-secondary-bg-focus, var(--todae-color-bg-elevated));
   --todae-button-secondary-border-active: var(--_todae-button-secondary-border-active, var(--todae-color-border-default));
   --todae-button-secondary-border-default: var(--_todae-button-secondary-border-default, var(--todae-color-border-subtle));
+  --todae-button-secondary-border-disabled: var(--_todae-button-secondary-border-disabled, var(--todae-color-border-subtle));
   --todae-button-secondary-border-hover: var(--_todae-button-secondary-border-hover, var(--todae-color-border-default));
   --todae-button-secondary-shadow: var(--_todae-button-secondary-shadow, var(--todae-shadow-control));
   --todae-button-critical-shadow: var(--_todae-button-critical-shadow, var(--todae-shadow-control));

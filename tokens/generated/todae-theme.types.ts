@@ -40,6 +40,7 @@ export const THEME_OVERRIDE_TYPES = {
   'button.secondary.bg.focus': 'color',
   'button.secondary.border.active': 'color',
   'button.secondary.border.default': 'color',
+  'button.secondary.border.disabled': 'color',
   'button.secondary.border.hover': 'color',
   'button.secondary.shadow': 'shadow',
   'button.critical.shadow': 'shadow',

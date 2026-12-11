@@ -91,7 +91,7 @@
     a,
     button,
     summary,
-    input,
+    input:not([type="range"]),
     select,
     textarea,
     [role="button"],
@@ -257,6 +257,7 @@
     padding-block: var(--giwa-layout-tight);
     font-size: var(--giwa-type-caption-size);
     line-height: var(--giwa-type-caption-leading);
+    letter-spacing: var(--giwa-type-caption-tracking);
     font-weight: var(--giwa-type-caption-weight);
     color: var(--todae-color-fg-muted);
   }
@@ -326,6 +327,7 @@
     padding-block-start: var(--giwa-layout-tight);
     font-size: var(--giwa-type-caption-size);
     line-height: var(--giwa-type-caption-leading);
+    letter-spacing: var(--giwa-type-caption-tracking);
     font-weight: var(--giwa-type-caption-weight);
     color: var(--todae-color-fg-muted);
   }
@@ -357,6 +359,7 @@
   .giwa-command-palette__option-desc {
     font-size: var(--giwa-type-caption-size);
     line-height: var(--giwa-type-caption-leading);
+    letter-spacing: var(--giwa-type-caption-tracking);
     color: var(--todae-color-fg-muted);
   }
 

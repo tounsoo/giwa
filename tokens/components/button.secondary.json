@@ -28,6 +28,11 @@
           "$description": "Secondary buttons preserve crisp border contrast when active or pressed in ToggleGroup.",
           "$type": "color",
           "$value": { "$ref": "#/color/border/default/$value" }
+        },
+        "disabled": {
+          "$description": "Secondary buttons keep a subtle hairline border when disabled.",
+          "$type": "color",
+          "$value": { "$ref": "#/color/border/subtle/$value" }
         }
       },
       "shadow": {

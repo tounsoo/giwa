@@ -71,6 +71,9 @@ describe("Giwa token layer", () => {
     expect(giwaBuilt.css).toContain(
       "--todae-button-secondary-border-default: var(--_todae-button-secondary-border-default, var(--todae-color-border-subtle))",
     );
+    expect(giwaBuilt.css).toContain(
+      "--todae-button-secondary-border-disabled: var(--_todae-button-secondary-border-disabled, var(--todae-color-border-subtle))",
+    );
     expect(giwaBuilt.css).toContain("--todae-button-critical-shadow");
     expect(giwaBuilt.css).not.toContain("--todae-field-border-");
     expect(giwaBuilt.css).not.toContain("--todae-table-border");
@@ -165,6 +168,7 @@ describe("Giwa token layer", () => {
     expect(stylesCss).not.toMatch(/\btransition:\s*all\b/);
     expect(stylesCss).toContain("scrollbar-gutter: stable");
     expect(stylesCss).toContain("touch-action: manipulation");
+    expect(stylesCss).toContain('input:not([type="range"])');
     expect(stylesCss).toContain('[role="menuitemcheckbox"]');
     expect(stylesCss).toContain('[role="switch"]');
     expect(stylesCss).toContain("-webkit-tap-highlight-color: transparent");
