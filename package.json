@@ -79,7 +79,7 @@
     "check": "vp check --deny-warnings",
     "test": "vp test",
     "pack:lib": "vp pack",
-    "changeset:version": "changeset version && pnpm run manifest:build",
+    "changeset:version": "changeset version && pnpm run manifest:build && vp fmt --write --no-error-on-unmatched-pattern CHANGELOG.md package.json",
     "release": "vp run tokens:check && vp run manifest:check && vp check --deny-warnings && vp pack && vp test && changeset publish",
     "ci": "vp run --cache tokens:check && vp run --cache manifest:check && vp run --cache check && vp run --cache pack:lib && vp run --cache test",
     "docs:dev": "pnpm run pack:lib && pnpm --filter @tounsoo/giwa-docs dev",
