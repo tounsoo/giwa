@@ -1,0 +1,81 @@
+{
+  "card": {
+    "border": {
+      "$description": "Cards separate with a semi-transparent shadow ring rather than a solid border.",
+      "$type": "color",
+      "$value": { "$ref": "#/color/bg/transparent/$value" }
+    },
+    "shadow": {
+      "$description": "Raised card elevation with subtle hairline ring and ambient depth.",
+      "$type": "shadow",
+      "$value": { "$ref": "#/shadow/raised/$value" }
+    }
+  },
+  "popover": {
+    "border": {
+      "$description": "Popovers, dropdown menus, and pickers separate with a floating shadow ring.",
+      "$type": "color",
+      "$value": { "$ref": "#/color/bg/transparent/$value" }
+    },
+    "shadow": {
+      "$description": "Floating elevation for popovers, menus, and field pickers.",
+      "$type": "shadow",
+      "$value": { "$ref": "#/shadow/floating/$value" }
+    }
+  },
+  "dialog": {
+    "border": {
+      "$description": "Modal dialogs separate over scrims with overlay elevation rather than a solid border.",
+      "$type": "color",
+      "$value": { "$ref": "#/color/bg/transparent/$value" }
+    },
+    "shadow": {
+      "$description": "Deep modal overlay shadow with crisp hairline definition.",
+      "$type": "shadow",
+      "$value": { "$ref": "#/shadow/overlay/$value" }
+    }
+  },
+  "drawer": {
+    "border": {
+      "$description": "Slide-over drawers separate with overlay elevation rather than a heavy divider.",
+      "$type": "color",
+      "$value": { "$ref": "#/color/bg/transparent/$value" }
+    },
+    "shadow": {
+      "$description": "Deep overlay shadow anchored to drawers.",
+      "$type": "shadow",
+      "$value": { "$ref": "#/shadow/overlay/$value" }
+    }
+  },
+  "sheet": {
+    "border": {
+      "$description": "Bottom sheets separate with overlay elevation rather than a solid border.",
+      "$type": "color",
+      "$value": { "$ref": "#/color/bg/transparent/$value" }
+    },
+    "shadow": {
+      "$description": "Deep overlay shadow anchored to bottom sheets.",
+      "$type": "shadow",
+      "$value": { "$ref": "#/shadow/overlay/$value" }
+    }
+  },
+  "toast": {
+    "shadow": {
+      "$description": "Floating elevation for transient toast notifications while preserving status borders.",
+      "$type": "shadow",
+      "$value": { "$ref": "#/shadow/floating/$value" }
+    }
+  },
+  "tooltip": {
+    "border": {
+      "$description": "Tooltips separate cleanly with floating elevation.",
+      "$type": "color",
+      "$value": { "$ref": "#/color/bg/transparent/$value" }
+    },
+    "shadow": {
+      "$description": "Floating elevation for tooltips and interactive hover tips.",
+      "$type": "shadow",
+      "$value": { "$ref": "#/shadow/floating/$value" }
+    }
+  }
+}

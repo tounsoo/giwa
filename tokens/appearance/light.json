@@ -21,6 +21,134 @@
       "$description": "Foreground legible over the ceramic indigo brand accent (Lc >= 60).",
       "$type": "color",
       "$value": { "$ref": "#/color/gray/0/$value" }
+    },
+    "surface": {
+      "chrome": {
+        "$description": "Light mode translucent chrome background for sticky navigation surfaces.",
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [1, 0, 0], "alpha": 0.78 }
+      },
+      "chrome-solid": {
+        "$description": "Light mode opaque chrome fallback for prefers-reduced-transparency and prefers-contrast.",
+        "$type": "color",
+        "$value": { "$ref": "#/color/gray/0/$value" }
+      },
+      "chrome-border": {
+        "$description": "Light mode subtle hairline separator for translucent navigation chrome.",
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [0.2, 0.015, 258], "alpha": 0.08 }
+      }
+    }
+  },
+  "shadow": {
+    "control": {
+      "$description": "Light mode tactile control elevation: contact drop, soft ambient lift, and top specular highlight.",
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": { "colorSpace": "oklch", "components": [0.2, 0.015, 258], "alpha": 0.08 },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 2, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        },
+        {
+          "color": { "colorSpace": "oklch", "components": [0.2, 0.015, 258], "alpha": 0.05 },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 2, "unit": "px" },
+          "blur": { "value": 4, "unit": "px" },
+          "spread": { "value": -1, "unit": "px" }
+        },
+        {
+          "color": { "colorSpace": "oklch", "components": [1, 0, 0], "alpha": 0.25 },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 0, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" },
+          "inset": true
+        }
+      ]
+    },
+    "raised": {
+      "$description": "Light mode card elevation combining a hairline ring with soft multi-layer depth.",
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": { "colorSpace": "oklch", "components": [0.2, 0.015, 258], "alpha": 0.06 },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 0, "unit": "px" },
+          "blur": { "value": 0, "unit": "px" },
+          "spread": { "value": 1, "unit": "px" }
+        },
+        {
+          "color": { "colorSpace": "oklch", "components": [0.2, 0.015, 258], "alpha": 0.05 },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 2, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        },
+        {
+          "color": { "colorSpace": "oklch", "components": [0.2, 0.015, 258], "alpha": 0.07 },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 4, "unit": "px" },
+          "blur": { "value": 12, "unit": "px" },
+          "spread": { "value": -2, "unit": "px" }
+        }
+      ]
+    },
+    "floating": {
+      "$description": "Light mode floating menu, popover, tooltip, and toast elevation.",
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": { "colorSpace": "oklch", "components": [0.2, 0.015, 258], "alpha": 0.07 },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 0, "unit": "px" },
+          "blur": { "value": 0, "unit": "px" },
+          "spread": { "value": 1, "unit": "px" }
+        },
+        {
+          "color": { "colorSpace": "oklch", "components": [0.2, 0.015, 258], "alpha": 0.09 },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 4, "unit": "px" },
+          "blur": { "value": 12, "unit": "px" },
+          "spread": { "value": -2, "unit": "px" }
+        },
+        {
+          "color": { "colorSpace": "oklch", "components": [0.2, 0.015, 258], "alpha": 0.11 },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 12, "unit": "px" },
+          "blur": { "value": 28, "unit": "px" },
+          "spread": { "value": -6, "unit": "px" }
+        }
+      ]
+    },
+    "overlay": {
+      "$description": "Light mode modal dialog, drawer, and bottom sheet elevation.",
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": { "colorSpace": "oklch", "components": [0.2, 0.015, 258], "alpha": 0.08 },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 0, "unit": "px" },
+          "blur": { "value": 0, "unit": "px" },
+          "spread": { "value": 1, "unit": "px" }
+        },
+        {
+          "color": { "colorSpace": "oklch", "components": [0.2, 0.015, 258], "alpha": 0.1 },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 8, "unit": "px" },
+          "blur": { "value": 20, "unit": "px" },
+          "spread": { "value": -4, "unit": "px" }
+        },
+        {
+          "color": { "colorSpace": "oklch", "components": [0.2, 0.015, 258], "alpha": 0.16 },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 24, "unit": "px" },
+          "blur": { "value": 48, "unit": "px" },
+          "spread": { "value": -12, "unit": "px" }
+        }
+      ]
     }
   }
 }

@@ -94,6 +94,9 @@ export interface GiwaManifest {
     readonly cssSubpath: string;
     readonly stylesSubpath: string;
     readonly layoutRoles: readonly string[];
+    readonly radiusRoles: readonly string[];
+    readonly shadowRoles: readonly string[];
+    readonly surfaceRoles: readonly string[];
     readonly typeRoles: readonly string[];
     readonly totalTokens: number;
   };
@@ -352,6 +355,9 @@ function isGiwaManifest(value: unknown): value is GiwaManifest {
     typeof tokens["cssSubpath"] === "string" &&
     typeof tokens["stylesSubpath"] === "string" &&
     isStringArray(tokens["layoutRoles"]) &&
+    isStringArray(tokens["radiusRoles"]) &&
+    isStringArray(tokens["shadowRoles"]) &&
+    isStringArray(tokens["surfaceRoles"]) &&
     isStringArray(tokens["typeRoles"]) &&
     typeof tokens["totalTokens"] === "number"
   );

@@ -128,20 +128,34 @@ export function buildManifest(rootDir: string): GiwaManifest {
 
   const catalog = readJsonRecord(resolve(rootDir, "tokens/generated/tokens.catalog.json"));
   const tokenList = Array.isArray(catalog["tokens"]) ? catalog["tokens"] : [];
-  const layoutRoles: string[] = [];
+  const roleBuckets: Readonly<Record<"layout" | "radius" | "shadow" | "surface", Set<string>>> = {
+    layout: new Set<string>(),
+    radius: new Set<string>(),
+    shadow: new Set<string>(),
+    surface: new Set<string>(),
+  };
   const typeRoleSet = new Set<string>(["body", "label"]);
   for (const entry of tokenList) {
     if (!isRecord(entry)) continue;
     const tokenPath = typeof entry["path"] === "string" ? entry["path"] : "";
     const cssVar = typeof entry["cssVar"] === "string" ? entry["cssVar"] : "";
-    if (tokenPath.startsWith("giwa.layout.") && cssVar && !layoutRoles.includes(cssVar)) {
-      layoutRoles.push(cssVar);
-    } else if (tokenPath.startsWith("giwa.type.")) {
-      const roleSegment = tokenPath.split(".")[2];
-      if (roleSegment) typeRoleSet.add(roleSegment);
+    const segments = tokenPath.split(".");
+    if (segments[0] === "giwa") {
+      const category = segments[1];
+      if (category === "type" && segments[2]) {
+        typeRoleSet.add(segments[2]);
+      } else if (
+        cssVar &&
+        (category === "layout" ||
+          category === "radius" ||
+          category === "shadow" ||
+          category === "surface")
+      ) {
+        roleBuckets[category].add(cssVar);
+      }
     }
   }
-  layoutRoles.sort();
+  const sortSet = (values: ReadonlySet<string>): string[] => [...values].sort();
   const preferredOrder = ["display", "headline", "title", "body", "label", "caption"];
   const typeRoles = [...typeRoleSet].sort((a, b) => {
     const ai = preferredOrder.indexOf(a);
@@ -166,7 +180,10 @@ export function buildManifest(rootDir: string): GiwaManifest {
       catalogPath: "tokens/generated/tokens.catalog.json",
       cssSubpath: "@tounsoo/giwa/tokens.css",
       stylesSubpath: "@tounsoo/giwa/styles.css",
-      layoutRoles,
+      layoutRoles: sortSet(roleBuckets.layout),
+      radiusRoles: sortSet(roleBuckets.radius),
+      shadowRoles: sortSet(roleBuckets.shadow),
+      surfaceRoles: sortSet(roleBuckets.surface),
       typeRoles,
       totalTokens: tokenList.length,
     },

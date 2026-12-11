@@ -15,6 +15,7 @@ const ROLE_CLASS_BY_ROLE: Readonly<Partial<Record<TextRole, string>>> = {
   display: "giwa-text--display",
   headline: "giwa-text--headline",
   title: "giwa-text--title",
+  body: "giwa-text--body",
   caption: "giwa-text--caption",
 };
 

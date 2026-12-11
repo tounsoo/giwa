@@ -10,7 +10,10 @@ import {
   type ThemeColorValue,
   type ThemeDimensionValue,
   type ThemeFontFamilyValue,
+  type ThemeLengthValue,
   type ThemeOverride,
+  type ThemeShadowLayer,
+  type ThemeShadowValue,
 } from "@tounsoo/todae";
 import { createContext, useContext, useMemo, type ComponentProps, type ReactNode } from "react";
 import { THEME_OVERRIDE_TYPES } from "../../tokens/generated/todae-theme.types";
@@ -27,7 +30,9 @@ type GiwaOverrideValueFor<TType extends (typeof THEME_OVERRIDE_TYPES)[GiwaOverri
         ? ThemeColorValue
         : TType extends "fontFamily"
           ? ThemeFontFamilyValue
-          : never;
+          : TType extends "shadow"
+            ? ThemeShadowValue
+            : never;
 
 export type GiwaThemeOverrides = Omit<ThemeOverride, GiwaOverrideKey> & {
   [K in GiwaOverrideKey]?: GiwaOverrideValueFor<(typeof THEME_OVERRIDE_TYPES)[K]>;
@@ -113,5 +118,8 @@ export {
   type ThemeColorValue,
   type ThemeDimensionValue,
   type ThemeFontFamilyValue,
+  type ThemeLengthValue,
   type ThemeOverride,
+  type ThemeShadowLayer,
+  type ThemeShadowValue,
 };

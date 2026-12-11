@@ -23,7 +23,7 @@ Use this skill when initializing or auditing a product application consuming `@t
      return <GiwaProvider locale="en">{children}</GiwaProvider>;
    }
    ```
-   All 61 Giwa components (providers, typography, layout, actions, forms, feedback, navigation, overlays, and data display) and essential contract types (`Appearance`, `Density`, `Motion`, `Strings`, `ThemeOverride`, `ThemeColorValue`, `ThemeDimensionValue`, `ThemeFontFamilyValue`, `ComboboxFilterOptions`, `ComboboxCloseReason`) are exported directly from `@tounsoo/giwa` with zero raw `@tounsoo/todae` pass-through namespaces.
+   All 61 Giwa components (providers, typography, layout, actions, forms, feedback, navigation, overlays, and data display) and essential contract types (`Appearance`, `Density`, `Motion`, `Strings`, `ThemeOverride`, `ThemeColorValue`, `ThemeDimensionValue`, `ThemeFontFamilyValue`, `ThemeLengthValue`, `ThemeShadowLayer`, `ThemeShadowValue`, `ComboboxFilterOptions`, `ComboboxCloseReason`) are exported directly from `@tounsoo/giwa` with zero raw `@tounsoo/todae` pass-through namespaces.
 4. **Enable linting in `vite.config.ts`**:
    ```ts
    import { defineConfig } from "vite-plus";
@@ -44,7 +44,7 @@ Use this skill when initializing or auditing a product application consuming `@t
 ## Brand Typography & Tokens
 
 - Load `IBM Plex Sans`, `IBM Plex Sans KR`, and `IBM Plex Mono` (for example via Google Fonts `<link>`) at your HTML entry so Giwa's bilingual Korean/English stack renders as designed.
-- Consume Giwa product custom properties with `--giwa-*` (`--giwa-brand-*`, `--giwa-layout-*`, `--giwa-type-*`).
+- Consume Giwa product custom properties with `--giwa-*` (`--giwa-brand-*`, `--giwa-layout-*`, `--giwa-radius-*`, `--giwa-shadow-*`, `--giwa-surface-*`, `--giwa-type-*`).
 
 ## Discovering Components & Patterns
 

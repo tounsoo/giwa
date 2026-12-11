@@ -195,6 +195,22 @@ describe("Giwa manifest.json and agent surfaces", () => {
     }
 
     expect(parsed["reexportedPrimitives"]).toEqual([]);
+
+    const tokensMeta = parsed["tokens"];
+    expect(isRecord(tokensMeta)).toBe(true);
+    if (isRecord(tokensMeta)) {
+      for (const roleKey of ["layoutRoles", "radiusRoles", "shadowRoles", "surfaceRoles"]) {
+        const list = tokensMeta[roleKey];
+        expect(Array.isArray(list), `Expected ${roleKey} array`).toBe(true);
+        if (Array.isArray(list)) {
+          expect(list.length, `Expected non-empty ${roleKey}`).toBeGreaterThan(0);
+          for (const cssVar of list) {
+            expect(typeof cssVar).toBe("string");
+            expect(String(cssVar)).toMatch(/^--giwa-/);
+          }
+        }
+      }
+    }
   });
 
   it("ships standalone llms.txt, skills, and consumer docs without direct @tounsoo/todae imports", () => {

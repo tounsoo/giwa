@@ -21,6 +21,134 @@
       "$description": "Text and icons on the dark mode ceramic indigo accent (Lc >= 60).",
       "$type": "color",
       "$value": { "$ref": "#/color/gray/950/$value" }
+    },
+    "surface": {
+      "chrome": {
+        "$description": "Dark mode translucent chrome background for sticky navigation surfaces.",
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [0.19, 0.008, 255], "alpha": 0.76 }
+      },
+      "chrome-solid": {
+        "$description": "Dark mode opaque chrome fallback for prefers-reduced-transparency and prefers-contrast.",
+        "$type": "color",
+        "$value": { "$ref": "#/color/gray/900/$value" }
+      },
+      "chrome-border": {
+        "$description": "Dark mode subtle hairline separator for translucent navigation chrome.",
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [1, 0, 0], "alpha": 0.1 }
+      }
+    }
+  },
+  "shadow": {
+    "control": {
+      "$description": "Dark mode tactile control elevation: contact drop, deep ambient lift, and top specular highlight.",
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.45 },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 2, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        },
+        {
+          "color": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.35 },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 2, "unit": "px" },
+          "blur": { "value": 6, "unit": "px" },
+          "spread": { "value": -1, "unit": "px" }
+        },
+        {
+          "color": { "colorSpace": "oklch", "components": [1, 0, 0], "alpha": 0.14 },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 0, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" },
+          "inset": true
+        }
+      ]
+    },
+    "raised": {
+      "$description": "Dark mode card elevation combining a crisp light hairline ring with deep ambient shadow.",
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": { "colorSpace": "oklch", "components": [1, 0, 0], "alpha": 0.09 },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 0, "unit": "px" },
+          "blur": { "value": 0, "unit": "px" },
+          "spread": { "value": 1, "unit": "px" }
+        },
+        {
+          "color": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.45 },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 2, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        },
+        {
+          "color": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.5 },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 6, "unit": "px" },
+          "blur": { "value": 16, "unit": "px" },
+          "spread": { "value": -4, "unit": "px" }
+        }
+      ]
+    },
+    "floating": {
+      "$description": "Dark mode floating menu, popover, tooltip, and toast elevation.",
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": { "colorSpace": "oklch", "components": [1, 0, 0], "alpha": 0.11 },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 0, "unit": "px" },
+          "blur": { "value": 0, "unit": "px" },
+          "spread": { "value": 1, "unit": "px" }
+        },
+        {
+          "color": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.55 },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 6, "unit": "px" },
+          "blur": { "value": 16, "unit": "px" },
+          "spread": { "value": -2, "unit": "px" }
+        },
+        {
+          "color": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.65 },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 16, "unit": "px" },
+          "blur": { "value": 36, "unit": "px" },
+          "spread": { "value": -8, "unit": "px" }
+        }
+      ]
+    },
+    "overlay": {
+      "$description": "Dark mode modal dialog, drawer, and bottom sheet elevation.",
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": { "colorSpace": "oklch", "components": [1, 0, 0], "alpha": 0.12 },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 0, "unit": "px" },
+          "blur": { "value": 0, "unit": "px" },
+          "spread": { "value": 1, "unit": "px" }
+        },
+        {
+          "color": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.6 },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 10, "unit": "px" },
+          "blur": { "value": 24, "unit": "px" },
+          "spread": { "value": -4, "unit": "px" }
+        },
+        {
+          "color": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.72 },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 28, "unit": "px" },
+          "blur": { "value": 56, "unit": "px" },
+          "spread": { "value": -12, "unit": "px" }
+        }
+      ]
     }
   }
 }
