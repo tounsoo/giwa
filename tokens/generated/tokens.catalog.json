@@ -1265,7 +1265,7 @@
       "path": "radius.lg",
       "type": "dimension",
       "cssVar": "--todae-radius-lg",
-      "cssValue": "0.5rem",
+      "cssValue": "1rem",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1273,13 +1273,13 @@
         "kind": "set",
         "name": "core"
       },
-      "description": null
+      "description": "Large rounded corner radius (16px) for cards, dialogs, and bottom sheets."
     },
     {
       "path": "radius.md",
       "type": "dimension",
       "cssVar": "--todae-radius-md",
-      "cssValue": "0.3125rem",
+      "cssValue": "0.625rem",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1287,13 +1287,13 @@
         "kind": "set",
         "name": "core"
       },
-      "description": null
+      "description": "Medium rounded corner radius (10px) for buttons, inputs, popovers, toasts, and pagination items."
     },
     {
       "path": "radius.sm",
       "type": "dimension",
       "cssVar": "--todae-radius-sm",
-      "cssValue": "0.125rem",
+      "cssValue": "0.375rem",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1301,7 +1301,7 @@
         "kind": "set",
         "name": "core"
       },
-      "description": null
+      "description": "Small rounded corner radius (6px) for badges, chips, compact controls, tooltips, and menu items."
     },
     {
       "path": "shadow.none",
@@ -1638,6 +1638,104 @@
         "name": "core"
       },
       "description": "Ceramic indigo 950 shade."
+    },
+    {
+      "path": "font.leading.display",
+      "type": "number",
+      "cssVar": "--todae-font-leading-display",
+      "cssValue": "1.12",
+      "ref": null,
+      "layer": "core",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "core"
+      },
+      "description": "Tight display hero line height tuned for oversized multi-word headings."
+    },
+    {
+      "path": "font.leading.headline",
+      "type": "number",
+      "cssVar": "--todae-font-leading-headline",
+      "cssValue": "1.18",
+      "ref": null,
+      "layer": "core",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "core"
+      },
+      "description": "Tight page headline line height tuned for prominent headings."
+    },
+    {
+      "path": "font.letter-spacing.body",
+      "type": "dimension",
+      "cssVar": "--todae-font-letter-spacing-body",
+      "cssValue": "0em",
+      "ref": null,
+      "layer": "core",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "core"
+      },
+      "description": "Neutral letter spacing for body paragraphs."
+    },
+    {
+      "path": "font.letter-spacing.caption",
+      "type": "dimension",
+      "cssVar": "--todae-font-letter-spacing-caption",
+      "cssValue": "0.01em",
+      "ref": null,
+      "layer": "core",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "core"
+      },
+      "description": "Slightly positive letter spacing improving small caption legibility."
+    },
+    {
+      "path": "font.letter-spacing.display",
+      "type": "dimension",
+      "cssVar": "--todae-font-letter-spacing-display",
+      "cssValue": "-0.025em",
+      "ref": null,
+      "layer": "core",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "core"
+      },
+      "description": "Negative letter spacing for display hero typography."
+    },
+    {
+      "path": "font.letter-spacing.headline",
+      "type": "dimension",
+      "cssVar": "--todae-font-letter-spacing-headline",
+      "cssValue": "-0.02em",
+      "ref": null,
+      "layer": "core",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "core"
+      },
+      "description": "Negative letter spacing for primary page headlines."
+    },
+    {
+      "path": "font.letter-spacing.title",
+      "type": "dimension",
+      "cssVar": "--todae-font-letter-spacing-title",
+      "cssValue": "-0.01em",
+      "ref": null,
+      "layer": "core",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "core"
+      },
+      "description": "Subtle negative letter spacing for section and card titles."
     },
     {
       "path": "color.accent.active",
@@ -2438,6 +2536,104 @@
       "description": "Status tones, such as for Alert, Toast and Badge: fg on bg is Lc 75 or more, fg on bg.surface Lc 60 or more."
     },
     {
+      "path": "color.surface.chrome",
+      "type": "color",
+      "cssVar": "--todae-color-surface-chrome",
+      "cssValue": "oklch(1 0 0 / 0.78)",
+      "ref": null,
+      "layer": "appearance",
+      "context": "light",
+      "entry": {
+        "kind": "modifier",
+        "name": "appearance"
+      },
+      "description": "Light mode translucent chrome background for sticky navigation surfaces."
+    },
+    {
+      "path": "color.surface.chrome-border",
+      "type": "color",
+      "cssVar": "--todae-color-surface-chrome-border",
+      "cssValue": "oklch(0.2 0.015 258 / 0.08)",
+      "ref": null,
+      "layer": "appearance",
+      "context": "light",
+      "entry": {
+        "kind": "modifier",
+        "name": "appearance"
+      },
+      "description": "Light mode subtle hairline separator for translucent navigation chrome."
+    },
+    {
+      "path": "color.surface.chrome-solid",
+      "type": "color",
+      "cssVar": "--todae-color-surface-chrome-solid",
+      "cssValue": "var(--todae-color-gray-0)",
+      "ref": "color.gray.0",
+      "layer": "appearance",
+      "context": "light",
+      "entry": {
+        "kind": "modifier",
+        "name": "appearance"
+      },
+      "description": "Light mode opaque chrome fallback for prefers-reduced-transparency and prefers-contrast."
+    },
+    {
+      "path": "shadow.control",
+      "type": "shadow",
+      "cssVar": "--todae-shadow-control",
+      "cssValue": "0px 0px 0px 1px oklch(0.2 0.015 258 / 0.08), 0px 1px 2px 0px oklch(0.2 0.015 258 / 0.08), inset 0px 1px 0px 0px oklch(1 0 0 / 0.22)",
+      "ref": null,
+      "layer": "appearance",
+      "context": "light",
+      "entry": {
+        "kind": "modifier",
+        "name": "appearance"
+      },
+      "description": "Light mode tactile control elevation: subtle hairline ring, contact drop, and top highlight."
+    },
+    {
+      "path": "shadow.floating",
+      "type": "shadow",
+      "cssVar": "--todae-shadow-floating",
+      "cssValue": "0px 0px 0px 1px oklch(0.2 0.015 258 / 0.07), 0px 4px 12px -2px oklch(0.2 0.015 258 / 0.09), 0px 12px 28px -6px oklch(0.2 0.015 258 / 0.11)",
+      "ref": null,
+      "layer": "appearance",
+      "context": "light",
+      "entry": {
+        "kind": "modifier",
+        "name": "appearance"
+      },
+      "description": "Light mode floating menu, popover, tooltip, and toast elevation."
+    },
+    {
+      "path": "shadow.overlay",
+      "type": "shadow",
+      "cssVar": "--todae-shadow-overlay",
+      "cssValue": "0px 0px 0px 1px oklch(0.2 0.015 258 / 0.08), 0px 8px 20px -4px oklch(0.2 0.015 258 / 0.1), 0px 24px 48px -12px oklch(0.2 0.015 258 / 0.16)",
+      "ref": null,
+      "layer": "appearance",
+      "context": "light",
+      "entry": {
+        "kind": "modifier",
+        "name": "appearance"
+      },
+      "description": "Light mode modal dialog, drawer, and bottom sheet elevation."
+    },
+    {
+      "path": "shadow.raised",
+      "type": "shadow",
+      "cssVar": "--todae-shadow-raised",
+      "cssValue": "0px 0px 0px 1px oklch(0.2 0.015 258 / 0.06), 0px 1px 2px 0px oklch(0.2 0.015 258 / 0.05), 0px 4px 12px -2px oklch(0.2 0.015 258 / 0.07)",
+      "ref": null,
+      "layer": "appearance",
+      "context": "light",
+      "entry": {
+        "kind": "modifier",
+        "name": "appearance"
+      },
+      "description": "Light mode card elevation combining a hairline ring with soft multi-layer depth."
+    },
+    {
       "path": "color.accent.active",
       "type": "color",
       "cssVar": "--todae-color-accent-active",
@@ -3234,6 +3430,104 @@
         "name": "appearance"
       },
       "description": "Status tones, such as for Alert, Toast and Badge: fg on bg is Lc 75 or more, fg on bg.surface Lc 60 or more."
+    },
+    {
+      "path": "color.surface.chrome",
+      "type": "color",
+      "cssVar": "--todae-color-surface-chrome",
+      "cssValue": "oklch(0.19 0.008 255 / 0.76)",
+      "ref": null,
+      "layer": "appearance",
+      "context": "dark",
+      "entry": {
+        "kind": "modifier",
+        "name": "appearance"
+      },
+      "description": "Light mode translucent chrome background for sticky navigation surfaces."
+    },
+    {
+      "path": "color.surface.chrome-border",
+      "type": "color",
+      "cssVar": "--todae-color-surface-chrome-border",
+      "cssValue": "oklch(1 0 0 / 0.1)",
+      "ref": null,
+      "layer": "appearance",
+      "context": "dark",
+      "entry": {
+        "kind": "modifier",
+        "name": "appearance"
+      },
+      "description": "Light mode subtle hairline separator for translucent navigation chrome."
+    },
+    {
+      "path": "color.surface.chrome-solid",
+      "type": "color",
+      "cssVar": "--todae-color-surface-chrome-solid",
+      "cssValue": "var(--todae-color-gray-900)",
+      "ref": "color.gray.900",
+      "layer": "appearance",
+      "context": "dark",
+      "entry": {
+        "kind": "modifier",
+        "name": "appearance"
+      },
+      "description": "Light mode opaque chrome fallback for prefers-reduced-transparency and prefers-contrast."
+    },
+    {
+      "path": "shadow.control",
+      "type": "shadow",
+      "cssVar": "--todae-shadow-control",
+      "cssValue": "0px 0px 0px 1px oklch(1 0 0 / 0.12), 0px 1px 2px 0px oklch(0 0 0 / 0.45), inset 0px 1px 0px 0px oklch(1 0 0 / 0.14)",
+      "ref": null,
+      "layer": "appearance",
+      "context": "dark",
+      "entry": {
+        "kind": "modifier",
+        "name": "appearance"
+      },
+      "description": "Light mode tactile control elevation: subtle hairline ring, contact drop, and top highlight."
+    },
+    {
+      "path": "shadow.floating",
+      "type": "shadow",
+      "cssVar": "--todae-shadow-floating",
+      "cssValue": "0px 0px 0px 1px oklch(1 0 0 / 0.11), 0px 6px 16px -2px oklch(0 0 0 / 0.55), 0px 16px 36px -8px oklch(0 0 0 / 0.65)",
+      "ref": null,
+      "layer": "appearance",
+      "context": "dark",
+      "entry": {
+        "kind": "modifier",
+        "name": "appearance"
+      },
+      "description": "Light mode floating menu, popover, tooltip, and toast elevation."
+    },
+    {
+      "path": "shadow.overlay",
+      "type": "shadow",
+      "cssVar": "--todae-shadow-overlay",
+      "cssValue": "0px 0px 0px 1px oklch(1 0 0 / 0.12), 0px 10px 24px -4px oklch(0 0 0 / 0.6), 0px 28px 56px -12px oklch(0 0 0 / 0.72)",
+      "ref": null,
+      "layer": "appearance",
+      "context": "dark",
+      "entry": {
+        "kind": "modifier",
+        "name": "appearance"
+      },
+      "description": "Light mode modal dialog, drawer, and bottom sheet elevation."
+    },
+    {
+      "path": "shadow.raised",
+      "type": "shadow",
+      "cssVar": "--todae-shadow-raised",
+      "cssValue": "0px 0px 0px 1px oklch(1 0 0 / 0.09), 0px 1px 2px 0px oklch(0 0 0 / 0.45), 0px 6px 16px -4px oklch(0 0 0 / 0.5)",
+      "ref": null,
+      "layer": "appearance",
+      "context": "dark",
+      "entry": {
+        "kind": "modifier",
+        "name": "appearance"
+      },
+      "description": "Light mode card elevation combining a hairline ring with soft multi-layer depth."
     },
     {
       "path": "space.chip.x",
@@ -6629,8 +6923,8 @@
       "path": "button.primary.shadow",
       "type": "shadow",
       "cssVar": "--todae-button-primary-shadow",
-      "cssValue": "var(--todae-shadow-none)",
-      "ref": "shadow.none",
+      "cssValue": "var(--todae-shadow-control)",
+      "ref": "shadow.control",
       "layer": "contract",
       "context": "primary",
       "entry": {
@@ -6638,7 +6932,7 @@
         "name": "buttonVariant",
         "context": "primary"
       },
-      "description": "The primary Button.Root variant: the strongest action on a screen. Colors per state."
+      "description": "Tactile control lift with hairline ring and top highlight for primary action buttons."
     },
     {
       "path": "button.secondary.bg.active",
@@ -6659,8 +6953,8 @@
       "path": "button.secondary.bg.default",
       "type": "color",
       "cssVar": "--todae-button-secondary-bg-default",
-      "cssValue": "var(--todae-color-bg-transparent)",
-      "ref": "color.bg.transparent",
+      "cssValue": "var(--todae-color-bg-elevated)",
+      "ref": "color.bg.elevated",
       "layer": "contract",
       "context": "secondary",
       "entry": {
@@ -6668,7 +6962,7 @@
         "name": "buttonVariant",
         "context": "secondary"
       },
-      "description": "The secondary Button.Root variant: an outlined action beside a primary one. Colors per state."
+      "description": "Secondary buttons rest on an elevated surface chip."
     },
     {
       "path": "button.secondary.bg.disabled",
@@ -6689,8 +6983,8 @@
       "path": "button.secondary.bg.focus",
       "type": "color",
       "cssVar": "--todae-button-secondary-bg-focus",
-      "cssValue": "var(--todae-color-bg-transparent)",
-      "ref": "color.bg.transparent",
+      "cssValue": "var(--todae-color-bg-elevated)",
+      "ref": "color.bg.elevated",
       "layer": "contract",
       "context": "secondary",
       "entry": {
@@ -6698,7 +6992,7 @@
         "name": "buttonVariant",
         "context": "secondary"
       },
-      "description": "The secondary Button.Root variant: an outlined action beside a primary one. Colors per state."
+      "description": "Secondary buttons preserve elevated surface fill on keyboard focus."
     },
     {
       "path": "button.secondary.bg.hover",
@@ -6719,8 +7013,8 @@
       "path": "button.secondary.border.active",
       "type": "color",
       "cssVar": "--todae-button-secondary-border-active",
-      "cssValue": "var(--todae-color-border-default)",
-      "ref": "color.border.default",
+      "cssValue": "var(--todae-color-bg-transparent)",
+      "ref": "color.bg.transparent",
       "layer": "contract",
       "context": "secondary",
       "entry": {
@@ -6728,14 +7022,14 @@
         "name": "buttonVariant",
         "context": "secondary"
       },
-      "description": "The secondary Button.Root variant: an outlined action beside a primary one. Colors per state."
+      "description": "Secondary buttons preserve transparent border box geometry when active."
     },
     {
       "path": "button.secondary.border.default",
       "type": "color",
       "cssVar": "--todae-button-secondary-border-default",
-      "cssValue": "var(--todae-color-border-default)",
-      "ref": "color.border.default",
+      "cssValue": "var(--todae-color-bg-transparent)",
+      "ref": "color.bg.transparent",
       "layer": "contract",
       "context": "secondary",
       "entry": {
@@ -6743,7 +7037,7 @@
         "name": "buttonVariant",
         "context": "secondary"
       },
-      "description": "The secondary Button.Root variant: an outlined action beside a primary one. Colors per state."
+      "description": "Secondary buttons use control shadow rings rather than an opaque default border."
     },
     {
       "path": "button.secondary.border.disabled",
@@ -6779,8 +7073,8 @@
       "path": "button.secondary.border.hover",
       "type": "color",
       "cssVar": "--todae-button-secondary-border-hover",
-      "cssValue": "var(--todae-color-border-default)",
-      "ref": "color.border.default",
+      "cssValue": "var(--todae-color-bg-transparent)",
+      "ref": "color.bg.transparent",
       "layer": "contract",
       "context": "secondary",
       "entry": {
@@ -6788,7 +7082,7 @@
         "name": "buttonVariant",
         "context": "secondary"
       },
-      "description": "The secondary Button.Root variant: an outlined action beside a primary one. Colors per state."
+      "description": "Secondary buttons preserve transparent border box geometry on hover."
     },
     {
       "path": "button.secondary.fg.active",
@@ -6884,8 +7178,8 @@
       "path": "button.secondary.shadow",
       "type": "shadow",
       "cssVar": "--todae-button-secondary-shadow",
-      "cssValue": "var(--todae-shadow-none)",
-      "ref": "shadow.none",
+      "cssValue": "var(--todae-shadow-control)",
+      "ref": "shadow.control",
       "layer": "contract",
       "context": "secondary",
       "entry": {
@@ -6893,7 +7187,7 @@
         "name": "buttonVariant",
         "context": "secondary"
       },
-      "description": "The secondary Button.Root variant: an outlined action beside a primary one. Colors per state."
+      "description": "Tactile control elevation and hairline ring for secondary action buttons."
     },
     {
       "path": "button.ghost.bg.active",
@@ -7394,8 +7688,8 @@
       "path": "button.critical.shadow",
       "type": "shadow",
       "cssVar": "--todae-button-critical-shadow",
-      "cssValue": "var(--todae-shadow-none)",
-      "ref": "shadow.none",
+      "cssValue": "var(--todae-shadow-control)",
+      "ref": "shadow.control",
       "layer": "contract",
       "context": "critical",
       "entry": {
@@ -7403,7 +7697,7 @@
         "name": "buttonVariant",
         "context": "critical"
       },
-      "description": "The critical Button.Root variant: the irreversible action in a confirm dialog. Colors per state, from the danger and status critical scales."
+      "description": "Tactile control lift with hairline ring and top highlight for critical action buttons."
     },
     {
       "path": "stack.gap",
@@ -10069,15 +10363,15 @@
       "path": "dialog.border",
       "type": "color",
       "cssVar": "--todae-dialog-border",
-      "cssValue": "var(--todae-color-border-default)",
-      "ref": "color.border.default",
+      "cssValue": "var(--todae-color-bg-transparent)",
+      "ref": "color.bg.transparent",
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Dialog.Root: a modal panel centered over a scrim. The panel rises into place by motion.offset as it opens and sinks back as it closes."
+      "description": "Modal dialogs separate over scrims with overlay elevation rather than a solid border."
     },
     {
       "path": "dialog.border-width",
@@ -10209,15 +10503,15 @@
       "path": "dialog.shadow",
       "type": "shadow",
       "cssVar": "--todae-dialog-shadow",
-      "cssValue": "var(--todae-shadow-none)",
-      "ref": "shadow.none",
+      "cssValue": "var(--todae-shadow-overlay)",
+      "ref": "shadow.overlay",
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Dialog.Root: a modal panel centered over a scrim. The panel rises into place by motion.offset as it opens and sinks back as it closes."
+      "description": "Deep modal overlay shadow with crisp hairline definition."
     },
     {
       "path": "dialog.title.font.size",
@@ -10265,15 +10559,15 @@
       "path": "sheet.border",
       "type": "color",
       "cssVar": "--todae-sheet-border",
-      "cssValue": "var(--todae-color-border-default)",
-      "ref": "color.border.default",
+      "cssValue": "var(--todae-color-bg-transparent)",
+      "ref": "color.bg.transparent",
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "BottomSheet.Root: a modal panel that rises from the bottom edge, with a drag handle and snap points."
+      "description": "Bottom sheets separate with overlay elevation rather than a solid border."
     },
     {
       "path": "sheet.border-width",
@@ -10489,15 +10783,15 @@
       "path": "sheet.shadow",
       "type": "shadow",
       "cssVar": "--todae-sheet-shadow",
-      "cssValue": "var(--todae-dialog-shadow)",
-      "ref": "dialog.shadow",
+      "cssValue": "var(--todae-shadow-overlay)",
+      "ref": "shadow.overlay",
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "BottomSheet.Root: a modal panel that rises from the bottom edge, with a drag handle and snap points."
+      "description": "Deep overlay shadow anchored to bottom sheets."
     },
     {
       "path": "sheet.snap.full-inset",
@@ -10573,15 +10867,15 @@
       "path": "popover.border",
       "type": "color",
       "cssVar": "--todae-popover-border",
-      "cssValue": "var(--todae-color-border-default)",
-      "ref": "color.border.default",
+      "cssValue": "var(--todae-color-bg-transparent)",
+      "ref": "color.bg.transparent",
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Popover.Root: a floating panel anchored to a trigger; Menu and the field pickers draw on it. It opens by growing from its trigger (motion.scale) and closes by shrinking back."
+      "description": "Popovers, dropdown menus, and pickers separate with a floating shadow ring."
     },
     {
       "path": "popover.border-width",
@@ -10727,15 +11021,15 @@
       "path": "popover.shadow",
       "type": "shadow",
       "cssVar": "--todae-popover-shadow",
-      "cssValue": "var(--todae-shadow-none)",
-      "ref": "shadow.none",
+      "cssValue": "var(--todae-shadow-floating)",
+      "ref": "shadow.floating",
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Popover.Root: a floating panel anchored to a trigger; Menu and the field pickers draw on it. It opens by growing from its trigger (motion.scale) and closes by shrinking back."
+      "description": "Floating elevation for popovers, menus, and field pickers."
     },
     {
       "path": "coachmark.cutout.padding",
@@ -10839,15 +11133,15 @@
       "path": "tooltip.border",
       "type": "color",
       "cssVar": "--todae-tooltip-border",
-      "cssValue": "var(--todae-color-border-default)",
-      "ref": "color.border.default",
+      "cssValue": "var(--todae-color-bg-transparent)",
+      "ref": "color.bg.transparent",
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Tooltip.Root: a short label shown on hover or focus, or an interactive panel."
+      "description": "Tooltips separate cleanly with floating elevation."
     },
     {
       "path": "tooltip.border-width",
@@ -11007,15 +11301,15 @@
       "path": "tooltip.shadow",
       "type": "shadow",
       "cssVar": "--todae-tooltip-shadow",
-      "cssValue": "var(--todae-shadow-none)",
-      "ref": "shadow.none",
+      "cssValue": "var(--todae-shadow-floating)",
+      "ref": "shadow.floating",
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Tooltip.Root: a short label shown on hover or focus, or an interactive panel."
+      "description": "Floating elevation for tooltips and interactive hover tips."
     },
     {
       "path": "option.bg.default",
@@ -13177,15 +13471,15 @@
       "path": "toast.shadow",
       "type": "shadow",
       "cssVar": "--todae-toast-shadow",
-      "cssValue": "var(--todae-shadow-none)",
-      "ref": "shadow.none",
+      "cssValue": "var(--todae-shadow-floating)",
+      "ref": "shadow.floating",
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Toast.Region and Toast.Root: transient notifications, stacked or listed, with status tones."
+      "description": "Floating elevation for transient toast notifications while preserving status borders."
     },
     {
       "path": "toast.stack-gap",
@@ -15109,15 +15403,15 @@
       "path": "card.border",
       "type": "color",
       "cssVar": "--todae-card-border",
-      "cssValue": "var(--todae-color-border-subtle)",
-      "ref": "color.border.subtle",
+      "cssValue": "var(--todae-color-bg-transparent)",
+      "ref": "color.bg.transparent",
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Card.Root: a bordered surface that groups related content."
+      "description": "Cards separate with a semi-transparent shadow ring rather than a solid border."
     },
     {
       "path": "card.border-width",
@@ -15193,15 +15487,15 @@
       "path": "card.shadow",
       "type": "shadow",
       "cssVar": "--todae-card-shadow",
-      "cssValue": "var(--todae-shadow-none)",
-      "ref": "shadow.none",
+      "cssValue": "var(--todae-shadow-raised)",
+      "ref": "shadow.raised",
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Card.Root: a bordered surface that groups related content."
+      "description": "Raised card elevation with subtle hairline ring and ambient depth."
     },
     {
       "path": "datalist.details.fg",
@@ -16929,15 +17223,15 @@
       "path": "drawer.border",
       "type": "color",
       "cssVar": "--todae-drawer-border",
-      "cssValue": "var(--todae-color-border-default)",
-      "ref": "color.border.default",
+      "cssValue": "var(--todae-color-bg-transparent)",
+      "ref": "color.bg.transparent",
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Drawer.Root: a modal panel that slides in from the start or end edge."
+      "description": "Slide-over drawers separate with overlay elevation rather than a heavy divider."
     },
     {
       "path": "drawer.border-width",
@@ -17041,15 +17335,15 @@
       "path": "drawer.shadow",
       "type": "shadow",
       "cssVar": "--todae-drawer-shadow",
-      "cssValue": "var(--todae-dialog-shadow)",
-      "ref": "dialog.shadow",
+      "cssValue": "var(--todae-shadow-overlay)",
+      "ref": "shadow.overlay",
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Drawer.Root: a modal panel that slides in from the start or end edge."
+      "description": "Deep overlay shadow anchored to drawers."
     },
     {
       "path": "drawer.size",
@@ -19754,6 +20048,216 @@
       "description": "Tight layout gap between closely coupled elements such as badges or icon pairs."
     },
     {
+      "path": "giwa.radius.full",
+      "type": "dimension",
+      "cssVar": "--giwa-radius-full",
+      "cssValue": "var(--todae-radius-full)",
+      "ref": "radius.full",
+      "layer": "contract",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "giwaRadius"
+      },
+      "description": "Giwa pill and circular corner radius (9999px)."
+    },
+    {
+      "path": "giwa.radius.lg",
+      "type": "dimension",
+      "cssVar": "--giwa-radius-lg",
+      "cssValue": "var(--todae-radius-lg)",
+      "ref": "radius.lg",
+      "layer": "contract",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "giwaRadius"
+      },
+      "description": "Giwa large corner radius (16px) for cards, dialogs, and bottom sheets."
+    },
+    {
+      "path": "giwa.radius.md",
+      "type": "dimension",
+      "cssVar": "--giwa-radius-md",
+      "cssValue": "var(--todae-radius-md)",
+      "ref": "radius.md",
+      "layer": "contract",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "giwaRadius"
+      },
+      "description": "Giwa medium corner radius (10px) for buttons, form fields, popovers, and toasts."
+    },
+    {
+      "path": "giwa.radius.sm",
+      "type": "dimension",
+      "cssVar": "--giwa-radius-sm",
+      "cssValue": "var(--todae-radius-sm)",
+      "ref": "radius.sm",
+      "layer": "contract",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "giwaRadius"
+      },
+      "description": "Giwa small corner radius (6px) for badges, chips, compact controls, and menu items."
+    },
+    {
+      "path": "giwa.shadow.control",
+      "type": "shadow",
+      "cssVar": "--giwa-shadow-control",
+      "cssValue": "var(--todae-shadow-control)",
+      "ref": "shadow.control",
+      "layer": "contract",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "giwaShadow"
+      },
+      "description": "Tactile control shadow combining hairline ring, subtle drop shadow, and top highlight."
+    },
+    {
+      "path": "giwa.shadow.floating",
+      "type": "shadow",
+      "cssVar": "--giwa-shadow-floating",
+      "cssValue": "var(--todae-shadow-floating)",
+      "ref": "shadow.floating",
+      "layer": "contract",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "giwaShadow"
+      },
+      "description": "Floating shadow for popovers, menus, pickers, tooltips, and toasts."
+    },
+    {
+      "path": "giwa.shadow.none",
+      "type": "shadow",
+      "cssVar": "--giwa-shadow-none",
+      "cssValue": "var(--todae-shadow-none)",
+      "ref": "shadow.none",
+      "layer": "contract",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "giwaShadow"
+      },
+      "description": "Flat transparent elevation token."
+    },
+    {
+      "path": "giwa.shadow.overlay",
+      "type": "shadow",
+      "cssVar": "--giwa-shadow-overlay",
+      "cssValue": "var(--todae-shadow-overlay)",
+      "ref": "shadow.overlay",
+      "layer": "contract",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "giwaShadow"
+      },
+      "description": "Modal overlay shadow for dialogs, drawers, and bottom sheets."
+    },
+    {
+      "path": "giwa.shadow.raised",
+      "type": "shadow",
+      "cssVar": "--giwa-shadow-raised",
+      "cssValue": "var(--todae-shadow-raised)",
+      "ref": "shadow.raised",
+      "layer": "contract",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "giwaShadow"
+      },
+      "description": "Raised surface shadow for cards and grouped panels."
+    },
+    {
+      "path": "giwa.surface.chrome",
+      "type": "color",
+      "cssVar": "--giwa-surface-chrome",
+      "cssValue": "var(--todae-color-surface-chrome)",
+      "ref": "color.surface.chrome",
+      "layer": "contract",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "giwaSurface"
+      },
+      "description": "Translucent sticky chrome surface tint adapting to active light/dark appearance."
+    },
+    {
+      "path": "giwa.surface.chrome-blur",
+      "type": "dimension",
+      "cssVar": "--giwa-surface-chrome-blur",
+      "cssValue": "1rem",
+      "ref": null,
+      "layer": "contract",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "giwaSurface"
+      },
+      "description": "Backdrop blur radius (1rem / 16px) for frosted navigation chrome."
+    },
+    {
+      "path": "giwa.surface.chrome-border",
+      "type": "color",
+      "cssVar": "--giwa-surface-chrome-border",
+      "cssValue": "var(--todae-color-surface-chrome-border)",
+      "ref": "color.surface.chrome-border",
+      "layer": "contract",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "giwaSurface"
+      },
+      "description": "Subtle hairline separator bordering translucent navigation chrome."
+    },
+    {
+      "path": "giwa.surface.chrome-saturate",
+      "type": "number",
+      "cssVar": "--giwa-surface-chrome-saturate",
+      "cssValue": "1.6",
+      "ref": null,
+      "layer": "contract",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "giwaSurface"
+      },
+      "description": "Backdrop color saturation multiplier for frosted navigation chrome."
+    },
+    {
+      "path": "giwa.surface.chrome-solid",
+      "type": "color",
+      "cssVar": "--giwa-surface-chrome-solid",
+      "cssValue": "var(--todae-color-surface-chrome-solid)",
+      "ref": "color.surface.chrome-solid",
+      "layer": "contract",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "giwaSurface"
+      },
+      "description": "Opaque chrome surface fallback used when transparency is reduced or unsupported."
+    },
+    {
+      "path": "giwa.type.body.tracking",
+      "type": "dimension",
+      "cssVar": "--giwa-type-body-tracking",
+      "cssValue": "var(--todae-font-letter-spacing-body)",
+      "ref": "font.letter-spacing.body",
+      "layer": "contract",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "giwaType"
+      },
+      "description": "Letter spacing for body paragraphs."
+    },
+    {
       "path": "giwa.type.caption.leading",
       "type": "number",
       "cssVar": "--giwa-type-caption-leading",
@@ -19782,6 +20286,20 @@
       "description": "Font size for secondary captions and compact helper notes."
     },
     {
+      "path": "giwa.type.caption.tracking",
+      "type": "dimension",
+      "cssVar": "--giwa-type-caption-tracking",
+      "cssValue": "var(--todae-font-letter-spacing-caption)",
+      "ref": "font.letter-spacing.caption",
+      "layer": "contract",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "giwaType"
+      },
+      "description": "Letter spacing for secondary captions and compact helper notes."
+    },
+    {
       "path": "giwa.type.caption.weight",
       "type": "fontWeight",
       "cssVar": "--giwa-type-caption-weight",
@@ -19799,8 +20317,8 @@
       "path": "giwa.type.display.leading",
       "type": "number",
       "cssVar": "--giwa-type-display-leading",
-      "cssValue": "var(--todae-font-leading-tight)",
-      "ref": "font.leading.tight",
+      "cssValue": "var(--todae-font-leading-display)",
+      "ref": "font.leading.display",
       "layer": "contract",
       "context": null,
       "entry": {
@@ -19824,6 +20342,20 @@
       "description": "Font size for display hero headings."
     },
     {
+      "path": "giwa.type.display.tracking",
+      "type": "dimension",
+      "cssVar": "--giwa-type-display-tracking",
+      "cssValue": "var(--todae-font-letter-spacing-display)",
+      "ref": "font.letter-spacing.display",
+      "layer": "contract",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "giwaType"
+      },
+      "description": "Letter spacing for display hero headings."
+    },
+    {
       "path": "giwa.type.display.weight",
       "type": "fontWeight",
       "cssVar": "--giwa-type-display-weight",
@@ -19841,8 +20373,8 @@
       "path": "giwa.type.headline.leading",
       "type": "number",
       "cssVar": "--giwa-type-headline-leading",
-      "cssValue": "var(--todae-font-leading-tight)",
-      "ref": "font.leading.tight",
+      "cssValue": "var(--todae-font-leading-headline)",
+      "ref": "font.leading.headline",
       "layer": "contract",
       "context": null,
       "entry": {
@@ -19864,6 +20396,20 @@
         "name": "giwaType"
       },
       "description": "Font size for primary page headlines."
+    },
+    {
+      "path": "giwa.type.headline.tracking",
+      "type": "dimension",
+      "cssVar": "--giwa-type-headline-tracking",
+      "cssValue": "var(--todae-font-letter-spacing-headline)",
+      "ref": "font.letter-spacing.headline",
+      "layer": "contract",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "giwaType"
+      },
+      "description": "Letter spacing for primary page headlines."
     },
     {
       "path": "giwa.type.headline.weight",
@@ -19906,6 +20452,20 @@
         "name": "giwaType"
       },
       "description": "Font size for section and dialog titles."
+    },
+    {
+      "path": "giwa.type.title.tracking",
+      "type": "dimension",
+      "cssVar": "--giwa-type-title-tracking",
+      "cssValue": "var(--todae-font-letter-spacing-title)",
+      "ref": "font.letter-spacing.title",
+      "layer": "contract",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "giwaType"
+      },
+      "description": "Letter spacing for section and dialog titles."
     },
     {
       "path": "giwa.type.title.weight",

@@ -63,7 +63,10 @@ import {
   type ThemeColorValue,
   type ThemeDimensionValue,
   type ThemeFontFamilyValue,
+  type ThemeLengthValue,
   type ThemeOverride,
+  type ThemeShadowLayer,
+  type ThemeShadowValue,
   ToggleGroup,
   Tooltip,
   VisuallyHidden,
@@ -76,6 +79,9 @@ export function verifyExportedContractTypes(
   themeColor: ThemeColorValue,
   themeDimension: ThemeDimensionValue,
   themeFontFamily: ThemeFontFamilyValue,
+  themeLength: ThemeLengthValue,
+  themeShadowLayer: ThemeShadowLayer,
+  themeShadow: ThemeShadowValue,
 ): {
   appearance: Appearance;
   density: Density;
@@ -88,6 +94,9 @@ export function verifyExportedContractTypes(
   themeColor: ThemeColorValue;
   themeDimension: ThemeDimensionValue;
   themeFontFamily: ThemeFontFamilyValue;
+  themeLength: ThemeLengthValue;
+  themeShadowLayer: ThemeShadowLayer;
+  themeShadow: ThemeShadowValue;
 } {
   return {
     appearance: "light",
@@ -101,6 +110,9 @@ export function verifyExportedContractTypes(
     themeColor,
     themeDimension,
     themeFontFamily,
+    themeLength,
+    themeShadowLayer,
+    themeShadow,
   };
 }
 
@@ -168,6 +180,15 @@ export function verifyBannedProps(): ReactElement[] {
     >
       Content
     </GiwaProvider>,
+    <GiwaProvider
+      key="11"
+      overrides={{
+        // @ts-expect-error Shadow overrides require ThemeShadowValue, not ThemeColorValue
+        "giwa.shadow.raised": { colorSpace: "oklch", components: [0.2, 0.015, 258] },
+      }}
+    >
+      Content
+    </GiwaProvider>,
   ];
 }
 
@@ -179,6 +200,17 @@ export function verifyCompositeForwarding(): ReactElement[] {
         "giwa.brand.accent": { colorSpace: "oklch", components: [0.45, 0.14, 258] },
         "giwa.brand.font-sans": ["IBM Plex Sans", "IBM Plex Sans KR", "sans-serif"],
         "giwa.layout.page": { value: 2, unit: "rem" },
+        "giwa.radius.lg": { value: 1, unit: "rem" },
+        "giwa.shadow.raised": {
+          color: { colorSpace: "oklch", components: [0.2, 0.015, 258], alpha: 0.08 },
+          offsetX: { value: 0, unit: "px" },
+          offsetY: { value: 4, unit: "px" },
+          blur: { value: 12, unit: "px" },
+          spread: { value: -2, unit: "px" },
+        },
+        "giwa.surface.chrome": { colorSpace: "oklch", components: [1, 0, 0], alpha: 0.78 },
+        "giwa.type.caption.tracking": { value: 0.01, unit: "rem" },
+        "font.letter-spacing.display": { value: -0.025, unit: "rem" },
       }}
     >
       Content

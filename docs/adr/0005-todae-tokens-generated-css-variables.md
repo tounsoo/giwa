@@ -1,6 +1,6 @@
 # Emit `--giwa-*` CSS Custom Properties from `todae-tokens` Output
 
-Giwa defines its **Brand Palette & Typography** (`color.giwa.*`, `color.accent.*`, `font.family.*`), **Brand Roles** (`giwa.brand.*`), **Layout Roles** (`giwa.layout.*`), and **Type Roles** (`giwa.type.*`) inside its DTCG 2025.10 company resolver built via `@tounsoo/todae/tokens-builder` (`buildCompanyTokens`), and compiles them through [scripts/build-tokens.ts](../../scripts/build-tokens.ts) to emit clean `--giwa-*` public CSS custom properties in `@layer todae.theme`.
+Giwa defines its **Brand Palette & Typography** (`color.giwa.*`, `color.accent.*`, `color.surface.*`, `shadow.*`, `radius.{sm,md,lg}`, `font.family.*`, `font.leading.*`, `font.letter-spacing.*`), **Brand Roles** (`giwa.brand.*`), **Layout Roles** (`giwa.layout.*`), **Radius/Shadow/Surface Roles** (`giwa.radius.*`, `giwa.shadow.*`, `giwa.surface.*`), and **Type Roles** (`giwa.type.*`, including size-specific tracking) inside its DTCG 2025.10 company resolver built via `@tounsoo/todae/tokens-builder` (`buildCompanyTokens`), and compiles them through [scripts/build-tokens.ts](../../scripts/build-tokens.ts) to emit clean `--giwa-*` public CSS custom properties in `@layer todae.theme` aligned with [DESIGN.md](../../DESIGN.md).
 
 ## Rationale & Mechanism
 
@@ -15,6 +15,6 @@ Giwa defines its **Brand Palette & Typography** (`color.giwa.*`, `color.accent.*
 
 ## Consequences
 
-- Product apps and Giwa's `@layer giwa` stylesheet consume `--giwa-*` tokens (`--giwa-brand-*`, `--giwa-layout-*`, `--giwa-type-*`).
-- Brand accent (`color.giwa.*`, hue `258`) and bilingual IBM Plex fonts flow through Todae's `--todae-color-accent-*` and `--todae-font-family-*` automatically.
+- Product apps and Giwa's `@layer giwa` stylesheet consume `--giwa-*` tokens (`--giwa-brand-*`, `--giwa-layout-*`, `--giwa-radius-*`, `--giwa-shadow-*`, `--giwa-surface-*`, `--giwa-type-*`).
+- Brand accent (`color.giwa.*`, hue `258`), tactile shadows (`shadow.*`), `6/10/16px` radii, and bilingual IBM Plex fonts flow through Todae's `--todae-*` variables automatically.
 - `vp run tokens:check` enforces deterministic CSS, catalog JSON, override types, and APCA light/dark contrast checks with zero drift.

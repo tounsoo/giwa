@@ -10,12 +10,17 @@
         "leading": {
           "$description": "Line height for display hero headings.",
           "$type": "number",
-          "$value": { "$ref": "#/font/leading/tight/$value" }
+          "$value": { "$ref": "#/font/leading/display/$value" }
         },
         "weight": {
           "$description": "Font weight for display hero headings.",
           "$type": "fontWeight",
           "$value": { "$ref": "#/font/weight/bold/$value" }
+        },
+        "tracking": {
+          "$description": "Letter spacing for display hero headings.",
+          "$type": "dimension",
+          "$value": { "$ref": "#/font/letter-spacing/display/$value" }
         }
       },
       "headline": {
@@ -27,12 +32,17 @@
         "leading": {
           "$description": "Line height for primary page headlines.",
           "$type": "number",
-          "$value": { "$ref": "#/font/leading/tight/$value" }
+          "$value": { "$ref": "#/font/leading/headline/$value" }
         },
         "weight": {
           "$description": "Font weight for primary page headlines.",
           "$type": "fontWeight",
           "$value": { "$ref": "#/font/weight/bold/$value" }
+        },
+        "tracking": {
+          "$description": "Letter spacing for primary page headlines.",
+          "$type": "dimension",
+          "$value": { "$ref": "#/font/letter-spacing/headline/$value" }
         }
       },
       "title": {
@@ -50,6 +60,18 @@
           "$description": "Font weight for section and dialog titles.",
           "$type": "fontWeight",
           "$value": { "$ref": "#/font/weight/medium/$value" }
+        },
+        "tracking": {
+          "$description": "Letter spacing for section and dialog titles.",
+          "$type": "dimension",
+          "$value": { "$ref": "#/font/letter-spacing/title/$value" }
+        }
+      },
+      "body": {
+        "tracking": {
+          "$description": "Letter spacing for body paragraphs.",
+          "$type": "dimension",
+          "$value": { "$ref": "#/font/letter-spacing/body/$value" }
         }
       },
       "caption": {
@@ -67,6 +89,11 @@
           "$description": "Font weight for secondary captions and compact helper notes.",
           "$type": "fontWeight",
           "$value": { "$ref": "#/font/weight/regular/$value" }
+        },
+        "tracking": {
+          "$description": "Letter spacing for secondary captions and compact helper notes.",
+          "$type": "dimension",
+          "$value": { "$ref": "#/font/letter-spacing/caption/$value" }
         }
       }
     }

@@ -78,7 +78,24 @@ describe("GiwaProvider", () => {
       <GiwaProvider
         overrides={{
           "giwa.layout.page": { value: 3, unit: "rem" },
+          "giwa.radius.lg": { value: 1.25, unit: "rem" },
           "giwa.brand.accent": { colorSpace: "oklch", components: [0.45, 0.14, 258] },
+          "giwa.shadow.raised": [
+            {
+              color: { colorSpace: "oklch", components: [0.2, 0.015, 258], alpha: 0.08 },
+              offsetX: { value: 0, unit: "px" },
+              offsetY: { value: 0, unit: "px" },
+              blur: { value: 0, unit: "px" },
+              spread: { value: 1, unit: "px" },
+            },
+            {
+              color: { colorSpace: "oklch", components: [0.2, 0.015, 258], alpha: 0.09 },
+              offsetX: { value: 0, unit: "px" },
+              offsetY: { value: 4, unit: "px" },
+              blur: { value: 12, unit: "px" },
+              spread: { value: -2, unit: "px" },
+            },
+          ],
         }}
       >
         <span>Themed</span>
@@ -88,9 +105,11 @@ describe("GiwaProvider", () => {
     const themedEl = container.querySelector("[data-appearance]");
     expect(themedEl).not.toBeNull();
     expect(themedEl?.getAttribute("style")).toContain("--_todae-giwa-layout-page: 3rem");
+    expect(themedEl?.getAttribute("style")).toContain("--_todae-giwa-radius-lg: 1.25rem");
     expect(themedEl?.getAttribute("style")).toContain(
       "--_todae-giwa-brand-accent: oklch(0.45 0.14 258)",
     );
+    expect(themedEl?.getAttribute("style")).toContain("--_todae-giwa-shadow-raised:");
   });
 });
 

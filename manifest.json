@@ -5693,6 +5693,26 @@
       "--giwa-layout-section",
       "--giwa-layout-tight"
     ],
+    "radiusRoles": [
+      "--giwa-radius-full",
+      "--giwa-radius-lg",
+      "--giwa-radius-md",
+      "--giwa-radius-sm"
+    ],
+    "shadowRoles": [
+      "--giwa-shadow-control",
+      "--giwa-shadow-floating",
+      "--giwa-shadow-none",
+      "--giwa-shadow-overlay",
+      "--giwa-shadow-raised"
+    ],
+    "surfaceRoles": [
+      "--giwa-surface-chrome",
+      "--giwa-surface-chrome-blur",
+      "--giwa-surface-chrome-border",
+      "--giwa-surface-chrome-saturate",
+      "--giwa-surface-chrome-solid"
+    ],
     "typeRoles": [
       "display",
       "headline",
@@ -5701,6 +5721,6 @@
       "label",
       "caption"
     ],
-    "totalTokens": 1418
+    "totalTokens": 1458
   }
 }

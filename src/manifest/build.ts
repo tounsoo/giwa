@@ -129,6 +129,9 @@ export function buildManifest(rootDir: string): GiwaManifest {
   const catalog = readJsonRecord(resolve(rootDir, "tokens/generated/tokens.catalog.json"));
   const tokenList = Array.isArray(catalog["tokens"]) ? catalog["tokens"] : [];
   const layoutRoles: string[] = [];
+  const radiusRoles: string[] = [];
+  const shadowRoles: string[] = [];
+  const surfaceRoles: string[] = [];
   const typeRoleSet = new Set<string>(["body", "label"]);
   for (const entry of tokenList) {
     if (!isRecord(entry)) continue;
@@ -136,12 +139,21 @@ export function buildManifest(rootDir: string): GiwaManifest {
     const cssVar = typeof entry["cssVar"] === "string" ? entry["cssVar"] : "";
     if (tokenPath.startsWith("giwa.layout.") && cssVar && !layoutRoles.includes(cssVar)) {
       layoutRoles.push(cssVar);
+    } else if (tokenPath.startsWith("giwa.radius.") && cssVar && !radiusRoles.includes(cssVar)) {
+      radiusRoles.push(cssVar);
+    } else if (tokenPath.startsWith("giwa.shadow.") && cssVar && !shadowRoles.includes(cssVar)) {
+      shadowRoles.push(cssVar);
+    } else if (tokenPath.startsWith("giwa.surface.") && cssVar && !surfaceRoles.includes(cssVar)) {
+      surfaceRoles.push(cssVar);
     } else if (tokenPath.startsWith("giwa.type.")) {
       const roleSegment = tokenPath.split(".")[2];
       if (roleSegment) typeRoleSet.add(roleSegment);
     }
   }
   layoutRoles.sort();
+  radiusRoles.sort();
+  shadowRoles.sort();
+  surfaceRoles.sort();
   const preferredOrder = ["display", "headline", "title", "body", "label", "caption"];
   const typeRoles = [...typeRoleSet].sort((a, b) => {
     const ai = preferredOrder.indexOf(a);
@@ -167,6 +179,9 @@ export function buildManifest(rootDir: string): GiwaManifest {
       cssSubpath: "@tounsoo/giwa/tokens.css",
       stylesSubpath: "@tounsoo/giwa/styles.css",
       layoutRoles,
+      radiusRoles,
+      shadowRoles,
+      surfaceRoles,
       typeRoles,
       totalTokens: tokenList.length,
     },

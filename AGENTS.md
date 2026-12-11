@@ -12,6 +12,7 @@ This repository builds **Giwa** (`@tounsoo/giwa`), an opinionated design system 
 
 ## 2. Domain Language & Architecture Guardrails
 
+- Before building or changing UI, read [DESIGN.md](./DESIGN.md).
 - Consult [GLOSSARY.md](./GLOSSARY.md) before naming types, **Components**, docs, or tests.
 - Consult [docs/adr/](./docs/adr/) before altering repository structure, package boundaries, **Rule Core** / **Linter Adapter** boundaries, or **Token Layer** conventions.
 - Consult [CODING_STANDARDS.md](./CODING_STANDARDS.md) for TypeScript, React composition, accessibility, CSS craft, and testing rules.

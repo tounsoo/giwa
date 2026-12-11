@@ -1,0 +1,40 @@
+{
+  "button": {
+    "secondary": {
+      "bg": {
+        "default": {
+          "$description": "Secondary buttons rest on an elevated surface chip.",
+          "$type": "color",
+          "$value": { "$ref": "#/color/bg/elevated/$value" }
+        },
+        "focus": {
+          "$description": "Secondary buttons preserve elevated surface fill on keyboard focus.",
+          "$type": "color",
+          "$value": { "$ref": "#/color/bg/elevated/$value" }
+        }
+      },
+      "border": {
+        "default": {
+          "$description": "Secondary buttons use control shadow rings rather than an opaque default border.",
+          "$type": "color",
+          "$value": { "$ref": "#/color/bg/transparent/$value" }
+        },
+        "hover": {
+          "$description": "Secondary buttons preserve transparent border box geometry on hover.",
+          "$type": "color",
+          "$value": { "$ref": "#/color/bg/transparent/$value" }
+        },
+        "active": {
+          "$description": "Secondary buttons preserve transparent border box geometry when active.",
+          "$type": "color",
+          "$value": { "$ref": "#/color/bg/transparent/$value" }
+        }
+      },
+      "shadow": {
+        "$description": "Tactile control elevation and hairline ring for secondary action buttons.",
+        "$type": "shadow",
+        "$value": { "$ref": "#/shadow/control/$value" }
+      }
+    }
+  }
+}

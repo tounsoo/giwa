@@ -11,19 +11,24 @@ import {
 } from "@tounsoo/todae/tokens-builder";
 import { describe, expect, it } from "vite-plus/test";
 import { generateGiwaTokens } from "../scripts/build-tokens";
+import { lintCssSource } from "../src/lint/core/css-rules";
 import { isRecord } from "./helpers";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const require = createRequire(import.meta.url);
 
 describe("Giwa token layer", () => {
-  it("builds --giwa-* CSS custom properties, brand accent & IBM Plex fonts, and passes APCA light/dark contrast checks", async () => {
+  it("builds --giwa-* CSS custom properties, brand accent, Phase 1 radii/shadows/chrome/tracking, and passes APCA light/dark contrast checks", async () => {
     const companyResult = await buildCompanyTokens({
       resolver: resolve(ROOT, "tokens/resolver.json"),
     });
     expect(companyResult.overrideTypes).toContain("'giwa.layout.page': 'dimension'");
     expect(companyResult.overrideTypes).toContain("'giwa.brand.accent': 'color'");
     expect(companyResult.overrideTypes).toContain("'giwa.brand.font-sans': 'fontFamily'");
+    expect(companyResult.overrideTypes).toContain("'giwa.radius.lg': 'dimension'");
+    expect(companyResult.overrideTypes).toContain("'giwa.shadow.raised': 'shadow'");
+    expect(companyResult.overrideTypes).toContain("'giwa.surface.chrome': 'color'");
+    expect(companyResult.overrideTypes).toContain("'giwa.type.display.tracking': 'dimension'");
     expect(companyResult.overrideTypes).toContain("'color.giwa.600': 'color'");
     expect(companyResult.overrideTypes).toContain("'font.family.sans': 'fontFamily'");
 
@@ -32,6 +37,40 @@ describe("Giwa token layer", () => {
     expect(giwaBuilt.css).toContain("--giwa-brand-accent");
     expect(giwaBuilt.css).toContain("--giwa-brand-font-sans");
     expect(giwaBuilt.css).toContain("--giwa-brand-font-mono");
+    expect(giwaBuilt.css).toContain("--giwa-radius-sm");
+    expect(giwaBuilt.css).toContain("--giwa-radius-md");
+    expect(giwaBuilt.css).toContain("--giwa-radius-lg");
+    expect(giwaBuilt.css).toContain("--giwa-radius-full");
+    expect(giwaBuilt.css).toContain("--giwa-shadow-control");
+    expect(giwaBuilt.css).toContain("--giwa-shadow-raised");
+    expect(giwaBuilt.css).toContain("--giwa-shadow-floating");
+    expect(giwaBuilt.css).toContain("--giwa-shadow-overlay");
+    expect(giwaBuilt.css).toContain("--giwa-surface-chrome");
+    expect(giwaBuilt.css).toContain("--giwa-surface-chrome-solid");
+    expect(giwaBuilt.css).toContain("--giwa-surface-chrome-border");
+    expect(giwaBuilt.css).toContain("--giwa-surface-chrome-blur");
+    expect(giwaBuilt.css).toContain("--giwa-surface-chrome-saturate");
+    expect(giwaBuilt.css).toContain("--giwa-type-display-tracking");
+    expect(giwaBuilt.css).toContain("--giwa-type-headline-tracking");
+    expect(giwaBuilt.css).toContain("--giwa-type-body-tracking");
+    expect(giwaBuilt.css).toContain("--giwa-type-caption-tracking");
+    expect(giwaBuilt.css).toContain("--todae-radius-sm: 0.375rem");
+    expect(giwaBuilt.css).toContain("--todae-radius-md: 0.625rem");
+    expect(giwaBuilt.css).toContain("--todae-radius-lg: 1rem");
+    expect(giwaBuilt.css).toContain("--todae-font-leading-display: 1.12");
+    expect(giwaBuilt.css).toContain("--todae-font-leading-headline: 1.18");
+    expect(giwaBuilt.css).toContain("--todae-card-shadow");
+    expect(giwaBuilt.css).toContain("--todae-popover-shadow");
+    expect(giwaBuilt.css).toContain("--todae-dialog-shadow");
+    expect(giwaBuilt.css).toContain("--todae-drawer-shadow");
+    expect(giwaBuilt.css).toContain("--todae-sheet-shadow");
+    expect(giwaBuilt.css).toContain("--todae-toast-shadow");
+    expect(giwaBuilt.css).toContain("--todae-tooltip-shadow");
+    expect(giwaBuilt.css).toContain("--todae-button-primary-shadow");
+    expect(giwaBuilt.css).toContain("--todae-button-secondary-shadow");
+    expect(giwaBuilt.css).toContain("--todae-button-critical-shadow");
+    expect(giwaBuilt.css).not.toContain("--todae-field-border-");
+    expect(giwaBuilt.css).not.toContain("--todae-table-border");
     expect(giwaBuilt.css).toContain("--_giwa-layout-page");
     expect(giwaBuilt.css).toContain("--_todae-giwa-layout-page");
     expect(giwaBuilt.css).toContain("--todae-color-giwa-600: oklch(0.45 0.14 258)");
@@ -89,7 +128,7 @@ describe("Giwa token layer", () => {
         isRecord(entry) && typeof entry["path"] === "string" && entry["path"].startsWith("giwa."),
     );
 
-    expect(giwaTokens.length).toBe(23);
+    expect(giwaTokens.length).toBe(42);
     for (const token of giwaTokens) {
       expect(typeof token["description"]).toBe("string");
       expect(String(token["description"]).trim().length).toBeGreaterThan(0);
@@ -108,17 +147,24 @@ describe("Giwa token layer", () => {
     }
   });
 
-  it("ships self-contained CSS layers with zero raw literals, zero --todae-giwa-* declarations, and zero !important", () => {
+  it("ships self-contained CSS layers with zero raw literals, zero lint diagnostics, zero !important, and Phase 1 stability rules", () => {
     const stylesCssPath = resolve(ROOT, "src/styles/giwa.css");
     expect(existsSync(stylesCssPath)).toBe(true);
     const stylesCss = readFileSync(stylesCssPath, "utf8");
 
+    expect(lintCssSource(stylesCss, "src/styles/giwa.css")).toEqual([]);
     expect(stylesCss).toContain("@layer reset, todae, giwa, app;");
     expect(stylesCss).toContain("@layer giwa");
     expect(stylesCss).not.toContain("!important");
     expect(stylesCss).not.toContain("--todae-giwa-");
     expect(stylesCss).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
     expect(stylesCss).not.toMatch(/\btransition:\s*all\b/);
+    expect(stylesCss).toContain("scrollbar-gutter: stable");
+    expect(stylesCss).toContain("touch-action: manipulation");
+    expect(stylesCss).toContain("-webkit-tap-highlight-color: transparent");
+    expect(stylesCss).toContain("@media (hover: hover) and (pointer: fine)");
+    expect(stylesCss).toContain("@media (prefers-reduced-transparency: reduce)");
+    expect(stylesCss).toContain("@media (prefers-contrast: more)");
 
     const distTokensPath = resolve(ROOT, "dist/tokens.css");
     const distStylesPath = resolve(ROOT, "dist/styles.css");
@@ -128,6 +174,9 @@ describe("Giwa token layer", () => {
       expect(distTokens).toContain("@layer reset, todae, giwa, app;");
       expect(distTokens).toContain("--giwa-layout-page");
       expect(distTokens).toContain("--giwa-brand-accent");
+      expect(distTokens).toContain("--giwa-radius-lg");
+      expect(distTokens).toContain("--giwa-shadow-raised");
+      expect(distTokens).toContain("--giwa-surface-chrome");
       expect(distTokens).not.toMatch(/^[\t ]*--todae-giwa-/m);
       expect(distStyles).toContain("@layer reset, todae, giwa, app;");
       expect(distStyles).toContain(
@@ -138,6 +187,10 @@ describe("Giwa token layer", () => {
       expect(distStyles).toContain("--giwa-layout-page");
       expect(distStyles).toContain("--giwa-brand-accent");
       expect(distStyles).toContain("@layer giwa");
+      expect(distStyles).toContain("scrollbar-gutter: stable");
+      expect(distStyles).toContain("touch-action: manipulation");
+      expect(distStyles).toContain("@media (prefers-reduced-transparency: reduce)");
+      expect(distStyles).toContain("@media (prefers-contrast: more)");
       expect(distStyles).not.toMatch(/^[\t ]*--todae-giwa-/m);
     }
   });

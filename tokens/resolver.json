@@ -11,6 +11,14 @@
         }
       }
     },
+    "contract": {
+      "sources": [{ "$ref": "./components/surfaces.json" }],
+      "$extensions": {
+        "dev.todae": {
+          "layer": "contract"
+        }
+      }
+    },
     "giwaBrand": {
       "sources": [{ "$ref": "./giwa.brand-roles.json" }],
       "$extensions": {
@@ -21,6 +29,30 @@
     },
     "giwaLayout": {
       "sources": [{ "$ref": "./giwa.layout.json" }],
+      "$extensions": {
+        "dev.todae": {
+          "layer": "contract"
+        }
+      }
+    },
+    "giwaRadius": {
+      "sources": [{ "$ref": "./giwa.radius.json" }],
+      "$extensions": {
+        "dev.todae": {
+          "layer": "contract"
+        }
+      }
+    },
+    "giwaShadow": {
+      "sources": [{ "$ref": "./giwa.shadow.json" }],
+      "$extensions": {
+        "dev.todae": {
+          "layer": "contract"
+        }
+      }
+    },
+    "giwaSurface": {
+      "sources": [{ "$ref": "./giwa.surface.json" }],
       "$extensions": {
         "dev.todae": {
           "layer": "contract"
@@ -51,13 +83,33 @@
           "colorScheme": true
         }
       }
+    },
+    "buttonVariant": {
+      "default": "primary",
+      "contexts": {
+        "primary": [{ "$ref": "./components/button.primary.json" }],
+        "secondary": [{ "$ref": "./components/button.secondary.json" }],
+        "critical": [{ "$ref": "./components/button.critical.json" }]
+      },
+      "$extensions": {
+        "dev.todae": {
+          "layer": "contract",
+          "attribute": "data-button-variant",
+          "alias": true
+        }
+      }
     }
   },
   "resolutionOrder": [
     { "$ref": "#/sets/core" },
     { "$ref": "#/modifiers/appearance" },
+    { "$ref": "#/modifiers/buttonVariant" },
+    { "$ref": "#/sets/contract" },
     { "$ref": "#/sets/giwaBrand" },
     { "$ref": "#/sets/giwaLayout" },
+    { "$ref": "#/sets/giwaRadius" },
+    { "$ref": "#/sets/giwaShadow" },
+    { "$ref": "#/sets/giwaSurface" },
     { "$ref": "#/sets/giwaType" }
   ]
 }
