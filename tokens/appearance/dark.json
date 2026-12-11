@@ -42,22 +42,22 @@
   },
   "shadow": {
     "control": {
-      "$description": "Dark mode tactile control elevation: subtle hairline ring, contact drop, and top highlight.",
+      "$description": "Dark mode tactile control elevation: contact drop, deep ambient lift, and top specular highlight.",
       "$type": "shadow",
       "$value": [
-        {
-          "color": { "colorSpace": "oklch", "components": [1, 0, 0], "alpha": 0.12 },
-          "offsetX": { "value": 0, "unit": "px" },
-          "offsetY": { "value": 0, "unit": "px" },
-          "blur": { "value": 0, "unit": "px" },
-          "spread": { "value": 1, "unit": "px" }
-        },
         {
           "color": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.45 },
           "offsetX": { "value": 0, "unit": "px" },
           "offsetY": { "value": 1, "unit": "px" },
           "blur": { "value": 2, "unit": "px" },
           "spread": { "value": 0, "unit": "px" }
+        },
+        {
+          "color": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.35 },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 2, "unit": "px" },
+          "blur": { "value": 6, "unit": "px" },
+          "spread": { "value": -1, "unit": "px" }
         },
         {
           "color": { "colorSpace": "oklch", "components": [1, 0, 0], "alpha": 0.14 },

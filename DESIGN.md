@@ -17,8 +17,8 @@ Rules marked **(Phase 1)** are active now. Rules marked **(Phase 2)** or **(Phas
   <!-- 2026-12-11: Ben approved Q3 ("Go") — "Keep inputs and tables crisply bordered" -->
 
 - **(Phase 1) Interactive action buttons (`primary`, `secondary`, `critical`) carry subtle tactile lift (`--giwa-shadow-control`) while `ghost` stays flat.**
-  `button.{primary,secondary,critical}.shadow` resolve to `--todae-shadow-control` (hairline ring + 1px contact shadow + soft top highlight); `button.secondary` sits on `--todae-color-bg-elevated` with a transparent structural border so enabled controls feel dimensional without heavy gray boxes (Todae zeroes `--_lift` automatically when disabled or grouped).
-  Why: primary and secondary buttons read as pushable objects without adding layout-shifting borders or heavy contrast boxes.
+  `button.{primary,secondary,critical}.shadow` resolve to `--todae-shadow-control` (3-layer OKLCH contact drop + ambient micro-lift + top specular glint); `button.secondary` sits on `--todae-color-bg-elevated` with a subtle `--todae-color-border-subtle` hairline border (upgrading to `--todae-color-border-default` on hover/active) so standalone buttons feel lifted while `ButtonGroup` and `ToggleGroup` preserve joined boundaries where Todae zeroes `--_lift` and disabled states keep clear outlines.
+  Why: primary and secondary buttons read as pushable objects without dropping group borders or drawing heavy contrast boxes.
   <!-- 2026-12-11: Ben approved Q1 & Q3 ("Go") — "tactile, modern B2C polish" -->
 
 - **(Phase 1) Sticky navigation chrome uses translucent `backdrop-filter` with mandatory reduced-transparency and high-contrast fallbacks.**

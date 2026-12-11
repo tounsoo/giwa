@@ -36,7 +36,7 @@
   --todae-color-surface-chrome: oklch(1 0 0 / 0.78);
   --todae-color-surface-chrome-border: oklch(0.2 0.015 258 / 0.08);
   --todae-color-surface-chrome-solid: var(--todae-color-gray-0);
-  --todae-shadow-control: 0px 0px 0px 1px oklch(0.2 0.015 258 / 0.08), 0px 1px 2px 0px oklch(0.2 0.015 258 / 0.08), inset 0px 1px 0px 0px oklch(1 0 0 / 0.22);
+  --todae-shadow-control: 0px 1px 2px 0px oklch(0.2 0.015 258 / 0.08), 0px 2px 4px -1px oklch(0.2 0.015 258 / 0.05), inset 0px 1px 0px 0px oklch(1 0 0 / 0.25);
   --todae-shadow-floating: 0px 0px 0px 1px oklch(0.2 0.015 258 / 0.07), 0px 4px 12px -2px oklch(0.2 0.015 258 / 0.09), 0px 12px 28px -6px oklch(0.2 0.015 258 / 0.11);
   --todae-shadow-overlay: 0px 0px 0px 1px oklch(0.2 0.015 258 / 0.08), 0px 8px 20px -4px oklch(0.2 0.015 258 / 0.1), 0px 24px 48px -12px oklch(0.2 0.015 258 / 0.16);
   --todae-shadow-raised: 0px 0px 0px 1px oklch(0.2 0.015 258 / 0.06), 0px 1px 2px 0px oklch(0.2 0.015 258 / 0.05), 0px 4px 12px -2px oklch(0.2 0.015 258 / 0.07);
@@ -52,7 +52,7 @@
     --todae-color-surface-chrome: oklch(1 0 0 / 0.78);
     --todae-color-surface-chrome-border: oklch(0.2 0.015 258 / 0.08);
     --todae-color-surface-chrome-solid: var(--todae-color-gray-0);
-    --todae-shadow-control: 0px 0px 0px 1px oklch(0.2 0.015 258 / 0.08), 0px 1px 2px 0px oklch(0.2 0.015 258 / 0.08), inset 0px 1px 0px 0px oklch(1 0 0 / 0.22);
+    --todae-shadow-control: 0px 1px 2px 0px oklch(0.2 0.015 258 / 0.08), 0px 2px 4px -1px oklch(0.2 0.015 258 / 0.05), inset 0px 1px 0px 0px oklch(1 0 0 / 0.25);
     --todae-shadow-floating: 0px 0px 0px 1px oklch(0.2 0.015 258 / 0.07), 0px 4px 12px -2px oklch(0.2 0.015 258 / 0.09), 0px 12px 28px -6px oklch(0.2 0.015 258 / 0.11);
     --todae-shadow-overlay: 0px 0px 0px 1px oklch(0.2 0.015 258 / 0.08), 0px 8px 20px -4px oklch(0.2 0.015 258 / 0.1), 0px 24px 48px -12px oklch(0.2 0.015 258 / 0.16);
     --todae-shadow-raised: 0px 0px 0px 1px oklch(0.2 0.015 258 / 0.06), 0px 1px 2px 0px oklch(0.2 0.015 258 / 0.05), 0px 4px 12px -2px oklch(0.2 0.015 258 / 0.07);
@@ -68,7 +68,7 @@
   --todae-color-surface-chrome: oklch(0.19 0.008 255 / 0.76);
   --todae-color-surface-chrome-border: oklch(1 0 0 / 0.1);
   --todae-color-surface-chrome-solid: var(--todae-color-gray-900);
-  --todae-shadow-control: 0px 0px 0px 1px oklch(1 0 0 / 0.12), 0px 1px 2px 0px oklch(0 0 0 / 0.45), inset 0px 1px 0px 0px oklch(1 0 0 / 0.14);
+  --todae-shadow-control: 0px 1px 2px 0px oklch(0 0 0 / 0.45), 0px 2px 6px -1px oklch(0 0 0 / 0.35), inset 0px 1px 0px 0px oklch(1 0 0 / 0.14);
   --todae-shadow-floating: 0px 0px 0px 1px oklch(1 0 0 / 0.11), 0px 6px 16px -2px oklch(0 0 0 / 0.55), 0px 16px 36px -8px oklch(0 0 0 / 0.65);
   --todae-shadow-overlay: 0px 0px 0px 1px oklch(1 0 0 / 0.12), 0px 10px 24px -4px oklch(0 0 0 / 0.6), 0px 28px 56px -12px oklch(0 0 0 / 0.72);
   --todae-shadow-raised: 0px 0px 0px 1px oklch(1 0 0 / 0.09), 0px 1px 2px 0px oklch(0 0 0 / 0.45), 0px 6px 16px -4px oklch(0 0 0 / 0.5);
@@ -84,7 +84,7 @@
     --todae-color-surface-chrome: oklch(0.19 0.008 255 / 0.76);
     --todae-color-surface-chrome-border: oklch(1 0 0 / 0.1);
     --todae-color-surface-chrome-solid: var(--todae-color-gray-900);
-    --todae-shadow-control: 0px 0px 0px 1px oklch(1 0 0 / 0.12), 0px 1px 2px 0px oklch(0 0 0 / 0.45), inset 0px 1px 0px 0px oklch(1 0 0 / 0.14);
+    --todae-shadow-control: 0px 1px 2px 0px oklch(0 0 0 / 0.45), 0px 2px 6px -1px oklch(0 0 0 / 0.35), inset 0px 1px 0px 0px oklch(1 0 0 / 0.14);
     --todae-shadow-floating: 0px 0px 0px 1px oklch(1 0 0 / 0.11), 0px 6px 16px -2px oklch(0 0 0 / 0.55), 0px 16px 36px -8px oklch(0 0 0 / 0.65);
     --todae-shadow-overlay: 0px 0px 0px 1px oklch(1 0 0 / 0.12), 0px 10px 24px -4px oklch(0 0 0 / 0.6), 0px 28px 56px -12px oklch(0 0 0 / 0.72);
     --todae-shadow-raised: 0px 0px 0px 1px oklch(1 0 0 / 0.09), 0px 1px 2px 0px oklch(0 0 0 / 0.45), 0px 6px 16px -4px oklch(0 0 0 / 0.5);
@@ -99,9 +99,9 @@
   --todae-button-primary-shadow: var(--_todae-button-primary-shadow, var(--todae-shadow-control));
   --todae-button-secondary-bg-default: var(--_todae-button-secondary-bg-default, var(--todae-color-bg-elevated));
   --todae-button-secondary-bg-focus: var(--_todae-button-secondary-bg-focus, var(--todae-color-bg-elevated));
-  --todae-button-secondary-border-active: var(--_todae-button-secondary-border-active, var(--todae-color-bg-transparent));
-  --todae-button-secondary-border-default: var(--_todae-button-secondary-border-default, var(--todae-color-bg-transparent));
-  --todae-button-secondary-border-hover: var(--_todae-button-secondary-border-hover, var(--todae-color-bg-transparent));
+  --todae-button-secondary-border-active: var(--_todae-button-secondary-border-active, var(--todae-color-border-default));
+  --todae-button-secondary-border-default: var(--_todae-button-secondary-border-default, var(--todae-color-border-subtle));
+  --todae-button-secondary-border-hover: var(--_todae-button-secondary-border-hover, var(--todae-color-border-default));
   --todae-button-secondary-shadow: var(--_todae-button-secondary-shadow, var(--todae-shadow-control));
   --todae-button-critical-shadow: var(--_todae-button-critical-shadow, var(--todae-shadow-control));
   --todae-card-border: var(--_todae-card-border, var(--todae-color-bg-transparent));

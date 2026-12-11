@@ -84,7 +84,7 @@
           "name": "overrides",
           "type": "GiwaThemeOverrides",
           "required": false,
-          "description": "Typed color, fontFamily, dimension, number, and fontWeight token overrides checked via THEME_OVERRIDE_TYPES."
+          "description": "Typed color, fontFamily, dimension, number, fontWeight, and shadow token overrides checked via THEME_OVERRIDE_TYPES."
         },
         {
           "name": "strings",

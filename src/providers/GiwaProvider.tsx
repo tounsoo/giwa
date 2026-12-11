@@ -8,16 +8,12 @@ import {
   type Motion,
   type Strings,
   type ThemeColorValue,
-  type ThemeCubicBezierValue,
   type ThemeDimensionValue,
-  type ThemeDurationValue,
   type ThemeFontFamilyValue,
   type ThemeLengthValue,
-  type ThemeLinearEasingValue,
   type ThemeOverride,
   type ThemeShadowLayer,
   type ThemeShadowValue,
-  type ThemeTextTransformValue,
 } from "@tounsoo/todae";
 import { createContext, useContext, useMemo, type ComponentProps, type ReactNode } from "react";
 import { THEME_OVERRIDE_TYPES } from "../../tokens/generated/todae-theme.types";
@@ -36,15 +32,7 @@ type GiwaOverrideValueFor<TType extends (typeof THEME_OVERRIDE_TYPES)[GiwaOverri
           ? ThemeFontFamilyValue
           : TType extends "shadow"
             ? ThemeShadowValue
-            : TType extends "duration"
-              ? ThemeDurationValue
-              : TType extends "cubicBezier"
-                ? ThemeCubicBezierValue
-                : TType extends "linearEasing"
-                  ? ThemeLinearEasingValue
-                  : TType extends "textTransform"
-                    ? ThemeTextTransformValue
-                    : never;
+            : never;
 
 export type GiwaThemeOverrides = Omit<ThemeOverride, GiwaOverrideKey> & {
   [K in GiwaOverrideKey]?: GiwaOverrideValueFor<(typeof THEME_OVERRIDE_TYPES)[K]>;

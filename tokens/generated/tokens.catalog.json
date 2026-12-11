@@ -2581,7 +2581,7 @@
       "path": "shadow.control",
       "type": "shadow",
       "cssVar": "--todae-shadow-control",
-      "cssValue": "0px 0px 0px 1px oklch(0.2 0.015 258 / 0.08), 0px 1px 2px 0px oklch(0.2 0.015 258 / 0.08), inset 0px 1px 0px 0px oklch(1 0 0 / 0.22)",
+      "cssValue": "0px 1px 2px 0px oklch(0.2 0.015 258 / 0.08), 0px 2px 4px -1px oklch(0.2 0.015 258 / 0.05), inset 0px 1px 0px 0px oklch(1 0 0 / 0.25)",
       "ref": null,
       "layer": "appearance",
       "context": "light",
@@ -2589,7 +2589,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode tactile control elevation: subtle hairline ring, contact drop, and top highlight."
+      "description": "Light mode tactile control elevation: contact drop, soft ambient lift, and top specular highlight."
     },
     {
       "path": "shadow.floating",
@@ -3477,7 +3477,7 @@
       "path": "shadow.control",
       "type": "shadow",
       "cssVar": "--todae-shadow-control",
-      "cssValue": "0px 0px 0px 1px oklch(1 0 0 / 0.12), 0px 1px 2px 0px oklch(0 0 0 / 0.45), inset 0px 1px 0px 0px oklch(1 0 0 / 0.14)",
+      "cssValue": "0px 1px 2px 0px oklch(0 0 0 / 0.45), 0px 2px 6px -1px oklch(0 0 0 / 0.35), inset 0px 1px 0px 0px oklch(1 0 0 / 0.14)",
       "ref": null,
       "layer": "appearance",
       "context": "dark",
@@ -3485,7 +3485,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode tactile control elevation: subtle hairline ring, contact drop, and top highlight."
+      "description": "Light mode tactile control elevation: contact drop, soft ambient lift, and top specular highlight."
     },
     {
       "path": "shadow.floating",
@@ -7013,8 +7013,8 @@
       "path": "button.secondary.border.active",
       "type": "color",
       "cssVar": "--todae-button-secondary-border-active",
-      "cssValue": "var(--todae-color-bg-transparent)",
-      "ref": "color.bg.transparent",
+      "cssValue": "var(--todae-color-border-default)",
+      "ref": "color.border.default",
       "layer": "contract",
       "context": "secondary",
       "entry": {
@@ -7022,14 +7022,14 @@
         "name": "buttonVariant",
         "context": "secondary"
       },
-      "description": "Secondary buttons preserve transparent border box geometry when active."
+      "description": "Secondary buttons preserve crisp border contrast when active or pressed in ToggleGroup."
     },
     {
       "path": "button.secondary.border.default",
       "type": "color",
       "cssVar": "--todae-button-secondary-border-default",
-      "cssValue": "var(--todae-color-bg-transparent)",
-      "ref": "color.bg.transparent",
+      "cssValue": "var(--todae-color-border-subtle)",
+      "ref": "color.border.subtle",
       "layer": "contract",
       "context": "secondary",
       "entry": {
@@ -7037,7 +7037,7 @@
         "name": "buttonVariant",
         "context": "secondary"
       },
-      "description": "Secondary buttons use control shadow rings rather than an opaque default border."
+      "description": "Secondary buttons keep a subtle hairline border so standalone buttons, ButtonGroup, and ToggleGroup retain crisp boundaries when shadows are zeroed."
     },
     {
       "path": "button.secondary.border.disabled",
@@ -7073,8 +7073,8 @@
       "path": "button.secondary.border.hover",
       "type": "color",
       "cssVar": "--todae-button-secondary-border-hover",
-      "cssValue": "var(--todae-color-bg-transparent)",
-      "ref": "color.bg.transparent",
+      "cssValue": "var(--todae-color-border-default)",
+      "ref": "color.border.default",
       "layer": "contract",
       "context": "secondary",
       "entry": {
@@ -7082,7 +7082,7 @@
         "name": "buttonVariant",
         "context": "secondary"
       },
-      "description": "Secondary buttons preserve transparent border box geometry on hover."
+      "description": "Secondary buttons step up border contrast subtly on hover."
     },
     {
       "path": "button.secondary.fg.active",
@@ -7187,7 +7187,7 @@
         "name": "buttonVariant",
         "context": "secondary"
       },
-      "description": "Tactile control elevation and hairline ring for secondary action buttons."
+      "description": "Tactile control elevation for secondary action buttons."
     },
     {
       "path": "button.ghost.bg.active",

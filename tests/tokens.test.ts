@@ -68,6 +68,9 @@ describe("Giwa token layer", () => {
     expect(giwaBuilt.css).toContain("--todae-tooltip-shadow");
     expect(giwaBuilt.css).toContain("--todae-button-primary-shadow");
     expect(giwaBuilt.css).toContain("--todae-button-secondary-shadow");
+    expect(giwaBuilt.css).toContain(
+      "--todae-button-secondary-border-default: var(--_todae-button-secondary-border-default, var(--todae-color-border-subtle))",
+    );
     expect(giwaBuilt.css).toContain("--todae-button-critical-shadow");
     expect(giwaBuilt.css).not.toContain("--todae-field-border-");
     expect(giwaBuilt.css).not.toContain("--todae-table-border");
@@ -101,11 +104,12 @@ describe("Giwa token layer", () => {
     const todaeTokensDir = dirname(require.resolve("@tounsoo/todae/tokens.json"));
     const entries = await resolveEntries(todaeTokensDir);
     const pairs = contrastResults(entries);
-    expect(pairs.length).toBeGreaterThan(0);
+    expect(pairs.length).toBeGreaterThanOrEqual(186);
     for (const pair of pairs) {
       expect(pair.lc).toBeGreaterThanOrEqual(pair.min);
     }
 
+    // buildCompanyTokens & tokens:check validate all merged Giwa+Todae APCA light/dark pairs
     execFileSync("pnpm", ["exec", "vp", "run", "tokens:check"], {
       cwd: ROOT,
       stdio: "pipe",
@@ -161,6 +165,8 @@ describe("Giwa token layer", () => {
     expect(stylesCss).not.toMatch(/\btransition:\s*all\b/);
     expect(stylesCss).toContain("scrollbar-gutter: stable");
     expect(stylesCss).toContain("touch-action: manipulation");
+    expect(stylesCss).toContain('[role="menuitemcheckbox"]');
+    expect(stylesCss).toContain('[role="switch"]');
     expect(stylesCss).toContain("-webkit-tap-highlight-color: transparent");
     expect(stylesCss).toContain("@media (hover: hover) and (pointer: fine)");
     expect(stylesCss).toContain("@media (prefers-reduced-transparency: reduce)");

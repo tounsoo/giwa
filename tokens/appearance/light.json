@@ -42,16 +42,9 @@
   },
   "shadow": {
     "control": {
-      "$description": "Light mode tactile control elevation: subtle hairline ring, contact drop, and top highlight.",
+      "$description": "Light mode tactile control elevation: contact drop, soft ambient lift, and top specular highlight.",
       "$type": "shadow",
       "$value": [
-        {
-          "color": { "colorSpace": "oklch", "components": [0.2, 0.015, 258], "alpha": 0.08 },
-          "offsetX": { "value": 0, "unit": "px" },
-          "offsetY": { "value": 0, "unit": "px" },
-          "blur": { "value": 0, "unit": "px" },
-          "spread": { "value": 1, "unit": "px" }
-        },
         {
           "color": { "colorSpace": "oklch", "components": [0.2, 0.015, 258], "alpha": 0.08 },
           "offsetX": { "value": 0, "unit": "px" },
@@ -60,7 +53,14 @@
           "spread": { "value": 0, "unit": "px" }
         },
         {
-          "color": { "colorSpace": "oklch", "components": [1, 0, 0], "alpha": 0.22 },
+          "color": { "colorSpace": "oklch", "components": [0.2, 0.015, 258], "alpha": 0.05 },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 2, "unit": "px" },
+          "blur": { "value": 4, "unit": "px" },
+          "spread": { "value": -1, "unit": "px" }
+        },
+        {
+          "color": { "colorSpace": "oklch", "components": [1, 0, 0], "alpha": 0.25 },
           "offsetX": { "value": 0, "unit": "px" },
           "offsetY": { "value": 1, "unit": "px" },
           "blur": { "value": 0, "unit": "px" },

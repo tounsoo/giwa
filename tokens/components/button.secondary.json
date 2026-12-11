@@ -15,23 +15,23 @@
       },
       "border": {
         "default": {
-          "$description": "Secondary buttons use control shadow rings rather than an opaque default border.",
+          "$description": "Secondary buttons keep a subtle hairline border so standalone buttons, ButtonGroup, and ToggleGroup retain crisp boundaries when shadows are zeroed.",
           "$type": "color",
-          "$value": { "$ref": "#/color/bg/transparent/$value" }
+          "$value": { "$ref": "#/color/border/subtle/$value" }
         },
         "hover": {
-          "$description": "Secondary buttons preserve transparent border box geometry on hover.",
+          "$description": "Secondary buttons step up border contrast subtly on hover.",
           "$type": "color",
-          "$value": { "$ref": "#/color/bg/transparent/$value" }
+          "$value": { "$ref": "#/color/border/default/$value" }
         },
         "active": {
-          "$description": "Secondary buttons preserve transparent border box geometry when active.",
+          "$description": "Secondary buttons preserve crisp border contrast when active or pressed in ToggleGroup.",
           "$type": "color",
-          "$value": { "$ref": "#/color/bg/transparent/$value" }
+          "$value": { "$ref": "#/color/border/default/$value" }
         }
       },
       "shadow": {
-        "$description": "Tactile control elevation and hairline ring for secondary action buttons.",
+        "$description": "Tactile control elevation for secondary action buttons.",
         "$type": "shadow",
         "$value": { "$ref": "#/shadow/control/$value" }
       }
