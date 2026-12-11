@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "packageName": "@tounsoo/giwa",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "todaeVersion": "0.13.0",
   "exports": {
     ".": {
