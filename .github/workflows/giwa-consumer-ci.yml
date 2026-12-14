@@ -60,7 +60,7 @@ jobs:
 
       - name: Setup Node (non-Vite+ consumers)
         if: ${{ !inputs.use-vite-plus }}
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ inputs.node-version }}
           cache: pnpm
