@@ -44,11 +44,11 @@ jobs:
 
       - name: Setup pnpm (packageManager field)
         if: ${{ inputs.pnpm-version == '' }}
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
 
       - name: Setup pnpm (explicit version)
         if: ${{ inputs.pnpm-version != '' }}
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
         with:
           version: ${{ inputs.pnpm-version }}
 
