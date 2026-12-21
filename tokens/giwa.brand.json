@@ -1,69 +1,69 @@
 {
   "color": {
     "giwa": {
-      "$description": "Giwa ceramic indigo brand color scale in OKLCH (hue 258), tuned for APCA light/dark contrast.",
+      "$description": "Giwa Dancheong Vermilion (단청 주홍) brand color scale in OKLCH (hue 26°), tuned for high-contrast APCA light/dark pairs.",
       "$type": "color",
       "50": {
-        "$description": "Ceramic indigo 50 tint.",
-        "$value": { "colorSpace": "oklch", "components": [0.97, 0.015, 258] }
+        "$description": "Dancheong vermilion 50 tint.",
+        "$value": { "colorSpace": "oklch", "components": [0.975, 0.014, 28] }
       },
       "100": {
-        "$description": "Ceramic indigo 100 tint.",
-        "$value": { "colorSpace": "oklch", "components": [0.93, 0.035, 258] }
+        "$description": "Dancheong vermilion 100 tint.",
+        "$value": { "colorSpace": "oklch", "components": [0.935, 0.036, 28] }
       },
       "200": {
-        "$description": "Ceramic indigo 200 tone (dark mode default accent).",
-        "$value": { "colorSpace": "oklch", "components": [0.85, 0.085, 258] }
+        "$description": "Dancheong vermilion 200 tone (dark mode default accent, Lc >= 60).",
+        "$value": { "colorSpace": "oklch", "components": [0.805, 0.145, 28] }
       },
       "300": {
-        "$description": "Ceramic indigo 300 tone (dark mode hover accent).",
-        "$value": { "colorSpace": "oklch", "components": [0.79, 0.115, 258] }
+        "$description": "Dancheong vermilion 300 tone (dark mode hover accent, Lc >= 60).",
+        "$value": { "colorSpace": "oklch", "components": [0.835, 0.125, 28] }
       },
       "400": {
-        "$description": "Ceramic indigo 400 tone (dark mode active accent).",
-        "$value": { "colorSpace": "oklch", "components": [0.76, 0.125, 258] }
+        "$description": "Dancheong vermilion 400 tone (dark mode active accent, Lc >= 60).",
+        "$value": { "colorSpace": "oklch", "components": [0.86, 0.105, 28] }
       },
       "500": {
-        "$description": "Ceramic indigo 500 midtone.",
-        "$value": { "colorSpace": "oklch", "components": [0.56, 0.14, 258] }
+        "$description": "Dancheong vermilion 500 midtone.",
+        "$value": { "colorSpace": "oklch", "components": [0.58, 0.195, 26] }
       },
       "600": {
-        "$description": "Ceramic indigo 600 tone (light mode default accent).",
-        "$value": { "colorSpace": "oklch", "components": [0.45, 0.14, 258] }
+        "$description": "Dancheong vermilion 600 tone (light mode default seal-ink accent).",
+        "$value": { "colorSpace": "oklch", "components": [0.49, 0.19, 26] }
       },
       "700": {
-        "$description": "Ceramic indigo 700 tone (light mode hover accent).",
-        "$value": { "colorSpace": "oklch", "components": [0.39, 0.145, 258] }
+        "$description": "Dancheong vermilion 700 tone (light mode hover accent).",
+        "$value": { "colorSpace": "oklch", "components": [0.43, 0.18, 26] }
       },
       "800": {
-        "$description": "Ceramic indigo 800 tone (light mode active accent).",
-        "$value": { "colorSpace": "oklch", "components": [0.33, 0.13, 258] }
+        "$description": "Dancheong vermilion 800 tone (light mode active accent).",
+        "$value": { "colorSpace": "oklch", "components": [0.37, 0.16, 26] }
       },
       "900": {
-        "$description": "Ceramic indigo 900 shade.",
-        "$value": { "colorSpace": "oklch", "components": [0.27, 0.1, 258] }
+        "$description": "Dancheong vermilion 900 shade.",
+        "$value": { "colorSpace": "oklch", "components": [0.29, 0.125, 26] }
       },
       "950": {
-        "$description": "Ceramic indigo 950 shade.",
-        "$value": { "colorSpace": "oklch", "components": [0.21, 0.075, 258] }
+        "$description": "Dancheong vermilion 950 shade.",
+        "$value": { "colorSpace": "oklch", "components": [0.21, 0.085, 26] }
       }
     }
   },
   "radius": {
     "sm": {
-      "$description": "Small rounded corner radius (6px) for badges, chips, compact controls, tooltips, and menu items.",
+      "$description": "Architectural 0px cut for seal badges, chips, tags, and compact indices.",
       "$type": "dimension",
-      "$value": { "value": 0.375, "unit": "rem" }
+      "$value": { "value": 0, "unit": "rem" }
     },
     "md": {
-      "$description": "Medium rounded corner radius (10px) for buttons, inputs, popovers, toasts, and pagination items.",
+      "$description": "Micro-chamfered 2px radius for buttons, inputs, popovers, toasts, and pagination items.",
       "$type": "dimension",
-      "$value": { "value": 0.625, "unit": "rem" }
+      "$value": { "value": 0.125, "unit": "rem" }
     },
     "lg": {
-      "$description": "Large rounded corner radius (16px) for cards, dialogs, and bottom sheets.",
+      "$description": "Crisp 4px architectural radius for cards, dialogs, and bottom sheets.",
       "$type": "dimension",
-      "$value": { "value": 1, "unit": "rem" }
+      "$value": { "value": 0.25, "unit": "rem" }
     }
   },
   "font": {
@@ -95,31 +95,31 @@
     },
     "leading": {
       "display": {
-        "$description": "Tight display hero line height tuned for oversized multi-word headings.",
+        "$description": "Tight editorial display line height tuned for high-tension headlines.",
         "$type": "number",
-        "$value": 1.12
+        "$value": 1.06
       },
       "headline": {
-        "$description": "Tight page headline line height tuned for prominent headings.",
+        "$description": "Crisp page headline line height tuned for prominent bilingual headings.",
         "$type": "number",
-        "$value": 1.18
+        "$value": 1.14
       }
     },
     "letter-spacing": {
       "display": {
-        "$description": "Negative letter spacing for display hero typography.",
+        "$description": "Tight negative letter spacing for editorial display typography.",
         "$type": "dimension",
-        "$value": { "value": -0.025, "unit": "em" }
+        "$value": { "value": -0.035, "unit": "em" }
       },
       "headline": {
-        "$description": "Negative letter spacing for primary page headlines.",
+        "$description": "Tight negative letter spacing for primary page headlines.",
         "$type": "dimension",
-        "$value": { "value": -0.02, "unit": "em" }
+        "$value": { "value": -0.025, "unit": "em" }
       },
       "title": {
         "$description": "Subtle negative letter spacing for section and card titles.",
         "$type": "dimension",
-        "$value": { "value": -0.01, "unit": "em" }
+        "$value": { "value": -0.015, "unit": "em" }
       },
       "body": {
         "$description": "Neutral letter spacing for body paragraphs.",
@@ -127,9 +127,9 @@
         "$value": { "value": 0, "unit": "em" }
       },
       "caption": {
-        "$description": "Slightly positive letter spacing improving small caption legibility.",
+        "$description": "Slightly tracked letter spacing for crisp technical captions and indices.",
         "$type": "dimension",
-        "$value": { "value": 0.01, "unit": "em" }
+        "$value": { "value": 0.02, "unit": "em" }
       }
     }
   },

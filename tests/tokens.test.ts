@@ -54,11 +54,11 @@ describe("Giwa token layer", () => {
     expect(giwaBuilt.css).toContain("--giwa-type-headline-tracking");
     expect(giwaBuilt.css).toContain("--giwa-type-body-tracking");
     expect(giwaBuilt.css).toContain("--giwa-type-caption-tracking");
-    expect(giwaBuilt.css).toContain("--todae-radius-sm: 0.375rem");
-    expect(giwaBuilt.css).toContain("--todae-radius-md: 0.625rem");
-    expect(giwaBuilt.css).toContain("--todae-radius-lg: 1rem");
-    expect(giwaBuilt.css).toContain("--todae-font-leading-display: 1.12");
-    expect(giwaBuilt.css).toContain("--todae-font-leading-headline: 1.18");
+    expect(giwaBuilt.css).toContain("--todae-radius-sm: 0rem");
+    expect(giwaBuilt.css).toContain("--todae-radius-md: 0.125rem");
+    expect(giwaBuilt.css).toContain("--todae-radius-lg: 0.25rem");
+    expect(giwaBuilt.css).toContain("--todae-font-leading-display: 1.06");
+    expect(giwaBuilt.css).toContain("--todae-font-leading-headline: 1.14");
     expect(giwaBuilt.css).toContain("--todae-card-shadow");
     expect(giwaBuilt.css).toContain("--todae-popover-shadow");
     expect(giwaBuilt.css).toContain("--todae-dialog-shadow");
@@ -69,7 +69,7 @@ describe("Giwa token layer", () => {
     expect(giwaBuilt.css).toContain("--todae-button-primary-shadow");
     expect(giwaBuilt.css).toContain("--todae-button-secondary-shadow");
     expect(giwaBuilt.css).toContain(
-      "--todae-button-secondary-border-default: var(--_todae-button-secondary-border-default, var(--todae-color-border-subtle))",
+      "--todae-button-secondary-border-default: var(--_todae-button-secondary-border-default, var(--todae-color-border-default))",
     );
     expect(giwaBuilt.css).toContain(
       "--todae-button-secondary-border-disabled: var(--_todae-button-secondary-border-disabled, var(--todae-color-border-subtle))",
@@ -100,21 +100,21 @@ describe("Giwa token layer", () => {
     expect(giwaBuilt.css).not.toContain("--todae-table-border");
     expect(giwaBuilt.css).toContain("--_giwa-layout-page");
     expect(giwaBuilt.css).toContain("--_todae-giwa-layout-page");
-    expect(giwaBuilt.css).toContain("--todae-color-giwa-600: oklch(0.45 0.14 258)");
+    expect(giwaBuilt.css).toContain("--todae-color-giwa-600: oklch(0.49 0.19 26)");
     expect(giwaBuilt.css).toContain('"IBM Plex Sans", "IBM Plex Sans KR"');
     expect(giwaBuilt.css).toContain('"IBM Plex Mono"');
     expect(giwaBuilt.css).not.toMatch(/^[\t ]*--todae-giwa-/m);
 
-    // Explicitly assert APCA contrast for Ceramic Indigo (hue 258) light & dark accent pairs
+    // Explicitly assert APCA contrast for Dancheong Vermilion (hue 26) light & dark accent pairs
     const white = oklchToSrgb({ l: 1, c: 0, h: 0 });
-    const lightCanvas = oklchToSrgb({ l: 0.985, c: 0.004, h: 255 });
-    const gray950 = oklchToSrgb({ l: 0.145, c: 0.007, h: 255 });
-    const lightAccent = oklchToSrgb({ l: 0.45, c: 0.14, h: 258 });
-    const lightAccentHover = oklchToSrgb({ l: 0.39, c: 0.145, h: 258 });
-    const lightAccentActive = oklchToSrgb({ l: 0.33, c: 0.13, h: 258 });
-    const darkAccent = oklchToSrgb({ l: 0.85, c: 0.085, h: 258 });
-    const darkAccentHover = oklchToSrgb({ l: 0.79, c: 0.115, h: 258 });
-    const darkAccentActive = oklchToSrgb({ l: 0.76, c: 0.125, h: 258 });
+    const lightCanvas = oklchToSrgb({ l: 0.955, c: 0.011, h: 84 });
+    const gray950 = oklchToSrgb({ l: 0.145, c: 0.005, h: 55 });
+    const lightAccent = oklchToSrgb({ l: 0.49, c: 0.19, h: 26 });
+    const lightAccentHover = oklchToSrgb({ l: 0.43, c: 0.18, h: 26 });
+    const lightAccentActive = oklchToSrgb({ l: 0.37, c: 0.16, h: 26 });
+    const darkAccent = oklchToSrgb({ l: 0.805, c: 0.145, h: 28 });
+    const darkAccentHover = oklchToSrgb({ l: 0.835, c: 0.125, h: 28 });
+    const darkAccentActive = oklchToSrgb({ l: 0.86, c: 0.105, h: 28 });
 
     expect(Math.abs(apcaContrast(white, lightAccent))).toBeGreaterThanOrEqual(60);
     expect(Math.abs(apcaContrast(white, lightAccentHover))).toBeGreaterThanOrEqual(60);

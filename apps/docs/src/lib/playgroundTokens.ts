@@ -169,10 +169,19 @@ export const LAYOUT_SCALE_PRESETS: Readonly<
 
 export const PLAYGROUND_PRESETS: readonly PlaygroundPreset[] = [
   {
+    id: "hanok-terracotta",
+    name: "Dancheong Ink",
+    koName: "단청 주홍",
+    description: "Signature Korean dojang vermilion (26°) on raw hanji bone & charcoal void.",
+    accentHue: 26,
+    accentChroma: 0.19,
+    fontPreset: "ibm-plex",
+  },
+  {
     id: "ceramic-indigo",
     name: "Ceramic Indigo",
     koName: "기와 청자 남색",
-    description: "Signature Giwa hue 258° calibrated for bilingual Korean/English UI.",
+    description: "Deep ceramic indigo hue 258° calibrated for bilingual Korean/English UI.",
     accentHue: 258,
     accentChroma: 0.14,
     fontPreset: "ibm-plex",
@@ -185,15 +194,6 @@ export const PLAYGROUND_PRESETS: readonly PlaygroundPreset[] = [
     accentHue: 168,
     accentChroma: 0.11,
     fontPreset: "ibm-plex",
-  },
-  {
-    id: "hanok-terracotta",
-    name: "Hanok Terracotta",
-    koName: "한옥 황토",
-    description: "Warm stoneware clay accent preserving crisp APCA contrast.",
-    accentHue: 34,
-    accentChroma: 0.13,
-    fontPreset: "editorial",
   },
   {
     id: "ink-slate",
@@ -219,15 +219,15 @@ export const RADIUS_SCALE_PRESETS: Readonly<
   >
 > = {
   sharp: {
-    label: "Sharp (2 / 5 / 8px)",
-    koLabel: "샤프 (2 / 5 / 8px)",
-    smRem: 0.125,
-    mdRem: 0.3125,
-    lgRem: 0.5,
+    label: "Chamfered (0 / 2 / 4px · Default)",
+    koLabel: "건축 모따기 (0 / 2 / 4px · 기본값)",
+    smRem: 0,
+    mdRem: 0.125,
+    lgRem: 0.25,
   },
   tactile: {
-    label: "Tactile (6 / 10 / 16px · Default)",
-    koLabel: "택타일 (6 / 10 / 16px · 기본값)",
+    label: "Tactile (6 / 10 / 16px)",
+    koLabel: "택타일 (6 / 10 / 16px)",
     smRem: 0.375,
     mdRem: 0.625,
     lgRem: 1,
@@ -268,58 +268,58 @@ function oklch(l: number, c: number, h: number, alpha: number): ThemeColorValue 
 
 export const ELEVATION_PRESETS: Readonly<Record<ElevationPresetId, ElevationPresetSpec>> = {
   flat: {
-    label: "Flat (Hairline Ring)",
-    koLabel: "플랫 (헤어라인 링)",
+    label: "Architectural Ink Offset (Zero-Blur · Default)",
+    koLabel: "건축 먹선 오프셋 (블러 없음 · 기본값)",
     light: {
       control: [
         {
-          color: oklch(0.2, 0.015, 258, 0.09),
-          offsetX: px(0),
-          offsetY: px(0),
+          color: oklch(0.15, 0.008, 50, 1),
+          offsetX: px(2),
+          offsetY: px(2),
           blur: px(0),
-          spread: px(1),
+          spread: px(0),
         },
       ],
       raised: [
         {
-          color: oklch(0.2, 0.015, 258, 0.08),
-          offsetX: px(0),
-          offsetY: px(0),
+          color: oklch(0.15, 0.008, 50, 1),
+          offsetX: px(3),
+          offsetY: px(3),
           blur: px(0),
-          spread: px(1),
+          spread: px(0),
         },
       ],
       floating: [
         {
-          color: oklch(0.2, 0.015, 258, 0.1),
-          offsetX: px(0),
-          offsetY: px(0),
+          color: oklch(0.15, 0.008, 50, 1),
+          offsetX: px(4),
+          offsetY: px(4),
           blur: px(0),
-          spread: px(1),
+          spread: px(0),
         },
       ],
       overlay: [
         {
-          color: oklch(0.2, 0.015, 258, 0.12),
-          offsetX: px(0),
-          offsetY: px(0),
+          color: oklch(0.15, 0.008, 50, 1),
+          offsetX: px(6),
+          offsetY: px(6),
           blur: px(0),
-          spread: px(1),
+          spread: px(0),
         },
       ],
     },
     dark: {
       control: [
-        { color: oklch(1, 0, 0, 0.12), offsetX: px(0), offsetY: px(0), blur: px(0), spread: px(1) },
+        { color: oklch(0, 0, 0, 0.85), offsetX: px(2), offsetY: px(2), blur: px(0), spread: px(0) },
       ],
       raised: [
-        { color: oklch(1, 0, 0, 0.11), offsetX: px(0), offsetY: px(0), blur: px(0), spread: px(1) },
+        { color: oklch(0, 0, 0, 0.9), offsetX: px(3), offsetY: px(3), blur: px(0), spread: px(0) },
       ],
       floating: [
-        { color: oklch(1, 0, 0, 0.13), offsetX: px(0), offsetY: px(0), blur: px(0), spread: px(1) },
+        { color: oklch(0, 0, 0, 0.92), offsetX: px(4), offsetY: px(4), blur: px(0), spread: px(0) },
       ],
       overlay: [
-        { color: oklch(1, 0, 0, 0.15), offsetX: px(0), offsetY: px(0), blur: px(0), spread: px(1) },
+        { color: oklch(0, 0, 0, 0.95), offsetX: px(6), offsetY: px(6), blur: px(0), spread: px(0) },
       ],
     },
   },
@@ -698,9 +698,9 @@ export const MOTION_PRESETS: readonly {
 ];
 
 export const DEFAULT_PLAYGROUND_STATE: PlaygroundState = {
-  presetId: "ceramic-indigo",
-  accentHue: 258,
-  accentChroma: 0.14,
+  presetId: "hanok-terracotta",
+  accentHue: 26,
+  accentChroma: 0.19,
   fontPreset: "ibm-plex",
   layoutScale: "balanced",
   layoutTightRem: LAYOUT_SCALE_PRESETS.balanced.tightRem,
@@ -708,11 +708,11 @@ export const DEFAULT_PLAYGROUND_STATE: PlaygroundState = {
   layoutGroupRem: LAYOUT_SCALE_PRESETS.balanced.groupRem,
   layoutCardRem: LAYOUT_SCALE_PRESETS.balanced.cardRem,
   layoutSectionRem: LAYOUT_SCALE_PRESETS.balanced.sectionRem,
-  radiusScale: "tactile",
-  radiusSmRem: RADIUS_SCALE_PRESETS.tactile.smRem,
-  radiusMdRem: RADIUS_SCALE_PRESETS.tactile.mdRem,
-  radiusLgRem: RADIUS_SCALE_PRESETS.tactile.lgRem,
-  elevationPreset: "tactile",
+  radiusScale: "sharp",
+  radiusSmRem: RADIUS_SCALE_PRESETS.sharp.smRem,
+  radiusMdRem: RADIUS_SCALE_PRESETS.sharp.mdRem,
+  radiusLgRem: RADIUS_SCALE_PRESETS.sharp.lgRem,
+  elevationPreset: "flat",
   chromeStyle: "frosted",
   chromeBlurRem: 1,
   motionPreset: "standard",

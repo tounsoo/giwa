@@ -1,8 +1,25 @@
 {
   "button": {
     "primary": {
+      "border": {
+        "default": {
+          "$description": "Primary seal-ink buttons carry a crisp architectural ink border.",
+          "$type": "color",
+          "$value": { "$ref": "#/color/border/default/$value" }
+        },
+        "hover": {
+          "$description": "Primary buttons preserve crisp architectural ink border on hover.",
+          "$type": "color",
+          "$value": { "$ref": "#/color/border/default/$value" }
+        },
+        "active": {
+          "$description": "Primary buttons preserve crisp architectural ink border when pressed.",
+          "$type": "color",
+          "$value": { "$ref": "#/color/border/default/$value" }
+        }
+      },
       "shadow": {
-        "$description": "Tactile control lift with hairline ring and top highlight for primary action buttons.",
+        "$description": "Crisp zero-blur offset ink shadow for primary Dancheong seal buttons.",
         "$type": "shadow",
         "$value": { "$ref": "#/shadow/control/$value" }
       }

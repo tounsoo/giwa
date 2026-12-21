@@ -3,7 +3,7 @@
     "secondary": {
       "bg": {
         "default": {
-          "$description": "Secondary buttons rest on an elevated surface chip.",
+          "$description": "Secondary buttons rest on a crisp elevated paper/stone chip.",
           "$type": "color",
           "$value": { "$ref": "#/color/bg/elevated/$value" }
         },
@@ -15,28 +15,28 @@
       },
       "border": {
         "default": {
-          "$description": "Secondary buttons keep a subtle hairline border so standalone buttons, ButtonGroup, and ToggleGroup retain crisp boundaries when shadows are zeroed.",
+          "$description": "Secondary buttons carry a crisp architectural ink border.",
           "$type": "color",
-          "$value": { "$ref": "#/color/border/subtle/$value" }
+          "$value": { "$ref": "#/color/border/default/$value" }
         },
         "hover": {
-          "$description": "Secondary buttons step up border contrast subtly on hover.",
+          "$description": "Secondary buttons maintain architectural ink border contrast on hover.",
           "$type": "color",
           "$value": { "$ref": "#/color/border/default/$value" }
         },
         "active": {
-          "$description": "Secondary buttons preserve crisp border contrast when active or pressed in ToggleGroup.",
+          "$description": "Secondary buttons preserve architectural ink border when active or pressed in ToggleGroup.",
           "$type": "color",
           "$value": { "$ref": "#/color/border/default/$value" }
         },
         "disabled": {
-          "$description": "Secondary buttons keep a subtle hairline border when disabled.",
+          "$description": "Secondary buttons step down to a subtle ink border when disabled.",
           "$type": "color",
           "$value": { "$ref": "#/color/border/subtle/$value" }
         }
       },
       "shadow": {
-        "$description": "Tactile control elevation for secondary action buttons.",
+        "$description": "Crisp zero-blur offset ink shadow for secondary action buttons.",
         "$type": "shadow",
         "$value": { "$ref": "#/shadow/control/$value" }
       }

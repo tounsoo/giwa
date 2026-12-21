@@ -2,26 +2,26 @@
 
 @layer todae.theme {
 :root {
-  --todae-color-giwa-50: oklch(0.97 0.015 258);
-  --todae-color-giwa-100: oklch(0.93 0.035 258);
-  --todae-color-giwa-200: oklch(0.85 0.085 258);
-  --todae-color-giwa-300: oklch(0.79 0.115 258);
-  --todae-color-giwa-400: oklch(0.76 0.125 258);
-  --todae-color-giwa-500: oklch(0.56 0.14 258);
-  --todae-color-giwa-600: oklch(0.45 0.14 258);
-  --todae-color-giwa-700: oklch(0.39 0.145 258);
-  --todae-color-giwa-800: oklch(0.33 0.13 258);
-  --todae-color-giwa-900: oklch(0.27 0.1 258);
-  --todae-color-giwa-950: oklch(0.21 0.075 258);
+  --todae-color-giwa-50: oklch(0.975 0.014 28);
+  --todae-color-giwa-100: oklch(0.935 0.036 28);
+  --todae-color-giwa-200: oklch(0.805 0.145 28);
+  --todae-color-giwa-300: oklch(0.835 0.125 28);
+  --todae-color-giwa-400: oklch(0.86 0.105 28);
+  --todae-color-giwa-500: oklch(0.58 0.195 26);
+  --todae-color-giwa-600: oklch(0.49 0.19 26);
+  --todae-color-giwa-700: oklch(0.43 0.18 26);
+  --todae-color-giwa-800: oklch(0.37 0.16 26);
+  --todae-color-giwa-900: oklch(0.29 0.125 26);
+  --todae-color-giwa-950: oklch(0.21 0.085 26);
   --todae-font-family-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", "Menlo", "Consolas", monospace;
   --todae-font-family-sans: "IBM Plex Sans", "IBM Plex Sans KR", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
-  --todae-font-leading-display: 1.12;
-  --todae-font-leading-headline: 1.18;
+  --todae-font-leading-display: 1.06;
+  --todae-font-leading-headline: 1.14;
   --todae-font-letter-spacing-body: 0em;
-  --todae-font-letter-spacing-caption: 0.01em;
-  --todae-font-letter-spacing-display: -0.025em;
-  --todae-font-letter-spacing-headline: -0.02em;
-  --todae-font-letter-spacing-title: -0.01em;
+  --todae-font-letter-spacing-caption: 0.02em;
+  --todae-font-letter-spacing-display: -0.035em;
+  --todae-font-letter-spacing-headline: -0.025em;
+  --todae-font-letter-spacing-title: -0.015em;
   --todae-motion-duration-fast: 140ms;
   --todae-motion-duration-moderate: 220ms;
   --todae-motion-duration-normal: 180ms;
@@ -29,9 +29,9 @@
   --todae-motion-duration-slower: 290ms;
   --todae-motion-easing-enter: cubic-bezier(0.22, 1, 0.36, 1);
   --todae-motion-easing-exit: cubic-bezier(0.23, 1, 0.32, 1);
-  --todae-radius-lg: 1rem;
-  --todae-radius-md: 0.625rem;
-  --todae-radius-sm: 0.375rem;
+  --todae-radius-lg: 0.25rem;
+  --todae-radius-md: 0.125rem;
+  --todae-radius-sm: 0rem;
 }
 
 :root:not([data-appearance]),
@@ -39,14 +39,22 @@
   --todae-color-accent-active: var(--todae-color-giwa-800);
   --todae-color-accent-default: var(--todae-color-giwa-600);
   --todae-color-accent-hover: var(--todae-color-giwa-700);
+  --todae-color-bg-canvas: oklch(0.955 0.011 84);
+  --todae-color-bg-elevated: oklch(0.992 0.004 84);
+  --todae-color-bg-subtle: oklch(0.922 0.014 82);
+  --todae-color-bg-surface: oklch(0.985 0.006 84);
+  --todae-color-border-default: oklch(0.16 0.008 50);
+  --todae-color-border-subtle: oklch(0.76 0.015 80);
+  --todae-color-fg-default: oklch(0.145 0.006 50);
+  --todae-color-fg-muted: oklch(0.42 0.01 65);
   --todae-color-on-accent: var(--todae-color-gray-0);
-  --todae-color-surface-chrome: oklch(1 0 0 / 0.78);
-  --todae-color-surface-chrome-border: oklch(0.2 0.015 258 / 0.08);
-  --todae-color-surface-chrome-solid: var(--todae-color-gray-0);
-  --todae-shadow-control: 0px 1px 2px 0px oklch(0.2 0.015 258 / 0.08), 0px 2px 4px -1px oklch(0.2 0.015 258 / 0.05), inset 0px 1px 0px 0px oklch(1 0 0 / 0.25);
-  --todae-shadow-floating: 0px 0px 0px 1px oklch(0.2 0.015 258 / 0.07), 0px 4px 12px -2px oklch(0.2 0.015 258 / 0.09), 0px 12px 28px -6px oklch(0.2 0.015 258 / 0.11);
-  --todae-shadow-overlay: 0px 0px 0px 1px oklch(0.2 0.015 258 / 0.08), 0px 8px 20px -4px oklch(0.2 0.015 258 / 0.1), 0px 24px 48px -12px oklch(0.2 0.015 258 / 0.16);
-  --todae-shadow-raised: 0px 0px 0px 1px oklch(0.2 0.015 258 / 0.06), 0px 1px 2px 0px oklch(0.2 0.015 258 / 0.05), 0px 4px 12px -2px oklch(0.2 0.015 258 / 0.07);
+  --todae-color-surface-chrome: oklch(0.955 0.011 84 / 0.86);
+  --todae-color-surface-chrome-border: oklch(0.16 0.008 50);
+  --todae-color-surface-chrome-solid: oklch(0.955 0.011 84);
+  --todae-shadow-control: 2px 2px 0px 0px oklch(0.15 0.008 50);
+  --todae-shadow-floating: 4px 4px 0px 0px oklch(0.15 0.008 50);
+  --todae-shadow-overlay: 6px 6px 0px 0px oklch(0.15 0.008 50);
+  --todae-shadow-raised: 3px 3px 0px 0px oklch(0.15 0.008 50);
   color-scheme: light;
 }
 
@@ -55,14 +63,22 @@
     --todae-color-accent-active: var(--todae-color-giwa-800);
     --todae-color-accent-default: var(--todae-color-giwa-600);
     --todae-color-accent-hover: var(--todae-color-giwa-700);
+    --todae-color-bg-canvas: oklch(0.955 0.011 84);
+    --todae-color-bg-elevated: oklch(0.992 0.004 84);
+    --todae-color-bg-subtle: oklch(0.922 0.014 82);
+    --todae-color-bg-surface: oklch(0.985 0.006 84);
+    --todae-color-border-default: oklch(0.16 0.008 50);
+    --todae-color-border-subtle: oklch(0.76 0.015 80);
+    --todae-color-fg-default: oklch(0.145 0.006 50);
+    --todae-color-fg-muted: oklch(0.42 0.01 65);
     --todae-color-on-accent: var(--todae-color-gray-0);
-    --todae-color-surface-chrome: oklch(1 0 0 / 0.78);
-    --todae-color-surface-chrome-border: oklch(0.2 0.015 258 / 0.08);
-    --todae-color-surface-chrome-solid: var(--todae-color-gray-0);
-    --todae-shadow-control: 0px 1px 2px 0px oklch(0.2 0.015 258 / 0.08), 0px 2px 4px -1px oklch(0.2 0.015 258 / 0.05), inset 0px 1px 0px 0px oklch(1 0 0 / 0.25);
-    --todae-shadow-floating: 0px 0px 0px 1px oklch(0.2 0.015 258 / 0.07), 0px 4px 12px -2px oklch(0.2 0.015 258 / 0.09), 0px 12px 28px -6px oklch(0.2 0.015 258 / 0.11);
-    --todae-shadow-overlay: 0px 0px 0px 1px oklch(0.2 0.015 258 / 0.08), 0px 8px 20px -4px oklch(0.2 0.015 258 / 0.1), 0px 24px 48px -12px oklch(0.2 0.015 258 / 0.16);
-    --todae-shadow-raised: 0px 0px 0px 1px oklch(0.2 0.015 258 / 0.06), 0px 1px 2px 0px oklch(0.2 0.015 258 / 0.05), 0px 4px 12px -2px oklch(0.2 0.015 258 / 0.07);
+    --todae-color-surface-chrome: oklch(0.955 0.011 84 / 0.86);
+    --todae-color-surface-chrome-border: oklch(0.16 0.008 50);
+    --todae-color-surface-chrome-solid: oklch(0.955 0.011 84);
+    --todae-shadow-control: 2px 2px 0px 0px oklch(0.15 0.008 50);
+    --todae-shadow-floating: 4px 4px 0px 0px oklch(0.15 0.008 50);
+    --todae-shadow-overlay: 6px 6px 0px 0px oklch(0.15 0.008 50);
+    --todae-shadow-raised: 3px 3px 0px 0px oklch(0.15 0.008 50);
     color-scheme: light;
   }
 }
@@ -71,14 +87,22 @@
   --todae-color-accent-active: var(--todae-color-giwa-400);
   --todae-color-accent-default: var(--todae-color-giwa-200);
   --todae-color-accent-hover: var(--todae-color-giwa-300);
+  --todae-color-bg-canvas: oklch(0.145 0.005 55);
+  --todae-color-bg-elevated: oklch(0.22 0.007 55);
+  --todae-color-bg-subtle: oklch(0.235 0.008 55);
+  --todae-color-bg-surface: oklch(0.185 0.006 55);
+  --todae-color-border-default: oklch(0.6 0.014 75);
+  --todae-color-border-subtle: oklch(0.32 0.01 65);
+  --todae-color-fg-default: oklch(0.955 0.01 82);
+  --todae-color-fg-muted: oklch(0.78 0.014 75);
   --todae-color-on-accent: var(--todae-color-gray-950);
-  --todae-color-surface-chrome: oklch(0.19 0.008 255 / 0.76);
-  --todae-color-surface-chrome-border: oklch(1 0 0 / 0.1);
-  --todae-color-surface-chrome-solid: var(--todae-color-gray-900);
-  --todae-shadow-control: 0px 1px 2px 0px oklch(0 0 0 / 0.45), 0px 2px 6px -1px oklch(0 0 0 / 0.35), inset 0px 1px 0px 0px oklch(1 0 0 / 0.14);
-  --todae-shadow-floating: 0px 0px 0px 1px oklch(1 0 0 / 0.11), 0px 6px 16px -2px oklch(0 0 0 / 0.55), 0px 16px 36px -8px oklch(0 0 0 / 0.65);
-  --todae-shadow-overlay: 0px 0px 0px 1px oklch(1 0 0 / 0.12), 0px 10px 24px -4px oklch(0 0 0 / 0.6), 0px 28px 56px -12px oklch(0 0 0 / 0.72);
-  --todae-shadow-raised: 0px 0px 0px 1px oklch(1 0 0 / 0.09), 0px 1px 2px 0px oklch(0 0 0 / 0.45), 0px 6px 16px -4px oklch(0 0 0 / 0.5);
+  --todae-color-surface-chrome: oklch(0.145 0.005 55 / 0.84);
+  --todae-color-surface-chrome-border: oklch(0.94 0.01 80 / 0.32);
+  --todae-color-surface-chrome-solid: oklch(0.145 0.005 55);
+  --todae-shadow-control: 2px 2px 0px 0px oklch(0 0 0 / 0.85);
+  --todae-shadow-floating: 4px 4px 0px 0px oklch(0 0 0 / 0.92);
+  --todae-shadow-overlay: 6px 6px 0px 0px oklch(0 0 0 / 0.95);
+  --todae-shadow-raised: 3px 3px 0px 0px oklch(0 0 0 / 0.9);
   color-scheme: dark;
 }
 
@@ -87,14 +111,22 @@
     --todae-color-accent-active: var(--todae-color-giwa-400);
     --todae-color-accent-default: var(--todae-color-giwa-200);
     --todae-color-accent-hover: var(--todae-color-giwa-300);
+    --todae-color-bg-canvas: oklch(0.145 0.005 55);
+    --todae-color-bg-elevated: oklch(0.22 0.007 55);
+    --todae-color-bg-subtle: oklch(0.235 0.008 55);
+    --todae-color-bg-surface: oklch(0.185 0.006 55);
+    --todae-color-border-default: oklch(0.6 0.014 75);
+    --todae-color-border-subtle: oklch(0.32 0.01 65);
+    --todae-color-fg-default: oklch(0.955 0.01 82);
+    --todae-color-fg-muted: oklch(0.78 0.014 75);
     --todae-color-on-accent: var(--todae-color-gray-950);
-    --todae-color-surface-chrome: oklch(0.19 0.008 255 / 0.76);
-    --todae-color-surface-chrome-border: oklch(1 0 0 / 0.1);
-    --todae-color-surface-chrome-solid: var(--todae-color-gray-900);
-    --todae-shadow-control: 0px 1px 2px 0px oklch(0 0 0 / 0.45), 0px 2px 6px -1px oklch(0 0 0 / 0.35), inset 0px 1px 0px 0px oklch(1 0 0 / 0.14);
-    --todae-shadow-floating: 0px 0px 0px 1px oklch(1 0 0 / 0.11), 0px 6px 16px -2px oklch(0 0 0 / 0.55), 0px 16px 36px -8px oklch(0 0 0 / 0.65);
-    --todae-shadow-overlay: 0px 0px 0px 1px oklch(1 0 0 / 0.12), 0px 10px 24px -4px oklch(0 0 0 / 0.6), 0px 28px 56px -12px oklch(0 0 0 / 0.72);
-    --todae-shadow-raised: 0px 0px 0px 1px oklch(1 0 0 / 0.09), 0px 1px 2px 0px oklch(0 0 0 / 0.45), 0px 6px 16px -4px oklch(0 0 0 / 0.5);
+    --todae-color-surface-chrome: oklch(0.145 0.005 55 / 0.84);
+    --todae-color-surface-chrome-border: oklch(0.94 0.01 80 / 0.32);
+    --todae-color-surface-chrome-solid: oklch(0.145 0.005 55);
+    --todae-shadow-control: 2px 2px 0px 0px oklch(0 0 0 / 0.85);
+    --todae-shadow-floating: 4px 4px 0px 0px oklch(0 0 0 / 0.92);
+    --todae-shadow-overlay: 6px 6px 0px 0px oklch(0 0 0 / 0.95);
+    --todae-shadow-raised: 3px 3px 0px 0px oklch(0 0 0 / 0.9);
     color-scheme: dark;
   }
 }
@@ -241,27 +273,30 @@
   --todae-tree-motion-easing-enter: var(--_todae-tree-motion-easing-enter, var(--todae-motion-easing-enter));
   --todae-tree-motion-easing-exit: var(--_todae-tree-motion-easing-exit, var(--todae-motion-easing-exit));
   --todae-button-base-motion-press-scale: var(--_todae-button-base-motion-press-scale, 0.97);
+  --todae-button-primary-border-active: var(--_todae-button-primary-border-active, var(--todae-color-border-default));
+  --todae-button-primary-border-default: var(--_todae-button-primary-border-default, var(--todae-color-border-default));
+  --todae-button-primary-border-hover: var(--_todae-button-primary-border-hover, var(--todae-color-border-default));
   --todae-button-primary-shadow: var(--_todae-button-primary-shadow, var(--todae-shadow-control));
   --todae-button-secondary-bg-default: var(--_todae-button-secondary-bg-default, var(--todae-color-bg-elevated));
   --todae-button-secondary-bg-focus: var(--_todae-button-secondary-bg-focus, var(--todae-color-bg-elevated));
   --todae-button-secondary-border-active: var(--_todae-button-secondary-border-active, var(--todae-color-border-default));
-  --todae-button-secondary-border-default: var(--_todae-button-secondary-border-default, var(--todae-color-border-subtle));
+  --todae-button-secondary-border-default: var(--_todae-button-secondary-border-default, var(--todae-color-border-default));
   --todae-button-secondary-border-disabled: var(--_todae-button-secondary-border-disabled, var(--todae-color-border-subtle));
   --todae-button-secondary-border-hover: var(--_todae-button-secondary-border-hover, var(--todae-color-border-default));
   --todae-button-secondary-shadow: var(--_todae-button-secondary-shadow, var(--todae-shadow-control));
   --todae-button-critical-shadow: var(--_todae-button-critical-shadow, var(--todae-shadow-control));
-  --todae-card-border: var(--_todae-card-border, var(--todae-color-bg-transparent));
+  --todae-card-border: var(--_todae-card-border, var(--todae-color-border-default));
   --todae-card-shadow: var(--_todae-card-shadow, var(--todae-shadow-raised));
-  --todae-dialog-border: var(--_todae-dialog-border, var(--todae-color-bg-transparent));
+  --todae-dialog-border: var(--_todae-dialog-border, var(--todae-color-border-default));
   --todae-dialog-shadow: var(--_todae-dialog-shadow, var(--todae-shadow-overlay));
-  --todae-drawer-border: var(--_todae-drawer-border, var(--todae-color-bg-transparent));
+  --todae-drawer-border: var(--_todae-drawer-border, var(--todae-color-border-default));
   --todae-drawer-shadow: var(--_todae-drawer-shadow, var(--todae-shadow-overlay));
-  --todae-popover-border: var(--_todae-popover-border, var(--todae-color-bg-transparent));
+  --todae-popover-border: var(--_todae-popover-border, var(--todae-color-border-default));
   --todae-popover-shadow: var(--_todae-popover-shadow, var(--todae-shadow-floating));
-  --todae-sheet-border: var(--_todae-sheet-border, var(--todae-color-bg-transparent));
+  --todae-sheet-border: var(--_todae-sheet-border, var(--todae-color-border-default));
   --todae-sheet-shadow: var(--_todae-sheet-shadow, var(--todae-shadow-overlay));
   --todae-toast-shadow: var(--_todae-toast-shadow, var(--todae-shadow-floating));
-  --todae-tooltip-border: var(--_todae-tooltip-border, var(--todae-color-bg-transparent));
+  --todae-tooltip-border: var(--_todae-tooltip-border, var(--todae-color-border-default));
   --todae-tooltip-shadow: var(--_todae-tooltip-shadow, var(--todae-shadow-floating));
   --todae-control-motion-duration: var(--_todae-control-motion-duration, var(--todae-motion-duration-fast));
   --todae-control-motion-easing: var(--_todae-control-motion-easing, var(--todae-motion-easing-enter));

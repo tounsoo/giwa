@@ -1265,7 +1265,7 @@
       "path": "radius.lg",
       "type": "dimension",
       "cssVar": "--todae-radius-lg",
-      "cssValue": "1rem",
+      "cssValue": "0.25rem",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1273,13 +1273,13 @@
         "kind": "set",
         "name": "core"
       },
-      "description": "Large rounded corner radius (16px) for cards, dialogs, and bottom sheets."
+      "description": "Crisp 4px architectural radius for cards, dialogs, and bottom sheets."
     },
     {
       "path": "radius.md",
       "type": "dimension",
       "cssVar": "--todae-radius-md",
-      "cssValue": "0.625rem",
+      "cssValue": "0.125rem",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1287,13 +1287,13 @@
         "kind": "set",
         "name": "core"
       },
-      "description": "Medium rounded corner radius (10px) for buttons, inputs, popovers, toasts, and pagination items."
+      "description": "Micro-chamfered 2px radius for buttons, inputs, popovers, toasts, and pagination items."
     },
     {
       "path": "radius.sm",
       "type": "dimension",
       "cssVar": "--todae-radius-sm",
-      "cssValue": "0.375rem",
+      "cssValue": "0rem",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1301,7 +1301,7 @@
         "kind": "set",
         "name": "core"
       },
-      "description": "Small rounded corner radius (6px) for badges, chips, compact controls, tooltips, and menu items."
+      "description": "Architectural 0px cut for seal badges, chips, tags, and compact indices."
     },
     {
       "path": "shadow.none",
@@ -1489,7 +1489,7 @@
       "path": "color.giwa.50",
       "type": "color",
       "cssVar": "--todae-color-giwa-50",
-      "cssValue": "oklch(0.97 0.015 258)",
+      "cssValue": "oklch(0.975 0.014 28)",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1497,13 +1497,13 @@
         "kind": "set",
         "name": "core"
       },
-      "description": "Ceramic indigo 50 tint."
+      "description": "Dancheong vermilion 50 tint."
     },
     {
       "path": "color.giwa.100",
       "type": "color",
       "cssVar": "--todae-color-giwa-100",
-      "cssValue": "oklch(0.93 0.035 258)",
+      "cssValue": "oklch(0.935 0.036 28)",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1511,13 +1511,13 @@
         "kind": "set",
         "name": "core"
       },
-      "description": "Ceramic indigo 100 tint."
+      "description": "Dancheong vermilion 100 tint."
     },
     {
       "path": "color.giwa.200",
       "type": "color",
       "cssVar": "--todae-color-giwa-200",
-      "cssValue": "oklch(0.85 0.085 258)",
+      "cssValue": "oklch(0.805 0.145 28)",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1525,13 +1525,13 @@
         "kind": "set",
         "name": "core"
       },
-      "description": "Ceramic indigo 200 tone (dark mode default accent)."
+      "description": "Dancheong vermilion 200 tone (dark mode default accent, Lc >= 60)."
     },
     {
       "path": "color.giwa.300",
       "type": "color",
       "cssVar": "--todae-color-giwa-300",
-      "cssValue": "oklch(0.79 0.115 258)",
+      "cssValue": "oklch(0.835 0.125 28)",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1539,13 +1539,13 @@
         "kind": "set",
         "name": "core"
       },
-      "description": "Ceramic indigo 300 tone (dark mode hover accent)."
+      "description": "Dancheong vermilion 300 tone (dark mode hover accent, Lc >= 60)."
     },
     {
       "path": "color.giwa.400",
       "type": "color",
       "cssVar": "--todae-color-giwa-400",
-      "cssValue": "oklch(0.76 0.125 258)",
+      "cssValue": "oklch(0.86 0.105 28)",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1553,13 +1553,13 @@
         "kind": "set",
         "name": "core"
       },
-      "description": "Ceramic indigo 400 tone (dark mode active accent)."
+      "description": "Dancheong vermilion 400 tone (dark mode active accent, Lc >= 60)."
     },
     {
       "path": "color.giwa.500",
       "type": "color",
       "cssVar": "--todae-color-giwa-500",
-      "cssValue": "oklch(0.56 0.14 258)",
+      "cssValue": "oklch(0.58 0.195 26)",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1567,13 +1567,13 @@
         "kind": "set",
         "name": "core"
       },
-      "description": "Ceramic indigo 500 midtone."
+      "description": "Dancheong vermilion 500 midtone."
     },
     {
       "path": "color.giwa.600",
       "type": "color",
       "cssVar": "--todae-color-giwa-600",
-      "cssValue": "oklch(0.45 0.14 258)",
+      "cssValue": "oklch(0.49 0.19 26)",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1581,13 +1581,13 @@
         "kind": "set",
         "name": "core"
       },
-      "description": "Ceramic indigo 600 tone (light mode default accent)."
+      "description": "Dancheong vermilion 600 tone (light mode default seal-ink accent)."
     },
     {
       "path": "color.giwa.700",
       "type": "color",
       "cssVar": "--todae-color-giwa-700",
-      "cssValue": "oklch(0.39 0.145 258)",
+      "cssValue": "oklch(0.43 0.18 26)",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1595,13 +1595,13 @@
         "kind": "set",
         "name": "core"
       },
-      "description": "Ceramic indigo 700 tone (light mode hover accent)."
+      "description": "Dancheong vermilion 700 tone (light mode hover accent)."
     },
     {
       "path": "color.giwa.800",
       "type": "color",
       "cssVar": "--todae-color-giwa-800",
-      "cssValue": "oklch(0.33 0.13 258)",
+      "cssValue": "oklch(0.37 0.16 26)",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1609,13 +1609,13 @@
         "kind": "set",
         "name": "core"
       },
-      "description": "Ceramic indigo 800 tone (light mode active accent)."
+      "description": "Dancheong vermilion 800 tone (light mode active accent)."
     },
     {
       "path": "color.giwa.900",
       "type": "color",
       "cssVar": "--todae-color-giwa-900",
-      "cssValue": "oklch(0.27 0.1 258)",
+      "cssValue": "oklch(0.29 0.125 26)",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1623,13 +1623,13 @@
         "kind": "set",
         "name": "core"
       },
-      "description": "Ceramic indigo 900 shade."
+      "description": "Dancheong vermilion 900 shade."
     },
     {
       "path": "color.giwa.950",
       "type": "color",
       "cssVar": "--todae-color-giwa-950",
-      "cssValue": "oklch(0.21 0.075 258)",
+      "cssValue": "oklch(0.21 0.085 26)",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1637,13 +1637,13 @@
         "kind": "set",
         "name": "core"
       },
-      "description": "Ceramic indigo 950 shade."
+      "description": "Dancheong vermilion 950 shade."
     },
     {
       "path": "font.leading.display",
       "type": "number",
       "cssVar": "--todae-font-leading-display",
-      "cssValue": "1.12",
+      "cssValue": "1.06",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1651,13 +1651,13 @@
         "kind": "set",
         "name": "core"
       },
-      "description": "Tight display hero line height tuned for oversized multi-word headings."
+      "description": "Tight editorial display line height tuned for high-tension headlines."
     },
     {
       "path": "font.leading.headline",
       "type": "number",
       "cssVar": "--todae-font-leading-headline",
-      "cssValue": "1.18",
+      "cssValue": "1.14",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1665,7 +1665,7 @@
         "kind": "set",
         "name": "core"
       },
-      "description": "Tight page headline line height tuned for prominent headings."
+      "description": "Crisp page headline line height tuned for prominent bilingual headings."
     },
     {
       "path": "font.letter-spacing.body",
@@ -1685,7 +1685,7 @@
       "path": "font.letter-spacing.caption",
       "type": "dimension",
       "cssVar": "--todae-font-letter-spacing-caption",
-      "cssValue": "0.01em",
+      "cssValue": "0.02em",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1693,12 +1693,26 @@
         "kind": "set",
         "name": "core"
       },
-      "description": "Slightly positive letter spacing improving small caption legibility."
+      "description": "Slightly tracked letter spacing for crisp technical captions and indices."
     },
     {
       "path": "font.letter-spacing.display",
       "type": "dimension",
       "cssVar": "--todae-font-letter-spacing-display",
+      "cssValue": "-0.035em",
+      "ref": null,
+      "layer": "core",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "core"
+      },
+      "description": "Tight negative letter spacing for editorial display typography."
+    },
+    {
+      "path": "font.letter-spacing.headline",
+      "type": "dimension",
+      "cssVar": "--todae-font-letter-spacing-headline",
       "cssValue": "-0.025em",
       "ref": null,
       "layer": "core",
@@ -1707,27 +1721,13 @@
         "kind": "set",
         "name": "core"
       },
-      "description": "Negative letter spacing for display hero typography."
-    },
-    {
-      "path": "font.letter-spacing.headline",
-      "type": "dimension",
-      "cssVar": "--todae-font-letter-spacing-headline",
-      "cssValue": "-0.02em",
-      "ref": null,
-      "layer": "core",
-      "context": null,
-      "entry": {
-        "kind": "set",
-        "name": "core"
-      },
-      "description": "Negative letter spacing for primary page headlines."
+      "description": "Tight negative letter spacing for primary page headlines."
     },
     {
       "path": "font.letter-spacing.title",
       "type": "dimension",
       "cssVar": "--todae-font-letter-spacing-title",
-      "cssValue": "-0.01em",
+      "cssValue": "-0.015em",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1749,7 +1749,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Ceramic indigo brand accent active tone."
+      "description": "Dancheong vermilion brand accent active tone."
     },
     {
       "path": "color.accent.default",
@@ -1763,7 +1763,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Ceramic indigo brand accent default tone."
+      "description": "Dancheong vermilion brand accent default tone."
     },
     {
       "path": "color.accent.hover",
@@ -1777,7 +1777,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Ceramic indigo brand accent hover tone."
+      "description": "Dancheong vermilion brand accent hover tone."
     },
     {
       "path": "color.accent.soft",
@@ -1811,29 +1811,29 @@
       "path": "color.bg.canvas",
       "type": "color",
       "cssVar": "--todae-color-bg-canvas",
-      "cssValue": "var(--todae-color-gray-50)",
-      "ref": "color.gray.50",
+      "cssValue": "oklch(0.955 0.011 84)",
+      "ref": null,
       "layer": "appearance",
       "context": "light",
       "entry": {
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "The page background behind every surface."
+      "description": "Light mode raw hanji bone paper canvas (#F3EFE6)."
     },
     {
       "path": "color.bg.elevated",
       "type": "color",
       "cssVar": "--todae-color-bg-elevated",
-      "cssValue": "var(--todae-color-gray-0)",
-      "ref": "color.gray.0",
+      "cssValue": "oklch(0.992 0.004 84)",
+      "ref": null,
       "layer": "appearance",
       "context": "light",
       "entry": {
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "The background of floating surfaces: dialogs, sheets, drawers, popovers and tooltips."
+      "description": "Light mode warm alabaster elevated surface for controls, popovers, and dialogs."
     },
     {
       "path": "color.bg.highlight",
@@ -1895,29 +1895,29 @@
       "path": "color.bg.subtle",
       "type": "color",
       "cssVar": "--todae-color-bg-subtle",
-      "cssValue": "var(--todae-color-gray-100)",
-      "ref": "color.gray.100",
+      "cssValue": "oklch(0.922 0.014 82)",
+      "ref": null,
       "layer": "appearance",
       "context": "light",
       "entry": {
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "A recessed background, for panels and disabled controls."
+      "description": "Light mode warm stoneware recessed well (#EAE4D7)."
     },
     {
       "path": "color.bg.surface",
       "type": "color",
       "cssVar": "--todae-color-bg-surface",
-      "cssValue": "var(--todae-color-gray-0)",
-      "ref": "color.gray.0",
+      "cssValue": "oklch(0.985 0.006 84)",
+      "ref": null,
       "layer": "appearance",
       "context": "light",
       "entry": {
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "The default background of content and controls, such as cards and fields."
+      "description": "Light mode crisp cream-white architectural card surface (#FAF7F0)."
     },
     {
       "path": "color.bg.transparent",
@@ -1937,29 +1937,29 @@
       "path": "color.border.default",
       "type": "color",
       "cssVar": "--todae-color-border-default",
-      "cssValue": "var(--todae-color-gray-500)",
-      "ref": "color.gray.500",
+      "cssValue": "oklch(0.16 0.008 50)",
+      "ref": null,
       "layer": "appearance",
       "context": "light",
       "entry": {
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Borders that mark a control's edge, such as fields and secondary buttons."
+      "description": "Light mode crisp architectural ink rule."
     },
     {
       "path": "color.border.subtle",
       "type": "color",
       "cssVar": "--todae-color-border-subtle",
-      "cssValue": "var(--todae-color-gray-200)",
-      "ref": "color.gray.200",
+      "cssValue": "oklch(0.76 0.015 80)",
+      "ref": null,
       "layer": "appearance",
       "context": "light",
       "entry": {
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Decorative borders and rules, such as cards, tables and separators."
+      "description": "Light mode opaque secondary structural stoneware rule."
     },
     {
       "path": "color.category.1.bg",
@@ -2315,29 +2315,29 @@
       "path": "color.fg.default",
       "type": "color",
       "cssVar": "--todae-color-fg-default",
-      "cssValue": "var(--todae-color-gray-900)",
-      "ref": "color.gray.900",
+      "cssValue": "oklch(0.145 0.006 50)",
+      "ref": null,
       "layer": "appearance",
       "context": "light",
       "entry": {
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Body text and icons. Lc 75 or more on bg canvas, surface, subtle and elevated."
+      "description": "Light mode deep sumi ink primary foreground (#11100E)."
     },
     {
       "path": "color.fg.muted",
       "type": "color",
       "cssVar": "--todae-color-fg-muted",
-      "cssValue": "var(--todae-color-gray-600)",
-      "ref": "color.gray.600",
+      "cssValue": "oklch(0.42 0.01 65)",
+      "ref": null,
       "layer": "appearance",
       "context": "light",
       "entry": {
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Secondary text, such as descriptions and meta lines. Lc 60 or more on bg canvas, surface, subtle and elevated."
+      "description": "Light mode warm charcoal secondary ink."
     },
     {
       "path": "color.fg.placeholder",
@@ -2365,7 +2365,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Foreground legible over the ceramic indigo brand accent (Lc >= 60)."
+      "description": "Foreground legible over the Dancheong vermilion brand accent (Lc >= 60)."
     },
     {
       "path": "color.status.critical.bg",
@@ -2539,7 +2539,7 @@
       "path": "color.surface.chrome",
       "type": "color",
       "cssVar": "--todae-color-surface-chrome",
-      "cssValue": "oklch(1 0 0 / 0.78)",
+      "cssValue": "oklch(0.955 0.011 84 / 0.86)",
       "ref": null,
       "layer": "appearance",
       "context": "light",
@@ -2547,13 +2547,13 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode translucent chrome background for sticky navigation surfaces."
+      "description": "Light mode frosted hanji chrome background for sticky navigation surfaces."
     },
     {
       "path": "color.surface.chrome-border",
       "type": "color",
       "cssVar": "--todae-color-surface-chrome-border",
-      "cssValue": "oklch(0.2 0.015 258 / 0.08)",
+      "cssValue": "oklch(0.16 0.008 50)",
       "ref": null,
       "layer": "appearance",
       "context": "light",
@@ -2561,27 +2561,27 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode subtle hairline separator for translucent navigation chrome."
+      "description": "Light mode architectural ink rule beneath sticky navigation chrome."
     },
     {
       "path": "color.surface.chrome-solid",
       "type": "color",
       "cssVar": "--todae-color-surface-chrome-solid",
-      "cssValue": "var(--todae-color-gray-0)",
-      "ref": "color.gray.0",
+      "cssValue": "oklch(0.955 0.011 84)",
+      "ref": null,
       "layer": "appearance",
       "context": "light",
       "entry": {
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode opaque chrome fallback for prefers-reduced-transparency and prefers-contrast."
+      "description": "Light mode opaque hanji chrome fallback for prefers-reduced-transparency and prefers-contrast."
     },
     {
       "path": "shadow.control",
       "type": "shadow",
       "cssVar": "--todae-shadow-control",
-      "cssValue": "0px 1px 2px 0px oklch(0.2 0.015 258 / 0.08), 0px 2px 4px -1px oklch(0.2 0.015 258 / 0.05), inset 0px 1px 0px 0px oklch(1 0 0 / 0.25)",
+      "cssValue": "2px 2px 0px 0px oklch(0.15 0.008 50)",
       "ref": null,
       "layer": "appearance",
       "context": "light",
@@ -2589,13 +2589,13 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode tactile control elevation: contact drop, soft ambient lift, and top specular highlight."
+      "description": "Light mode crisp zero-blur offset ink shadow for interactive buttons."
     },
     {
       "path": "shadow.floating",
       "type": "shadow",
       "cssVar": "--todae-shadow-floating",
-      "cssValue": "0px 0px 0px 1px oklch(0.2 0.015 258 / 0.07), 0px 4px 12px -2px oklch(0.2 0.015 258 / 0.09), 0px 12px 28px -6px oklch(0.2 0.015 258 / 0.11)",
+      "cssValue": "4px 4px 0px 0px oklch(0.15 0.008 50)",
       "ref": null,
       "layer": "appearance",
       "context": "light",
@@ -2603,13 +2603,13 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode floating menu, popover, tooltip, and toast elevation."
+      "description": "Light mode crisp offset ink depth for popovers, menus, tooltips, and toasts."
     },
     {
       "path": "shadow.overlay",
       "type": "shadow",
       "cssVar": "--todae-shadow-overlay",
-      "cssValue": "0px 0px 0px 1px oklch(0.2 0.015 258 / 0.08), 0px 8px 20px -4px oklch(0.2 0.015 258 / 0.1), 0px 24px 48px -12px oklch(0.2 0.015 258 / 0.16)",
+      "cssValue": "6px 6px 0px 0px oklch(0.15 0.008 50)",
       "ref": null,
       "layer": "appearance",
       "context": "light",
@@ -2617,13 +2617,13 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode modal dialog, drawer, and bottom sheet elevation."
+      "description": "Light mode bold architectural offset ink depth for modal dialogs, drawers, and bottom sheets."
     },
     {
       "path": "shadow.raised",
       "type": "shadow",
       "cssVar": "--todae-shadow-raised",
-      "cssValue": "0px 0px 0px 1px oklch(0.2 0.015 258 / 0.06), 0px 1px 2px 0px oklch(0.2 0.015 258 / 0.05), 0px 4px 12px -2px oklch(0.2 0.015 258 / 0.07)",
+      "cssValue": "3px 3px 0px 0px oklch(0.15 0.008 50)",
       "ref": null,
       "layer": "appearance",
       "context": "light",
@@ -2631,7 +2631,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode card elevation combining a hairline ring with soft multi-layer depth."
+      "description": "Light mode architectural offset ink block depth for raised cards."
     },
     {
       "path": "color.accent.active",
@@ -2645,7 +2645,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Ceramic indigo brand accent active tone."
+      "description": "Dancheong vermilion brand accent active tone."
     },
     {
       "path": "color.accent.default",
@@ -2659,7 +2659,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Ceramic indigo brand accent default tone."
+      "description": "Dancheong vermilion brand accent default tone."
     },
     {
       "path": "color.accent.hover",
@@ -2673,7 +2673,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Ceramic indigo brand accent hover tone."
+      "description": "Dancheong vermilion brand accent hover tone."
     },
     {
       "path": "color.accent.soft",
@@ -2707,29 +2707,29 @@
       "path": "color.bg.canvas",
       "type": "color",
       "cssVar": "--todae-color-bg-canvas",
-      "cssValue": "var(--todae-color-gray-950)",
-      "ref": "color.gray.950",
+      "cssValue": "oklch(0.145 0.005 55)",
+      "ref": null,
       "layer": "appearance",
       "context": "dark",
       "entry": {
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "The page background behind every surface."
+      "description": "Light mode raw hanji bone paper canvas (#F3EFE6)."
     },
     {
       "path": "color.bg.elevated",
       "type": "color",
       "cssVar": "--todae-color-bg-elevated",
-      "cssValue": "var(--todae-color-gray-850)",
-      "ref": "color.gray.850",
+      "cssValue": "oklch(0.22 0.007 55)",
+      "ref": null,
       "layer": "appearance",
       "context": "dark",
       "entry": {
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "The background of floating surfaces: dialogs, sheets, drawers, popovers and tooltips."
+      "description": "Light mode warm alabaster elevated surface for controls, popovers, and dialogs."
     },
     {
       "path": "color.bg.highlight",
@@ -2791,29 +2791,29 @@
       "path": "color.bg.subtle",
       "type": "color",
       "cssVar": "--todae-color-bg-subtle",
-      "cssValue": "var(--todae-color-gray-850)",
-      "ref": "color.gray.850",
+      "cssValue": "oklch(0.235 0.008 55)",
+      "ref": null,
       "layer": "appearance",
       "context": "dark",
       "entry": {
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "A recessed background, for panels and disabled controls."
+      "description": "Light mode warm stoneware recessed well (#EAE4D7)."
     },
     {
       "path": "color.bg.surface",
       "type": "color",
       "cssVar": "--todae-color-bg-surface",
-      "cssValue": "var(--todae-color-gray-900)",
-      "ref": "color.gray.900",
+      "cssValue": "oklch(0.185 0.006 55)",
+      "ref": null,
       "layer": "appearance",
       "context": "dark",
       "entry": {
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "The default background of content and controls, such as cards and fields."
+      "description": "Light mode crisp cream-white architectural card surface (#FAF7F0)."
     },
     {
       "path": "color.bg.transparent",
@@ -2833,29 +2833,29 @@
       "path": "color.border.default",
       "type": "color",
       "cssVar": "--todae-color-border-default",
-      "cssValue": "var(--todae-color-gray-500)",
-      "ref": "color.gray.500",
+      "cssValue": "oklch(0.6 0.014 75)",
+      "ref": null,
       "layer": "appearance",
       "context": "dark",
       "entry": {
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Borders that mark a control's edge, such as fields and secondary buttons."
+      "description": "Light mode crisp architectural ink rule."
     },
     {
       "path": "color.border.subtle",
       "type": "color",
       "cssVar": "--todae-color-border-subtle",
-      "cssValue": "var(--todae-color-gray-800)",
-      "ref": "color.gray.800",
+      "cssValue": "oklch(0.32 0.01 65)",
+      "ref": null,
       "layer": "appearance",
       "context": "dark",
       "entry": {
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Decorative borders and rules, such as cards, tables and separators."
+      "description": "Light mode opaque secondary structural stoneware rule."
     },
     {
       "path": "color.category.1.bg",
@@ -3211,29 +3211,29 @@
       "path": "color.fg.default",
       "type": "color",
       "cssVar": "--todae-color-fg-default",
-      "cssValue": "var(--todae-color-gray-100)",
-      "ref": "color.gray.100",
+      "cssValue": "oklch(0.955 0.01 82)",
+      "ref": null,
       "layer": "appearance",
       "context": "dark",
       "entry": {
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Body text and icons. Lc 75 or more on bg canvas, surface, subtle and elevated."
+      "description": "Light mode deep sumi ink primary foreground (#11100E)."
     },
     {
       "path": "color.fg.muted",
       "type": "color",
       "cssVar": "--todae-color-fg-muted",
-      "cssValue": "var(--todae-color-gray-300)",
-      "ref": "color.gray.300",
+      "cssValue": "oklch(0.78 0.014 75)",
+      "ref": null,
       "layer": "appearance",
       "context": "dark",
       "entry": {
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Secondary text, such as descriptions and meta lines. Lc 60 or more on bg canvas, surface, subtle and elevated."
+      "description": "Light mode warm charcoal secondary ink."
     },
     {
       "path": "color.fg.placeholder",
@@ -3261,7 +3261,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Foreground legible over the ceramic indigo brand accent (Lc >= 60)."
+      "description": "Foreground legible over the Dancheong vermilion brand accent (Lc >= 60)."
     },
     {
       "path": "color.status.critical.bg",
@@ -3435,7 +3435,7 @@
       "path": "color.surface.chrome",
       "type": "color",
       "cssVar": "--todae-color-surface-chrome",
-      "cssValue": "oklch(0.19 0.008 255 / 0.76)",
+      "cssValue": "oklch(0.145 0.005 55 / 0.84)",
       "ref": null,
       "layer": "appearance",
       "context": "dark",
@@ -3443,13 +3443,13 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode translucent chrome background for sticky navigation surfaces."
+      "description": "Light mode frosted hanji chrome background for sticky navigation surfaces."
     },
     {
       "path": "color.surface.chrome-border",
       "type": "color",
       "cssVar": "--todae-color-surface-chrome-border",
-      "cssValue": "oklch(1 0 0 / 0.1)",
+      "cssValue": "oklch(0.94 0.01 80 / 0.32)",
       "ref": null,
       "layer": "appearance",
       "context": "dark",
@@ -3457,27 +3457,27 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode subtle hairline separator for translucent navigation chrome."
+      "description": "Light mode architectural ink rule beneath sticky navigation chrome."
     },
     {
       "path": "color.surface.chrome-solid",
       "type": "color",
       "cssVar": "--todae-color-surface-chrome-solid",
-      "cssValue": "var(--todae-color-gray-900)",
-      "ref": "color.gray.900",
+      "cssValue": "oklch(0.145 0.005 55)",
+      "ref": null,
       "layer": "appearance",
       "context": "dark",
       "entry": {
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode opaque chrome fallback for prefers-reduced-transparency and prefers-contrast."
+      "description": "Light mode opaque hanji chrome fallback for prefers-reduced-transparency and prefers-contrast."
     },
     {
       "path": "shadow.control",
       "type": "shadow",
       "cssVar": "--todae-shadow-control",
-      "cssValue": "0px 1px 2px 0px oklch(0 0 0 / 0.45), 0px 2px 6px -1px oklch(0 0 0 / 0.35), inset 0px 1px 0px 0px oklch(1 0 0 / 0.14)",
+      "cssValue": "2px 2px 0px 0px oklch(0 0 0 / 0.85)",
       "ref": null,
       "layer": "appearance",
       "context": "dark",
@@ -3485,13 +3485,13 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode tactile control elevation: contact drop, soft ambient lift, and top specular highlight."
+      "description": "Light mode crisp zero-blur offset ink shadow for interactive buttons."
     },
     {
       "path": "shadow.floating",
       "type": "shadow",
       "cssVar": "--todae-shadow-floating",
-      "cssValue": "0px 0px 0px 1px oklch(1 0 0 / 0.11), 0px 6px 16px -2px oklch(0 0 0 / 0.55), 0px 16px 36px -8px oklch(0 0 0 / 0.65)",
+      "cssValue": "4px 4px 0px 0px oklch(0 0 0 / 0.92)",
       "ref": null,
       "layer": "appearance",
       "context": "dark",
@@ -3499,13 +3499,13 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode floating menu, popover, tooltip, and toast elevation."
+      "description": "Light mode crisp offset ink depth for popovers, menus, tooltips, and toasts."
     },
     {
       "path": "shadow.overlay",
       "type": "shadow",
       "cssVar": "--todae-shadow-overlay",
-      "cssValue": "0px 0px 0px 1px oklch(1 0 0 / 0.12), 0px 10px 24px -4px oklch(0 0 0 / 0.6), 0px 28px 56px -12px oklch(0 0 0 / 0.72)",
+      "cssValue": "6px 6px 0px 0px oklch(0 0 0 / 0.95)",
       "ref": null,
       "layer": "appearance",
       "context": "dark",
@@ -3513,13 +3513,13 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode modal dialog, drawer, and bottom sheet elevation."
+      "description": "Light mode bold architectural offset ink depth for modal dialogs, drawers, and bottom sheets."
     },
     {
       "path": "shadow.raised",
       "type": "shadow",
       "cssVar": "--todae-shadow-raised",
-      "cssValue": "0px 0px 0px 1px oklch(1 0 0 / 0.09), 0px 1px 2px 0px oklch(0 0 0 / 0.45), 0px 6px 16px -4px oklch(0 0 0 / 0.5)",
+      "cssValue": "3px 3px 0px 0px oklch(0 0 0 / 0.9)",
       "ref": null,
       "layer": "appearance",
       "context": "dark",
@@ -3527,7 +3527,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode card elevation combining a hairline ring with soft multi-layer depth."
+      "description": "Light mode architectural offset ink block depth for raised cards."
     },
     {
       "path": "space.chip.x",
@@ -6758,8 +6758,8 @@
       "path": "button.primary.border.active",
       "type": "color",
       "cssVar": "--todae-button-primary-border-active",
-      "cssValue": "var(--todae-color-accent-active)",
-      "ref": "color.accent.active",
+      "cssValue": "var(--todae-color-border-default)",
+      "ref": "color.border.default",
       "layer": "contract",
       "context": "primary",
       "entry": {
@@ -6767,14 +6767,14 @@
         "name": "buttonVariant",
         "context": "primary"
       },
-      "description": "The primary Button.Root variant: the strongest action on a screen. Colors per state."
+      "description": "Primary buttons preserve crisp architectural ink border when pressed."
     },
     {
       "path": "button.primary.border.default",
       "type": "color",
       "cssVar": "--todae-button-primary-border-default",
-      "cssValue": "var(--todae-color-accent-default)",
-      "ref": "color.accent.default",
+      "cssValue": "var(--todae-color-border-default)",
+      "ref": "color.border.default",
       "layer": "contract",
       "context": "primary",
       "entry": {
@@ -6782,7 +6782,7 @@
         "name": "buttonVariant",
         "context": "primary"
       },
-      "description": "The primary Button.Root variant: the strongest action on a screen. Colors per state."
+      "description": "Primary seal-ink buttons carry a crisp architectural ink border."
     },
     {
       "path": "button.primary.border.disabled",
@@ -6818,8 +6818,8 @@
       "path": "button.primary.border.hover",
       "type": "color",
       "cssVar": "--todae-button-primary-border-hover",
-      "cssValue": "var(--todae-color-accent-hover)",
-      "ref": "color.accent.hover",
+      "cssValue": "var(--todae-color-border-default)",
+      "ref": "color.border.default",
       "layer": "contract",
       "context": "primary",
       "entry": {
@@ -6827,7 +6827,7 @@
         "name": "buttonVariant",
         "context": "primary"
       },
-      "description": "The primary Button.Root variant: the strongest action on a screen. Colors per state."
+      "description": "Primary buttons preserve crisp architectural ink border on hover."
     },
     {
       "path": "button.primary.fg.active",
@@ -6932,7 +6932,7 @@
         "name": "buttonVariant",
         "context": "primary"
       },
-      "description": "Tactile control lift with hairline ring and top highlight for primary action buttons."
+      "description": "Crisp zero-blur offset ink shadow for primary Dancheong seal buttons."
     },
     {
       "path": "button.secondary.bg.active",
@@ -6962,7 +6962,7 @@
         "name": "buttonVariant",
         "context": "secondary"
       },
-      "description": "Secondary buttons rest on an elevated surface chip."
+      "description": "Secondary buttons rest on a crisp elevated paper/stone chip."
     },
     {
       "path": "button.secondary.bg.disabled",
@@ -7022,14 +7022,14 @@
         "name": "buttonVariant",
         "context": "secondary"
       },
-      "description": "Secondary buttons preserve crisp border contrast when active or pressed in ToggleGroup."
+      "description": "Secondary buttons preserve architectural ink border when active or pressed in ToggleGroup."
     },
     {
       "path": "button.secondary.border.default",
       "type": "color",
       "cssVar": "--todae-button-secondary-border-default",
-      "cssValue": "var(--todae-color-border-subtle)",
-      "ref": "color.border.subtle",
+      "cssValue": "var(--todae-color-border-default)",
+      "ref": "color.border.default",
       "layer": "contract",
       "context": "secondary",
       "entry": {
@@ -7037,7 +7037,7 @@
         "name": "buttonVariant",
         "context": "secondary"
       },
-      "description": "Secondary buttons keep a subtle hairline border so standalone buttons, ButtonGroup, and ToggleGroup retain crisp boundaries when shadows are zeroed."
+      "description": "Secondary buttons carry a crisp architectural ink border."
     },
     {
       "path": "button.secondary.border.disabled",
@@ -7052,7 +7052,7 @@
         "name": "buttonVariant",
         "context": "secondary"
       },
-      "description": "Secondary buttons keep a subtle hairline border when disabled."
+      "description": "Secondary buttons step down to a subtle ink border when disabled."
     },
     {
       "path": "button.secondary.border.focus",
@@ -7082,7 +7082,7 @@
         "name": "buttonVariant",
         "context": "secondary"
       },
-      "description": "Secondary buttons step up border contrast subtly on hover."
+      "description": "Secondary buttons maintain architectural ink border contrast on hover."
     },
     {
       "path": "button.secondary.fg.active",
@@ -7187,7 +7187,7 @@
         "name": "buttonVariant",
         "context": "secondary"
       },
-      "description": "Tactile control elevation for secondary action buttons."
+      "description": "Crisp zero-blur offset ink shadow for secondary action buttons."
     },
     {
       "path": "button.ghost.bg.active",
@@ -10363,15 +10363,15 @@
       "path": "dialog.border",
       "type": "color",
       "cssVar": "--todae-dialog-border",
-      "cssValue": "var(--todae-color-bg-transparent)",
-      "ref": "color.bg.transparent",
+      "cssValue": "var(--todae-color-border-default)",
+      "ref": "color.border.default",
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Modal dialogs separate over scrims with overlay elevation rather than a solid border."
+      "description": "Modal dialogs frame content with crisp architectural ink borders."
     },
     {
       "path": "dialog.border-width",
@@ -10511,7 +10511,7 @@
         "kind": "set",
         "name": "contract"
       },
-      "description": "Deep modal overlay shadow with crisp hairline definition."
+      "description": "Bold architectural offset ink depth for modal dialogs."
     },
     {
       "path": "dialog.title.font.size",
@@ -10559,15 +10559,15 @@
       "path": "sheet.border",
       "type": "color",
       "cssVar": "--todae-sheet-border",
-      "cssValue": "var(--todae-color-bg-transparent)",
-      "ref": "color.bg.transparent",
+      "cssValue": "var(--todae-color-border-default)",
+      "ref": "color.border.default",
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Bottom sheets separate with overlay elevation rather than a solid border."
+      "description": "Bottom sheets frame content with crisp architectural ink borders."
     },
     {
       "path": "sheet.border-width",
@@ -10791,7 +10791,7 @@
         "kind": "set",
         "name": "contract"
       },
-      "description": "Deep overlay shadow anchored to bottom sheets."
+      "description": "Architectural offset ink depth anchored to bottom sheets."
     },
     {
       "path": "sheet.snap.full-inset",
@@ -10867,15 +10867,15 @@
       "path": "popover.border",
       "type": "color",
       "cssVar": "--todae-popover-border",
-      "cssValue": "var(--todae-color-bg-transparent)",
-      "ref": "color.bg.transparent",
+      "cssValue": "var(--todae-color-border-default)",
+      "ref": "color.border.default",
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Popovers, dropdown menus, and pickers separate with a floating shadow ring."
+      "description": "Popovers, dropdown menus, and pickers carry crisp architectural ink borders."
     },
     {
       "path": "popover.border-width",
@@ -11029,7 +11029,7 @@
         "kind": "set",
         "name": "contract"
       },
-      "description": "Floating elevation for popovers, menus, and field pickers."
+      "description": "Crisp offset ink depth for popovers, menus, and field pickers."
     },
     {
       "path": "coachmark.cutout.padding",
@@ -11133,15 +11133,15 @@
       "path": "tooltip.border",
       "type": "color",
       "cssVar": "--todae-tooltip-border",
-      "cssValue": "var(--todae-color-bg-transparent)",
-      "ref": "color.bg.transparent",
+      "cssValue": "var(--todae-color-border-default)",
+      "ref": "color.border.default",
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Tooltips separate cleanly with floating elevation."
+      "description": "Tooltips frame content with crisp architectural ink borders."
     },
     {
       "path": "tooltip.border-width",
@@ -11309,7 +11309,7 @@
         "kind": "set",
         "name": "contract"
       },
-      "description": "Floating elevation for tooltips and interactive hover tips."
+      "description": "Crisp offset ink depth for tooltips and interactive hover tips."
     },
     {
       "path": "option.bg.default",
@@ -13479,7 +13479,7 @@
         "kind": "set",
         "name": "contract"
       },
-      "description": "Floating elevation for transient toast notifications while preserving status borders."
+      "description": "Crisp offset ink depth for transient toast notifications while preserving status borders."
     },
     {
       "path": "toast.stack-gap",
@@ -15403,15 +15403,15 @@
       "path": "card.border",
       "type": "color",
       "cssVar": "--todae-card-border",
-      "cssValue": "var(--todae-color-bg-transparent)",
-      "ref": "color.bg.transparent",
+      "cssValue": "var(--todae-color-border-default)",
+      "ref": "color.border.default",
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Cards separate with a semi-transparent shadow ring rather than a solid border."
+      "description": "Cards carry crisp architectural ink borders paired with hard offset depth."
     },
     {
       "path": "card.border-width",
@@ -15495,7 +15495,7 @@
         "kind": "set",
         "name": "contract"
       },
-      "description": "Raised card elevation with subtle hairline ring and ambient depth."
+      "description": "Architectural zero-blur offset ink depth for raised cards."
     },
     {
       "path": "datalist.details.fg",
@@ -17223,15 +17223,15 @@
       "path": "drawer.border",
       "type": "color",
       "cssVar": "--todae-drawer-border",
-      "cssValue": "var(--todae-color-bg-transparent)",
-      "ref": "color.bg.transparent",
+      "cssValue": "var(--todae-color-border-default)",
+      "ref": "color.border.default",
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Slide-over drawers separate with overlay elevation rather than a heavy divider."
+      "description": "Slide-over drawers separate with crisp architectural ink borders."
     },
     {
       "path": "drawer.border-width",
@@ -17343,7 +17343,7 @@
         "kind": "set",
         "name": "contract"
       },
-      "description": "Deep overlay shadow anchored to drawers."
+      "description": "Architectural offset ink depth anchored to drawers."
     },
     {
       "path": "drawer.size",
