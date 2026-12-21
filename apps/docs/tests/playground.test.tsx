@@ -43,10 +43,21 @@ describe("ThemePlayground & ExampleShowcase UI", () => {
     const exportCode = screen.getByTestId("playground-export-code");
     expect(exportCode.textContent).toContain("168");
 
+    await user.click(screen.getByRole("button", { name: /^Expressive$/i }));
+    const liveStage = screen.getByTestId("playground-live-stage");
+    expect(liveStage.querySelector('[data-motion="expressive"]')).toBeTruthy();
+
+    await user.click(screen.getByRole("button", { name: /Test Dialog Spring/i }));
+    expect(screen.getByRole("dialog", { name: /Motion Preset Dialog/i })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /^Done$/i }));
+
     await user.click(screen.getByRole("tab", { name: /CSS \(--giwa-\*\)/i }));
     await waitFor(() => {
       expect(screen.getByTestId("playground-export-code").textContent).toContain(
         "--giwa-brand-accent:",
+      );
+      expect(screen.getByTestId("playground-export-code").textContent).toContain(
+        "--giwa-radius-md:",
       );
     });
 
@@ -63,6 +74,7 @@ describe("ThemePlayground & ExampleShowcase UI", () => {
     });
 
     await user.click(screen.getByRole("button", { name: /Reset tokens/i }));
+    expect(liveStage.querySelector('[data-motion="standard"]')).toBeTruthy();
     expect((await axe.run(view.container)).violations).toEqual([]);
   });
 

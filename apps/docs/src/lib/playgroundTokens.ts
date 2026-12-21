@@ -1,4 +1,10 @@
-import type { GiwaThemeOverrides, ThemeColorValue, ThemeDimensionValue } from "@tounsoo/giwa";
+import type {
+  GiwaThemeOverrides,
+  Motion,
+  ThemeColorValue,
+  ThemeDimensionValue,
+  ThemeShadowLayer,
+} from "@tounsoo/giwa";
 import { apcaContrastForOklch, formatOklchCss } from "./apca";
 
 export type ScaleStep =
@@ -16,6 +22,9 @@ export type ScaleStep =
 
 export type FontPresetId = "ibm-plex" | "system" | "editorial";
 export type LayoutScaleId = "compact" | "balanced" | "spacious";
+export type RadiusScaleId = "sharp" | "tactile" | "soft";
+export type ElevationPresetId = "flat" | "tactile" | "deep";
+export type ChromeStyleId = "frosted" | "solid";
 export type PresetId = "ceramic-indigo" | "celadon-jade" | "hanok-terracotta" | "ink-slate";
 
 export interface PlaygroundState {
@@ -29,6 +38,15 @@ export interface PlaygroundState {
   readonly layoutGroupRem: number;
   readonly layoutCardRem: number;
   readonly layoutSectionRem: number;
+  readonly radiusScale: RadiusScaleId;
+  readonly radiusSmRem: number;
+  readonly radiusMdRem: number;
+  readonly radiusLgRem: number;
+  readonly elevationPreset: ElevationPresetId;
+  readonly chromeStyle: ChromeStyleId;
+  readonly chromeBlurRem: number;
+  readonly motionPreset: Motion;
+  readonly pressScale: number;
   readonly typeDisplayRem: number;
   readonly typeHeadlineRem: number;
   readonly typeTitleRem: number;
@@ -188,6 +206,497 @@ export const PLAYGROUND_PRESETS: readonly PlaygroundPreset[] = [
   },
 ];
 
+export const RADIUS_SCALE_PRESETS: Readonly<
+  Record<
+    RadiusScaleId,
+    {
+      readonly label: string;
+      readonly koLabel: string;
+      readonly smRem: number;
+      readonly mdRem: number;
+      readonly lgRem: number;
+    }
+  >
+> = {
+  sharp: {
+    label: "Sharp (2 / 5 / 8px)",
+    koLabel: "샤프 (2 / 5 / 8px)",
+    smRem: 0.125,
+    mdRem: 0.3125,
+    lgRem: 0.5,
+  },
+  tactile: {
+    label: "Tactile (6 / 10 / 16px · Default)",
+    koLabel: "택타일 (6 / 10 / 16px · 기본값)",
+    smRem: 0.375,
+    mdRem: 0.625,
+    lgRem: 1,
+  },
+  soft: {
+    label: "Soft (8 / 14 / 22px)",
+    koLabel: "소프트 (8 / 14 / 22px)",
+    smRem: 0.5,
+    mdRem: 0.875,
+    lgRem: 1.375,
+  },
+};
+
+export interface ElevationPresetSpec {
+  readonly label: string;
+  readonly koLabel: string;
+  readonly light: {
+    readonly control: readonly ThemeShadowLayer[];
+    readonly raised: readonly ThemeShadowLayer[];
+    readonly floating: readonly ThemeShadowLayer[];
+    readonly overlay: readonly ThemeShadowLayer[];
+  };
+  readonly dark: {
+    readonly control: readonly ThemeShadowLayer[];
+    readonly raised: readonly ThemeShadowLayer[];
+    readonly floating: readonly ThemeShadowLayer[];
+    readonly overlay: readonly ThemeShadowLayer[];
+  };
+}
+
+function px(value: number) {
+  return { value, unit: "px" } as const;
+}
+
+function oklch(l: number, c: number, h: number, alpha: number): ThemeColorValue {
+  return { colorSpace: "oklch", components: [l, c, h], alpha };
+}
+
+export const ELEVATION_PRESETS: Readonly<Record<ElevationPresetId, ElevationPresetSpec>> = {
+  flat: {
+    label: "Flat (Hairline Ring)",
+    koLabel: "플랫 (헤어라인 링)",
+    light: {
+      control: [
+        {
+          color: oklch(0.2, 0.015, 258, 0.09),
+          offsetX: px(0),
+          offsetY: px(0),
+          blur: px(0),
+          spread: px(1),
+        },
+      ],
+      raised: [
+        {
+          color: oklch(0.2, 0.015, 258, 0.08),
+          offsetX: px(0),
+          offsetY: px(0),
+          blur: px(0),
+          spread: px(1),
+        },
+      ],
+      floating: [
+        {
+          color: oklch(0.2, 0.015, 258, 0.1),
+          offsetX: px(0),
+          offsetY: px(0),
+          blur: px(0),
+          spread: px(1),
+        },
+      ],
+      overlay: [
+        {
+          color: oklch(0.2, 0.015, 258, 0.12),
+          offsetX: px(0),
+          offsetY: px(0),
+          blur: px(0),
+          spread: px(1),
+        },
+      ],
+    },
+    dark: {
+      control: [
+        { color: oklch(1, 0, 0, 0.12), offsetX: px(0), offsetY: px(0), blur: px(0), spread: px(1) },
+      ],
+      raised: [
+        { color: oklch(1, 0, 0, 0.11), offsetX: px(0), offsetY: px(0), blur: px(0), spread: px(1) },
+      ],
+      floating: [
+        { color: oklch(1, 0, 0, 0.13), offsetX: px(0), offsetY: px(0), blur: px(0), spread: px(1) },
+      ],
+      overlay: [
+        { color: oklch(1, 0, 0, 0.15), offsetX: px(0), offsetY: px(0), blur: px(0), spread: px(1) },
+      ],
+    },
+  },
+  tactile: {
+    label: "Tactile (Multi-layer OKLCH · Default)",
+    koLabel: "택타일 (다층 OKLCH · 기본값)",
+    light: {
+      control: [
+        {
+          color: oklch(0.2, 0.015, 258, 0.08),
+          offsetX: px(0),
+          offsetY: px(1),
+          blur: px(2),
+          spread: px(0),
+        },
+        {
+          color: oklch(0.2, 0.015, 258, 0.05),
+          offsetX: px(0),
+          offsetY: px(2),
+          blur: px(4),
+          spread: px(-1),
+        },
+        {
+          color: oklch(1, 0, 0, 0.25),
+          offsetX: px(0),
+          offsetY: px(1),
+          blur: px(0),
+          spread: px(0),
+          inset: true,
+        },
+      ],
+      raised: [
+        {
+          color: oklch(0.2, 0.015, 258, 0.06),
+          offsetX: px(0),
+          offsetY: px(0),
+          blur: px(0),
+          spread: px(1),
+        },
+        {
+          color: oklch(0.2, 0.015, 258, 0.05),
+          offsetX: px(0),
+          offsetY: px(1),
+          blur: px(2),
+          spread: px(0),
+        },
+        {
+          color: oklch(0.2, 0.015, 258, 0.07),
+          offsetX: px(0),
+          offsetY: px(4),
+          blur: px(12),
+          spread: px(-2),
+        },
+      ],
+      floating: [
+        {
+          color: oklch(0.2, 0.015, 258, 0.07),
+          offsetX: px(0),
+          offsetY: px(0),
+          blur: px(0),
+          spread: px(1),
+        },
+        {
+          color: oklch(0.2, 0.015, 258, 0.09),
+          offsetX: px(0),
+          offsetY: px(4),
+          blur: px(12),
+          spread: px(-2),
+        },
+        {
+          color: oklch(0.2, 0.015, 258, 0.11),
+          offsetX: px(0),
+          offsetY: px(12),
+          blur: px(28),
+          spread: px(-6),
+        },
+      ],
+      overlay: [
+        {
+          color: oklch(0.2, 0.015, 258, 0.08),
+          offsetX: px(0),
+          offsetY: px(0),
+          blur: px(0),
+          spread: px(1),
+        },
+        {
+          color: oklch(0.2, 0.015, 258, 0.1),
+          offsetX: px(0),
+          offsetY: px(8),
+          blur: px(20),
+          spread: px(-4),
+        },
+        {
+          color: oklch(0.2, 0.015, 258, 0.16),
+          offsetX: px(0),
+          offsetY: px(24),
+          blur: px(48),
+          spread: px(-12),
+        },
+      ],
+    },
+    dark: {
+      control: [
+        { color: oklch(0, 0, 0, 0.45), offsetX: px(0), offsetY: px(1), blur: px(2), spread: px(0) },
+        {
+          color: oklch(0, 0, 0, 0.35),
+          offsetX: px(0),
+          offsetY: px(2),
+          blur: px(6),
+          spread: px(-1),
+        },
+        {
+          color: oklch(1, 0, 0, 0.14),
+          offsetX: px(0),
+          offsetY: px(1),
+          blur: px(0),
+          spread: px(0),
+          inset: true,
+        },
+      ],
+      raised: [
+        { color: oklch(1, 0, 0, 0.09), offsetX: px(0), offsetY: px(0), blur: px(0), spread: px(1) },
+        { color: oklch(0, 0, 0, 0.45), offsetX: px(0), offsetY: px(1), blur: px(2), spread: px(0) },
+        {
+          color: oklch(0, 0, 0, 0.5),
+          offsetX: px(0),
+          offsetY: px(6),
+          blur: px(16),
+          spread: px(-4),
+        },
+      ],
+      floating: [
+        { color: oklch(1, 0, 0, 0.11), offsetX: px(0), offsetY: px(0), blur: px(0), spread: px(1) },
+        {
+          color: oklch(0, 0, 0, 0.55),
+          offsetX: px(0),
+          offsetY: px(6),
+          blur: px(16),
+          spread: px(-2),
+        },
+        {
+          color: oklch(0, 0, 0, 0.65),
+          offsetX: px(0),
+          offsetY: px(16),
+          blur: px(36),
+          spread: px(-8),
+        },
+      ],
+      overlay: [
+        { color: oklch(1, 0, 0, 0.12), offsetX: px(0), offsetY: px(0), blur: px(0), spread: px(1) },
+        {
+          color: oklch(0, 0, 0, 0.6),
+          offsetX: px(0),
+          offsetY: px(10),
+          blur: px(24),
+          spread: px(-4),
+        },
+        {
+          color: oklch(0, 0, 0, 0.72),
+          offsetX: px(0),
+          offsetY: px(28),
+          blur: px(56),
+          spread: px(-12),
+        },
+      ],
+    },
+  },
+  deep: {
+    label: "Deep (Pronounced Depth)",
+    koLabel: "딥 (강조된 깊이감)",
+    light: {
+      control: [
+        {
+          color: oklch(0.2, 0.015, 258, 0.12),
+          offsetX: px(0),
+          offsetY: px(2),
+          blur: px(4),
+          spread: px(0),
+        },
+        {
+          color: oklch(0.2, 0.015, 258, 0.08),
+          offsetX: px(0),
+          offsetY: px(4),
+          blur: px(8),
+          spread: px(-2),
+        },
+        {
+          color: oklch(1, 0, 0, 0.3),
+          offsetX: px(0),
+          offsetY: px(1),
+          blur: px(0),
+          spread: px(0),
+          inset: true,
+        },
+      ],
+      raised: [
+        {
+          color: oklch(0.2, 0.015, 258, 0.08),
+          offsetX: px(0),
+          offsetY: px(0),
+          blur: px(0),
+          spread: px(1),
+        },
+        {
+          color: oklch(0.2, 0.015, 258, 0.09),
+          offsetX: px(0),
+          offsetY: px(4),
+          blur: px(10),
+          spread: px(-2),
+        },
+        {
+          color: oklch(0.2, 0.015, 258, 0.12),
+          offsetX: px(0),
+          offsetY: px(12),
+          blur: px(24),
+          spread: px(-6),
+        },
+      ],
+      floating: [
+        {
+          color: oklch(0.2, 0.015, 258, 0.09),
+          offsetX: px(0),
+          offsetY: px(0),
+          blur: px(0),
+          spread: px(1),
+        },
+        {
+          color: oklch(0.2, 0.015, 258, 0.12),
+          offsetX: px(0),
+          offsetY: px(8),
+          blur: px(20),
+          spread: px(-4),
+        },
+        {
+          color: oklch(0.2, 0.015, 258, 0.16),
+          offsetX: px(0),
+          offsetY: px(20),
+          blur: px(40),
+          spread: px(-8),
+        },
+      ],
+      overlay: [
+        {
+          color: oklch(0.2, 0.015, 258, 0.1),
+          offsetX: px(0),
+          offsetY: px(0),
+          blur: px(0),
+          spread: px(1),
+        },
+        {
+          color: oklch(0.2, 0.015, 258, 0.14),
+          offsetX: px(0),
+          offsetY: px(12),
+          blur: px(28),
+          spread: px(-4),
+        },
+        {
+          color: oklch(0.2, 0.015, 258, 0.22),
+          offsetX: px(0),
+          offsetY: px(32),
+          blur: px(64),
+          spread: px(-12),
+        },
+      ],
+    },
+    dark: {
+      control: [
+        { color: oklch(0, 0, 0, 0.55), offsetX: px(0), offsetY: px(2), blur: px(4), spread: px(0) },
+        {
+          color: oklch(0, 0, 0, 0.45),
+          offsetX: px(0),
+          offsetY: px(4),
+          blur: px(10),
+          spread: px(-2),
+        },
+        {
+          color: oklch(1, 0, 0, 0.18),
+          offsetX: px(0),
+          offsetY: px(1),
+          blur: px(0),
+          spread: px(0),
+          inset: true,
+        },
+      ],
+      raised: [
+        { color: oklch(1, 0, 0, 0.11), offsetX: px(0), offsetY: px(0), blur: px(0), spread: px(1) },
+        {
+          color: oklch(0, 0, 0, 0.55),
+          offsetX: px(0),
+          offsetY: px(4),
+          blur: px(12),
+          spread: px(-2),
+        },
+        {
+          color: oklch(0, 0, 0, 0.65),
+          offsetX: px(0),
+          offsetY: px(14),
+          blur: px(28),
+          spread: px(-6),
+        },
+      ],
+      floating: [
+        { color: oklch(1, 0, 0, 0.13), offsetX: px(0), offsetY: px(0), blur: px(0), spread: px(1) },
+        {
+          color: oklch(0, 0, 0, 0.65),
+          offsetX: px(0),
+          offsetY: px(10),
+          blur: px(24),
+          spread: px(-4),
+        },
+        {
+          color: oklch(0, 0, 0, 0.78),
+          offsetX: px(0),
+          offsetY: px(22),
+          blur: px(48),
+          spread: px(-10),
+        },
+      ],
+      overlay: [
+        { color: oklch(1, 0, 0, 0.14), offsetX: px(0), offsetY: px(0), blur: px(0), spread: px(1) },
+        {
+          color: oklch(0, 0, 0, 0.7),
+          offsetX: px(0),
+          offsetY: px(14),
+          blur: px(32),
+          spread: px(-4),
+        },
+        {
+          color: oklch(0, 0, 0, 0.85),
+          offsetX: px(0),
+          offsetY: px(36),
+          blur: px(72),
+          spread: px(-14),
+        },
+      ],
+    },
+  },
+};
+
+export const MOTION_PRESETS: readonly {
+  readonly id: Motion;
+  readonly label: string;
+  readonly koLabel: string;
+  readonly summary: string;
+  readonly koSummary: string;
+}[] = [
+  {
+    id: "standard",
+    label: "Standard (Spring)",
+    koLabel: "스탠다드 (스프링)",
+    summary:
+      "Tactile default: gentle linear() springs on Dialog/Popover, 140–260ms, ease-out exits.",
+    koSummary: "택타일 기본값: Dialog/Popover 미세 스프링, 140–260ms, ease-out 퇴장.",
+  },
+  {
+    id: "snappy",
+    label: "Snappy",
+    koLabel: "스내피",
+    summary: "Crisp ease-out curves with faster 140–220ms transitions and zero overshoot.",
+    koSummary: "오버슈트 없는 빠른 140–220ms ease-out 전환.",
+  },
+  {
+    id: "expressive",
+    label: "Expressive",
+    koLabel: "익스프레시브",
+    summary: "Bouncier linear() spring overshoot for prominent consumer moments.",
+    koSummary: "풍부한 linear() 스프링 탄성으로 강조된 전환.",
+  },
+  {
+    id: "calm",
+    label: "Calm",
+    koLabel: "캄",
+    summary: "Unrushed ease-out entrances and exits with minimal spatial travel.",
+    koSummary: "최소 이동 거리와 부드러운 ease-out 진입·퇴장.",
+  },
+];
+
 export const DEFAULT_PLAYGROUND_STATE: PlaygroundState = {
   presetId: "ceramic-indigo",
   accentHue: 258,
@@ -199,6 +708,15 @@ export const DEFAULT_PLAYGROUND_STATE: PlaygroundState = {
   layoutGroupRem: LAYOUT_SCALE_PRESETS.balanced.groupRem,
   layoutCardRem: LAYOUT_SCALE_PRESETS.balanced.cardRem,
   layoutSectionRem: LAYOUT_SCALE_PRESETS.balanced.sectionRem,
+  radiusScale: "tactile",
+  radiusSmRem: RADIUS_SCALE_PRESETS.tactile.smRem,
+  radiusMdRem: RADIUS_SCALE_PRESETS.tactile.mdRem,
+  radiusLgRem: RADIUS_SCALE_PRESETS.tactile.lgRem,
+  elevationPreset: "tactile",
+  chromeStyle: "frosted",
+  chromeBlurRem: 1,
+  motionPreset: "standard",
+  pressScale: 0.97,
   typeDisplayRem: 1.75,
   typeHeadlineRem: 1.5,
   typeTitleRem: 1.125,
@@ -279,6 +797,40 @@ export function evaluatePlaygroundContrast(state: PlaygroundState): PlaygroundCo
   };
 }
 
+const CHROME_LIGHT_FROSTED: ThemeColorValue = {
+  colorSpace: "oklch",
+  components: [0.995, 0.002, 255],
+  alpha: 0.78,
+};
+const CHROME_LIGHT_SOLID: ThemeColorValue = {
+  colorSpace: "oklch",
+  components: [1, 0, 0],
+};
+const CHROME_DARK_FROSTED: ThemeColorValue = {
+  colorSpace: "oklch",
+  components: [0.19, 0.008, 255],
+  alpha: 0.76,
+};
+const CHROME_DARK_SOLID: ThemeColorValue = {
+  colorSpace: "oklch",
+  components: [0.19, 0.008, 255],
+};
+
+function formatShadowCss(layers: readonly ThemeShadowLayer[]): string {
+  return layers
+    .map((layer) => {
+      const prefix = layer.inset ? "inset " : "";
+      const x = `${String(layer.offsetX.value)}${layer.offsetX.unit}`;
+      const y = `${String(layer.offsetY.value)}${layer.offsetY.unit}`;
+      const blur = `${String(layer.blur.value)}${layer.blur.unit}`;
+      const spread = `${String(layer.spread.value)}${layer.spread.unit}`;
+      const alpha = layer.color.alpha !== undefined ? ` / ${String(layer.color.alpha)}` : "";
+      const [l, c, h] = layer.color.components;
+      return `${prefix}${x} ${y} ${blur} ${spread} oklch(${String(l)} ${String(c)} ${String(h)}${alpha})`;
+    })
+    .join(", ");
+}
+
 export function buildGiwaThemeOverrides(
   state: PlaygroundState,
   appearance: "light" | "dark",
@@ -286,6 +838,17 @@ export function buildGiwaThemeOverrides(
   const scale = generateBrandScale(state.accentHue, state.accentChroma);
   const fonts = FONT_STACKS[state.fontPreset];
   const isDark = appearance === "dark";
+  const elevation = ELEVATION_PRESETS[state.elevationPreset];
+  const shadows = isDark ? elevation.dark : elevation.light;
+  const chromeColor =
+    state.chromeStyle === "solid"
+      ? isDark
+        ? CHROME_DARK_SOLID
+        : CHROME_LIGHT_SOLID
+      : isDark
+        ? CHROME_DARK_FROSTED
+        : CHROME_LIGHT_FROSTED;
+  const chromeBlur = state.chromeStyle === "solid" ? 0 : state.chromeBlurRem;
 
   const accentDefault = isDark ? scale["200"] : scale["600"];
   const accentHover = isDark ? scale["300"] : scale["700"];
@@ -308,8 +871,17 @@ export function buildGiwaThemeOverrides(
     "color.accent.hover": accentHover,
     "color.accent.active": accentActive,
     "color.on-accent": onAccent,
+    "color.surface.chrome": chromeColor,
     "font.family.sans": fonts.sans,
     "font.family.mono": fonts.mono,
+    "radius.sm": remValue(state.radiusSmRem),
+    "radius.md": remValue(state.radiusMdRem),
+    "radius.lg": remValue(state.radiusLgRem),
+    "shadow.control": shadows.control,
+    "shadow.raised": shadows.raised,
+    "shadow.floating": shadows.floating,
+    "shadow.overlay": shadows.overlay,
+    "button.base.motion.press.scale": state.pressScale,
     "giwa.brand.accent": accentDefault,
     "giwa.brand.on-accent": onAccent,
     "giwa.brand.font-sans": fonts.sans,
@@ -321,6 +893,16 @@ export function buildGiwaThemeOverrides(
     "giwa.layout.card": remValue(state.layoutCardRem),
     "giwa.layout.section": remValue(state.layoutSectionRem),
     "giwa.layout.page": remValue(roundRem(state.layoutSectionRem + 0.5)),
+    "giwa.motion.press-scale": state.pressScale,
+    "giwa.radius.sm": remValue(state.radiusSmRem),
+    "giwa.radius.md": remValue(state.radiusMdRem),
+    "giwa.radius.lg": remValue(state.radiusLgRem),
+    "giwa.shadow.control": shadows.control,
+    "giwa.shadow.raised": shadows.raised,
+    "giwa.shadow.floating": shadows.floating,
+    "giwa.shadow.overlay": shadows.overlay,
+    "giwa.surface.chrome": chromeColor,
+    "giwa.surface.chrome-blur": remValue(chromeBlur),
     "giwa.type.display.size": remValue(state.typeDisplayRem),
     "giwa.type.display.weight": state.typeDisplayWeight,
     "giwa.type.headline.size": remValue(state.typeHeadlineRem),
@@ -379,6 +961,23 @@ export function buildDtcgResolverFiles(state: PlaygroundState) {
   const brand = {
     color: {
       giwa: makeScaleDtcg(scale, state.accentHue),
+    },
+    radius: {
+      sm: {
+        $description: "Small rounded corner radius for badges, chips, and compact controls.",
+        $type: "dimension",
+        $value: remValue(state.radiusSmRem),
+      },
+      md: {
+        $description: "Medium rounded corner radius for buttons, inputs, and popovers.",
+        $type: "dimension",
+        $value: remValue(state.radiusMdRem),
+      },
+      lg: {
+        $description: "Large rounded corner radius for cards, dialogs, and bottom sheets.",
+        $type: "dimension",
+        $value: remValue(state.radiusLgRem),
+      },
     },
     font: {
       family: {
@@ -647,6 +1246,8 @@ export function buildDtcgResolverFiles(state: PlaygroundState) {
 
 export function buildDtcgExport(state: PlaygroundState) {
   const files = buildDtcgResolverFiles(state);
+  const elevation = ELEVATION_PRESETS[state.elevationPreset];
+  const chromeBlur = state.chromeStyle === "solid" ? 0 : state.chromeBlurRem;
   return {
     $schema: "https://www.designtokens.org/schemas/2025.10/format.json",
     color: {
@@ -654,16 +1255,60 @@ export function buildDtcgExport(state: PlaygroundState) {
       accent: files.light.color.accent,
       "on-accent": files.light.color["on-accent"],
     },
+    radius: files.brand.radius,
     font: files.brand.font,
     giwa: {
       brand: files.brandRoles.giwa.brand,
       layout: files.layout.giwa.layout,
+      motion: {
+        "press-scale": {
+          $description: "Tactile button press scale on :active.",
+          $type: "number",
+          $value: state.pressScale,
+        },
+      },
+      radius: {
+        sm: {
+          $description: "Small rounded corner radius.",
+          $type: "dimension",
+          $value: { $ref: "#/radius/sm/$value" },
+        },
+        md: {
+          $description: "Medium rounded corner radius.",
+          $type: "dimension",
+          $value: { $ref: "#/radius/md/$value" },
+        },
+        lg: {
+          $description: "Large rounded corner radius.",
+          $type: "dimension",
+          $value: { $ref: "#/radius/lg/$value" },
+        },
+      },
+      surface: {
+        "chrome-blur": {
+          $description: "Backdrop blur radius for translucent sticky headers.",
+          $type: "dimension",
+          $value: remValue(chromeBlur),
+        },
+      },
       type: files.type.giwa.type,
     },
     $extensions: {
       "dev.giwa.appearance": {
-        light: files.light.color,
-        dark: files.dark.color,
+        light: {
+          ...files.light.color,
+          shadow: elevation.light,
+          chrome: state.chromeStyle === "solid" ? CHROME_LIGHT_SOLID : CHROME_LIGHT_FROSTED,
+        },
+        dark: {
+          ...files.dark.color,
+          shadow: elevation.dark,
+          chrome: state.chromeStyle === "solid" ? CHROME_DARK_SOLID : CHROME_DARK_FROSTED,
+        },
+      },
+      "dev.giwa.motion": {
+        preset: state.motionPreset,
+        pressScale: state.pressScale,
       },
     },
   };
@@ -686,6 +1331,7 @@ function formatFontStackCss(fonts: readonly string[]): string {
 export function buildCssExport(state: PlaygroundState): string {
   const scale = generateBrandScale(state.accentHue, state.accentChroma);
   const fonts = FONT_STACKS[state.fontPreset];
+  const elevation = ELEVATION_PRESETS[state.elevationPreset];
   const sansCss = formatFontStackCss(fonts.sans);
   const monoCss = formatFontStackCss(fonts.mono);
   const tightRem = `${String(roundRem(state.layoutTightRem))}rem`;
@@ -695,11 +1341,22 @@ export function buildCssExport(state: PlaygroundState): string {
   const cardRem = `${String(roundRem(state.layoutCardRem))}rem`;
   const sectionRem = `${String(roundRem(state.layoutSectionRem))}rem`;
   const pageRem = `${String(roundRem(state.layoutSectionRem + 0.5))}rem`;
+  const radiusSm = `${String(roundRem(state.radiusSmRem))}rem`;
+  const radiusMd = `${String(roundRem(state.radiusMdRem))}rem`;
+  const radiusLg = `${String(roundRem(state.radiusLgRem))}rem`;
+  const chromeBlur = `${String(roundRem(state.chromeStyle === "solid" ? 0 : state.chromeBlurRem))}rem`;
+  const pressScale = String(state.pressScale);
   const displayRem = `${String(roundRem(state.typeDisplayRem))}rem`;
   const displayWeight = String(state.typeDisplayWeight);
   const headlineRem = `${String(roundRem(state.typeHeadlineRem))}rem`;
   const titleRem = `${String(roundRem(state.typeTitleRem))}rem`;
   const captionRem = `${String(roundRem(state.typeCaptionRem))}rem`;
+  const lightChrome = formatOklchCss(
+    state.chromeStyle === "solid" ? CHROME_LIGHT_SOLID : CHROME_LIGHT_FROSTED,
+  );
+  const darkChrome = formatOklchCss(
+    state.chromeStyle === "solid" ? CHROME_DARK_SOLID : CHROME_DARK_FROSTED,
+  );
 
   return [
     "@layer reset, todae, giwa, app;",
@@ -709,6 +1366,10 @@ export function buildCssExport(state: PlaygroundState): string {
     ...SCALE_STEPS.map((step) => `    --todae-color-giwa-${step}: ${formatOklchCss(scale[step])};`),
     `    --todae-font-family-sans: ${sansCss};`,
     `    --todae-font-family-mono: ${monoCss};`,
+    `    --todae-radius-sm: ${radiusSm};`,
+    `    --todae-radius-md: ${radiusMd};`,
+    `    --todae-radius-lg: ${radiusLg};`,
+    `    --todae-button-base-motion-press-scale: ${pressScale};`,
     `    --_giwa-brand-font-sans: ${sansCss};`,
     `    --_giwa-brand-font-mono: ${monoCss};`,
     `    --_giwa-layout-tight: ${tightRem};`,
@@ -718,6 +1379,11 @@ export function buildCssExport(state: PlaygroundState): string {
     `    --_giwa-layout-card: ${cardRem};`,
     `    --_giwa-layout-section: ${sectionRem};`,
     `    --_giwa-layout-page: ${pageRem};`,
+    `    --_giwa-motion-press-scale: ${pressScale};`,
+    `    --_giwa-radius-sm: ${radiusSm};`,
+    `    --_giwa-radius-md: ${radiusMd};`,
+    `    --_giwa-radius-lg: ${radiusLg};`,
+    `    --_giwa-surface-chrome-blur: ${chromeBlur};`,
     `    --_giwa-type-display-size: ${displayRem};`,
     `    --_giwa-type-display-weight: ${displayWeight};`,
     `    --_giwa-type-headline-size: ${headlineRem};`,
@@ -738,6 +1404,11 @@ export function buildCssExport(state: PlaygroundState): string {
     `    --giwa-layout-card: ${cardRem};`,
     `    --giwa-layout-section: ${sectionRem};`,
     `    --giwa-layout-page: ${pageRem};`,
+    `    --giwa-motion-press-scale: ${pressScale};`,
+    `    --giwa-radius-sm: ${radiusSm};`,
+    `    --giwa-radius-md: ${radiusMd};`,
+    `    --giwa-radius-lg: ${radiusLg};`,
+    `    --giwa-surface-chrome-blur: ${chromeBlur};`,
     `    --giwa-type-display-size: ${displayRem};`,
     `    --giwa-type-display-weight: ${displayWeight};`,
     `    --giwa-type-headline-size: ${headlineRem};`,
@@ -751,8 +1422,13 @@ export function buildCssExport(state: PlaygroundState): string {
     "    --todae-color-accent-hover: var(--todae-color-giwa-700);",
     "    --todae-color-accent-active: var(--todae-color-giwa-800);",
     "    --todae-color-on-accent: var(--todae-color-gray-0);",
+    `    --todae-shadow-control: ${formatShadowCss(elevation.light.control)};`,
+    `    --todae-shadow-raised: ${formatShadowCss(elevation.light.raised)};`,
+    `    --todae-shadow-floating: ${formatShadowCss(elevation.light.floating)};`,
+    `    --todae-shadow-overlay: ${formatShadowCss(elevation.light.overlay)};`,
     "    --giwa-brand-accent: var(--todae-color-accent-default);",
     "    --giwa-brand-on-accent: var(--todae-color-on-accent);",
+    `    --giwa-surface-chrome: ${lightChrome};`,
     "  }",
     "",
     '  [data-appearance="dark"] {',
@@ -760,8 +1436,13 @@ export function buildCssExport(state: PlaygroundState): string {
     "    --todae-color-accent-hover: var(--todae-color-giwa-300);",
     "    --todae-color-accent-active: var(--todae-color-giwa-400);",
     "    --todae-color-on-accent: var(--todae-color-gray-950);",
+    `    --todae-shadow-control: ${formatShadowCss(elevation.dark.control)};`,
+    `    --todae-shadow-raised: ${formatShadowCss(elevation.dark.raised)};`,
+    `    --todae-shadow-floating: ${formatShadowCss(elevation.dark.floating)};`,
+    `    --todae-shadow-overlay: ${formatShadowCss(elevation.dark.overlay)};`,
     "    --giwa-brand-accent: var(--todae-color-accent-default);",
     "    --giwa-brand-on-accent: var(--todae-color-on-accent);",
+    `    --giwa-surface-chrome: ${darkChrome};`,
     "  }",
     "}",
   ].join("\n");
@@ -781,7 +1462,7 @@ export function buildProviderSnippet(
     "",
     "export function App({ children }: { readonly children: ReactNode }) {",
     "  return (",
-    `    <GiwaProvider appearance="${appearance}" overrides={themeOverrides}>`,
+    `    <GiwaProvider appearance="${appearance}" motion="${state.motionPreset}" overrides={themeOverrides}>`,
     "      {children}",
     "    </GiwaProvider>",
     "  );",

@@ -6,10 +6,12 @@ import {
   Button,
   Card,
   DataList,
+  Dialog,
   FormField,
   GiwaProvider,
   Grid,
   PageHeader,
+  Popover,
   Progress,
   Select,
   Slider,
@@ -29,14 +31,20 @@ import {
   buildGiwaThemeOverrides,
   buildProviderSnippet,
   DEFAULT_PLAYGROUND_STATE,
+  ELEVATION_PRESETS,
   evaluatePlaygroundContrast,
   generateBrandScale,
   LAYOUT_SCALE_PRESETS,
+  MOTION_PRESETS,
   PLAYGROUND_PRESETS,
+  RADIUS_SCALE_PRESETS,
   SCALE_STEPS,
+  type ChromeStyleId,
+  type ElevationPresetId,
   type FontPresetId,
   type LayoutScaleId,
   type PlaygroundState,
+  type RadiusScaleId,
 } from "../lib/playgroundTokens";
 import { CopyButton } from "./CopyButton";
 import { useDocs } from "./DocsShell";
@@ -56,6 +64,18 @@ function isLayoutScaleId(value: string): value is LayoutScaleId {
   return value === "compact" || value === "balanced" || value === "spacious";
 }
 
+function isRadiusScaleId(value: string): value is RadiusScaleId {
+  return value === "sharp" || value === "tactile" || value === "soft";
+}
+
+function isElevationPresetId(value: string): value is ElevationPresetId {
+  return value === "flat" || value === "tactile" || value === "deep";
+}
+
+function isChromeStyleId(value: string): value is ChromeStyleId {
+  return value === "frosted" || value === "solid";
+}
+
 function isExportFormat(value: string): value is ExportFormat {
   return value === "dtcg" || value === "css" || value === "tsx";
 }
@@ -71,6 +91,7 @@ export function ThemePlayground({ locale, appearance }: ThemePlaygroundProps) {
   const [exportTab, setExportTab] = useState<ExportFormat>("dtcg");
   const [sampleText, setSampleText] = useState("Ceramic Indigo — 기와 디자인 시스템");
   const [sampleSwitch, setSampleSwitch] = useState(true);
+  const [motionDialogOpen, setMotionDialogOpen] = useState(false);
   const hasManualLocaleRef = useRef(false);
   const hasManualAppearanceRef = useRef(false);
   const revokeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -115,6 +136,9 @@ export function ThemePlayground({ locale, appearance }: ThemePlaygroundProps) {
   const activeExportText =
     exportTab === "dtcg" ? dtcgJson : exportTab === "css" ? cssCode : tsxCode;
 
+  const activeMotionSpec =
+    MOTION_PRESETS.find((preset) => preset.id === state.motionPreset) ?? MOTION_PRESETS[0];
+
   function applyLayoutScale(nextScale: LayoutScaleId) {
     const preset = LAYOUT_SCALE_PRESETS[nextScale];
     setState((prev) => ({
@@ -125,6 +149,17 @@ export function ThemePlayground({ locale, appearance }: ThemePlaygroundProps) {
       layoutGroupRem: preset.groupRem,
       layoutCardRem: preset.cardRem,
       layoutSectionRem: preset.sectionRem,
+    }));
+  }
+
+  function applyRadiusScale(nextScale: RadiusScaleId) {
+    const preset = RADIUS_SCALE_PRESETS[nextScale];
+    setState((prev) => ({
+      ...prev,
+      radiusScale: nextScale,
+      radiusSmRem: preset.smRem,
+      radiusMdRem: preset.mdRem,
+      radiusLgRem: preset.lgRem,
     }));
   }
 
@@ -268,6 +303,196 @@ export function ThemePlayground({ locale, appearance }: ThemePlaygroundProps) {
           <Card
             title={
               isKo
+                ? "형태, 깊이감 & 반투명 크롬 (--giwa-radius-*, --giwa-shadow-*, --giwa-surface-*)"
+                : "Shape, Elevation & Chrome (--giwa-radius-*, --giwa-shadow-*, --giwa-surface-*)"
+            }
+          >
+            <Stack gap="normal">
+              <FormField
+                label={isKo ? "모서리 반경 프리셋" : "Corner Radius Scale"}
+                name="radius-scale"
+              >
+                <Select
+                  value={state.radiusScale}
+                  onValueChange={(next) => {
+                    if (isRadiusScaleId(next)) {
+                      applyRadiusScale(next);
+                    }
+                  }}
+                  options={[
+                    {
+                      value: "sharp",
+                      label: isKo
+                        ? RADIUS_SCALE_PRESETS.sharp.koLabel
+                        : RADIUS_SCALE_PRESETS.sharp.label,
+                    },
+                    {
+                      value: "tactile",
+                      label: isKo
+                        ? RADIUS_SCALE_PRESETS.tactile.koLabel
+                        : RADIUS_SCALE_PRESETS.tactile.label,
+                    },
+                    {
+                      value: "soft",
+                      label: isKo
+                        ? RADIUS_SCALE_PRESETS.soft.koLabel
+                        : RADIUS_SCALE_PRESETS.soft.label,
+                    },
+                  ]}
+                />
+              </FormField>
+
+              <div className="giwa-docs-slider-group">
+                <div className="giwa-docs-slider-header">
+                  <Text textRole="label" as="span">
+                    --giwa-radius-md
+                  </Text>
+                  <Text textRole="caption" as="span" className="giwa-docs-mono">
+                    {`${state.radiusMdRem.toFixed(3)}rem (${String(Math.round(state.radiusMdRem * 16))}px)`}
+                  </Text>
+                </div>
+                <Slider
+                  aria-label={isKo ? "중간 모서리 반경 (rem)" : "Medium corner radius (rem)"}
+                  min={0.125}
+                  max={1.25}
+                  step={0.0625}
+                  value={state.radiusMdRem}
+                  onValueChange={(next) => setState((prev) => ({ ...prev, radiusMdRem: next }))}
+                />
+              </div>
+
+              <FormField
+                label={isKo ? "그림자 & 표면 깊이감" : "Elevation & Shadow Depth"}
+                name="elevation-preset"
+              >
+                <Select
+                  value={state.elevationPreset}
+                  onValueChange={(next) => {
+                    if (isElevationPresetId(next)) {
+                      setState((prev) => ({ ...prev, elevationPreset: next }));
+                    }
+                  }}
+                  options={[
+                    {
+                      value: "flat",
+                      label: isKo ? ELEVATION_PRESETS.flat.koLabel : ELEVATION_PRESETS.flat.label,
+                    },
+                    {
+                      value: "tactile",
+                      label: isKo
+                        ? ELEVATION_PRESETS.tactile.koLabel
+                        : ELEVATION_PRESETS.tactile.label,
+                    },
+                    {
+                      value: "deep",
+                      label: isKo ? ELEVATION_PRESETS.deep.koLabel : ELEVATION_PRESETS.deep.label,
+                    },
+                  ]}
+                />
+              </FormField>
+
+              <FormField
+                label={isKo ? "고정 헤더 크롬 스타일" : "Sticky Header Chrome Style"}
+                name="chrome-style"
+              >
+                <Select
+                  value={state.chromeStyle}
+                  onValueChange={(next) => {
+                    if (isChromeStyleId(next)) {
+                      setState((prev) => ({ ...prev, chromeStyle: next }));
+                    }
+                  }}
+                  options={[
+                    {
+                      value: "frosted",
+                      label: isKo ? "반투명 프로스티드 글래스 (기본값)" : "Frosted Glass (Default)",
+                    },
+                    {
+                      value: "solid",
+                      label: isKo ? "불투명 단색 표면" : "Solid Opaque Surface",
+                    },
+                  ]}
+                />
+              </FormField>
+
+              <div className="giwa-docs-slider-group">
+                <div className="giwa-docs-slider-header">
+                  <Text textRole="label" as="span">
+                    --giwa-surface-chrome-blur
+                  </Text>
+                  <Text textRole="caption" as="span" className="giwa-docs-mono">
+                    {`${(state.chromeStyle === "solid" ? 0 : state.chromeBlurRem).toFixed(2)}rem`}
+                  </Text>
+                </div>
+                <Slider
+                  aria-label={isKo ? "반투명 헤더 블러 반경 (rem)" : "Chrome backdrop blur (rem)"}
+                  min={0.25}
+                  max={1.5}
+                  step={0.125}
+                  disabled={state.chromeStyle === "solid"}
+                  value={state.chromeStyle === "solid" ? 0.25 : state.chromeBlurRem}
+                  onValueChange={(next) => setState((prev) => ({ ...prev, chromeBlurRem: next }))}
+                />
+              </div>
+            </Stack>
+          </Card>
+
+          <Card
+            title={
+              isKo
+                ? "모션 프리셋 & 택타일 피드백 (data-motion, --giwa-motion-*)"
+                : "Motion Presets & Tactile Feel (data-motion, --giwa-motion-*)"
+            }
+          >
+            <Stack gap="normal">
+              <div
+                className="giwa-docs-preset-row"
+                role="group"
+                aria-label={isKo ? "모션 프리셋" : "Motion presets"}
+              >
+                {MOTION_PRESETS.map((preset) => (
+                  <Button
+                    key={preset.id}
+                    type="button"
+                    variant={state.motionPreset === preset.id ? "primary" : "secondary"}
+                    aria-pressed={state.motionPreset === preset.id}
+                    onClick={() => setState((prev) => ({ ...prev, motionPreset: preset.id }))}
+                  >
+                    {isKo ? preset.koLabel : preset.label}
+                  </Button>
+                ))}
+              </div>
+
+              {activeMotionSpec ? (
+                <Text textRole="caption" tone="muted">
+                  {isKo ? activeMotionSpec.koSummary : activeMotionSpec.summary}
+                </Text>
+              ) : null}
+
+              <div className="giwa-docs-slider-group">
+                <div className="giwa-docs-slider-header">
+                  <Text textRole="label" as="span">
+                    --giwa-motion-press-scale
+                  </Text>
+                  <Text textRole="caption" as="span" className="giwa-docs-mono">
+                    {state.pressScale.toFixed(2)}
+                  </Text>
+                </div>
+                <Slider
+                  aria-label={isKo ? "버튼 누름 스케일" : "Button press scale"}
+                  min={0.94}
+                  max={1}
+                  step={0.01}
+                  value={state.pressScale}
+                  onValueChange={(next) => setState((prev) => ({ ...prev, pressScale: next }))}
+                />
+              </div>
+            </Stack>
+          </Card>
+
+          <Card
+            title={
+              isKo
                 ? "타이포그래피 & 레이아웃 토큰 (--giwa-brand-*, --giwa-type-*, --giwa-layout-*)"
                 : "Typography & Layout Tokens (--giwa-brand-*, --giwa-type-*, --giwa-layout-*)"
             }
@@ -377,8 +602,8 @@ export function ThemePlayground({ locale, appearance }: ThemePlaygroundProps) {
           title={isKo ? "실시간 @tounsoo/giwa 미리보기" : "Live @tounsoo/giwa Preview"}
           description={
             isKo
-              ? "문서 셸 컨텍스트를 유지한 채 <GiwaProvider overrides={...}>로 격리 렌더링됩니다."
-              : "Rendered inside <GiwaProvider overrides={...}> without leaving docs shell context."
+              ? "문서 셸 컨텍스트를 유지한 채 <GiwaProvider motion={...} overrides={...}>로 격리 렌더링됩니다."
+              : "Rendered inside <GiwaProvider motion={...} overrides={...}> without leaving docs shell context."
           }
           headerActions={
             <div className="giwa-docs-canvas-controls">
@@ -413,19 +638,31 @@ export function ThemePlayground({ locale, appearance }: ThemePlaygroundProps) {
         >
           <GiwaProvider
             appearance={previewAppearance}
+            motion={state.motionPreset}
             locale={previewLocale}
             overrides={overrides}
             className="giwa-docs-playground-stage"
+            data-testid="playground-live-stage"
           >
             <Stack gap="normal">
+              <div className="giwa-app-shell__header giwa-docs-chrome-preview">
+                <Text textRole="label" as="span">
+                  {isKo ? "고정 크롬 헤더 미리보기" : "Sticky Chrome Header Preview"}
+                </Text>
+                <div className="giwa-app-shell__actions">
+                  <Badge tone="neutral">{state.chromeStyle}</Badge>
+                  <Badge tone="info">{state.motionPreset}</Badge>
+                </div>
+              </div>
+
               <PageHeader
                 headingLevel="h2"
                 kicker={isKo ? "토큰 미리보기" : "TOKEN PREVIEW"}
                 title={isKo ? "기와 (Giwa) 실시간 테마" : "Bilingual Giwa Surface"}
                 description={
                   isKo
-                    ? "IBM Plex Sans 및 IBM Plex Sans KR과 --giwa-* 레이아웃 토큰이 즉시 반영됩니다."
-                    : "IBM Plex Sans + IBM Plex Sans KR typography and --giwa-* spacing roles update live."
+                    ? "반경, 다층 그림자, 반투명 크롬, 모션 프리셋이 즉시 반영됩니다."
+                    : "Radii, layered OKLCH elevation, frosted chrome, and motion presets update live."
                 }
                 actions={<StatusBadge status="live" />}
               />
@@ -439,6 +676,57 @@ export function ThemePlayground({ locale, appearance }: ThemePlaygroundProps) {
                     : `Active ${previewAppearance} mode contrast ratio: ${(previewAppearance === "dark" ? contrast.dark.lc : contrast.light.lc).toFixed(1)} Lc`
                 }
               />
+
+              <div className="giwa-docs-motion-sandbox">
+                <Text textRole="label" as="span">
+                  {isKo ? "실시간 모션 & 오버레이 샌드박스" : "Live Motion & Overlay Sandbox"}
+                </Text>
+                <div className="giwa-docs-preview-actions">
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    onClick={() => setMotionDialogOpen(true)}
+                  >
+                    {isKo ? "대화상자 스프링 테스트" : "Test Dialog Spring"}
+                  </Button>
+                  <Popover
+                    triggerLabel={isKo ? "팝오버 모션 테스트" : "Test Popover Motion"}
+                    triggerVariant="secondary"
+                    title={isKo ? "팝오버 스프링 미리보기" : "Popover Spring Preview"}
+                  >
+                    <Text textRole="caption" tone="muted">
+                      {isKo
+                        ? `현재 프리셋: ${state.motionPreset} · 퇴장 곡선: ease-out (0.23, 1, 0.32, 1)`
+                        : `Active preset: ${state.motionPreset} · Exit curve: ease-out (0.23, 1, 0.32, 1)`}
+                    </Text>
+                  </Popover>
+                </div>
+                <Dialog
+                  open={motionDialogOpen}
+                  onOpenChange={setMotionDialogOpen}
+                  title={isKo ? "모션 프리셋 대화상자" : "Motion Preset Dialog"}
+                  description={
+                    isKo
+                      ? `data-motion="${state.motionPreset}" 프리셋으로 진입·퇴장 애니메이션을 확인합니다.`
+                      : `Previewing enter and exit curves under data-motion="${state.motionPreset}".`
+                  }
+                  footer={
+                    <Button
+                      type="button"
+                      variant="primary"
+                      onClick={() => setMotionDialogOpen(false)}
+                    >
+                      {isKo ? "확인" : "Done"}
+                    </Button>
+                  }
+                >
+                  <Text textRole="body">
+                    {isKo
+                      ? "Giwa는 모든 프리셋에서 ease-in을 제거하고 300ms 미만의 반응형 모션을 유지합니다."
+                      : "Giwa eliminates ease-in exits across every preset and keeps all UI transitions under 300ms."}
+                  </Text>
+                </Dialog>
+              </div>
 
               <FormField
                 label={isKo ? "이중 언어 샘플 텍스트" : "Bilingual Sample Text"}
@@ -484,14 +772,24 @@ export function ThemePlayground({ locale, appearance }: ThemePlaygroundProps) {
                     ),
                   },
                   {
-                    id: "card",
-                    term: "--giwa-layout-card",
-                    details: `${state.layoutCardRem.toFixed(2)}rem`,
+                    id: "radius",
+                    term: "--giwa-radius-md",
+                    details: `${state.radiusMdRem.toFixed(3)}rem`,
                   },
                   {
-                    id: "headline",
-                    term: "--giwa-type-headline-size",
-                    details: `${state.typeHeadlineRem.toFixed(3)}rem`,
+                    id: "elevation",
+                    term: "--giwa-shadow-raised",
+                    details: state.elevationPreset,
+                  },
+                  {
+                    id: "chrome",
+                    term: "--giwa-surface-chrome-blur",
+                    details: `${(state.chromeStyle === "solid" ? 0 : state.chromeBlurRem).toFixed(2)}rem (${state.chromeStyle})`,
+                  },
+                  {
+                    id: "motion",
+                    term: "data-motion / --giwa-motion-press-scale",
+                    details: `${state.motionPreset} / ${state.pressScale.toFixed(2)}`,
                   },
                 ]}
               />
