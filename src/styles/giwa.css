@@ -111,7 +111,7 @@
   .giwa-app-shell {
     display: grid;
     grid-template-rows: auto minmax(0, 1fr);
-    min-block-size: 100%;
+    min-block-size: 100dvh;
     inline-size: 100%;
     background-color: var(--todae-color-bg-canvas);
     color: var(--todae-color-fg-default);
@@ -228,7 +228,8 @@
     box-shadow: inset calc(var(--todae-border-width) * 3) 0 0 var(--giwa-brand-accent);
   }
 
-  .giwa-data-table__pagination [aria-current="page"] {
+  .giwa-data-table__pagination [aria-current="page"],
+  .giwa-pagination [aria-current="page"] {
     border: var(--todae-border-width) solid var(--todae-color-border-default);
     box-shadow: var(--todae-shadow-control);
   }
@@ -270,6 +271,16 @@
   .giwa-badge {
     letter-spacing: var(--giwa-type-caption-tracking);
     text-transform: uppercase;
+  }
+
+  .giwa-empty-state {
+    background-color: var(--todae-color-bg-surface);
+    border: var(--todae-border-width) dashed var(--todae-color-border-default);
+    border-radius: var(--giwa-radius-md);
+  }
+
+  .giwa-kbd {
+    box-shadow: var(--todae-shadow-control);
   }
 
   .giwa-filter-bar__chips {

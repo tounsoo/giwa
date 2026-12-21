@@ -312,10 +312,14 @@
   --todae-alert-success-border: var(--_todae-alert-success-border, var(--todae-color-border-default));
   --todae-alert-title-font-weight: var(--_todae-alert-title-font-weight, 600);
   --todae-alert-warning-border: var(--_todae-alert-warning-border, var(--todae-color-border-default));
+  --todae-avatar-font-weight: var(--_todae-avatar-font-weight, 600);
   --todae-badge-font-weight: var(--_todae-badge-font-weight, 600);
   --todae-badge-neutral-border: var(--_todae-badge-neutral-border, var(--todae-color-border-default));
   --todae-chip-bg-default: var(--_todae-chip-bg-default, var(--todae-color-bg-surface));
   --todae-chip-border-default: var(--_todae-chip-border-default, var(--todae-color-border-default));
+  --todae-datalist-term-font-weight: var(--_todae-datalist-term-font-weight, 600);
+  --todae-disclosure-border: var(--_todae-disclosure-border, var(--todae-color-border-default));
+  --todae-disclosure-summary-font-weight: var(--_todae-disclosure-summary-font-weight, 600);
   --todae-field-label-font-weight: var(--_todae-field-label-font-weight, 600);
   --todae-nav-group-label-font-weight: var(--_todae-nav-group-label-font-weight, 600);
   --todae-nav-item-font-current-weight: var(--_todae-nav-item-font-current-weight, 600);

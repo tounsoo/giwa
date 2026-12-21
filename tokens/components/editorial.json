@@ -166,5 +166,41 @@
         }
       }
     }
+  },
+  "disclosure": {
+    "border": {
+      "$description": "Crisp structural ink dividers for accordion and disclosure items.",
+      "$type": "color",
+      "$value": { "$ref": "#/color/border/default/$value" }
+    },
+    "summary": {
+      "font": {
+        "weight": {
+          "$description": "Semibold editorial weight for accordion triggers.",
+          "$type": "fontWeight",
+          "$value": 600
+        }
+      }
+    }
+  },
+  "datalist": {
+    "term": {
+      "font": {
+        "weight": {
+          "$description": "Semibold architectural key weight for DataList terms.",
+          "$type": "fontWeight",
+          "$value": 600
+        }
+      }
+    }
+  },
+  "avatar": {
+    "font": {
+      "weight": {
+        "$description": "Semibold initials weight for Avatar fallbacks.",
+        "$type": "fontWeight",
+        "$value": 600
+      }
+    }
   }
 }

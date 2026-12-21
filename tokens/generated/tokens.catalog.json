@@ -14115,15 +14115,15 @@
       "path": "disclosure.border",
       "type": "color",
       "cssVar": "--todae-disclosure-border",
-      "cssValue": "var(--todae-color-border-subtle)",
-      "ref": "color.border.subtle",
+      "cssValue": "var(--todae-color-border-default)",
+      "ref": "color.border.default",
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Disclosure.Root: a details/summary section that opens and closes, with its marker."
+      "description": "Crisp structural ink dividers for accordion and disclosure items."
     },
     {
       "path": "disclosure.border-width",
@@ -14283,15 +14283,15 @@
       "path": "disclosure.summary.font.weight",
       "type": "fontWeight",
       "cssVar": "--todae-disclosure-summary-font-weight",
-      "cssValue": "var(--todae-font-weight-medium)",
-      "ref": "font.weight.medium",
+      "cssValue": "600",
+      "ref": null,
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Disclosure.Root: a details/summary section that opens and closes, with its marker."
+      "description": "Semibold editorial weight for accordion triggers."
     },
     {
       "path": "separator.color",
@@ -15627,15 +15627,15 @@
       "path": "datalist.term.font.weight",
       "type": "fontWeight",
       "cssVar": "--todae-datalist-term-font-weight",
-      "cssValue": "var(--todae-font-weight-medium)",
-      "ref": "font.weight.medium",
+      "cssValue": "600",
+      "ref": null,
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "DataList.Root and its parts: a list of terms and their details, beside each other or stacked."
+      "description": "Semibold architectural key weight for DataList terms."
     },
     {
       "path": "datalist.term.width",
@@ -18077,15 +18077,15 @@
       "path": "avatar.font.weight",
       "type": "fontWeight",
       "cssVar": "--todae-avatar-font-weight",
-      "cssValue": "var(--todae-font-weight-medium)",
-      "ref": "font.weight.medium",
+      "cssValue": "600",
+      "ref": null,
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Avatar.Root: a round image or initials, with category tones for its fallback colors. It draws at avatar.size, one length. Todae does not ship a size scale."
+      "description": "Semibold initials weight for Avatar fallbacks."
     },
     {
       "path": "avatar.radius",
