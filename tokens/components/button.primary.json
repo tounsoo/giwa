@@ -16,6 +16,11 @@
           "$description": "Primary buttons preserve crisp architectural ink border when pressed.",
           "$type": "color",
           "$value": { "$ref": "#/color/border/default/$value" }
+        },
+        "focus": {
+          "$description": "Primary buttons preserve crisp architectural ink border when focused.",
+          "$type": "color",
+          "$value": { "$ref": "#/color/border/default/$value" }
         }
       },
       "shadow": {

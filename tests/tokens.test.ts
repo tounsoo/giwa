@@ -101,6 +101,10 @@ describe("Giwa token layer", () => {
     expect(giwaBuilt.css).toContain("--_giwa-layout-page");
     expect(giwaBuilt.css).toContain("--_todae-giwa-layout-page");
     expect(giwaBuilt.css).toContain("--todae-color-giwa-600: oklch(0.49 0.19 26)");
+    expect(giwaBuilt.css).toContain("--todae-button-primary-border-default");
+    expect(giwaBuilt.css).toContain("--todae-button-primary-border-focus");
+    expect(giwaBuilt.css).toContain("--todae-button-critical-border-default");
+    expect(giwaBuilt.css).toContain("--todae-button-critical-border-focus");
     expect(giwaBuilt.css).toContain('"IBM Plex Sans", "IBM Plex Sans KR"');
     expect(giwaBuilt.css).toContain('"IBM Plex Mono"');
     expect(giwaBuilt.css).not.toMatch(/^[\t ]*--todae-giwa-/m);

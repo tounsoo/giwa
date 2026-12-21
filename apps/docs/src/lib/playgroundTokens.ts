@@ -324,8 +324,8 @@ export const ELEVATION_PRESETS: Readonly<Record<ElevationPresetId, ElevationPres
     },
   },
   tactile: {
-    label: "Tactile (Multi-layer OKLCH · Default)",
-    koLabel: "택타일 (다층 OKLCH · 기본값)",
+    label: "Tactile (Multi-layer OKLCH)",
+    koLabel: "택타일 (다층 OKLCH)",
     light: {
       control: [
         {
@@ -799,21 +799,21 @@ export function evaluatePlaygroundContrast(state: PlaygroundState): PlaygroundCo
 
 const CHROME_LIGHT_FROSTED: ThemeColorValue = {
   colorSpace: "oklch",
-  components: [0.995, 0.002, 255],
-  alpha: 0.78,
+  components: [0.955, 0.011, 84],
+  alpha: 0.86,
 };
 const CHROME_LIGHT_SOLID: ThemeColorValue = {
   colorSpace: "oklch",
-  components: [1, 0, 0],
+  components: [0.955, 0.011, 84],
 };
 const CHROME_DARK_FROSTED: ThemeColorValue = {
   colorSpace: "oklch",
-  components: [0.19, 0.008, 255],
-  alpha: 0.76,
+  components: [0.145, 0.005, 55],
+  alpha: 0.84,
 };
 const CHROME_DARK_SOLID: ThemeColorValue = {
   colorSpace: "oklch",
-  components: [0.19, 0.008, 255],
+  components: [0.145, 0.005, 55],
 };
 
 function formatShadowCss(layers: readonly ThemeShadowLayer[]): string {
@@ -913,7 +913,7 @@ export function buildGiwaThemeOverrides(
 
 function makeScaleDtcg(scale: Readonly<Record<ScaleStep, ThemeColorValue>>, hue: number) {
   return {
-    $description: `Giwa ceramic indigo/brand OKLCH color scale (hue ${String(hue)}), tuned for APCA light/dark contrast.`,
+    $description: `Giwa Dancheong // Ink brand OKLCH color scale (hue ${String(hue)}), tuned for APCA light/dark contrast.`,
     $type: "color",
     "50": { $description: "Brand tint 50.", $type: "color", $value: scale["50"] },
     "100": { $description: "Brand tint 100.", $type: "color", $value: scale["100"] },

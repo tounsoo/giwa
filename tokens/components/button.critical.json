@@ -1,8 +1,30 @@
 {
   "button": {
     "critical": {
+      "border": {
+        "default": {
+          "$description": "Critical action buttons carry a crisp architectural ink border.",
+          "$type": "color",
+          "$value": { "$ref": "#/color/border/default/$value" }
+        },
+        "hover": {
+          "$description": "Critical buttons preserve crisp architectural ink border on hover.",
+          "$type": "color",
+          "$value": { "$ref": "#/color/border/default/$value" }
+        },
+        "active": {
+          "$description": "Critical buttons preserve crisp architectural ink border when pressed.",
+          "$type": "color",
+          "$value": { "$ref": "#/color/border/default/$value" }
+        },
+        "focus": {
+          "$description": "Critical buttons preserve crisp architectural ink border when focused.",
+          "$type": "color",
+          "$value": { "$ref": "#/color/border/default/$value" }
+        }
+      },
       "shadow": {
-        "$description": "Tactile control lift with hairline ring and top highlight for critical action buttons.",
+        "$description": "Crisp zero-blur offset ink shadow for critical action buttons.",
         "$type": "shadow",
         "$value": { "$ref": "#/shadow/control/$value" }
       }

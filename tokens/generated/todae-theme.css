@@ -275,6 +275,7 @@
   --todae-button-base-motion-press-scale: var(--_todae-button-base-motion-press-scale, 0.97);
   --todae-button-primary-border-active: var(--_todae-button-primary-border-active, var(--todae-color-border-default));
   --todae-button-primary-border-default: var(--_todae-button-primary-border-default, var(--todae-color-border-default));
+  --todae-button-primary-border-focus: var(--_todae-button-primary-border-focus, var(--todae-color-border-default));
   --todae-button-primary-border-hover: var(--_todae-button-primary-border-hover, var(--todae-color-border-default));
   --todae-button-primary-shadow: var(--_todae-button-primary-shadow, var(--todae-shadow-control));
   --todae-button-secondary-bg-default: var(--_todae-button-secondary-bg-default, var(--todae-color-bg-elevated));
@@ -284,6 +285,10 @@
   --todae-button-secondary-border-disabled: var(--_todae-button-secondary-border-disabled, var(--todae-color-border-subtle));
   --todae-button-secondary-border-hover: var(--_todae-button-secondary-border-hover, var(--todae-color-border-default));
   --todae-button-secondary-shadow: var(--_todae-button-secondary-shadow, var(--todae-shadow-control));
+  --todae-button-critical-border-active: var(--_todae-button-critical-border-active, var(--todae-color-border-default));
+  --todae-button-critical-border-default: var(--_todae-button-critical-border-default, var(--todae-color-border-default));
+  --todae-button-critical-border-focus: var(--_todae-button-critical-border-focus, var(--todae-color-border-default));
+  --todae-button-critical-border-hover: var(--_todae-button-critical-border-hover, var(--todae-color-border-default));
   --todae-button-critical-shadow: var(--_todae-button-critical-shadow, var(--todae-shadow-control));
   --todae-card-border: var(--_todae-card-border, var(--todae-color-border-default));
   --todae-card-shadow: var(--_todae-card-shadow, var(--todae-shadow-raised));

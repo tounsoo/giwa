@@ -35,7 +35,7 @@ For CSS-only consumers who only need tokens, import `@tounsoo/giwa/tokens.css`.
 
 ## Brand Palette, Fonts & CSS Variables
 
-- `@tounsoo/giwa/tokens.css` sets Giwa's Ceramic Indigo (`oklch` hue `258`) accent, elevated multi-layer shadows, and `6/10/16px` radii in light/dark mode and configures bilingual typography (`"IBM Plex Sans"`, `"IBM Plex Sans KR"`, `"IBM Plex Mono"`) while emitting `--giwa-*` tokens (`--giwa-brand-*`, `--giwa-layout-*`, `--giwa-radius-*`, `--giwa-shadow-*`, `--giwa-surface-*`, `--giwa-type-*`).
+- `@tounsoo/giwa/tokens.css` sets Giwa's Dancheong // Ink (`단청 아키텍트`) identity — Dancheong Vermilion (`oklch` hue `26`) accent, warm hanji bone light / charcoal void dark canvases, `1px` structural ink borders with hard zero-blur offset shadows (`2/3/4/6px`), and `0/2/4px` micro-chamfered corners — and configures bilingual typography (`"IBM Plex Sans"`, `"IBM Plex Sans KR"`, `"IBM Plex Mono"`) while emitting `--giwa-*` tokens (`--giwa-brand-*`, `--giwa-layout-*`, `--giwa-radius-*`, `--giwa-shadow-*`, `--giwa-surface-*`, `--giwa-type-*`).
 - Load Google Fonts for `IBM Plex Sans`, `IBM Plex Sans KR`, and `IBM Plex Mono` in your document `<head>` when self-hosted fonts are not bundled.
 
 ## Composed Todae Primitives
