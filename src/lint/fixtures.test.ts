@@ -372,6 +372,29 @@ export function Bad() {
     expect(fixedCss.output).toBe(
       `.btn {\n  background-color: color-mix(in oklch, var(--todae-color-accent) 80%, transparent);\n  color: /* !important */ var(--todae-color-fg-default);\n}\n`,
     );
+
+    const motionEdgeCss = [
+      ".edge {",
+      "  transition: opacity 150ms allow-discrete;",
+      "  transition-timing-function: var(--ease-in);",
+      "  transition: /* ease-in */ opacity 140ms ease-in, transform 140ms var(--custom, ease-in);",
+      "  /* giwa-ignore-next-line giwa/no-transition-all: documented test exception */",
+      "  transition: all 140ms ease-out;",
+      "  /* giwa-ignore-next-line giwa/no-ease-in: documented test exception */",
+      "  animation-timing-function: ease-in;",
+      "}",
+      "",
+    ].join("\n");
+    const motionDiags = lintText(motionEdgeCss, "motion-edge.css");
+    expect(motionDiags.map((d) => [d.ruleId, d.line])).toEqual([
+      ["giwa/no-ease-in", 4],
+      ["giwa/no-ease-in", 4],
+    ]);
+    const fixedMotion = applyFixes(motionEdgeCss, motionDiags);
+    expect(fixedMotion.output).toContain(
+      "  transition: /* ease-in */ opacity 140ms var(--giwa-motion-easing-exit), transform 140ms var(--custom, var(--giwa-motion-easing-exit));",
+    );
+    expect(lintText(fixedMotion.output, "motion-edge.css")).toEqual([]);
   });
 
   it("matches real ESLint 10 flat-config diagnostics and autofixes on all TS/TSX fixtures", () => {

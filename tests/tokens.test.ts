@@ -198,6 +198,9 @@ describe("Giwa token layer", () => {
     expect(stylesCss).toContain("@media (prefers-reduced-transparency: reduce)");
     expect(stylesCss).toContain("@media (prefers-contrast: more)");
     expect(stylesCss).toContain("@media (prefers-reduced-motion: reduce)");
+    expect(stylesCss).toContain("--todae-dialog-motion-duration-enter: 0ms");
+    expect(stylesCss).toContain("--todae-dialog-motion-duration-exit: 0ms");
+    expect(stylesCss).toContain("--todae-dialog-motion-offset: 0px");
 
     const distTokensPath = resolve(ROOT, "dist/tokens.css");
     const distStylesPath = resolve(ROOT, "dist/styles.css");

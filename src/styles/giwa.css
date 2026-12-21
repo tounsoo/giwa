@@ -305,6 +305,12 @@
     padding: var(--giwa-layout-inline);
   }
 
+  .giwa-command-palette {
+    --todae-dialog-motion-duration-enter: 0ms;
+    --todae-dialog-motion-duration-exit: 0ms;
+    --todae-dialog-motion-offset: 0px;
+  }
+
   .giwa-command-palette__body {
     display: flex;
     flex-direction: column;
