@@ -1,0 +1,10 @@
+.card {
+  transition: opacity var(--giwa-motion-duration-fast) var(--giwa-motion-easing-enter),
+    transform var(--giwa-motion-duration-fast) var(--giwa-motion-easing-enter);
+  user-select: all;
+}
+
+.reset-box {
+  all: unset;
+  transition-property: background-color, border-color;
+}

@@ -8,9 +8,12 @@ import {
   type Motion,
   type Strings,
   type ThemeColorValue,
+  type ThemeCubicBezierValue,
   type ThemeDimensionValue,
+  type ThemeDurationValue,
   type ThemeFontFamilyValue,
   type ThemeLengthValue,
+  type ThemeLinearEasingValue,
   type ThemeOverride,
   type ThemeShadowLayer,
   type ThemeShadowValue,
@@ -32,7 +35,11 @@ type GiwaOverrideValueFor<TType extends (typeof THEME_OVERRIDE_TYPES)[GiwaOverri
           ? ThemeFontFamilyValue
           : TType extends "shadow"
             ? ThemeShadowValue
-            : never;
+            : TType extends "duration"
+              ? ThemeDurationValue
+              : TType extends "cubicBezier"
+                ? ThemeCubicBezierValue | ThemeLinearEasingValue
+                : never;
 
 export type GiwaThemeOverrides = Omit<ThemeOverride, GiwaOverrideKey> & {
   [K in GiwaOverrideKey]?: GiwaOverrideValueFor<(typeof THEME_OVERRIDE_TYPES)[K]>;
@@ -116,9 +123,12 @@ export {
   type Motion,
   type Strings,
   type ThemeColorValue,
+  type ThemeCubicBezierValue,
   type ThemeDimensionValue,
+  type ThemeDurationValue,
   type ThemeFontFamilyValue,
   type ThemeLengthValue,
+  type ThemeLinearEasingValue,
   type ThemeOverride,
   type ThemeShadowLayer,
   type ThemeShadowValue,

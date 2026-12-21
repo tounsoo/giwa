@@ -189,6 +189,24 @@ export function verifyBannedProps(): ReactElement[] {
     >
       Content
     </GiwaProvider>,
+    <GiwaProvider
+      key="12"
+      overrides={{
+        // @ts-expect-error Duration overrides require ThemeDurationValue, not number
+        "giwa.motion.duration.fast": 140,
+      }}
+    >
+      Content
+    </GiwaProvider>,
+    <GiwaProvider
+      key="13"
+      overrides={{
+        // @ts-expect-error Easing overrides require ThemeCubicBezierValue or ThemeLinearEasingValue, not string
+        "giwa.motion.easing.exit": "ease-out",
+      }}
+    >
+      Content
+    </GiwaProvider>,
   ];
 }
 
@@ -200,6 +218,9 @@ export function verifyCompositeForwarding(): ReactElement[] {
         "giwa.brand.accent": { colorSpace: "oklch", components: [0.45, 0.14, 258] },
         "giwa.brand.font-sans": ["IBM Plex Sans", "IBM Plex Sans KR", "sans-serif"],
         "giwa.layout.page": { value: 2, unit: "rem" },
+        "giwa.motion.duration.fast": { value: 140, unit: "ms" },
+        "giwa.motion.easing.exit": [0.23, 1, 0.32, 1],
+        "giwa.motion.press-scale": 0.97,
         "giwa.radius.lg": { value: 1, unit: "rem" },
         "giwa.shadow.raised": {
           color: { colorSpace: "oklch", components: [0.2, 0.015, 258], alpha: 0.08 },

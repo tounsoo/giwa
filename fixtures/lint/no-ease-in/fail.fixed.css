@@ -1,0 +1,7 @@
+.dialog-exit {
+  transition: opacity 150ms var(--giwa-motion-easing-exit);
+}
+
+.sheet-exit {
+  animation-timing-function: var(--giwa-motion-easing-exit);
+}

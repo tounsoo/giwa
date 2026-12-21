@@ -113,7 +113,7 @@ describe("Shared lint fixture parity suite", () => {
     expect(ruleDirs).toEqual(ruleIds);
   });
 
-  it("matches Rule Core diagnostics and autofixes identically across all 8 rule fixtures", () => {
+  it("matches Rule Core diagnostics and autofixes identically across all 10 rule fixtures", () => {
     for (const dirName of ruleDirs) {
       const dirPath = join(FIXTURES_DIR, dirName);
       const files = readdirSync(dirPath);
@@ -220,7 +220,7 @@ describe("Shared lint fixture parity suite", () => {
     }
   }, 30_000);
 
-  it("matches `giwa lint` subprocess diagnostics and autofixes on all 8 rule fixtures", () => {
+  it("matches `giwa lint` subprocess diagnostics and autofixes on all 10 rule fixtures", () => {
     const cliPath = resolve(ROOT, "dist/cli.mjs");
     expect(existsSync(cliPath)).toBe(true);
 
@@ -591,7 +591,7 @@ export function EdgeCases() {
     expect(msgs.map((m) => m.ruleId)).toEqual(["giwa/no-deprecated-api"]);
   });
 
-  it("partitions all 8 Giwa rules cleanly across Oxlint, ESLint, and Biome adapter capabilities", () => {
+  it("partitions all 10 Giwa rules cleanly across Oxlint, ESLint, and Biome adapter capabilities", () => {
     const allRuleIds = GIWA_RULES.map((r) => r.id).sort();
     for (const cap of [OXLINT_CAPABILITIES, ESLINT_CAPABILITIES, BIOME_CAPABILITIES]) {
       const supportedSet = new Set(cap.supportedRules);

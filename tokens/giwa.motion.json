@@ -1,0 +1,46 @@
+{
+  "giwa": {
+    "motion": {
+      "$description": "Giwa semantic motion roles for CSS-first transitions and reduced-motion fallbacks.",
+      "duration": {
+        "fast": {
+          "$description": "Fast hover, press, and exit transition duration (140ms).",
+          "$type": "duration",
+          "$value": { "$ref": "#/motion/duration/fast/$value" }
+        },
+        "normal": {
+          "$description": "Standard UI state transition duration (180ms).",
+          "$type": "duration",
+          "$value": { "$ref": "#/motion/duration/normal/$value" }
+        },
+        "moderate": {
+          "$description": "Popover and overlay enter duration (220ms).",
+          "$type": "duration",
+          "$value": { "$ref": "#/motion/duration/moderate/$value" }
+        },
+        "reduced": {
+          "$description": "Gentle opacity/color fade duration preserved under prefers-reduced-motion: reduce (180ms).",
+          "$type": "duration",
+          "$value": { "value": 180, "unit": "ms" }
+        }
+      },
+      "easing": {
+        "enter": {
+          "$description": "Primary ease-out curve for UI entrances and state transitions.",
+          "$type": "cubicBezier",
+          "$value": { "$ref": "#/motion/easing/enter/$value" }
+        },
+        "exit": {
+          "$description": "Ease-out exit curve (never ease-in) for dismissing surfaces.",
+          "$type": "cubicBezier",
+          "$value": { "$ref": "#/motion/easing/exit/$value" }
+        }
+      },
+      "press-scale": {
+        "$description": "Subtle tactile press scale applied to interactive buttons on :active (0.97).",
+        "$type": "number",
+        "$value": { "$ref": "#/button/base/motion/press/scale/$value" }
+      }
+    }
+  }
+}

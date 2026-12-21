@@ -69,6 +69,25 @@ export const GIWA_RULES: readonly GiwaRuleMeta[] = [
     fixHint: "Remove !important and place overrides inside @layer app or @layer giwa.",
     docsPath: "CODING_STANDARDS.md",
   },
+  {
+    id: "giwa/no-transition-all",
+    target: "css",
+    fixable: false,
+    summary:
+      "Disallow transition: all and transition-property: all in CSS to avoid layout thrashing.",
+    fixHint:
+      "List explicit animatable properties such as opacity, transform, background-color, or border-color.",
+    docsPath: "DESIGN.md",
+  },
+  {
+    id: "giwa/no-ease-in",
+    target: "css",
+    fixable: true,
+    summary: "Disallow sluggish ease-in curves on UI transitions and animations.",
+    fixHint:
+      "Replace ease-in with var(--giwa-motion-easing-exit) or var(--giwa-motion-easing-enter).",
+    docsPath: "DESIGN.md",
+  },
 ];
 
 export const GIWA_RULE_MAP: ReadonlyMap<GiwaRuleId, GiwaRuleMeta> = new Map(

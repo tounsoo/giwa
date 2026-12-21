@@ -1,0 +1,7 @@
+.bad-card {
+  transition: all 200ms var(--giwa-motion-easing-enter);
+}
+
+.bad-prop {
+  transition-property: opacity, all;
+}

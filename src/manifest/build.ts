@@ -128,8 +128,11 @@ export function buildManifest(rootDir: string): GiwaManifest {
 
   const catalog = readJsonRecord(resolve(rootDir, "tokens/generated/tokens.catalog.json"));
   const tokenList = Array.isArray(catalog["tokens"]) ? catalog["tokens"] : [];
-  const roleBuckets: Readonly<Record<"layout" | "radius" | "shadow" | "surface", Set<string>>> = {
+  const roleBuckets: Readonly<
+    Record<"layout" | "motion" | "radius" | "shadow" | "surface", Set<string>>
+  > = {
     layout: new Set<string>(),
+    motion: new Set<string>(),
     radius: new Set<string>(),
     shadow: new Set<string>(),
     surface: new Set<string>(),
@@ -147,6 +150,7 @@ export function buildManifest(rootDir: string): GiwaManifest {
       } else if (
         cssVar &&
         (category === "layout" ||
+          category === "motion" ||
           category === "radius" ||
           category === "shadow" ||
           category === "surface")
@@ -181,6 +185,7 @@ export function buildManifest(rootDir: string): GiwaManifest {
       cssSubpath: "@tounsoo/giwa/tokens.css",
       stylesSubpath: "@tounsoo/giwa/styles.css",
       layoutRoles: sortSet(roleBuckets.layout),
+      motionRoles: sortSet(roleBuckets.motion),
       radiusRoles: sortSet(roleBuckets.radius),
       shadowRoles: sortSet(roleBuckets.shadow),
       surfaceRoles: sortSet(roleBuckets.surface),

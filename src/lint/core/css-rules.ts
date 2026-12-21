@@ -8,6 +8,10 @@ import {
 import type { GiwaRuleId, LintDiagnostic, LintOptions, TextEdit } from "./types";
 
 const HAIRLINE_PROP_RE = /^(?:border|outline|column-rule)/i;
+const TRANSITION_PROP_RE = /^transition(?:-property)?$/i;
+const TIMING_PROP_RE = /^(?:transition|animation)(?:-timing-function)?$/i;
+const TRANSITION_ALL_RE = /(?<![\w-])all(?![\w-])/i;
+const EASE_IN_RE = /(?<![\w-])ease-in(?![\w-])/gi;
 const SPACING_UNIT_RE = /(?<![\w.-])(-?(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem))\b/gi;
 const HEX_COLOR_RE = /(?<![\w-])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b/g;
 const FUNC_COLOR_RE =
@@ -18,6 +22,42 @@ function maskCssVarReferences(value: string): string {
     .replace(/\burl\s*\([^)]*\)/gi, "url()")
     .replace(/\bvar\s*\(\s*--[a-zA-Z0-9_-]+\s*\)/g, "__GIWA_VAR__")
     .replace(/\bvar\s*\(\s*--[a-zA-Z0-9_-]+/g, "var(");
+}
+
+function maskPreservingLength(slice: string): string {
+  return slice
+    .replace(/\/\*[\s\S]*?\*\//g, (match) => " ".repeat(match.length))
+    .replace(/\bvar\s*\(\s*--[a-zA-Z0-9_-]+\s*\)/g, (match) => " ".repeat(match.length))
+    .replace(/\bvar\s*\(\s*--[a-zA-Z0-9_-]+/g, (match) => " ".repeat(match.length));
+}
+
+function findEaseInMatches(
+  source: string,
+  decl: postcss.Declaration,
+): { literal: string; fix?: TextEdit }[] {
+  const startOffset = decl.source?.start?.offset;
+  const endOffset = decl.source?.end?.offset;
+  if (typeof startOffset === "number" && typeof endOffset === "number") {
+    const slice = source.slice(startOffset, endOffset);
+    const maskedSlice = maskPreservingLength(slice);
+    const colonIndex = maskedSlice.indexOf(":");
+    if (colonIndex !== -1) {
+      const valueSlice = maskedSlice.slice(colonIndex + 1);
+      const matches: { literal: string; fix: TextEdit }[] = [];
+      for (const match of valueSlice.matchAll(EASE_IN_RE)) {
+        const absStart = startOffset + colonIndex + 1 + match.index;
+        const absEnd = absStart + match[0].length;
+        matches.push({
+          literal: match[0],
+          fix: { start: absStart, end: absEnd, text: "var(--giwa-motion-easing-exit)" },
+        });
+      }
+      return matches;
+    }
+  }
+
+  const maskedValue = maskCssVarReferences(decl.value);
+  return [...maskedValue.matchAll(EASE_IN_RE)].map((match) => ({ literal: match[0] }));
 }
 
 function findImportantEdit(
@@ -57,7 +97,13 @@ export function lintCssSource(
   options?: LintOptions,
 ): LintDiagnostic[] {
   const activeRules = new Set<GiwaRuleId>(
-    options?.ruleIds ?? ["giwa/no-raw-spacing", "giwa/no-raw-color", "giwa/no-important"],
+    options?.ruleIds ?? [
+      "giwa/no-raw-spacing",
+      "giwa/no-raw-color",
+      "giwa/no-important",
+      "giwa/no-transition-all",
+      "giwa/no-ease-in",
+    ],
   );
 
   const root = postcss.parse(source, { from: filePath });
@@ -102,6 +148,42 @@ export function lintCssSource(
     }
 
     const maskedValue = maskCssVarReferences(decl.value);
+
+    if (
+      activeRules.has("giwa/no-transition-all") &&
+      TRANSITION_PROP_RE.test(decl.prop) &&
+      !isLineIgnored(ignoredByLine, line, "giwa/no-transition-all") &&
+      TRANSITION_ALL_RE.test(maskedValue)
+    ) {
+      diagnostics.push({
+        ruleId: "giwa/no-transition-all",
+        filePath,
+        line,
+        column,
+        endLine,
+        endColumn,
+        message: `Replace "all" in "${decl.prop}" with explicit animatable properties (for example, "opacity, transform" or "background-color, border-color") to avoid layout thrashing.`,
+      });
+    }
+
+    if (
+      activeRules.has("giwa/no-ease-in") &&
+      TIMING_PROP_RE.test(decl.prop) &&
+      !isLineIgnored(ignoredByLine, line, "giwa/no-ease-in")
+    ) {
+      for (const entry of findEaseInMatches(source, decl)) {
+        diagnostics.push({
+          ruleId: "giwa/no-ease-in",
+          filePath,
+          line,
+          column,
+          endLine,
+          endColumn,
+          message: `Replace sluggish "${entry.literal}" on "${decl.prop}" with var(--giwa-motion-easing-exit) (or var(--giwa-motion-easing-enter)) so UI motion starts immediately.`,
+          fix: entry.fix,
+        });
+      }
+    }
 
     if (
       activeRules.has("giwa/no-raw-spacing") &&

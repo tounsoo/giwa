@@ -1,0 +1,12 @@
+[
+  {
+    "ruleId": "giwa/no-transition-all",
+    "line": 2,
+    "message": "Replace \"all\" in \"transition\" with explicit animatable properties (for example, \"opacity, transform\" or \"background-color, border-color\") to avoid layout thrashing."
+  },
+  {
+    "ruleId": "giwa/no-transition-all",
+    "line": 6,
+    "message": "Replace \"all\" in \"transition-property\" with explicit animatable properties (for example, \"opacity, transform\" or \"background-color, border-color\") to avoid layout thrashing."
+  }
+]

@@ -57,6 +57,7 @@ export interface ManifestTokensSummary {
   readonly cssSubpath: string;
   readonly stylesSubpath: string;
   readonly layoutRoles: readonly string[];
+  readonly motionRoles: readonly string[];
   readonly radiusRoles: readonly string[];
   readonly shadowRoles: readonly string[];
   readonly surfaceRoles: readonly string[];

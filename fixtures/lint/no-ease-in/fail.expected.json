@@ -1,0 +1,12 @@
+[
+  {
+    "ruleId": "giwa/no-ease-in",
+    "line": 2,
+    "message": "Replace sluggish \"ease-in\" on \"transition\" with var(--giwa-motion-easing-exit) (or var(--giwa-motion-easing-enter)) so UI motion starts immediately."
+  },
+  {
+    "ruleId": "giwa/no-ease-in",
+    "line": 6,
+    "message": "Replace sluggish \"ease-in\" on \"animation-timing-function\" with var(--giwa-motion-easing-exit) (or var(--giwa-motion-easing-enter)) so UI motion starts immediately."
+  }
+]

@@ -134,6 +134,9 @@
       saturate(var(--giwa-surface-chrome-saturate));
     backdrop-filter: blur(var(--giwa-surface-chrome-blur))
       saturate(var(--giwa-surface-chrome-saturate));
+    transition:
+      background-color var(--giwa-motion-duration-normal) var(--giwa-motion-easing-enter),
+      border-color var(--giwa-motion-duration-normal) var(--giwa-motion-easing-enter);
   }
 
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -384,6 +387,9 @@
     border: 1px dashed var(--todae-color-border-default);
     border-radius: var(--giwa-radius-md);
     background-color: var(--todae-color-bg-subtle);
+    transition:
+      border-color var(--giwa-motion-duration-fast) var(--giwa-motion-easing-enter),
+      background-color var(--giwa-motion-duration-fast) var(--giwa-motion-easing-enter);
   }
 
   .giwa-file-upload__dropzone[data-dragging="true"] {
@@ -584,6 +590,14 @@
       border-block-end-color: var(--todae-color-border-default);
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .giwa-app-shell__header,
+    .giwa-file-upload__dropzone {
+      transition-duration: var(--giwa-motion-duration-reduced);
+      transition-timing-function: ease;
     }
   }
 }
