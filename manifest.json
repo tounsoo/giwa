@@ -5736,7 +5736,12 @@
       "--giwa-surface-chrome-blur",
       "--giwa-surface-chrome-border",
       "--giwa-surface-chrome-saturate",
-      "--giwa-surface-chrome-solid"
+      "--giwa-surface-chrome-solid",
+      "--giwa-surface-rail",
+      "--giwa-surface-rail-accent",
+      "--giwa-surface-rail-active",
+      "--giwa-surface-rail-fg",
+      "--giwa-surface-rail-muted"
     ],
     "typeRoles": [
       "display",
@@ -5746,6 +5751,6 @@
       "label",
       "caption"
     ],
-    "totalTokens": 1465
+    "totalTokens": 1480
   }
 }

@@ -25,6 +25,31 @@
         "$description": "Backdrop color saturation multiplier for frosted navigation chrome.",
         "$type": "number",
         "$value": 1.6
+      },
+      "rail": {
+        "$description": "Deep Jadan Plum lacquer architectural rail background for AppShell navigation.",
+        "$type": "color",
+        "$value": { "$ref": "#/color/surface/rail/$value" }
+      },
+      "rail-fg": {
+        "$description": "Warm porcelain primary text color inside the AppShell plum lacquer rail.",
+        "$type": "color",
+        "$value": { "$ref": "#/color/surface/rail-fg/$value" }
+      },
+      "rail-muted": {
+        "$description": "Muted rose-porcelain secondary text color inside the AppShell plum lacquer rail.",
+        "$type": "color",
+        "$value": { "$ref": "#/color/surface/rail-muted/$value" }
+      },
+      "rail-active": {
+        "$description": "Translucent porcelain highlight for active navigation items inside the plum lacquer rail.",
+        "$type": "color",
+        "$value": { "$ref": "#/color/surface/rail-active/$value" }
+      },
+      "rail-accent": {
+        "$description": "Hwangto Ochre architectural accent indicator inside the plum lacquer rail.",
+        "$type": "color",
+        "$value": { "$ref": "#/color/surface/rail-accent/$value" }
       }
     }
   }

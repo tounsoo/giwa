@@ -3,25 +3,25 @@
     "header": {
       "font": {
         "weight": {
-          "$description": "Architectural ledger column headers use semibold weight.",
+          "$description": "Porcelain ledger column headers use semibold weight.",
           "$type": "fontWeight",
           "$value": 600
         },
         "letter-spacing": {
-          "$description": "Tracked uppercase ledger column headers for Dancheong // Ink.",
+          "$description": "Crisp tracked column headers for Courtyard Porcelain.",
           "$type": "dimension",
           "$value": { "value": 0.04, "unit": "em" }
         },
         "text-transform": {
-          "$description": "Uppercase architectural column headers.",
+          "$description": "Uppercase column headers for clear hierarchy.",
           "$type": "textTransform",
           "$value": "uppercase"
         }
       },
       "border": {
-        "$description": "Crisp sumi-ink rule separating table headers from rows.",
+        "$description": "Clean porcelain hairline separating table headers from rows.",
         "$type": "color",
-        "$value": { "$ref": "#/color/border/default/$value" }
+        "$value": { "$ref": "#/color/border/subtle/$value" }
       }
     }
   },
@@ -37,60 +37,60 @@
     },
     "info": {
       "border": {
-        "$description": "Crisp structural ink border for info banners.",
+        "$description": "Delicate porcelain border for info banners.",
         "$type": "color",
-        "$value": { "$ref": "#/color/border/default/$value" }
+        "$value": { "$ref": "#/color/border/subtle/$value" }
       }
     },
     "success": {
       "border": {
-        "$description": "Crisp structural ink border for success banners.",
+        "$description": "Delicate porcelain border for success banners.",
         "$type": "color",
-        "$value": { "$ref": "#/color/border/default/$value" }
+        "$value": { "$ref": "#/color/border/subtle/$value" }
       }
     },
     "warning": {
       "border": {
-        "$description": "Crisp structural ink border for warning banners.",
+        "$description": "Delicate porcelain border for warning banners.",
         "$type": "color",
-        "$value": { "$ref": "#/color/border/default/$value" }
+        "$value": { "$ref": "#/color/border/subtle/$value" }
       }
     },
     "critical": {
       "border": {
-        "$description": "Crisp structural ink border for critical banners.",
+        "$description": "Delicate porcelain border for critical banners.",
         "$type": "color",
-        "$value": { "$ref": "#/color/border/default/$value" }
+        "$value": { "$ref": "#/color/border/subtle/$value" }
       }
     }
   },
   "badge": {
     "font": {
       "weight": {
-        "$description": "Semibold stamp typography for status and category badges.",
+        "$description": "Semibold seal typography for status and category badges.",
         "$type": "fontWeight",
         "$value": 600
       }
     },
     "neutral": {
       "border": {
-        "$description": "Crisp structural ink border for neutral badges.",
+        "$description": "Delicate stoneware border for neutral badges.",
         "$type": "color",
-        "$value": { "$ref": "#/color/border/default/$value" }
+        "$value": { "$ref": "#/color/border/subtle/$value" }
       }
     }
   },
   "chip": {
     "bg": {
       "default": {
-        "$description": "Lifted paper surface background for filter and selection chips.",
+        "$description": "Lifted porcelain surface background for filter and selection chips.",
         "$type": "color",
         "$value": { "$ref": "#/color/bg/surface/$value" }
       }
     },
     "border": {
       "default": {
-        "$description": "Crisp structural ink border for filter and selection chips.",
+        "$description": "Delicate stoneware border for filter and selection chips.",
         "$type": "color",
         "$value": { "$ref": "#/color/border/default/$value" }
       }
@@ -128,7 +128,7 @@
     },
     "indicator": {
       "size": {
-        "$description": "Bold 3px Dancheong Vermilion active tab indicator bar.",
+        "$description": "Bold 3px Jadan Plum active tab indicator bar.",
         "$type": "dimension",
         "$value": { "value": 3, "unit": "px" }
       }
@@ -149,7 +149,7 @@
     "label": {
       "font": {
         "weight": {
-          "$description": "Semibold architectural field label weight.",
+          "$description": "Semibold field label weight.",
           "$type": "fontWeight",
           "$value": 600
         }
@@ -160,18 +160,18 @@
     "handle": {
       "color": {
         "default": {
-          "$description": "Crisp structural ink divider between sidebar and main workspace.",
+          "$description": "Subtle porcelain hairline between the plum lacquer rail and courtyard workspace.",
           "$type": "color",
-          "$value": { "$ref": "#/color/border/default/$value" }
+          "$value": { "$ref": "#/color/border/subtle/$value" }
         }
       }
     }
   },
   "disclosure": {
     "border": {
-      "$description": "Crisp structural ink dividers for accordion and disclosure items.",
+      "$description": "Delicate porcelain dividers for accordion and disclosure items.",
       "$type": "color",
-      "$value": { "$ref": "#/color/border/default/$value" }
+      "$value": { "$ref": "#/color/border/subtle/$value" }
     },
     "summary": {
       "font": {
@@ -187,7 +187,7 @@
     "term": {
       "font": {
         "weight": {
-          "$description": "Semibold architectural key weight for DataList terms.",
+          "$description": "Semibold key weight for DataList terms.",
           "$type": "fontWeight",
           "$value": 600
         }

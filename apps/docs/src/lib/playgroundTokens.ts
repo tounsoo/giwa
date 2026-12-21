@@ -25,7 +25,12 @@ export type LayoutScaleId = "compact" | "balanced" | "spacious";
 export type RadiusScaleId = "sharp" | "tactile" | "soft";
 export type ElevationPresetId = "flat" | "tactile" | "deep";
 export type ChromeStyleId = "frosted" | "solid";
-export type PresetId = "ceramic-indigo" | "celadon-jade" | "hanok-terracotta" | "ink-slate";
+export type PresetId =
+  | "jadan-plum"
+  | "ceramic-indigo"
+  | "celadon-jade"
+  | "hanok-terracotta"
+  | "ink-slate";
 
 export interface PlaygroundState {
   readonly presetId: PresetId;
@@ -169,12 +174,13 @@ export const LAYOUT_SCALE_PRESETS: Readonly<
 
 export const PLAYGROUND_PRESETS: readonly PlaygroundPreset[] = [
   {
-    id: "hanok-terracotta",
-    name: "Dancheong Ink",
-    koName: "단청 주홍",
-    description: "Signature Korean dojang vermilion (26°) on raw hanji bone & charcoal void.",
-    accentHue: 26,
-    accentChroma: 0.19,
+    id: "jadan-plum",
+    name: "Jadan Plum",
+    koName: "자단 옻칠",
+    description:
+      "Korean Courtyard Porcelain with Jadan Plum (352°), Cheongja Jade, and Hwangto Ochre.",
+    accentHue: 352,
+    accentChroma: 0.135,
     fontPreset: "ibm-plex",
   },
   {
@@ -219,18 +225,18 @@ export const RADIUS_SCALE_PRESETS: Readonly<
   >
 > = {
   sharp: {
-    label: "Chamfered (0 / 2 / 4px · Default)",
-    koLabel: "건축 모따기 (0 / 2 / 4px · 기본값)",
+    label: "Chamfered (0 / 2 / 4px)",
+    koLabel: "건축 모따기 (0 / 2 / 4px)",
     smRem: 0,
     mdRem: 0.125,
     lgRem: 0.25,
   },
   tactile: {
-    label: "Tactile (6 / 10 / 16px)",
-    koLabel: "택타일 (6 / 10 / 16px)",
+    label: "Porcelain (6 / 10 / 14px · Default)",
+    koLabel: "백자 곡선 (6 / 10 / 14px · 기본값)",
     smRem: 0.375,
     mdRem: 0.625,
-    lgRem: 1,
+    lgRem: 0.875,
   },
   soft: {
     label: "Soft (8 / 14 / 22px)",
@@ -698,9 +704,9 @@ export const MOTION_PRESETS: readonly {
 ];
 
 export const DEFAULT_PLAYGROUND_STATE: PlaygroundState = {
-  presetId: "hanok-terracotta",
-  accentHue: 26,
-  accentChroma: 0.19,
+  presetId: "jadan-plum",
+  accentHue: 352,
+  accentChroma: 0.135,
   fontPreset: "ibm-plex",
   layoutScale: "balanced",
   layoutTightRem: LAYOUT_SCALE_PRESETS.balanced.tightRem,
@@ -708,11 +714,11 @@ export const DEFAULT_PLAYGROUND_STATE: PlaygroundState = {
   layoutGroupRem: LAYOUT_SCALE_PRESETS.balanced.groupRem,
   layoutCardRem: LAYOUT_SCALE_PRESETS.balanced.cardRem,
   layoutSectionRem: LAYOUT_SCALE_PRESETS.balanced.sectionRem,
-  radiusScale: "sharp",
-  radiusSmRem: RADIUS_SCALE_PRESETS.sharp.smRem,
-  radiusMdRem: RADIUS_SCALE_PRESETS.sharp.mdRem,
-  radiusLgRem: RADIUS_SCALE_PRESETS.sharp.lgRem,
-  elevationPreset: "flat",
+  radiusScale: "tactile",
+  radiusSmRem: RADIUS_SCALE_PRESETS.tactile.smRem,
+  radiusMdRem: RADIUS_SCALE_PRESETS.tactile.mdRem,
+  radiusLgRem: RADIUS_SCALE_PRESETS.tactile.lgRem,
+  elevationPreset: "tactile",
   chromeStyle: "frosted",
   chromeBlurRem: 1,
   motionPreset: "standard",

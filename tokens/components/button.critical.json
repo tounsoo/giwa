@@ -3,28 +3,28 @@
     "critical": {
       "border": {
         "default": {
-          "$description": "Critical action buttons carry a crisp architectural ink border.",
+          "$description": "Critical action buttons use matching danger border for a clean glazed silhouette.",
           "$type": "color",
-          "$value": { "$ref": "#/color/border/default/$value" }
+          "$value": { "$ref": "#/color/danger/default/$value" }
         },
         "hover": {
-          "$description": "Critical buttons preserve crisp architectural ink border on hover.",
+          "$description": "Critical buttons match danger border on hover.",
           "$type": "color",
-          "$value": { "$ref": "#/color/border/default/$value" }
+          "$value": { "$ref": "#/color/danger/default/$value" }
         },
         "active": {
-          "$description": "Critical buttons preserve crisp architectural ink border when pressed.",
+          "$description": "Critical buttons match danger border when pressed.",
           "$type": "color",
-          "$value": { "$ref": "#/color/border/default/$value" }
+          "$value": { "$ref": "#/color/danger/default/$value" }
         },
         "focus": {
-          "$description": "Critical buttons preserve crisp architectural ink border when focused.",
+          "$description": "Critical buttons preserve danger border when focused.",
           "$type": "color",
-          "$value": { "$ref": "#/color/border/default/$value" }
+          "$value": { "$ref": "#/color/danger/default/$value" }
         }
       },
       "shadow": {
-        "$description": "Crisp zero-blur offset ink shadow for critical action buttons.",
+        "$description": "Soft tactile ceramic lift for critical action buttons.",
         "$type": "shadow",
         "$value": { "$ref": "#/shadow/control/$value" }
       }

@@ -2,140 +2,165 @@
   "color": {
     "bg": {
       "canvas": {
-        "$description": "Dark mode charcoal giwa-tile void canvas (#0D0C0B).",
+        "$description": "Dark mode kiln-lacquer void canvas (#110D0C).",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.145, 0.005, 55] }
+        "$value": { "colorSpace": "oklch", "components": [0.145, 0.008, 25] }
       },
       "surface": {
-        "$description": "Dark mode raised charcoal architectural slab (#151412).",
+        "$description": "Dark mode sculpted kiln-ash porcelain slab (#1D1716).",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.185, 0.006, 55] }
+        "$value": { "colorSpace": "oklch", "components": [0.19, 0.009, 25] }
       },
       "elevated": {
-        "$description": "Dark mode elevated stone slab for controls, popovers, and dialogs (#1C1A17).",
+        "$description": "Dark mode elevated stone slab for popovers and dialogs (#251E1D).",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.22, 0.007, 55] }
+        "$value": { "colorSpace": "oklch", "components": [0.23, 0.01, 25] }
       },
       "subtle": {
         "$description": "Dark mode warm charcoal recessed well.",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.235, 0.008, 55] }
+        "$value": { "colorSpace": "oklch", "components": [0.245, 0.01, 25] }
       }
     },
     "fg": {
       "default": {
-        "$description": "Dark mode raw hanji bone primary foreground (#F3EFE6).",
+        "$description": "Dark mode warm hanji bone primary foreground (#F7F1E9).",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.955, 0.01, 82] }
+        "$value": { "colorSpace": "oklch", "components": [0.955, 0.01, 75] }
       },
       "muted": {
-        "$description": "Dark mode warm ash secondary foreground (APCA Lc >= 60 on all dark surfaces).",
+        "$description": "Dark mode warm ash secondary foreground (APCA Lc >= 60).",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.78, 0.014, 75] }
+        "$value": { "colorSpace": "oklch", "components": [0.78, 0.014, 65] }
       }
     },
     "border": {
       "default": {
-        "$description": "Dark mode crisp opaque bone-ash architectural rule.",
+        "$description": "Dark mode delicate warm-ash control border (APCA Lc >= 30).",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.6, 0.014, 75] }
+        "$value": { "colorSpace": "oklch", "components": [0.59, 0.014, 30] }
       },
       "subtle": {
-        "$description": "Dark mode opaque secondary structural charcoal rule.",
+        "$description": "Dark mode soft kiln-stone hairline divider.",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.32, 0.01, 65] }
+        "$value": { "colorSpace": "oklch", "components": [0.3, 0.01, 30] }
       }
     },
     "accent": {
       "default": {
-        "$description": "Dark mode Dancheong vermilion brand accent.",
+        "$description": "Dark mode luminous rose-plum brand accent.",
         "$type": "color",
         "$value": { "$ref": "#/color/giwa/200/$value" }
       },
       "hover": {
-        "$description": "Dark mode Dancheong vermilion hover accent.",
+        "$description": "Dark mode rose-plum hover accent.",
         "$type": "color",
         "$value": { "$ref": "#/color/giwa/300/$value" }
       },
       "active": {
-        "$description": "Dark mode Dancheong vermilion active accent.",
+        "$description": "Dark mode rose-plum active accent.",
         "$type": "color",
         "$value": { "$ref": "#/color/giwa/400/$value" }
       }
     },
     "on-accent": {
-      "$description": "Text and icons on the dark mode Dancheong vermilion accent (Lc >= 60).",
+      "$description": "Text and icons on the dark mode rose-plum accent (Lc >= 60).",
       "$type": "color",
       "$value": { "$ref": "#/color/gray/950/$value" }
     },
     "surface": {
       "chrome": {
-        "$description": "Dark mode frosted charcoal chrome background for sticky navigation surfaces.",
+        "$description": "Dark mode frosted kiln-lacquer chrome background for sticky navigation.",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.145, 0.005, 55], "alpha": 0.84 }
+        "$value": { "colorSpace": "oklch", "components": [0.145, 0.008, 25], "alpha": 0.86 }
       },
       "chrome-solid": {
-        "$description": "Dark mode opaque charcoal chrome fallback for prefers-reduced-transparency and prefers-contrast.",
+        "$description": "Dark mode opaque kiln-lacquer chrome fallback.",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.145, 0.005, 55] }
+        "$value": { "colorSpace": "oklch", "components": [0.145, 0.008, 25] }
       },
       "chrome-border": {
-        "$description": "Dark mode architectural bone-ink rule beneath sticky navigation chrome.",
+        "$description": "Dark mode delicate hairline beneath sticky navigation chrome.",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.94, 0.01, 80], "alpha": 0.32 }
+        "$value": { "colorSpace": "oklch", "components": [0.95, 0.01, 75], "alpha": 0.1 }
+      },
+      "rail": {
+        "$description": "Dark mode deep Jadan Plum nocturnal lacquer rail (#290914).",
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [0.16, 0.06, 352] }
+      },
+      "rail-fg": {
+        "$description": "Dark mode warm porcelain foreground text inside the plum lacquer rail.",
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [0.96, 0.008, 352] }
+      },
+      "rail-muted": {
+        "$description": "Dark mode muted rose-ash secondary text inside the plum lacquer rail.",
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [0.78, 0.025, 352] }
+      },
+      "rail-active": {
+        "$description": "Dark mode translucent active pill wash inside the plum lacquer rail.",
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [1, 0, 0], "alpha": 0.14 }
+      },
+      "rail-accent": {
+        "$description": "Dark mode Hwangto Ochre architectural accent inside the plum lacquer rail.",
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [0.84, 0.13, 82] }
       }
     }
   },
   "shadow": {
     "control": {
-      "$description": "Dark mode crisp zero-blur offset shadow for interactive buttons.",
+      "$description": "Dark mode soft tactile lift for interactive controls.",
       "$type": "shadow",
       "$value": [
         {
-          "color": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.85 },
-          "offsetX": { "value": 2, "unit": "px" },
+          "color": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.35 },
+          "offsetX": { "value": 0, "unit": "px" },
           "offsetY": { "value": 2, "unit": "px" },
-          "blur": { "value": 0, "unit": "px" },
+          "blur": { "value": 6, "unit": "px" },
           "spread": { "value": 0, "unit": "px" }
         }
       ]
     },
     "raised": {
-      "$description": "Dark mode architectural offset shadow for raised cards.",
+      "$description": "Dark mode diffuse kiln-lacquer depth for cards and framed tables.",
       "$type": "shadow",
       "$value": [
         {
-          "color": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.9 },
-          "offsetX": { "value": 3, "unit": "px" },
-          "offsetY": { "value": 3, "unit": "px" },
-          "blur": { "value": 0, "unit": "px" },
-          "spread": { "value": 0, "unit": "px" }
+          "color": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.5 },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 16, "unit": "px" },
+          "blur": { "value": 36, "unit": "px" },
+          "spread": { "value": -12, "unit": "px" }
         }
       ]
     },
     "floating": {
-      "$description": "Dark mode crisp offset shadow for popovers, menus, tooltips, and toasts.",
+      "$description": "Dark mode floating depth for popovers, menus, tooltips, and toasts.",
       "$type": "shadow",
       "$value": [
         {
-          "color": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.92 },
-          "offsetX": { "value": 4, "unit": "px" },
-          "offsetY": { "value": 4, "unit": "px" },
-          "blur": { "value": 0, "unit": "px" },
-          "spread": { "value": 0, "unit": "px" }
+          "color": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.58 },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 18, "unit": "px" },
+          "blur": { "value": 40, "unit": "px" },
+          "spread": { "value": -10, "unit": "px" }
         }
       ]
     },
     "overlay": {
-      "$description": "Dark mode bold architectural offset shadow for modal dialogs, drawers, and bottom sheets.",
+      "$description": "Dark mode deep overlay depth for modal dialogs, drawers, and bottom sheets.",
       "$type": "shadow",
       "$value": [
         {
-          "color": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.95 },
-          "offsetX": { "value": 6, "unit": "px" },
-          "offsetY": { "value": 6, "unit": "px" },
-          "blur": { "value": 0, "unit": "px" },
-          "spread": { "value": 0, "unit": "px" }
+          "color": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.7 },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 24, "unit": "px" },
+          "blur": { "value": 56, "unit": "px" },
+          "spread": { "value": -12, "unit": "px" }
         }
       ]
     }

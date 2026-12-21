@@ -89,9 +89,7 @@ export function ThemePlayground({ locale, appearance }: ThemePlaygroundProps) {
   const [previewAppearance, setPreviewAppearance] = useState<"light" | "dark">(initialAppearance);
   const [previewLocale, setPreviewLocale] = useState<GiwaLocale>(initialLocale);
   const [exportTab, setExportTab] = useState<ExportFormat>("dtcg");
-  const [sampleText, setSampleText] = useState(
-    "Dancheong // Ink — 단청 아키텍트 기와 디자인 시스템",
-  );
+  const [sampleText, setSampleText] = useState("Giwa Courtyard — 기와 마당 자단 디자인 시스템");
   const [sampleSwitch, setSampleSwitch] = useState(true);
   const [motionDialogOpen, setMotionDialogOpen] = useState(false);
   const hasManualLocaleRef = useRef(false);

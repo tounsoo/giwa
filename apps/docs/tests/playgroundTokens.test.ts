@@ -50,7 +50,7 @@ describe("Theme Playground token engine", () => {
     expect(overrides["giwa.brand.font-sans"]).toBeDefined();
     expect(overrides["giwa.layout.section"]).toBeDefined();
     expect(overrides["giwa.type.display.size"]).toBeDefined();
-    expect(overrides["giwa.radius.md"]).toEqual({ value: 0.125, unit: "rem" });
+    expect(overrides["giwa.radius.md"]).toEqual({ value: 0.625, unit: "rem" });
     expect(overrides["giwa.shadow.raised"]).toBeDefined();
     expect(overrides["giwa.surface.chrome-blur"]).toEqual({ value: 1, unit: "rem" });
     expect(overrides["giwa.motion.press-scale"]).toBe(0.97);
@@ -64,7 +64,7 @@ describe("Theme Playground token engine", () => {
     const dtcg = buildDtcgExport(DEFAULT_PLAYGROUND_STATE);
     expect(dtcg.color.giwa["600"].$type).toBe("color");
     expect(dtcg.color.giwa["600"].$description.length).toBeGreaterThan(0);
-    expect(dtcg.radius.md.$value).toEqual({ value: 0.125, unit: "rem" });
+    expect(dtcg.radius.md.$value).toEqual({ value: 0.625, unit: "rem" });
     expect(dtcg.giwa.brand.accent.$value).toEqual({ $ref: "#/color/accent/default/$value" });
     expect(dtcg.giwa.layout.card.$type).toBe("dimension");
     expect(dtcg.giwa.layout.card.$value).toEqual({
@@ -88,7 +88,7 @@ describe("Theme Playground token engine", () => {
       pressScale: 0.96,
     });
     expect(css).toContain("--_giwa-layout-section:");
-    expect(css).toContain("--_giwa-radius-md: 0.125rem;");
+    expect(css).toContain("--_giwa-radius-md: 0.625rem;");
     expect(css).toContain("--_giwa-surface-chrome-blur: 0rem;");
     expect(css).toContain("--_giwa-motion-press-scale: 0.96;");
     expect(css).toContain("[data-density],");
