@@ -97,7 +97,11 @@ describe("Giwa token layer", () => {
     expect(giwaBuilt.css).not.toContain("cubic-bezier(0.4, 0, 1, 1)");
     expect(giwaBuilt.css).not.toContain("cubic-bezier(0.32, 0, 0.67, 0)");
     expect(giwaBuilt.css).not.toContain("--todae-field-border-");
-    expect(giwaBuilt.css).not.toContain("--todae-table-border");
+    expect(giwaBuilt.css).toContain("--todae-table-header-border");
+    expect(giwaBuilt.css).toContain("--todae-table-header-font-text-transform");
+    expect(giwaBuilt.css).toContain("uppercase");
+    expect(giwaBuilt.css).toContain("--todae-alert-info-border");
+    expect(giwaBuilt.css).toContain("--todae-splitter-handle-color-default");
     expect(giwaBuilt.css).toContain("--_giwa-layout-page");
     expect(giwaBuilt.css).toContain("--_todae-giwa-layout-page");
     expect(giwaBuilt.css).toContain("--todae-color-giwa-600: oklch(0.49 0.19 26)");

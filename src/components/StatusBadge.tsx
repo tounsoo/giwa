@@ -21,11 +21,12 @@ export type StatusBadgeProps = Omit<BadgeRootProps, "tone"> & {
   children?: ReactNode;
 };
 
-export function StatusBadge({ status, children, ...props }: StatusBadgeProps) {
+export function StatusBadge({ status, children, className, ...props }: StatusBadgeProps) {
   const { strings } = useGiwa();
+  const rootClassName = ["giwa-badge", "giwa-status-badge", className].filter(Boolean).join(" ");
 
   return (
-    <Badge.Root tone={STATUS_TO_BADGE_TONE[status]} {...props}>
+    <Badge.Root tone={STATUS_TO_BADGE_TONE[status]} className={rootClassName} {...props}>
       {children ?? strings.statusLabels[status]}
     </Badge.Root>
   );

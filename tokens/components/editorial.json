@@ -1,0 +1,170 @@
+{
+  "table": {
+    "header": {
+      "font": {
+        "weight": {
+          "$description": "Architectural ledger column headers use semibold weight.",
+          "$type": "fontWeight",
+          "$value": 600
+        },
+        "letter-spacing": {
+          "$description": "Tracked uppercase ledger column headers for Dancheong // Ink.",
+          "$type": "dimension",
+          "$value": { "value": 0.04, "unit": "em" }
+        },
+        "text-transform": {
+          "$description": "Uppercase architectural column headers.",
+          "$type": "textTransform",
+          "$value": "uppercase"
+        }
+      },
+      "border": {
+        "$description": "Crisp sumi-ink rule separating table headers from rows.",
+        "$type": "color",
+        "$value": { "$ref": "#/color/border/default/$value" }
+      }
+    }
+  },
+  "alert": {
+    "title": {
+      "font": {
+        "weight": {
+          "$description": "Semibold editorial title weight for inline banners and alerts.",
+          "$type": "fontWeight",
+          "$value": 600
+        }
+      }
+    },
+    "info": {
+      "border": {
+        "$description": "Crisp structural ink border for info banners.",
+        "$type": "color",
+        "$value": { "$ref": "#/color/border/default/$value" }
+      }
+    },
+    "success": {
+      "border": {
+        "$description": "Crisp structural ink border for success banners.",
+        "$type": "color",
+        "$value": { "$ref": "#/color/border/default/$value" }
+      }
+    },
+    "warning": {
+      "border": {
+        "$description": "Crisp structural ink border for warning banners.",
+        "$type": "color",
+        "$value": { "$ref": "#/color/border/default/$value" }
+      }
+    },
+    "critical": {
+      "border": {
+        "$description": "Crisp structural ink border for critical banners.",
+        "$type": "color",
+        "$value": { "$ref": "#/color/border/default/$value" }
+      }
+    }
+  },
+  "badge": {
+    "font": {
+      "weight": {
+        "$description": "Semibold stamp typography for status and category badges.",
+        "$type": "fontWeight",
+        "$value": 600
+      }
+    },
+    "neutral": {
+      "border": {
+        "$description": "Crisp structural ink border for neutral badges.",
+        "$type": "color",
+        "$value": { "$ref": "#/color/border/default/$value" }
+      }
+    }
+  },
+  "chip": {
+    "bg": {
+      "default": {
+        "$description": "Lifted paper surface background for filter and selection chips.",
+        "$type": "color",
+        "$value": { "$ref": "#/color/bg/surface/$value" }
+      }
+    },
+    "border": {
+      "default": {
+        "$description": "Crisp structural ink border for filter and selection chips.",
+        "$type": "color",
+        "$value": { "$ref": "#/color/border/default/$value" }
+      }
+    }
+  },
+  "nav": {
+    "group": {
+      "label": {
+        "font": {
+          "weight": {
+            "$description": "Semibold editorial kicker weight for navigation group labels.",
+            "$type": "fontWeight",
+            "$value": 600
+          }
+        }
+      }
+    },
+    "item": {
+      "font": {
+        "current-weight": {
+          "$description": "Semibold active weight for current navigation item.",
+          "$type": "fontWeight",
+          "$value": 600
+        }
+      }
+    }
+  },
+  "tabs": {
+    "font": {
+      "weight": {
+        "$description": "Semibold editorial weight for tab labels.",
+        "$type": "fontWeight",
+        "$value": 600
+      }
+    },
+    "indicator": {
+      "size": {
+        "$description": "Bold 3px Dancheong Vermilion active tab indicator bar.",
+        "$type": "dimension",
+        "$value": { "value": 3, "unit": "px" }
+      }
+    }
+  },
+  "pagination": {
+    "current": {
+      "font": {
+        "weight": {
+          "$description": "Semibold weight for active pagination seal.",
+          "$type": "fontWeight",
+          "$value": 600
+        }
+      }
+    }
+  },
+  "field": {
+    "label": {
+      "font": {
+        "weight": {
+          "$description": "Semibold architectural field label weight.",
+          "$type": "fontWeight",
+          "$value": 600
+        }
+      }
+    }
+  },
+  "splitter": {
+    "handle": {
+      "color": {
+        "default": {
+          "$description": "Crisp structural ink divider between sidebar and main workspace.",
+          "$type": "color",
+          "$value": { "$ref": "#/color/border/default/$value" }
+        }
+      }
+    }
+  }
+}

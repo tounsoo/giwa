@@ -8893,15 +8893,15 @@
       "path": "field.label.font.weight",
       "type": "fontWeight",
       "cssVar": "--todae-field-label-font-weight",
-      "cssValue": "var(--todae-font-weight-medium)",
-      "ref": "font.weight.medium",
+      "cssValue": "600",
+      "ref": null,
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Field.Root and its parts: text, number and one-time code inputs, step buttons, textarea, select, pickers, labels and messages."
+      "description": "Semibold architectural field label weight."
     },
     {
       "path": "field.label.gap",
@@ -9313,15 +9313,15 @@
       "path": "chip.bg.default",
       "type": "color",
       "cssVar": "--todae-chip-bg-default",
-      "cssValue": "var(--todae-color-bg-subtle)",
-      "ref": "color.bg.subtle",
+      "cssValue": "var(--todae-color-bg-surface)",
+      "ref": "color.bg.surface",
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Chip.Root: a compact, optionally dismissible item, as in ChipList and Field.ChipInput. The dismiss button is a box of dismiss.size around the icon, dismiss.inset from the chip's end."
+      "description": "Lifted paper surface background for filter and selection chips."
     },
     {
       "path": "chip.bg.disabled",
@@ -9369,15 +9369,15 @@
       "path": "chip.border.default",
       "type": "color",
       "cssVar": "--todae-chip-border-default",
-      "cssValue": "var(--todae-color-border-subtle)",
-      "ref": "color.border.subtle",
+      "cssValue": "var(--todae-color-border-default)",
+      "ref": "color.border.default",
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Chip.Root: a compact, optionally dismissible item, as in ChipList and Field.ChipInput. The dismiss button is a box of dismiss.size around the icon, dismiss.inset from the chip's end."
+      "description": "Crisp structural ink border for filter and selection chips."
     },
     {
       "path": "chip.border.disabled",
@@ -12099,15 +12099,15 @@
       "path": "tabs.font.weight",
       "type": "fontWeight",
       "cssVar": "--todae-tabs-font-weight",
-      "cssValue": "var(--todae-font-weight-medium)",
-      "ref": "font.weight.medium",
+      "cssValue": "600",
+      "ref": null,
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Tabs.Root: a tab list and the selected tab's indicator."
+      "description": "Semibold editorial weight for tab labels."
     },
     {
       "path": "tabs.gap",
@@ -12141,7 +12141,7 @@
       "path": "tabs.indicator.size",
       "type": "dimension",
       "cssVar": "--todae-tabs-indicator-size",
-      "cssValue": "2px",
+      "cssValue": "3px",
       "ref": null,
       "layer": "contract",
       "context": null,
@@ -12149,7 +12149,7 @@
         "kind": "set",
         "name": "contract"
       },
-      "description": "Tabs.Root: a tab list and the selected tab's indicator."
+      "description": "Bold 3px Dancheong Vermilion active tab indicator bar."
     },
     {
       "path": "tabs.leading",
@@ -12631,15 +12631,15 @@
       "path": "alert.critical.border",
       "type": "color",
       "cssVar": "--todae-alert-critical-border",
-      "cssValue": "var(--todae-color-status-critical-border)",
-      "ref": "color.status.critical.border",
+      "cssValue": "var(--todae-color-border-default)",
+      "ref": "color.border.default",
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Alert.Root: an inline message box, with a tone (info, success, warning, critical) for its colors."
+      "description": "Crisp structural ink border for critical banners."
     },
     {
       "path": "alert.critical.fg",
@@ -12715,15 +12715,15 @@
       "path": "alert.info.border",
       "type": "color",
       "cssVar": "--todae-alert-info-border",
-      "cssValue": "var(--todae-color-status-info-border)",
-      "ref": "color.status.info.border",
+      "cssValue": "var(--todae-color-border-default)",
+      "ref": "color.border.default",
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Alert.Root: an inline message box, with a tone (info, success, warning, critical) for its colors."
+      "description": "Crisp structural ink border for info banners."
     },
     {
       "path": "alert.info.fg",
@@ -12827,15 +12827,15 @@
       "path": "alert.success.border",
       "type": "color",
       "cssVar": "--todae-alert-success-border",
-      "cssValue": "var(--todae-color-status-success-border)",
-      "ref": "color.status.success.border",
+      "cssValue": "var(--todae-color-border-default)",
+      "ref": "color.border.default",
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Alert.Root: an inline message box, with a tone (info, success, warning, critical) for its colors."
+      "description": "Crisp structural ink border for success banners."
     },
     {
       "path": "alert.success.fg",
@@ -12855,15 +12855,15 @@
       "path": "alert.title.font.weight",
       "type": "fontWeight",
       "cssVar": "--todae-alert-title-font-weight",
-      "cssValue": "var(--todae-font-weight-medium)",
-      "ref": "font.weight.medium",
+      "cssValue": "600",
+      "ref": null,
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Alert.Root: an inline message box, with a tone (info, success, warning, critical) for its colors."
+      "description": "Semibold editorial title weight for inline banners and alerts."
     },
     {
       "path": "alert.warning.bg",
@@ -12883,15 +12883,15 @@
       "path": "alert.warning.border",
       "type": "color",
       "cssVar": "--todae-alert-warning-border",
-      "cssValue": "var(--todae-color-status-warning-border)",
-      "ref": "color.status.warning.border",
+      "cssValue": "var(--todae-color-border-default)",
+      "ref": "color.border.default",
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Alert.Root: an inline message box, with a tone (info, success, warning, critical) for its colors."
+      "description": "Crisp structural ink border for warning banners."
     },
     {
       "path": "alert.warning.fg",
@@ -13121,15 +13121,15 @@
       "path": "splitter.handle.color.default",
       "type": "color",
       "cssVar": "--todae-splitter-handle-color-default",
-      "cssValue": "var(--todae-color-border-subtle)",
-      "ref": "color.border.subtle",
+      "cssValue": "var(--todae-color-border-default)",
+      "ref": "color.border.default",
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Splitter.Root: two resizable panels and the handle between them. The handle's track is the hit area, and the line is drawn centered in it."
+      "description": "Crisp structural ink divider between sidebar and main workspace."
     },
     {
       "path": "splitter.handle.color.hover",
@@ -14417,7 +14417,7 @@
         "kind": "set",
         "name": "contract"
       },
-      "description": "Table.Root and its parts: caption, header, body, footer, rows and cells, and Table.SortButton."
+      "description": "Crisp sumi-ink rule separating table headers from rows."
     },
     {
       "path": "table.header.fg",
@@ -14437,43 +14437,43 @@
       "path": "table.header.font.letter-spacing",
       "type": "dimension",
       "cssVar": "--todae-table-header-font-letter-spacing",
-      "cssValue": "var(--todae-font-letter-spacing-default)",
-      "ref": "font.letter-spacing.default",
+      "cssValue": "0.04em",
+      "ref": null,
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Table.Root and its parts: caption, header, body, footer, rows and cells, and Table.SortButton."
+      "description": "Tracked uppercase ledger column headers for Dancheong // Ink."
     },
     {
       "path": "table.header.font.text-transform",
       "type": "textTransform",
       "cssVar": "--todae-table-header-font-text-transform",
-      "cssValue": "var(--todae-font-text-transform-default)",
-      "ref": "font.text-transform.default",
+      "cssValue": "uppercase",
+      "ref": null,
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Table.Root and its parts: caption, header, body, footer, rows and cells, and Table.SortButton."
+      "description": "Uppercase architectural column headers."
     },
     {
       "path": "table.header.font.weight",
       "type": "fontWeight",
       "cssVar": "--todae-table-header-font-weight",
-      "cssValue": "var(--todae-font-weight-medium)",
-      "ref": "font.weight.medium",
+      "cssValue": "600",
+      "ref": null,
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Table.Root and its parts: caption, header, body, footer, rows and cells, and Table.SortButton."
+      "description": "Architectural ledger column headers use semibold weight."
     },
     {
       "path": "table.row.bg.selected",
@@ -15151,15 +15151,15 @@
       "path": "badge.font.weight",
       "type": "fontWeight",
       "cssVar": "--todae-badge-font-weight",
-      "cssValue": "var(--todae-font-weight-medium)",
-      "ref": "font.weight.medium",
+      "cssValue": "600",
+      "ref": null,
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Badge.Root: a small non-interactive label, with neutral, status and category tones."
+      "description": "Semibold stamp typography for status and category badges."
     },
     {
       "path": "badge.info.bg",
@@ -15235,15 +15235,15 @@
       "path": "badge.neutral.border",
       "type": "color",
       "cssVar": "--todae-badge-neutral-border",
-      "cssValue": "var(--todae-color-border-subtle)",
-      "ref": "color.border.subtle",
+      "cssValue": "var(--todae-color-border-default)",
+      "ref": "color.border.default",
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Badge.Root: a small non-interactive label, with neutral, status and category tones."
+      "description": "Crisp structural ink border for neutral badges."
     },
     {
       "path": "badge.neutral.fg",
@@ -18189,15 +18189,15 @@
       "path": "pagination.current.font.weight",
       "type": "fontWeight",
       "cssVar": "--todae-pagination-current-font-weight",
-      "cssValue": "var(--todae-font-weight-medium)",
-      "ref": "font.weight.medium",
+      "cssValue": "600",
+      "ref": null,
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Pagination.Root: page number links with previous and next."
+      "description": "Semibold weight for active pagination seal."
     },
     {
       "path": "pagination.fg.default",
@@ -18749,15 +18749,15 @@
       "path": "nav.group.label.font.weight",
       "type": "fontWeight",
       "cssVar": "--todae-nav-group-label-font-weight",
-      "cssValue": "var(--todae-font-weight-medium)",
-      "ref": "font.weight.medium",
+      "cssValue": "600",
+      "ref": null,
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Nav.Root: a vertical site navigation list, with groups, nested branches and the current page."
+      "description": "Semibold editorial kicker weight for navigation group labels."
     },
     {
       "path": "nav.group.label.gap",
@@ -18889,15 +18889,15 @@
       "path": "nav.item.font.current-weight",
       "type": "fontWeight",
       "cssVar": "--todae-nav-item-font-current-weight",
-      "cssValue": "var(--todae-font-weight-medium)",
-      "ref": "font.weight.medium",
+      "cssValue": "600",
+      "ref": null,
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Nav.Root: a vertical site navigation list, with groups, nested branches and the current page."
+      "description": "Semibold active weight for current navigation item."
     },
     {
       "path": "nav.item.font.size",

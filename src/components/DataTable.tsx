@@ -204,6 +204,7 @@ export function DataTable<T, K extends string | number = string>({
         <FormField label={searchLabel ?? strings.searchPlaceholder} id={searchId}>
           <Field.TextInput
             type="search"
+            className="giwa-text-input"
             value={query}
             onChange={(event) => handleQueryChange(event.target.value)}
           />
@@ -228,6 +229,7 @@ export function DataTable<T, K extends string | number = string>({
       <ScrollArea.Root
         axis="inline"
         focusable
+        className="giwa-data-table__frame"
         aria-label={ariaLabel}
         aria-labelledby={ariaLabel ? undefined : captionId}
       >
@@ -317,7 +319,7 @@ export function DataTable<T, K extends string | number = string>({
       </ScrollArea.Root>
 
       {pageCount > 1 ? (
-        <Pagination.Root>
+        <Pagination.Root className="giwa-data-table__pagination">
           <Pagination.Item>
             <button
               type="button"
