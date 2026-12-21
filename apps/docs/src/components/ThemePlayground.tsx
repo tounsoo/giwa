@@ -650,8 +650,22 @@ export function ThemePlayground({ locale, appearance }: ThemePlaygroundProps) {
                   {isKo ? "고정 크롬 헤더 미리보기" : "Sticky Chrome Header Preview"}
                 </Text>
                 <div className="giwa-app-shell__actions">
-                  <Badge tone="neutral">{state.chromeStyle}</Badge>
-                  <Badge tone="info">{state.motionPreset}</Badge>
+                  <Badge tone="neutral">
+                    {state.chromeStyle === "frosted"
+                      ? isKo
+                        ? "프로스티드"
+                        : "frosted"
+                      : isKo
+                        ? "단색"
+                        : "solid"}
+                  </Badge>
+                  <Badge tone="info">
+                    {activeMotionSpec
+                      ? isKo
+                        ? activeMotionSpec.koLabel
+                        : activeMotionSpec.id
+                      : state.motionPreset}
+                  </Badge>
                 </div>
               </div>
 
