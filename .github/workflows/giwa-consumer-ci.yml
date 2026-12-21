@@ -54,7 +54,7 @@ jobs:
 
       - name: Setup Vite+ and Node
         if: ${{ inputs.use-vite-plus }}
-        uses: voidzero-dev/setup-vp@v1.22.0
+        uses: voidzero-dev/setup-vp@v1.23.1
         with:
           node-version: ${{ inputs.node-version }}
 
