@@ -1,6 +1,6 @@
 {
   "name": "@tounsoo/giwa",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "An opinionated, agent-ready React design system, pattern library, and linter-agnostic tooling layer built on @tounsoo/todae.",
   "homepage": "https://giwa.omsoo.design",
   "license": "MIT",
