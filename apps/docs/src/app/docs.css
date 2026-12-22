@@ -117,7 +117,7 @@
     min-block-size: calc(var(--giwa-layout-section) * 1.75);
     padding: var(--giwa-layout-tight);
     border: 1px solid var(--todae-color-border-subtle);
-    border-radius: var(--todae-radius-sm, var(--giwa-layout-kicker));
+    border-radius: var(--giwa-radius-sm);
     font-family: var(--giwa-brand-font-mono);
     font-size: var(--giwa-type-caption-size);
     font-variant-numeric: tabular-nums;
@@ -127,7 +127,7 @@
     color: var(--todae-color-fg-default);
     background-color: var(--todae-color-bg-surface);
     padding-inline: var(--giwa-layout-tight);
-    border-radius: var(--giwa-layout-kicker);
+    border-radius: var(--giwa-radius-sm);
   }
 
   .giwa-docs-swatch--50 {
@@ -167,16 +167,33 @@
   .giwa-docs-playground-stage {
     padding: var(--giwa-layout-card);
     border: 1px solid var(--todae-color-border-subtle);
-    border-radius: var(--giwa-layout-inline);
+    border-radius: var(--giwa-radius-lg);
     background-color: var(--todae-color-bg-canvas);
     color: var(--todae-color-fg-default);
+  }
+
+  .giwa-docs-chrome-preview {
+    position: relative;
+    z-index: auto;
+    border: 1px solid var(--giwa-surface-chrome-border);
+    border-radius: var(--giwa-radius-md);
+  }
+
+  .giwa-docs-motion-sandbox {
+    display: flex;
+    flex-direction: column;
+    gap: var(--giwa-layout-inline);
+    padding: var(--giwa-layout-group);
+    border: 1px solid var(--todae-color-border-subtle);
+    border-radius: var(--giwa-radius-md);
+    background-color: var(--todae-color-bg-subtle);
   }
 
   .giwa-docs-preview-frame {
     inline-size: 100%;
     min-block-size: calc(var(--giwa-layout-page) * 14);
     border: 1px solid var(--todae-color-border-subtle);
-    border-radius: var(--giwa-layout-inline);
+    border-radius: var(--giwa-radius-lg);
     background-color: var(--todae-color-bg-canvas);
   }
 
@@ -190,7 +207,7 @@
   .giwa-docs-example-inline {
     padding: var(--giwa-layout-card);
     border: 1px solid var(--todae-color-border-subtle);
-    border-radius: var(--giwa-layout-inline);
+    border-radius: var(--giwa-radius-lg);
     background-color: var(--todae-color-bg-canvas);
   }
 
@@ -198,7 +215,7 @@
     margin: 0;
     padding: var(--giwa-layout-card);
     border: 1px solid var(--todae-color-border-subtle);
-    border-radius: var(--giwa-layout-inline);
+    border-radius: var(--giwa-radius-md);
     background-color: var(--todae-color-bg-subtle);
     color: var(--todae-color-fg-default);
     font-family: var(--giwa-brand-font-mono);
@@ -255,7 +272,7 @@
     margin: 0;
     padding: var(--giwa-layout-card);
     border: 1px solid var(--todae-color-border-subtle);
-    border-radius: var(--giwa-layout-inline);
+    border-radius: var(--giwa-radius-md);
     background-color: var(--todae-color-bg-subtle);
     font-family: var(--giwa-brand-font-mono);
     font-size: var(--giwa-type-caption-size);
