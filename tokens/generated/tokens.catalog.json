@@ -20101,7 +20101,7 @@
         "kind": "set",
         "name": "giwaBrand"
       },
-      "description": "Semantic Giwa brand accent alias resolved to active light/dark ceramic indigo appearance."
+      "description": "Semantic Giwa brand accent alias resolved to active light/dark Ceramic Slate × Celadon Jade appearance."
     },
     {
       "path": "giwa.brand.font-mono",
@@ -20353,7 +20353,7 @@
         "kind": "set",
         "name": "giwaRadius"
       },
-      "description": "Giwa pill and circular corner radius (9999px)."
+      "description": "Giwa pill and circular corner radius (9999px) for buttons, badges, chips, and active pagination."
     },
     {
       "path": "giwa.radius.lg",
@@ -20367,7 +20367,7 @@
         "kind": "set",
         "name": "giwaRadius"
       },
-      "description": "Giwa large corner radius (16px) for cards, dialogs, and bottom sheets."
+      "description": "Giwa large outer corner radius (16px) for cards, tables, dialogs, and bottom sheets."
     },
     {
       "path": "giwa.radius.md",
@@ -20381,7 +20381,7 @@
         "kind": "set",
         "name": "giwaRadius"
       },
-      "description": "Giwa medium corner radius (10px) for buttons, form fields, popovers, and toasts."
+      "description": "Giwa medium nested corner radius (12px) for inner panels, split accordion cards, popovers, and toasts."
     },
     {
       "path": "giwa.radius.sm",
@@ -20395,7 +20395,7 @@
         "kind": "set",
         "name": "giwaRadius"
       },
-      "description": "Giwa small corner radius (6px) for badges, chips, compact controls, and menu items."
+      "description": "Giwa small nested corner radius (8px) for inputs, menu items, and compact controls."
     },
     {
       "path": "giwa.shadow.control",

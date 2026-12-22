@@ -215,10 +215,6 @@
     flex-shrink: 0;
   }
 
-  [data-button-variant="primary"] {
-    border-radius: var(--giwa-radius-full);
-  }
-
   .giwa-data-table__toolbar {
     display: flex;
     flex-wrap: wrap;
@@ -844,11 +840,14 @@
 
   @media (prefers-reduced-motion: reduce) {
     .giwa-app-shell__header,
-    .giwa-accordion__item,
     .giwa-data-table__frame tbody tr,
     .giwa-file-upload__dropzone {
       transition-duration: var(--giwa-motion-duration-reduced);
       transition-timing-function: ease;
+    }
+
+    .giwa-accordion__item {
+      transition: none;
     }
   }
 }
