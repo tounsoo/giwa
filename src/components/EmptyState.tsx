@@ -21,10 +21,13 @@ export function EmptyState({
   icon,
   action,
   titleAs = "h2",
+  className,
   ...props
 }: EmptyStateProps) {
+  const rootClassName = ["giwa-empty-state", className].filter(Boolean).join(" ");
+
   return (
-    <TodaeEmptyState.Root {...props}>
+    <TodaeEmptyState.Root className={rootClassName} {...props}>
       {hasSlotContent(icon) ? <TodaeEmptyState.Icon>{icon}</TodaeEmptyState.Icon> : null}
       <TodaeEmptyState.Title as={titleAs}>{title}</TodaeEmptyState.Title>
       {hasSlotContent(description) ? (

@@ -54,11 +54,11 @@ describe("Giwa token layer", () => {
     expect(giwaBuilt.css).toContain("--giwa-type-headline-tracking");
     expect(giwaBuilt.css).toContain("--giwa-type-body-tracking");
     expect(giwaBuilt.css).toContain("--giwa-type-caption-tracking");
-    expect(giwaBuilt.css).toContain("--todae-radius-sm: 0.375rem");
-    expect(giwaBuilt.css).toContain("--todae-radius-md: 0.625rem");
+    expect(giwaBuilt.css).toContain("--todae-radius-sm: 0.5rem");
+    expect(giwaBuilt.css).toContain("--todae-radius-md: 0.75rem");
     expect(giwaBuilt.css).toContain("--todae-radius-lg: 1rem");
-    expect(giwaBuilt.css).toContain("--todae-font-leading-display: 1.12");
-    expect(giwaBuilt.css).toContain("--todae-font-leading-headline: 1.18");
+    expect(giwaBuilt.css).toContain("--todae-font-leading-display: 1.08");
+    expect(giwaBuilt.css).toContain("--todae-font-leading-headline: 1.16");
     expect(giwaBuilt.css).toContain("--todae-card-shadow");
     expect(giwaBuilt.css).toContain("--todae-popover-shadow");
     expect(giwaBuilt.css).toContain("--todae-dialog-shadow");
@@ -69,7 +69,7 @@ describe("Giwa token layer", () => {
     expect(giwaBuilt.css).toContain("--todae-button-primary-shadow");
     expect(giwaBuilt.css).toContain("--todae-button-secondary-shadow");
     expect(giwaBuilt.css).toContain(
-      "--todae-button-secondary-border-default: var(--_todae-button-secondary-border-default, var(--todae-color-border-subtle))",
+      "--todae-button-secondary-border-default: var(--_todae-button-secondary-border-default, var(--todae-color-border-default))",
     );
     expect(giwaBuilt.css).toContain(
       "--todae-button-secondary-border-disabled: var(--_todae-button-secondary-border-disabled, var(--todae-color-border-subtle))",
@@ -97,33 +97,42 @@ describe("Giwa token layer", () => {
     expect(giwaBuilt.css).not.toContain("cubic-bezier(0.4, 0, 1, 1)");
     expect(giwaBuilt.css).not.toContain("cubic-bezier(0.32, 0, 0.67, 0)");
     expect(giwaBuilt.css).not.toContain("--todae-field-border-");
-    expect(giwaBuilt.css).not.toContain("--todae-table-border");
+    expect(giwaBuilt.css).toContain("--todae-table-header-border");
+    expect(giwaBuilt.css).toContain("--todae-table-header-font-text-transform");
+    expect(giwaBuilt.css).toContain("uppercase");
+    expect(giwaBuilt.css).toContain("--todae-alert-info-border");
+    expect(giwaBuilt.css).toContain("--todae-splitter-handle-color-default");
     expect(giwaBuilt.css).toContain("--_giwa-layout-page");
     expect(giwaBuilt.css).toContain("--_todae-giwa-layout-page");
-    expect(giwaBuilt.css).toContain("--todae-color-giwa-600: oklch(0.45 0.14 258)");
+    expect(giwaBuilt.css).toContain("--todae-color-giwa-600: oklch(0.47 0.118 162)");
+    expect(giwaBuilt.css).toContain("--giwa-surface-rail");
+    expect(giwaBuilt.css).toContain("--todae-button-primary-border-default");
+    expect(giwaBuilt.css).toContain("--todae-button-primary-border-focus");
+    expect(giwaBuilt.css).toContain("--todae-button-critical-border-default");
+    expect(giwaBuilt.css).toContain("--todae-button-critical-border-focus");
     expect(giwaBuilt.css).toContain('"IBM Plex Sans", "IBM Plex Sans KR"');
     expect(giwaBuilt.css).toContain('"IBM Plex Mono"');
     expect(giwaBuilt.css).not.toMatch(/^[\t ]*--todae-giwa-/m);
 
-    // Explicitly assert APCA contrast for Ceramic Indigo (hue 258) light & dark accent pairs
+    // Explicitly assert APCA contrast for Ceramic Slate × Celadon (hue 162) light & dark pairs
     const white = oklchToSrgb({ l: 1, c: 0, h: 0 });
-    const lightCanvas = oklchToSrgb({ l: 0.985, c: 0.004, h: 255 });
-    const gray950 = oklchToSrgb({ l: 0.145, c: 0.007, h: 255 });
-    const lightAccent = oklchToSrgb({ l: 0.45, c: 0.14, h: 258 });
-    const lightAccentHover = oklchToSrgb({ l: 0.39, c: 0.145, h: 258 });
-    const lightAccentActive = oklchToSrgb({ l: 0.33, c: 0.13, h: 258 });
-    const darkAccent = oklchToSrgb({ l: 0.85, c: 0.085, h: 258 });
-    const darkAccentHover = oklchToSrgb({ l: 0.79, c: 0.115, h: 258 });
-    const darkAccentActive = oklchToSrgb({ l: 0.76, c: 0.125, h: 258 });
+    const lightCanvas = oklchToSrgb({ l: 0.962, c: 0.005, h: 188 });
+    const darkCanvas = oklchToSrgb({ l: 0.135, c: 0.007, h: 190 });
+    const lightAccent = oklchToSrgb({ l: 0.47, c: 0.118, h: 162 });
+    const lightAccentHover = oklchToSrgb({ l: 0.41, c: 0.108, h: 162 });
+    const lightAccentActive = oklchToSrgb({ l: 0.35, c: 0.095, h: 162 });
+    const darkAccent = oklchToSrgb({ l: 0.83, c: 0.132, h: 162 });
+    const darkAccentHover = oklchToSrgb({ l: 0.865, c: 0.118, h: 162 });
+    const darkAccentActive = oklchToSrgb({ l: 0.895, c: 0.098, h: 162 });
 
     expect(Math.abs(apcaContrast(white, lightAccent))).toBeGreaterThanOrEqual(60);
     expect(Math.abs(apcaContrast(white, lightAccentHover))).toBeGreaterThanOrEqual(60);
     expect(Math.abs(apcaContrast(white, lightAccentActive))).toBeGreaterThanOrEqual(60);
     expect(Math.abs(apcaContrast(lightAccent, lightCanvas))).toBeGreaterThanOrEqual(45);
-    expect(Math.abs(apcaContrast(gray950, darkAccent))).toBeGreaterThanOrEqual(60);
-    expect(Math.abs(apcaContrast(gray950, darkAccentHover))).toBeGreaterThanOrEqual(60);
-    expect(Math.abs(apcaContrast(gray950, darkAccentActive))).toBeGreaterThanOrEqual(60);
-    expect(Math.abs(apcaContrast(darkAccent, gray950))).toBeGreaterThanOrEqual(45);
+    expect(Math.abs(apcaContrast(darkCanvas, darkAccent))).toBeGreaterThanOrEqual(60);
+    expect(Math.abs(apcaContrast(darkCanvas, darkAccentHover))).toBeGreaterThanOrEqual(60);
+    expect(Math.abs(apcaContrast(darkCanvas, darkAccentActive))).toBeGreaterThanOrEqual(60);
+    expect(Math.abs(apcaContrast(darkAccent, darkCanvas))).toBeGreaterThanOrEqual(45);
 
     const todaeTokensDir = dirname(require.resolve("@tounsoo/todae/tokens.json"));
     const entries = await resolveEntries(todaeTokensDir);
@@ -156,7 +165,7 @@ describe("Giwa token layer", () => {
         isRecord(entry) && typeof entry["path"] === "string" && entry["path"].startsWith("giwa."),
     );
 
-    expect(giwaTokens.length).toBe(49);
+    expect(giwaTokens.length).toBe(54);
     for (const token of giwaTokens) {
       expect(typeof token["description"]).toBe("string");
       expect(String(token["description"]).trim().length).toBeGreaterThan(0);

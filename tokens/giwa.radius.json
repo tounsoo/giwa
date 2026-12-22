@@ -2,22 +2,22 @@
   "giwa": {
     "radius": {
       "sm": {
-        "$description": "Giwa small corner radius (6px) for badges, chips, compact controls, and menu items.",
+        "$description": "Giwa small nested corner radius (8px) for inputs, menu items, and compact controls.",
         "$type": "dimension",
         "$value": { "$ref": "#/radius/sm/$value" }
       },
       "md": {
-        "$description": "Giwa medium corner radius (10px) for buttons, form fields, popovers, and toasts.",
+        "$description": "Giwa medium nested corner radius (12px) for inner panels, split accordion cards, popovers, and toasts.",
         "$type": "dimension",
         "$value": { "$ref": "#/radius/md/$value" }
       },
       "lg": {
-        "$description": "Giwa large corner radius (16px) for cards, dialogs, and bottom sheets.",
+        "$description": "Giwa large outer corner radius (16px) for cards, tables, dialogs, and bottom sheets.",
         "$type": "dimension",
         "$value": { "$ref": "#/radius/lg/$value" }
       },
       "full": {
-        "$description": "Giwa pill and circular corner radius (9999px).",
+        "$description": "Giwa pill and circular corner radius (9999px) for buttons, badges, chips, and active pagination.",
         "$type": "dimension",
         "$value": { "$ref": "#/radius/full/$value" }
       }

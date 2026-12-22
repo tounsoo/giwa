@@ -1,150 +1,174 @@
 {
   "color": {
+    "bg": {
+      "canvas": {
+        "$description": "Dark mode deep obsidian-slate canvas (#080C0C).",
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [0.135, 0.007, 190] }
+      },
+      "surface": {
+        "$description": "Dark mode sculpted pine-slate surface (#101616).",
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [0.185, 0.009, 190] }
+      },
+      "elevated": {
+        "$description": "Dark mode elevated pine-slate surface for popovers and dialogs (#162020).",
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [0.225, 0.011, 190] }
+      },
+      "subtle": {
+        "$description": "Dark mode cool obsidian recessed well (#182121).",
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [0.235, 0.01, 190] }
+      }
+    },
+    "fg": {
+      "default": {
+        "$description": "Dark mode crisp ceramic mist primary ink (#EFF5F5).",
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [0.962, 0.006, 188] }
+      },
+      "muted": {
+        "$description": "Dark mode muted cool mist secondary ink (APCA Lc >= 60).",
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [0.775, 0.01, 188] }
+      }
+    },
+    "border": {
+      "default": {
+        "$description": "Dark mode crisp cool-slate control border (APCA Lc >= 30).",
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [0.59, 0.01, 190] }
+      },
+      "subtle": {
+        "$description": "Dark mode whisper-thin 1px pine-slate hairline divider.",
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [0.295, 0.009, 190] }
+      }
+    },
     "accent": {
       "default": {
-        "$description": "Dark mode ceramic indigo brand accent.",
+        "$description": "Dark mode luminous Celadon Emerald surgical accent.",
         "$type": "color",
         "$value": { "$ref": "#/color/giwa/200/$value" }
       },
       "hover": {
-        "$description": "Dark mode ceramic indigo hover accent.",
+        "$description": "Dark mode luminous Celadon Emerald hover accent.",
         "$type": "color",
         "$value": { "$ref": "#/color/giwa/300/$value" }
       },
       "active": {
-        "$description": "Dark mode ceramic indigo active accent.",
+        "$description": "Dark mode luminous Celadon Emerald active accent.",
         "$type": "color",
         "$value": { "$ref": "#/color/giwa/400/$value" }
       }
     },
     "on-accent": {
-      "$description": "Text and icons on the dark mode ceramic indigo accent (Lc >= 60).",
+      "$description": "Text and icons on the dark mode Celadon Emerald accent (Lc >= 60).",
       "$type": "color",
       "$value": { "$ref": "#/color/gray/950/$value" }
     },
     "surface": {
       "chrome": {
-        "$description": "Dark mode translucent chrome background for sticky navigation surfaces.",
+        "$description": "Dark mode frosted obsidian-slate chrome background for sticky navigation.",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.19, 0.008, 255], "alpha": 0.76 }
+        "$value": { "colorSpace": "oklch", "components": [0.16, 0.008, 190], "alpha": 0.82 }
       },
       "chrome-solid": {
-        "$description": "Dark mode opaque chrome fallback for prefers-reduced-transparency and prefers-contrast.",
+        "$description": "Dark mode opaque obsidian-slate chrome fallback.",
         "$type": "color",
-        "$value": { "$ref": "#/color/gray/900/$value" }
+        "$value": { "colorSpace": "oklch", "components": [0.16, 0.008, 190] }
       },
       "chrome-border": {
-        "$description": "Dark mode subtle hairline separator for translucent navigation chrome.",
+        "$description": "Dark mode delicate hairline beneath sticky navigation chrome.",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [1, 0, 0], "alpha": 0.1 }
+        "$value": { "colorSpace": "oklch", "components": [0.96, 0.006, 188], "alpha": 0.1 }
+      },
+      "rail": {
+        "$description": "Dark mode calm nocturnal slate sidebar rail (#0C1111).",
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [0.155, 0.008, 190] }
+      },
+      "rail-fg": {
+        "$description": "Dark mode crisp ceramic mist primary ink inside the dark slate rail.",
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [0.962, 0.006, 188] }
+      },
+      "rail-muted": {
+        "$description": "Dark mode muted cool mist secondary ink inside the dark slate rail.",
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [0.775, 0.01, 188] }
+      },
+      "rail-active": {
+        "$description": "Dark mode lifted pine-slate active navigation pill inside the rail.",
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [0.215, 0.01, 190] }
+      },
+      "rail-accent": {
+        "$description": "Dark mode luminous Celadon Emerald surgical indicator inside the rail.",
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [0.83, 0.132, 162] }
+      },
+      "ink-hover": {
+        "$description": "Dark mode ceramic mist primary button hover fill (APCA Lc >= 75 with dark ink).",
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [0.89, 0.008, 188] }
+      },
+      "ink-active": {
+        "$description": "Dark mode ceramic mist primary button pressed fill (APCA Lc >= 65 with dark ink).",
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [0.83, 0.009, 188] }
       }
     }
   },
   "shadow": {
     "control": {
-      "$description": "Dark mode tactile control elevation: contact drop, deep ambient lift, and top specular highlight.",
+      "$description": "Dark mode crisp tactile lift for interactive controls.",
       "$type": "shadow",
       "$value": [
         {
-          "color": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.45 },
+          "color": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.36 },
           "offsetX": { "value": 0, "unit": "px" },
           "offsetY": { "value": 1, "unit": "px" },
-          "blur": { "value": 2, "unit": "px" },
+          "blur": { "value": 3, "unit": "px" },
           "spread": { "value": 0, "unit": "px" }
-        },
-        {
-          "color": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.35 },
-          "offsetX": { "value": 0, "unit": "px" },
-          "offsetY": { "value": 2, "unit": "px" },
-          "blur": { "value": 6, "unit": "px" },
-          "spread": { "value": -1, "unit": "px" }
-        },
-        {
-          "color": { "colorSpace": "oklch", "components": [1, 0, 0], "alpha": 0.14 },
-          "offsetX": { "value": 0, "unit": "px" },
-          "offsetY": { "value": 1, "unit": "px" },
-          "blur": { "value": 0, "unit": "px" },
-          "spread": { "value": 0, "unit": "px" },
-          "inset": true
         }
       ]
     },
     "raised": {
-      "$description": "Dark mode card elevation combining a crisp light hairline ring with deep ambient shadow.",
+      "$description": "Dark mode quiet architectural depth for cards and framed tables.",
       "$type": "shadow",
       "$value": [
         {
-          "color": { "colorSpace": "oklch", "components": [1, 0, 0], "alpha": 0.09 },
-          "offsetX": { "value": 0, "unit": "px" },
-          "offsetY": { "value": 0, "unit": "px" },
-          "blur": { "value": 0, "unit": "px" },
-          "spread": { "value": 1, "unit": "px" }
-        },
-        {
           "color": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.45 },
           "offsetX": { "value": 0, "unit": "px" },
-          "offsetY": { "value": 1, "unit": "px" },
-          "blur": { "value": 2, "unit": "px" },
-          "spread": { "value": 0, "unit": "px" }
-        },
-        {
-          "color": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.5 },
-          "offsetX": { "value": 0, "unit": "px" },
-          "offsetY": { "value": 6, "unit": "px" },
-          "blur": { "value": 16, "unit": "px" },
-          "spread": { "value": -4, "unit": "px" }
+          "offsetY": { "value": 12, "unit": "px" },
+          "blur": { "value": 28, "unit": "px" },
+          "spread": { "value": -10, "unit": "px" }
         }
       ]
     },
     "floating": {
-      "$description": "Dark mode floating menu, popover, tooltip, and toast elevation.",
+      "$description": "Dark mode floating depth for popovers, menus, tooltips, and split accordion cards.",
       "$type": "shadow",
       "$value": [
         {
-          "color": { "colorSpace": "oklch", "components": [1, 0, 0], "alpha": 0.11 },
+          "color": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.58 },
           "offsetX": { "value": 0, "unit": "px" },
-          "offsetY": { "value": 0, "unit": "px" },
-          "blur": { "value": 0, "unit": "px" },
-          "spread": { "value": 1, "unit": "px" }
-        },
-        {
-          "color": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.55 },
-          "offsetX": { "value": 0, "unit": "px" },
-          "offsetY": { "value": 6, "unit": "px" },
-          "blur": { "value": 16, "unit": "px" },
-          "spread": { "value": -2, "unit": "px" }
-        },
-        {
-          "color": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.65 },
-          "offsetX": { "value": 0, "unit": "px" },
-          "offsetY": { "value": 16, "unit": "px" },
-          "blur": { "value": 36, "unit": "px" },
-          "spread": { "value": -8, "unit": "px" }
+          "offsetY": { "value": 18, "unit": "px" },
+          "blur": { "value": 38, "unit": "px" },
+          "spread": { "value": -10, "unit": "px" }
         }
       ]
     },
     "overlay": {
-      "$description": "Dark mode modal dialog, drawer, and bottom sheet elevation.",
+      "$description": "Dark mode deep overlay depth for modal dialogs, drawers, and bottom sheets.",
       "$type": "shadow",
       "$value": [
         {
-          "color": { "colorSpace": "oklch", "components": [1, 0, 0], "alpha": 0.12 },
+          "color": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.7 },
           "offsetX": { "value": 0, "unit": "px" },
-          "offsetY": { "value": 0, "unit": "px" },
-          "blur": { "value": 0, "unit": "px" },
-          "spread": { "value": 1, "unit": "px" }
-        },
-        {
-          "color": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.6 },
-          "offsetX": { "value": 0, "unit": "px" },
-          "offsetY": { "value": 10, "unit": "px" },
-          "blur": { "value": 24, "unit": "px" },
-          "spread": { "value": -4, "unit": "px" }
-        },
-        {
-          "color": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.72 },
-          "offsetX": { "value": 0, "unit": "px" },
-          "offsetY": { "value": 28, "unit": "px" },
+          "offsetY": { "value": 24, "unit": "px" },
           "blur": { "value": 56, "unit": "px" },
           "spread": { "value": -12, "unit": "px" }
         }

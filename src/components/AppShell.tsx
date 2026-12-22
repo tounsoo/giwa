@@ -119,7 +119,7 @@ export function AppShell({
             : { "aria-haspopup": "dialog" as const })}
           onClick={wide ? handleToggleSidebar : handleOpenDrawer}
         />
-        <Text textRole="title" as="span" weight="bold">
+        <Text textRole="title" as="span" weight="bold" className="giwa-app-shell__brand">
           {brand}
         </Text>
         {hasSlotContent(headerActions) ? (

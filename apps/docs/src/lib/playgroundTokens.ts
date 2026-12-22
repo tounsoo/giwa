@@ -25,7 +25,12 @@ export type LayoutScaleId = "compact" | "balanced" | "spacious";
 export type RadiusScaleId = "sharp" | "tactile" | "soft";
 export type ElevationPresetId = "flat" | "tactile" | "deep";
 export type ChromeStyleId = "frosted" | "solid";
-export type PresetId = "ceramic-indigo" | "celadon-jade" | "hanok-terracotta" | "ink-slate";
+export type PresetId =
+  | "jadan-plum"
+  | "ceramic-indigo"
+  | "celadon-jade"
+  | "hanok-terracotta"
+  | "ink-slate";
 
 export interface PlaygroundState {
   readonly presetId: PresetId;
@@ -169,31 +174,32 @@ export const LAYOUT_SCALE_PRESETS: Readonly<
 
 export const PLAYGROUND_PRESETS: readonly PlaygroundPreset[] = [
   {
+    id: "celadon-jade",
+    name: "Ceramic Slate × Celadon",
+    koName: "청자 슬레이트",
+    description:
+      "Cool architectural slate-white, Pine-Obsidian ink primaries, and surgical Celadon Jade (162°) accents.",
+    accentHue: 162,
+    accentChroma: 0.118,
+    fontPreset: "ibm-plex",
+  },
+  {
+    id: "jadan-plum",
+    name: "Jadan Plum",
+    koName: "자단 옻칠",
+    description: "Deep rose-plum brand accent hue 352° tuned for warm editorial consoles.",
+    accentHue: 352,
+    accentChroma: 0.135,
+    fontPreset: "ibm-plex",
+  },
+  {
     id: "ceramic-indigo",
     name: "Ceramic Indigo",
     koName: "기와 청자 남색",
-    description: "Signature Giwa hue 258° calibrated for bilingual Korean/English UI.",
+    description: "Deep ceramic indigo hue 258° calibrated for bilingual Korean/English UI.",
     accentHue: 258,
     accentChroma: 0.14,
     fontPreset: "ibm-plex",
-  },
-  {
-    id: "celadon-jade",
-    name: "Celadon Jade",
-    koName: "비색 청자",
-    description: "Cool celadon green tuned cleanly for calm studio consoles.",
-    accentHue: 168,
-    accentChroma: 0.11,
-    fontPreset: "ibm-plex",
-  },
-  {
-    id: "hanok-terracotta",
-    name: "Hanok Terracotta",
-    koName: "한옥 황토",
-    description: "Warm stoneware clay accent preserving crisp APCA contrast.",
-    accentHue: 34,
-    accentChroma: 0.13,
-    fontPreset: "editorial",
   },
   {
     id: "ink-slate",
@@ -219,25 +225,25 @@ export const RADIUS_SCALE_PRESETS: Readonly<
   >
 > = {
   sharp: {
-    label: "Sharp (2 / 5 / 8px)",
-    koLabel: "샤프 (2 / 5 / 8px)",
-    smRem: 0.125,
-    mdRem: 0.3125,
-    lgRem: 0.5,
+    label: "Chamfered (0 / 2 / 4px)",
+    koLabel: "건축 모따기 (0 / 2 / 4px)",
+    smRem: 0,
+    mdRem: 0.125,
+    lgRem: 0.25,
   },
   tactile: {
-    label: "Tactile (6 / 10 / 16px · Default)",
-    koLabel: "택타일 (6 / 10 / 16px · 기본값)",
-    smRem: 0.375,
-    mdRem: 0.625,
+    label: "Ceramic Slate (8 / 12 / 16px · Default)",
+    koLabel: "세라믹 슬레이트 (8 / 12 / 16px · 기본값)",
+    smRem: 0.5,
+    mdRem: 0.75,
     lgRem: 1,
   },
   soft: {
-    label: "Soft (8 / 14 / 22px)",
-    koLabel: "소프트 (8 / 14 / 22px)",
-    smRem: 0.5,
-    mdRem: 0.875,
-    lgRem: 1.375,
+    label: "Soft (10 / 16 / 24px)",
+    koLabel: "소프트 (10 / 16 / 24px)",
+    smRem: 0.625,
+    mdRem: 1,
+    lgRem: 1.5,
   },
 };
 
@@ -268,152 +274,116 @@ function oklch(l: number, c: number, h: number, alpha: number): ThemeColorValue 
 
 export const ELEVATION_PRESETS: Readonly<Record<ElevationPresetId, ElevationPresetSpec>> = {
   flat: {
-    label: "Flat (Hairline Ring)",
-    koLabel: "플랫 (헤어라인 링)",
+    label: "Architectural Ink Offset (Zero-Blur)",
+    koLabel: "건축 먹선 오프셋 (블러 없음)",
     light: {
       control: [
         {
-          color: oklch(0.2, 0.015, 258, 0.09),
-          offsetX: px(0),
-          offsetY: px(0),
+          color: oklch(0.18, 0.01, 190, 1),
+          offsetX: px(2),
+          offsetY: px(2),
           blur: px(0),
-          spread: px(1),
+          spread: px(0),
         },
       ],
       raised: [
         {
-          color: oklch(0.2, 0.015, 258, 0.08),
-          offsetX: px(0),
-          offsetY: px(0),
+          color: oklch(0.18, 0.01, 190, 1),
+          offsetX: px(3),
+          offsetY: px(3),
           blur: px(0),
-          spread: px(1),
+          spread: px(0),
         },
       ],
       floating: [
         {
-          color: oklch(0.2, 0.015, 258, 0.1),
-          offsetX: px(0),
-          offsetY: px(0),
+          color: oklch(0.18, 0.01, 190, 1),
+          offsetX: px(4),
+          offsetY: px(4),
           blur: px(0),
-          spread: px(1),
+          spread: px(0),
         },
       ],
       overlay: [
         {
-          color: oklch(0.2, 0.015, 258, 0.12),
-          offsetX: px(0),
-          offsetY: px(0),
+          color: oklch(0.18, 0.01, 190, 1),
+          offsetX: px(6),
+          offsetY: px(6),
           blur: px(0),
-          spread: px(1),
+          spread: px(0),
         },
       ],
     },
     dark: {
       control: [
-        { color: oklch(1, 0, 0, 0.12), offsetX: px(0), offsetY: px(0), blur: px(0), spread: px(1) },
+        { color: oklch(0, 0, 0, 0.85), offsetX: px(2), offsetY: px(2), blur: px(0), spread: px(0) },
       ],
       raised: [
-        { color: oklch(1, 0, 0, 0.11), offsetX: px(0), offsetY: px(0), blur: px(0), spread: px(1) },
+        { color: oklch(0, 0, 0, 0.9), offsetX: px(3), offsetY: px(3), blur: px(0), spread: px(0) },
       ],
       floating: [
-        { color: oklch(1, 0, 0, 0.13), offsetX: px(0), offsetY: px(0), blur: px(0), spread: px(1) },
+        { color: oklch(0, 0, 0, 0.92), offsetX: px(4), offsetY: px(4), blur: px(0), spread: px(0) },
       ],
       overlay: [
-        { color: oklch(1, 0, 0, 0.15), offsetX: px(0), offsetY: px(0), blur: px(0), spread: px(1) },
+        { color: oklch(0, 0, 0, 0.95), offsetX: px(6), offsetY: px(6), blur: px(0), spread: px(0) },
       ],
     },
   },
   tactile: {
-    label: "Tactile (Multi-layer OKLCH · Default)",
-    koLabel: "택타일 (다층 OKLCH · 기본값)",
+    label: "Ceramic Slate (Quiet Depth · Default)",
+    koLabel: "세라믹 슬레이트 (기본값)",
     light: {
       control: [
         {
-          color: oklch(0.2, 0.015, 258, 0.08),
+          color: oklch(0.18, 0.01, 190, 0.06),
           offsetX: px(0),
           offsetY: px(1),
           blur: px(2),
           spread: px(0),
-        },
-        {
-          color: oklch(0.2, 0.015, 258, 0.05),
-          offsetX: px(0),
-          offsetY: px(2),
-          blur: px(4),
-          spread: px(-1),
-        },
-        {
-          color: oklch(1, 0, 0, 0.25),
-          offsetX: px(0),
-          offsetY: px(1),
-          blur: px(0),
-          spread: px(0),
-          inset: true,
         },
       ],
       raised: [
         {
-          color: oklch(0.2, 0.015, 258, 0.06),
-          offsetX: px(0),
-          offsetY: px(0),
-          blur: px(0),
-          spread: px(1),
-        },
-        {
-          color: oklch(0.2, 0.015, 258, 0.05),
+          color: oklch(0.18, 0.01, 190, 0.04),
           offsetX: px(0),
           offsetY: px(1),
           blur: px(2),
           spread: px(0),
         },
         {
-          color: oklch(0.2, 0.015, 258, 0.07),
+          color: oklch(0.18, 0.01, 190, 0.06),
           offsetX: px(0),
-          offsetY: px(4),
-          blur: px(12),
-          spread: px(-2),
+          offsetY: px(8),
+          blur: px(20),
+          spread: px(-8),
         },
       ],
       floating: [
         {
-          color: oklch(0.2, 0.015, 258, 0.07),
-          offsetX: px(0),
-          offsetY: px(0),
-          blur: px(0),
-          spread: px(1),
-        },
-        {
-          color: oklch(0.2, 0.015, 258, 0.09),
+          color: oklch(0.18, 0.01, 190, 0.06),
           offsetX: px(0),
           offsetY: px(4),
-          blur: px(12),
-          spread: px(-2),
+          blur: px(10),
+          spread: px(-4),
         },
         {
-          color: oklch(0.2, 0.015, 258, 0.11),
+          color: oklch(0.18, 0.01, 190, 0.11),
           offsetX: px(0),
-          offsetY: px(12),
-          blur: px(28),
-          spread: px(-6),
+          offsetY: px(14),
+          blur: px(30),
+          spread: px(-8),
         },
       ],
       overlay: [
         {
-          color: oklch(0.2, 0.015, 258, 0.08),
-          offsetX: px(0),
-          offsetY: px(0),
-          blur: px(0),
-          spread: px(1),
-        },
-        {
-          color: oklch(0.2, 0.015, 258, 0.1),
+          color: oklch(0.18, 0.01, 190, 0.08),
           offsetX: px(0),
           offsetY: px(8),
           blur: px(20),
           spread: px(-4),
         },
         {
-          color: oklch(0.2, 0.015, 258, 0.16),
+          color: oklch(0.18, 0.01, 190, 0.14),
           offsetX: px(0),
           offsetY: px(24),
           blur: px(48),
@@ -423,64 +393,31 @@ export const ELEVATION_PRESETS: Readonly<Record<ElevationPresetId, ElevationPres
     },
     dark: {
       control: [
-        { color: oklch(0, 0, 0, 0.45), offsetX: px(0), offsetY: px(1), blur: px(2), spread: px(0) },
-        {
-          color: oklch(0, 0, 0, 0.35),
-          offsetX: px(0),
-          offsetY: px(2),
-          blur: px(6),
-          spread: px(-1),
-        },
-        {
-          color: oklch(1, 0, 0, 0.14),
-          offsetX: px(0),
-          offsetY: px(1),
-          blur: px(0),
-          spread: px(0),
-          inset: true,
-        },
+        { color: oklch(0, 0, 0, 0.36), offsetX: px(0), offsetY: px(1), blur: px(3), spread: px(0) },
       ],
       raised: [
-        { color: oklch(1, 0, 0, 0.09), offsetX: px(0), offsetY: px(0), blur: px(0), spread: px(1) },
-        { color: oklch(0, 0, 0, 0.45), offsetX: px(0), offsetY: px(1), blur: px(2), spread: px(0) },
         {
-          color: oklch(0, 0, 0, 0.5),
+          color: oklch(0, 0, 0, 0.45),
           offsetX: px(0),
-          offsetY: px(6),
-          blur: px(16),
-          spread: px(-4),
+          offsetY: px(12),
+          blur: px(28),
+          spread: px(-10),
         },
       ],
       floating: [
-        { color: oklch(1, 0, 0, 0.11), offsetX: px(0), offsetY: px(0), blur: px(0), spread: px(1) },
         {
-          color: oklch(0, 0, 0, 0.55),
+          color: oklch(0, 0, 0, 0.58),
           offsetX: px(0),
-          offsetY: px(6),
-          blur: px(16),
-          spread: px(-2),
-        },
-        {
-          color: oklch(0, 0, 0, 0.65),
-          offsetX: px(0),
-          offsetY: px(16),
-          blur: px(36),
-          spread: px(-8),
+          offsetY: px(18),
+          blur: px(38),
+          spread: px(-10),
         },
       ],
       overlay: [
-        { color: oklch(1, 0, 0, 0.12), offsetX: px(0), offsetY: px(0), blur: px(0), spread: px(1) },
         {
-          color: oklch(0, 0, 0, 0.6),
+          color: oklch(0, 0, 0, 0.7),
           offsetX: px(0),
-          offsetY: px(10),
-          blur: px(24),
-          spread: px(-4),
-        },
-        {
-          color: oklch(0, 0, 0, 0.72),
-          offsetX: px(0),
-          offsetY: px(28),
+          offsetY: px(24),
           blur: px(56),
           spread: px(-12),
         },
@@ -698,9 +635,9 @@ export const MOTION_PRESETS: readonly {
 ];
 
 export const DEFAULT_PLAYGROUND_STATE: PlaygroundState = {
-  presetId: "ceramic-indigo",
-  accentHue: 258,
-  accentChroma: 0.14,
+  presetId: "celadon-jade",
+  accentHue: 162,
+  accentChroma: 0.118,
   fontPreset: "ibm-plex",
   layoutScale: "balanced",
   layoutTightRem: LAYOUT_SCALE_PRESETS.balanced.tightRem,
@@ -799,21 +736,21 @@ export function evaluatePlaygroundContrast(state: PlaygroundState): PlaygroundCo
 
 const CHROME_LIGHT_FROSTED: ThemeColorValue = {
   colorSpace: "oklch",
-  components: [0.995, 0.002, 255],
-  alpha: 0.78,
+  components: [0.998, 0.001, 188],
+  alpha: 0.82,
 };
 const CHROME_LIGHT_SOLID: ThemeColorValue = {
   colorSpace: "oklch",
-  components: [1, 0, 0],
+  components: [0.998, 0.001, 188],
 };
 const CHROME_DARK_FROSTED: ThemeColorValue = {
   colorSpace: "oklch",
-  components: [0.19, 0.008, 255],
-  alpha: 0.76,
+  components: [0.16, 0.008, 190],
+  alpha: 0.82,
 };
 const CHROME_DARK_SOLID: ThemeColorValue = {
   colorSpace: "oklch",
-  components: [0.19, 0.008, 255],
+  components: [0.16, 0.008, 190],
 };
 
 function formatShadowCss(layers: readonly ThemeShadowLayer[]): string {
@@ -913,7 +850,7 @@ export function buildGiwaThemeOverrides(
 
 function makeScaleDtcg(scale: Readonly<Record<ScaleStep, ThemeColorValue>>, hue: number) {
   return {
-    $description: `Giwa ceramic indigo/brand OKLCH color scale (hue ${String(hue)}), tuned for APCA light/dark contrast.`,
+    $description: `Giwa Ceramic Slate × Celadon brand OKLCH color scale (hue ${String(hue)}), tuned for APCA light/dark contrast.`,
     $type: "color",
     "50": { $description: "Brand tint 50.", $type: "color", $value: scale["50"] },
     "100": { $description: "Brand tint 100.", $type: "color", $value: scale["100"] },

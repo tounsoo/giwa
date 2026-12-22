@@ -2,7 +2,7 @@
   "giwa": {
     "brand": {
       "accent": {
-        "$description": "Semantic Giwa brand accent alias resolved to active light/dark ceramic indigo appearance.",
+        "$description": "Semantic Giwa brand accent alias resolved to active light/dark Ceramic Slate × Celadon Jade appearance.",
         "$type": "color",
         "$value": { "$ref": "#/color/accent/default/$value" }
       },

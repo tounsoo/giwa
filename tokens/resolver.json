@@ -14,7 +14,8 @@
     "contract": {
       "sources": [
         { "$ref": "./components/surfaces.json" },
-        { "$ref": "./components/controls.json" }
+        { "$ref": "./components/controls.json" },
+        { "$ref": "./components/editorial.json" }
       ],
       "$extensions": {
         "dev.todae": {

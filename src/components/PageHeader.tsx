@@ -51,7 +51,7 @@ export function PageHeader({
         </Breadcrumbs.Root>
       ) : null}
       <div className="giwa-page-header__row">
-        <Stack.Root gap="condensed">
+        <Stack.Root gap="condensed" className="giwa-page-header__text">
           {hasSlotContent(kicker) ? <Text textRole="label">{kicker}</Text> : null}
           <Text textRole="headline" as={headingLevel}>
             {title}
@@ -63,7 +63,13 @@ export function PageHeader({
           ) : null}
         </Stack.Root>
         {hasSlotContent(actions) ? (
-          <Stack.Root direction="row" gap="condensed" align="center" wrap>
+          <Stack.Root
+            direction="row"
+            gap="condensed"
+            align="center"
+            wrap
+            className="giwa-page-header__actions"
+          >
             {actions}
           </Stack.Root>
         ) : null}

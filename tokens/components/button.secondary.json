@@ -3,7 +3,7 @@
     "secondary": {
       "bg": {
         "default": {
-          "$description": "Secondary buttons rest on an elevated surface chip.",
+          "$description": "Secondary buttons rest on crisp elevated porcelain white (or pine-slate in dark mode).",
           "$type": "color",
           "$value": { "$ref": "#/color/bg/elevated/$value" }
         },
@@ -15,28 +15,28 @@
       },
       "border": {
         "default": {
-          "$description": "Secondary buttons keep a subtle hairline border so standalone buttons, ButtonGroup, and ToggleGroup retain crisp boundaries when shadows are zeroed.",
+          "$description": "Secondary buttons carry a crisp Ceramic Slate control border.",
           "$type": "color",
-          "$value": { "$ref": "#/color/border/subtle/$value" }
+          "$value": { "$ref": "#/color/border/default/$value" }
         },
         "hover": {
-          "$description": "Secondary buttons step up border contrast subtly on hover.",
+          "$description": "Secondary buttons maintain Ceramic Slate border contrast on hover.",
           "$type": "color",
           "$value": { "$ref": "#/color/border/default/$value" }
         },
         "active": {
-          "$description": "Secondary buttons preserve crisp border contrast when active or pressed in ToggleGroup.",
+          "$description": "Secondary buttons preserve Ceramic Slate border when active or pressed in ToggleGroup.",
           "$type": "color",
           "$value": { "$ref": "#/color/border/default/$value" }
         },
         "disabled": {
-          "$description": "Secondary buttons keep a subtle hairline border when disabled.",
+          "$description": "Secondary buttons step down to a whisper hairline border when disabled.",
           "$type": "color",
           "$value": { "$ref": "#/color/border/subtle/$value" }
         }
       },
       "shadow": {
-        "$description": "Tactile control elevation for secondary action buttons.",
+        "$description": "Subtle hairline lift for secondary pill buttons.",
         "$type": "shadow",
         "$value": { "$ref": "#/shadow/control/$value" }
       }

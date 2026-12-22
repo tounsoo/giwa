@@ -1,6 +1,11 @@
 {
   "button": {
     "base": {
+      "radius": {
+        "$description": "High-craft pill button geometry across all Giwa button variants.",
+        "$type": "dimension",
+        "$value": { "$ref": "#/radius/full/$value" }
+      },
       "motion": {
         "press": {
           "scale": {

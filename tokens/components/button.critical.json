@@ -1,8 +1,30 @@
 {
   "button": {
     "critical": {
+      "border": {
+        "default": {
+          "$description": "Critical action pill buttons use matching danger border for a razor-clean silhouette.",
+          "$type": "color",
+          "$value": { "$ref": "#/color/danger/default/$value" }
+        },
+        "hover": {
+          "$description": "Critical buttons match danger border on hover.",
+          "$type": "color",
+          "$value": { "$ref": "#/color/danger/default/$value" }
+        },
+        "active": {
+          "$description": "Critical buttons match danger border when pressed.",
+          "$type": "color",
+          "$value": { "$ref": "#/color/danger/default/$value" }
+        },
+        "focus": {
+          "$description": "Critical buttons preserve danger border when focused.",
+          "$type": "color",
+          "$value": { "$ref": "#/color/danger/default/$value" }
+        }
+      },
       "shadow": {
-        "$description": "Tactile control lift with hairline ring and top highlight for critical action buttons.",
+        "$description": "Subtle hairline lift for critical pill buttons.",
         "$type": "shadow",
         "$value": { "$ref": "#/shadow/control/$value" }
       }

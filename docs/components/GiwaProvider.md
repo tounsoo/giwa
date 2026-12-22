@@ -35,7 +35,7 @@ For CSS-only consumers who only need tokens, import `@tounsoo/giwa/tokens.css`.
 
 ## Brand Palette, Fonts & CSS Variables
 
-- `@tounsoo/giwa/tokens.css` sets Giwa's Ceramic Indigo (`oklch` hue `258`) accent, elevated multi-layer shadows, and `6/10/16px` radii in light/dark mode and configures bilingual typography (`"IBM Plex Sans"`, `"IBM Plex Sans KR"`, `"IBM Plex Mono"`) while emitting `--giwa-*` tokens (`--giwa-brand-*`, `--giwa-layout-*`, `--giwa-radius-*`, `--giwa-shadow-*`, `--giwa-surface-*`, `--giwa-type-*`).
+- `@tounsoo/giwa/tokens.css` sets Giwa's **Ceramic Slate × Celadon (`청자 슬레이트`)** high-craft identity — cool architectural slate-white light / deep obsidian-slate dark canvases, monochrome Pine-Obsidian ink primary pill actions, surgical **Celadon Jade (`oklch` hue `162°`)** focus & active accents, recessed Ceramic Slate `AppShell` rail (`--giwa-surface-rail`), whisper `1px` hairlines, `8/12/16px` nested radii + `9999px` pills, card-splitting `Accordion` motion — and configures bilingual typography (`"IBM Plex Sans"`, `"IBM Plex Sans KR"`, `"IBM Plex Mono"`) while emitting `--giwa-*` tokens.
 - Load Google Fonts for `IBM Plex Sans`, `IBM Plex Sans KR`, and `IBM Plex Mono` in your document `<head>` when self-hosted fonts are not bundled.
 
 ## Composed Todae Primitives

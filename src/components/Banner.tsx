@@ -44,7 +44,7 @@ export function Banner({
   const rootClassName = ["giwa-banner", className].filter(Boolean).join(" ");
 
   return (
-    <Alert.Root tone={tone} className={rootClassName} {...rest}>
+    <Alert.Root tone={tone} data-giwa-tone={tone} className={rootClassName} {...rest}>
       {hasSlotContent(icon) ? <Alert.Icon>{icon}</Alert.Icon> : null}
       <Alert.Title>{title}</Alert.Title>
       {hasSlotContent(description) ? <Alert.Description>{description}</Alert.Description> : null}

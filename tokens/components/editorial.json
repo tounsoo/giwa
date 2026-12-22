@@ -1,0 +1,216 @@
+{
+  "table": {
+    "header": {
+      "font": {
+        "weight": {
+          "$description": "Ceramic Slate table column headers use semibold weight.",
+          "$type": "fontWeight",
+          "$value": 600
+        },
+        "letter-spacing": {
+          "$description": "Crisp tracked column headers for Ceramic Slate.",
+          "$type": "dimension",
+          "$value": { "value": 0.03, "unit": "em" }
+        },
+        "text-transform": {
+          "$description": "Uppercase column headers for clear scannable hierarchy.",
+          "$type": "textTransform",
+          "$value": "uppercase"
+        }
+      },
+      "border": {
+        "$description": "Whisper 1px ceramic hairline separating table headers from rows.",
+        "$type": "color",
+        "$value": { "$ref": "#/color/border/subtle/$value" }
+      }
+    }
+  },
+  "alert": {
+    "title": {
+      "font": {
+        "weight": {
+          "$description": "Semibold title weight for inline banners and alerts.",
+          "$type": "fontWeight",
+          "$value": 600
+        }
+      }
+    },
+    "info": {
+      "border": {
+        "$description": "Whisper ceramic hairline border for info banners.",
+        "$type": "color",
+        "$value": { "$ref": "#/color/border/subtle/$value" }
+      }
+    },
+    "success": {
+      "border": {
+        "$description": "Whisper ceramic hairline border for success banners.",
+        "$type": "color",
+        "$value": { "$ref": "#/color/border/subtle/$value" }
+      }
+    },
+    "warning": {
+      "border": {
+        "$description": "Whisper ceramic hairline border for warning banners.",
+        "$type": "color",
+        "$value": { "$ref": "#/color/border/subtle/$value" }
+      }
+    },
+    "critical": {
+      "border": {
+        "$description": "Whisper ceramic hairline border for critical banners.",
+        "$type": "color",
+        "$value": { "$ref": "#/color/border/subtle/$value" }
+      }
+    }
+  },
+  "badge": {
+    "radius": {
+      "$description": "High-craft pill radius for status and category badges.",
+      "$type": "dimension",
+      "$value": { "$ref": "#/radius/full/$value" }
+    },
+    "font": {
+      "weight": {
+        "$description": "Semibold typography for status and category badges.",
+        "$type": "fontWeight",
+        "$value": 600
+      }
+    },
+    "neutral": {
+      "border": {
+        "$description": "Whisper ceramic hairline border for neutral badges.",
+        "$type": "color",
+        "$value": { "$ref": "#/color/border/subtle/$value" }
+      }
+    }
+  },
+  "chip": {
+    "radius": {
+      "$description": "High-craft pill radius for filter and selection chips.",
+      "$type": "dimension",
+      "$value": { "$ref": "#/radius/full/$value" }
+    },
+    "bg": {
+      "default": {
+        "$description": "Crisp white surface background for filter and selection chips.",
+        "$type": "color",
+        "$value": { "$ref": "#/color/bg/surface/$value" }
+      }
+    },
+    "border": {
+      "default": {
+        "$description": "Crisp ceramic border for filter and selection chips.",
+        "$type": "color",
+        "$value": { "$ref": "#/color/border/subtle/$value" }
+      }
+    }
+  },
+  "nav": {
+    "group": {
+      "label": {
+        "font": {
+          "weight": {
+            "$description": "Semibold kicker weight for navigation group labels.",
+            "$type": "fontWeight",
+            "$value": 600
+          }
+        }
+      }
+    },
+    "item": {
+      "font": {
+        "current-weight": {
+          "$description": "Semibold active weight for current navigation item.",
+          "$type": "fontWeight",
+          "$value": 600
+        }
+      }
+    }
+  },
+  "tabs": {
+    "font": {
+      "weight": {
+        "$description": "Semibold weight for tab labels.",
+        "$type": "fontWeight",
+        "$value": 600
+      }
+    },
+    "indicator": {
+      "size": {
+        "$description": "Surgical 2px Celadon Jade active tab indicator bar.",
+        "$type": "dimension",
+        "$value": { "value": 2, "unit": "px" }
+      }
+    }
+  },
+  "pagination": {
+    "current": {
+      "font": {
+        "weight": {
+          "$description": "Semibold weight for active pagination pill.",
+          "$type": "fontWeight",
+          "$value": 600
+        }
+      }
+    }
+  },
+  "field": {
+    "label": {
+      "font": {
+        "weight": {
+          "$description": "Semibold field label weight.",
+          "$type": "fontWeight",
+          "$value": 600
+        }
+      }
+    }
+  },
+  "splitter": {
+    "handle": {
+      "color": {
+        "default": {
+          "$description": "Whisper ceramic hairline between the recessed slate rail and workspace.",
+          "$type": "color",
+          "$value": { "$ref": "#/color/border/subtle/$value" }
+        }
+      }
+    }
+  },
+  "disclosure": {
+    "border": {
+      "$description": "Whisper ceramic dividers for accordion and disclosure items.",
+      "$type": "color",
+      "$value": { "$ref": "#/color/border/subtle/$value" }
+    },
+    "summary": {
+      "font": {
+        "weight": {
+          "$description": "Semibold weight for accordion triggers.",
+          "$type": "fontWeight",
+          "$value": 600
+        }
+      }
+    }
+  },
+  "datalist": {
+    "term": {
+      "font": {
+        "weight": {
+          "$description": "Semibold key weight for DataList terms.",
+          "$type": "fontWeight",
+          "$value": 600
+        }
+      }
+    }
+  },
+  "avatar": {
+    "font": {
+      "weight": {
+        "$description": "Semibold initials weight for Avatar fallbacks.",
+        "$type": "fontWeight",
+        "$value": 600
+      }
+    }
+  }
+}
