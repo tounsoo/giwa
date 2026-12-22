@@ -1,0 +1,31 @@
+{
+  "giwa": {
+    "surface": {
+      "chrome": {
+        "$description": "Translucent sticky chrome surface tint adapting to active light/dark appearance.",
+        "$type": "color",
+        "$value": { "$ref": "#/color/surface/chrome/$value" }
+      },
+      "chrome-solid": {
+        "$description": "Opaque chrome surface fallback used when transparency is reduced or unsupported.",
+        "$type": "color",
+        "$value": { "$ref": "#/color/surface/chrome-solid/$value" }
+      },
+      "chrome-border": {
+        "$description": "Subtle hairline separator bordering translucent navigation chrome.",
+        "$type": "color",
+        "$value": { "$ref": "#/color/surface/chrome-border/$value" }
+      },
+      "chrome-blur": {
+        "$description": "Backdrop blur radius (1rem / 16px) for frosted navigation chrome.",
+        "$type": "dimension",
+        "$value": { "value": 1, "unit": "rem" }
+      },
+      "chrome-saturate": {
+        "$description": "Backdrop color saturation multiplier for frosted navigation chrome.",
+        "$type": "number",
+        "$value": 1.6
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "button": {
+    "primary": {
+      "shadow": {
+        "$description": "Tactile control lift with hairline ring and top highlight for primary action buttons.",
+        "$type": "shadow",
+        "$value": { "$ref": "#/shadow/control/$value" }
+      }
+    }
+  }
+}

@@ -49,6 +49,23 @@
       }
     }
   },
+  "radius": {
+    "sm": {
+      "$description": "Small rounded corner radius (6px) for badges, chips, compact controls, tooltips, and menu items.",
+      "$type": "dimension",
+      "$value": { "value": 0.375, "unit": "rem" }
+    },
+    "md": {
+      "$description": "Medium rounded corner radius (10px) for buttons, inputs, popovers, toasts, and pagination items.",
+      "$type": "dimension",
+      "$value": { "value": 0.625, "unit": "rem" }
+    },
+    "lg": {
+      "$description": "Large rounded corner radius (16px) for cards, dialogs, and bottom sheets.",
+      "$type": "dimension",
+      "$value": { "value": 1, "unit": "rem" }
+    }
+  },
   "font": {
     "family": {
       "sans": {
@@ -74,6 +91,45 @@
           "Consolas",
           "monospace"
         ]
+      }
+    },
+    "leading": {
+      "display": {
+        "$description": "Tight display hero line height tuned for oversized multi-word headings.",
+        "$type": "number",
+        "$value": 1.12
+      },
+      "headline": {
+        "$description": "Tight page headline line height tuned for prominent headings.",
+        "$type": "number",
+        "$value": 1.18
+      }
+    },
+    "letter-spacing": {
+      "display": {
+        "$description": "Negative letter spacing for display hero typography.",
+        "$type": "dimension",
+        "$value": { "value": -0.025, "unit": "em" }
+      },
+      "headline": {
+        "$description": "Negative letter spacing for primary page headlines.",
+        "$type": "dimension",
+        "$value": { "value": -0.02, "unit": "em" }
+      },
+      "title": {
+        "$description": "Subtle negative letter spacing for section and card titles.",
+        "$type": "dimension",
+        "$value": { "value": -0.01, "unit": "em" }
+      },
+      "body": {
+        "$description": "Neutral letter spacing for body paragraphs.",
+        "$type": "dimension",
+        "$value": { "value": 0, "unit": "em" }
+      },
+      "caption": {
+        "$description": "Slightly positive letter spacing improving small caption legibility.",
+        "$type": "dimension",
+        "$value": { "value": 0.01, "unit": "em" }
       }
     }
   }

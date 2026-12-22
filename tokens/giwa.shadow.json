@@ -1,0 +1,31 @@
+{
+  "giwa": {
+    "shadow": {
+      "none": {
+        "$description": "Flat transparent elevation token.",
+        "$type": "shadow",
+        "$value": { "$ref": "#/shadow/none/$value" }
+      },
+      "control": {
+        "$description": "Tactile control shadow combining hairline ring, subtle drop shadow, and top highlight.",
+        "$type": "shadow",
+        "$value": { "$ref": "#/shadow/control/$value" }
+      },
+      "raised": {
+        "$description": "Raised surface shadow for cards and grouped panels.",
+        "$type": "shadow",
+        "$value": { "$ref": "#/shadow/raised/$value" }
+      },
+      "floating": {
+        "$description": "Floating shadow for popovers, menus, pickers, tooltips, and toasts.",
+        "$type": "shadow",
+        "$value": { "$ref": "#/shadow/floating/$value" }
+      },
+      "overlay": {
+        "$description": "Modal overlay shadow for dialogs, drawers, and bottom sheets.",
+        "$type": "shadow",
+        "$value": { "$ref": "#/shadow/overlay/$value" }
+      }
+    }
+  }
+}

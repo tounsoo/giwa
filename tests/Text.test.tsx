@@ -29,6 +29,7 @@ describe("Text", () => {
       "giwa-text--title",
     );
     expect(screen.getByText("Body").tagName).toBe("P");
+    expect(screen.getByText("Body")).toHaveClass("giwa-text--body");
     expect(screen.getByText("Label").tagName).toBe("SPAN");
     expect(screen.getByText("Caption")).toHaveClass("giwa-text--caption");
 

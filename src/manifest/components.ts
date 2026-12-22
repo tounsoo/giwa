@@ -40,7 +40,7 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
         type: "GiwaThemeOverrides",
         required: false,
         description:
-          "Typed color, fontFamily, dimension, number, and fontWeight token overrides checked via THEME_OVERRIDE_TYPES.",
+          "Typed color, fontFamily, dimension, number, fontWeight, and shadow token overrides checked via THEME_OVERRIDE_TYPES.",
       },
       {
         name: "strings",

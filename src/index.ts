@@ -72,7 +72,10 @@ export {
   type ThemeColorValue,
   type ThemeDimensionValue,
   type ThemeFontFamilyValue,
+  type ThemeLengthValue,
   type ThemeOverride,
+  type ThemeShadowLayer,
+  type ThemeShadowValue,
 } from "./providers/GiwaProvider";
 export {
   resetDeprecationWarnings,
