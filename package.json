@@ -87,7 +87,7 @@
     "docs:check": "pnpm run pack:lib && node dist/cli.mjs lint apps/docs/src && pnpm --filter @tounsoo/giwa-docs lint && pnpm --filter @tounsoo/giwa-docs typecheck && pnpm --filter @tounsoo/giwa-docs test"
   },
   "dependencies": {
-    "@tounsoo/todae": "0.13.0",
+    "@tounsoo/todae": "0.13.1",
     "oxc-parser": "^0.162.0",
     "postcss": "^8.5.34"
   },

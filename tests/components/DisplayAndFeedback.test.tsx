@@ -116,7 +116,9 @@ describe("IconButton, StatusBadge, EmptyState, Toaster", () => {
       });
     });
 
-    expect(screen.getByRole("region", { name: "Notifications" })).toBeInTheDocument();
+    const enRegion = screen.getByRole("region", { name: "Notifications" });
+    expect(enRegion).toBeInTheDocument();
+    expect(enRegion).toHaveAttribute("data-swipe-axis", "y");
     expect(await screen.findByText("Changes saved")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Undo" }));
     expect(onUndo).toHaveBeenCalledTimes(1);
@@ -126,7 +128,7 @@ describe("IconButton, StatusBadge, EmptyState, Toaster", () => {
         <main>
           <p>Workspace</p>
         </main>
-        <Toaster toaster={toaster} />
+        <Toaster toaster={toaster} swipeDirection="end" />
       </GiwaProvider>,
     );
     act(() => {
@@ -135,8 +137,20 @@ describe("IconButton, StatusBadge, EmptyState, Toaster", () => {
         title: "저장 완료",
       });
     });
-    expect(screen.getByRole("region", { name: "알림" })).toBeInTheDocument();
+    const koRegion = screen.getByRole("region", { name: "알림" });
+    expect(koRegion).toBeInTheDocument();
+    expect(koRegion).toHaveAttribute("data-swipe-axis", "x");
     expect(await screen.findByText("저장 완료")).toBeInTheDocument();
+
+    rerender(
+      <GiwaProvider locale="ko">
+        <main>
+          <p>Workspace</p>
+        </main>
+        <Toaster toaster={toaster} swipeDirection="none" />
+      </GiwaProvider>,
+    );
+    expect(screen.getByRole("region", { name: "알림" })).not.toHaveAttribute("data-swipe-axis");
 
     const results = await axe.run(container);
     expect(results.violations).toHaveLength(0);

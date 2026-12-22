@@ -139,7 +139,7 @@ describe("giwa CLI", () => {
 
       writeFileSync(
         join(tmp, "package.json"),
-        JSON.stringify({ name: "good-app", dependencies: { "@tounsoo/todae": "0.13.0" } }),
+        JSON.stringify({ name: "good-app", dependencies: { "@tounsoo/todae": "0.13.1" } }),
       );
       writeFileSync(
         join(tmp, "src/main.tsx"),
@@ -155,7 +155,7 @@ describe("giwa CLI", () => {
 
       writeFileSync(
         join(tmp, "package.json"),
-        JSON.stringify({ name: "bad-app", dependencies: { "@tounsoo/todae": "^0.13.0" } }),
+        JSON.stringify({ name: "bad-app", dependencies: { "@tounsoo/todae": "^0.13.1" } }),
       );
       expect(runCli(["doctor", "--json"], tmp).status).toBe(1);
     } finally {

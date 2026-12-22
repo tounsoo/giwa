@@ -7,9 +7,12 @@ import {
   type ToastPlacement,
   type ToastRecord,
   type ToastRegionProps,
+  type ToastSwipeDirection,
 } from "@tounsoo/todae";
 import type { ReactNode } from "react";
 import { hasSlotContent } from "./slots";
+
+export type { ToastSwipeDirection };
 
 export interface GiwaToastFields {
   readonly icon?: ReactNode;

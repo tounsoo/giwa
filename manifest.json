@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "packageName": "@tounsoo/giwa",
   "version": "0.0.1",
-  "todaeVersion": "0.13.0",
+  "todaeVersion": "0.13.1",
   "exports": {
     ".": {
       "types": "./dist/index.d.mts",
@@ -827,6 +827,13 @@
           "description": "Toast stacking layout."
         },
         {
+          "name": "swipeDirection",
+          "type": "\"auto\" | \"down\" | \"up\" | \"start\" | \"end\" | \"none\"",
+          "required": false,
+          "defaultValue": "\"auto\"",
+          "description": "Pointer swipe-to-dismiss direction (`auto` follows `placement`; `none` disables swipe)."
+        },
+        {
           "name": "renderToast",
           "type": "(toast: GiwaToastRecord) => ReactNode",
           "required": false,
@@ -835,7 +842,8 @@
       ],
       "defaults": {
         "placement": "\"bottom-end\"",
-        "layout": "\"stack\""
+        "layout": "\"stack\"",
+        "swipeDirection": "\"auto\""
       },
       "slots": [
         {
@@ -5751,6 +5759,6 @@
       "label",
       "caption"
     ],
-    "totalTokens": 1484
+    "totalTokens": 1487
   }
 }

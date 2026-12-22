@@ -43,6 +43,7 @@ export {
   type GiwaToaster,
   type GiwaToastRecord,
   type ToasterProps,
+  type ToastSwipeDirection,
 } from "./components/Toaster";
 export {
   EN_LOCALE_BUNDLE,
