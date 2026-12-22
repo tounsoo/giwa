@@ -1,19 +1,24 @@
-import "@tounsoo/todae/test-setup";
-import { setMatchMedia } from "@tounsoo/todae/test-setup";
+import { resetMatchMedia, setMatchMedia } from "@tounsoo/todae/test-setup";
 import * as matchers from "@testing-library/jest-dom/matchers";
 import { cleanup } from "@testing-library/react";
 import { afterEach, expect } from "vite-plus/test";
 
 expect.extend(matchers);
 
+function applyDefaultMatchMedia(): void {
+  resetMatchMedia();
+  // Default to wide viewport so AppShell and ResponsiveSheet render desktop layout unless overridden.
+  setMatchMedia("(min-width: 48rem)", true);
+  setMatchMedia("(min-width: 768px)", true);
+  setMatchMedia("(min-width: 640px)", true);
+}
+
+applyDefaultMatchMedia();
+
 afterEach(() => {
   cleanup();
+  applyDefaultMatchMedia();
 });
-
-// Default to wide viewport so AppShell and ResponsiveSheet render desktop layout unless overridden.
-setMatchMedia("(min-width: 48rem)", true);
-setMatchMedia("(min-width: 768px)", true);
-setMatchMedia("(min-width: 640px)", true);
 
 if (typeof globalThis.ResizeObserver === "undefined") {
   globalThis.ResizeObserver = class ResizeObserver {

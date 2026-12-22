@@ -20,6 +20,7 @@ import {
   type ComboboxOption,
   CommandPalette,
   ConfirmDialog,
+  createGiwaToaster,
   DataList,
   DataTable,
   type Density,
@@ -67,6 +68,8 @@ import {
   type ThemeOverride,
   type ThemeShadowLayer,
   type ThemeShadowValue,
+  Toaster,
+  type ToastSwipeDirection,
   ToggleGroup,
   Tooltip,
   VisuallyHidden,
@@ -82,6 +85,7 @@ export function verifyExportedContractTypes(
   themeLength: ThemeLengthValue,
   themeShadowLayer: ThemeShadowLayer,
   themeShadow: ThemeShadowValue,
+  swipeDirection: ToastSwipeDirection,
 ): {
   appearance: Appearance;
   density: Density;
@@ -97,6 +101,7 @@ export function verifyExportedContractTypes(
   themeLength: ThemeLengthValue;
   themeShadowLayer: ThemeShadowLayer;
   themeShadow: ThemeShadowValue;
+  swipeDirection: ToastSwipeDirection;
 } {
   return {
     appearance: "light",
@@ -113,14 +118,18 @@ export function verifyExportedContractTypes(
     themeLength,
     themeShadowLayer,
     themeShadow,
+    swipeDirection,
   };
 }
 
 const icon = <span aria-hidden="true">*</span>;
 const dummyRef = createRef<HTMLElement>();
+const dummyToaster = createGiwaToaster();
 
 export function verifyBannedProps(): ReactElement[] {
   return [
+    // @ts-expect-error Toaster rejects unsupported swipeDirection values
+    <Toaster key="toast-swipe-invalid" toaster={dummyToaster} swipeDirection="diagonal" />,
     // @ts-expect-error IconButton requires aria-label
     <IconButton key="1" icon={icon} />,
     // @ts-expect-error IconButton disallows children

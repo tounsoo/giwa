@@ -86,11 +86,11 @@ describe("Docs views, accessibility, and PreviewFrame runtime", () => {
         <OverviewPageView
           stats={{
             version: "0.0.1",
-            todaeVersion: "0.13.0",
+            todaeVersion: "0.13.1",
             componentCount: 61,
             patternCount: 9,
             ruleCount: 8,
-            tokenCount: 1418,
+            tokenCount: 1487,
           }}
         />
         <ComponentBrowser
