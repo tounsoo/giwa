@@ -1,0 +1,8 @@
+.panel {
+  transition: opacity var(--giwa-motion-duration-fast) var(--giwa-motion-easing-exit);
+  animation-timing-function: ease-out;
+}
+
+.subtle {
+  transition-timing-function: ease-in-out;
+}

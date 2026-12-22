@@ -65,15 +65,15 @@ Rules marked **(Phase 1)** are active now. Rules marked **(Phase 2)** or **(Phas
 ## Motion
 
 - **(Phase 2) CSS-first motion engine with zero new runtime animation dependencies.**
-  Keep `@tounsoo/giwa` dependency-free on motion libraries; express curves, durations, and springs through CSS transitions, `@starting-style`, WAAPI where needed, and Todae's CSS `linear()` springs (`fallback: cubic-bezier`). Defer `motion/react`.
+  Keep `@tounsoo/giwa` dependency-free on motion libraries; express curves, durations, and springs through CSS transitions, `@starting-style`, WAAPI where needed, and Todae's CSS `linear()` springs (`@supports not` `cubic-bezier` fallback). Defer `motion/react`.
   <!-- 2026-12-11: Ben approved Q2 ("Go") — "CSS-first in core, with zero new runtime dependencies... Defer motion/react" -->
 
 - **(Phase 2) Replace all `ease-in` exit curves with `cubic-bezier(0.23, 1, 0.32, 1)` (`ease-out`) and retune the `"standard"` preset as Giwa's tactile default.**
-  Retune `"standard"` so subtle press feedback (`scale: 0.97`), directional overlay motion, and gentle `linear()` spring moments ship out of the box alongside `snappy`, `expressive`, and `calm`. UI controls stay `< 300ms`; exits run faster than enters; frequent actions (`CommandPalette`, warm tooltips, keyboard navigation) stay instant.
+  Core motion durations stay strictly `< 300ms` (`140 / 180 / 220 / 260 / 290ms`), exits run strictly faster than enters, `button.base.motion.press.scale` is `0.97`, `control.motion.extended.duration` is `140ms`, cold tooltips use a `0.25rem` directional entrance (`tooltip.motion.offset`), and `"standard"` pairs `[0.22, 1, 0.36, 1]` / `[0.23, 1, 0.32, 1]` with gentle `linear()` springs on `Dialog` and `Popover` (`snappy`, `expressive`, and `calm` all use ease-out exits as well). Frequent actions (`CommandPalette`, warm tooltips, keyboard navigation) stay instant.
   <!-- 2026-12-11: Ben approved Q2 & Q4 ("Go") -->
 
-- **(Phase 2) Ban `transition: all` and raw `ease-in` curves in `giwa lint` and Giwa CSS, and soften under `prefers-reduced-motion: reduce`.**
-  Reduced motion removes transforms, slides, and spring overshoot while preserving brief opacity/color fades (`~180–200ms ease`).
+- **(Phase 2) Ban `transition: all` (`giwa/no-transition-all`) and raw `ease-in` (`giwa/no-ease-in`) in `giwa lint` and Giwa CSS, and soften under `prefers-reduced-motion: reduce`.**
+  Reduced motion removes transforms, slides, and spring overshoot (via Todae's automatic spring fallback + overlay offset zeroing) while preserving brief opacity/color fades (`--giwa-motion-duration-reduced: 180ms`, `ease`).
   <!-- 2026-12-11: Ben approved Q2 & Q4 ("Go") -->
 
 ## Interaction

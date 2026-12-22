@@ -37,6 +37,10 @@ const BIOME_UNSUPPORTED_REASONS: Partial<Record<GiwaRuleId, string>> = {
     "Biome GritQL plugins cannot perform CSS var() fallback & hairline property masking; run giwa lint.",
   "giwa/no-raw-color":
     "Biome GritQL plugins cannot perform CSS var() and url() masking; run giwa lint.",
+  "giwa/no-transition-all":
+    "Biome GritQL plugins cannot parse CSS transition shorthand lists cleanly; run giwa lint.",
+  "giwa/no-ease-in":
+    "Biome GritQL plugins cannot parse CSS timing-function values with var() masking; run giwa lint.",
 };
 
 export const BIOME_CAPABILITIES: AdapterCapabilities = {

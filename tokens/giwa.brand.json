@@ -132,5 +132,46 @@
         "$value": { "value": 0.01, "unit": "em" }
       }
     }
+  },
+  "motion": {
+    "duration": {
+      "fast": {
+        "$description": "Fast UI control and exit duration (140ms).",
+        "$type": "duration",
+        "$value": { "value": 140, "unit": "ms" }
+      },
+      "normal": {
+        "$description": "Standard reveal and medium exit duration (180ms).",
+        "$type": "duration",
+        "$value": { "value": 180, "unit": "ms" }
+      },
+      "moderate": {
+        "$description": "Popover, toast, and notice enter duration (220ms).",
+        "$type": "duration",
+        "$value": { "value": 220, "unit": "ms" }
+      },
+      "slow": {
+        "$description": "Dialog and drawer enter duration (260ms).",
+        "$type": "duration",
+        "$value": { "value": 260, "unit": "ms" }
+      },
+      "slower": {
+        "$description": "Maximum expressive or calm overlay duration, strictly under 300ms (290ms).",
+        "$type": "duration",
+        "$value": { "value": 290, "unit": "ms" }
+      }
+    },
+    "easing": {
+      "enter": {
+        "$description": "Crisp ease-out enter curve for responsive tactile UI entrances.",
+        "$type": "cubicBezier",
+        "$value": [0.22, 1, 0.36, 1]
+      },
+      "exit": {
+        "$description": "Ease-out exit curve replacing ease-in so dismissing overlays feels immediate rather than sluggish.",
+        "$type": "cubicBezier",
+        "$value": [0.23, 1, 0.32, 1]
+      }
+    }
   }
 }

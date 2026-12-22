@@ -1,0 +1,15 @@
+{
+  "button": {
+    "base": {
+      "motion": {
+        "press": {
+          "scale": {
+            "$description": "Tactile button press scale (0.97) with zero layout shift; disabled automatically under prefers-reduced-motion.",
+            "$type": "number",
+            "$value": 0.97
+          }
+        }
+      }
+    }
+  }
+}

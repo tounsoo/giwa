@@ -6,7 +6,9 @@ export type GiwaRuleId =
   | "giwa/no-deprecated-api"
   | "giwa/no-raw-spacing"
   | "giwa/no-raw-color"
-  | "giwa/no-important";
+  | "giwa/no-important"
+  | "giwa/no-transition-all"
+  | "giwa/no-ease-in";
 
 export type RuleTarget = "ts" | "css";
 

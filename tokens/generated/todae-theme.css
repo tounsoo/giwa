@@ -22,6 +22,13 @@
   --todae-font-letter-spacing-display: -0.025em;
   --todae-font-letter-spacing-headline: -0.02em;
   --todae-font-letter-spacing-title: -0.01em;
+  --todae-motion-duration-fast: 140ms;
+  --todae-motion-duration-moderate: 220ms;
+  --todae-motion-duration-normal: 180ms;
+  --todae-motion-duration-slow: 260ms;
+  --todae-motion-duration-slower: 290ms;
+  --todae-motion-easing-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --todae-motion-easing-exit: cubic-bezier(0.23, 1, 0.32, 1);
   --todae-radius-lg: 1rem;
   --todae-radius-md: 0.625rem;
   --todae-radius-sm: 0.375rem;
@@ -92,10 +99,148 @@
   }
 }
 
+[data-motion="standard"] {
+  --_todae-alert-motion-easing-enter: var(--todae-motion-easing-enter);
+  --_todae-coachmark-motion-easing-enter: var(--todae-motion-easing-enter);
+  --_todae-coachmark-motion-easing-exit: var(--todae-motion-easing-exit);
+  --_todae-conversation-motion-easing-enter: var(--todae-motion-easing-enter);
+  --_todae-conversation-motion-easing-exit: var(--todae-motion-easing-exit);
+  --_todae-dialog-motion-easing-enter: linear(0, 0.128, 0.372, 0.625, 0.824, 0.952, 1.015, 1.028, 1.022, 1.011, 1.003, 0.999, 0.998, 0.999, 1);
+  --_todae-dialog-motion-easing-exit: var(--todae-motion-easing-exit);
+  --_todae-dialog-motion-offset: 0.5rem;
+  --_todae-disclosure-motion-easing-enter: var(--todae-motion-easing-enter);
+  --_todae-disclosure-motion-easing-exit: var(--todae-motion-easing-exit);
+  --_todae-drawer-motion-easing-enter: var(--todae-motion-easing-enter);
+  --_todae-drawer-motion-easing-exit: var(--todae-motion-easing-exit);
+  --_todae-drilldown-motion-easing-enter: var(--todae-motion-easing-enter);
+  --_todae-drilldown-motion-easing-exit: var(--todae-motion-easing-exit);
+  --_todae-field-error-motion-easing-enter: var(--todae-motion-easing-enter);
+  --_todae-message-actions-motion-easing-enter: var(--todae-motion-easing-enter);
+  --_todae-message-actions-motion-easing-exit: var(--todae-motion-easing-exit);
+  --_todae-motion-notice-duration-enter: var(--todae-motion-duration-moderate);
+  --_todae-motion-notice-duration-exit: var(--todae-motion-duration-fast);
+  --_todae-motion-panel-duration-enter: var(--todae-motion-duration-slow);
+  --_todae-motion-panel-duration-exit: var(--todae-motion-duration-normal);
+  --_todae-motion-popup-duration-enter: var(--todae-motion-duration-moderate);
+  --_todae-motion-popup-duration-exit: var(--todae-motion-duration-fast);
+  --_todae-motion-reveal-duration-enter: var(--todae-motion-duration-normal);
+  --_todae-motion-reveal-duration-exit: var(--todae-motion-duration-fast);
+  --_todae-motion-window-duration-enter: var(--todae-motion-duration-slow);
+  --_todae-motion-window-duration-exit: var(--todae-motion-duration-normal);
+  --_todae-nav-motion-easing-enter: var(--todae-motion-easing-enter);
+  --_todae-nav-motion-easing-exit: var(--todae-motion-easing-exit);
+  --_todae-popover-motion-easing-enter: linear(0, 0.128, 0.372, 0.625, 0.824, 0.952, 1.015, 1.028, 1.022, 1.011, 1.003, 0.999, 0.998, 0.999, 1);
+  --_todae-popover-motion-easing-exit: var(--todae-motion-easing-exit);
+  --_todae-popover-motion-scale: 0.96;
+  --_todae-sheet-motion-easing-enter: var(--todae-motion-easing-enter);
+  --_todae-sheet-motion-easing-exit: var(--todae-motion-easing-exit);
+  --_todae-toast-motion-easing-enter: var(--todae-motion-easing-enter);
+  --_todae-toast-motion-easing-exit: var(--todae-motion-easing-exit);
+  --_todae-tooltip-motion-easing-enter: var(--todae-motion-easing-enter);
+  --_todae-tree-motion-easing-enter: var(--todae-motion-easing-enter);
+  --_todae-tree-motion-easing-exit: var(--todae-motion-easing-exit);
+}
+
+@supports not (transition-timing-function: linear(0, 1)) {
+  [data-motion="standard"] {
+    --_todae-dialog-motion-easing-enter: cubic-bezier(0.22, 1, 0.36, 1);
+    --_todae-popover-motion-easing-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-motion="standard"] {
+    --_todae-dialog-motion-easing-enter: var(--todae-motion-easing-enter);
+    --_todae-popover-motion-easing-enter: var(--todae-motion-easing-enter);
+  }
+}
+
+[data-motion="calm"] {
+  --_todae-alert-motion-easing-enter: cubic-bezier(0.33, 1, 0.68, 1);
+  --_todae-coachmark-motion-easing-enter: cubic-bezier(0.33, 1, 0.68, 1);
+  --_todae-coachmark-motion-easing-exit: var(--todae-motion-easing-exit);
+  --_todae-conversation-motion-easing-enter: cubic-bezier(0.33, 1, 0.68, 1);
+  --_todae-conversation-motion-easing-exit: var(--todae-motion-easing-exit);
+  --_todae-dialog-motion-easing-enter: cubic-bezier(0.33, 1, 0.68, 1);
+  --_todae-dialog-motion-easing-exit: var(--todae-motion-easing-exit);
+  --_todae-dialog-motion-offset: 0.375rem;
+  --_todae-disclosure-motion-easing-enter: cubic-bezier(0.33, 1, 0.68, 1);
+  --_todae-disclosure-motion-easing-exit: var(--todae-motion-easing-exit);
+  --_todae-drawer-motion-easing-enter: cubic-bezier(0.33, 1, 0.68, 1);
+  --_todae-drawer-motion-easing-exit: var(--todae-motion-easing-exit);
+  --_todae-drilldown-motion-easing-enter: cubic-bezier(0.33, 1, 0.68, 1);
+  --_todae-drilldown-motion-easing-exit: var(--todae-motion-easing-exit);
+  --_todae-field-error-motion-easing-enter: cubic-bezier(0.33, 1, 0.68, 1);
+  --_todae-message-actions-motion-easing-enter: cubic-bezier(0.33, 1, 0.68, 1);
+  --_todae-message-actions-motion-easing-exit: var(--todae-motion-easing-exit);
+  --_todae-motion-notice-duration-enter: var(--todae-motion-duration-moderate);
+  --_todae-motion-notice-duration-exit: var(--todae-motion-duration-normal);
+  --_todae-motion-panel-duration-enter: var(--todae-motion-duration-slower);
+  --_todae-motion-panel-duration-exit: var(--todae-motion-duration-slow);
+  --_todae-motion-popup-duration-enter: var(--todae-motion-duration-slow);
+  --_todae-motion-popup-duration-exit: var(--todae-motion-duration-moderate);
+  --_todae-motion-reveal-duration-enter: var(--todae-motion-duration-moderate);
+  --_todae-motion-reveal-duration-exit: var(--todae-motion-duration-normal);
+  --_todae-motion-window-duration-enter: var(--todae-motion-duration-slower);
+  --_todae-motion-window-duration-exit: var(--todae-motion-duration-slow);
+  --_todae-nav-motion-easing-enter: cubic-bezier(0.33, 1, 0.68, 1);
+  --_todae-nav-motion-easing-exit: var(--todae-motion-easing-exit);
+  --_todae-popover-motion-easing-enter: cubic-bezier(0.33, 1, 0.68, 1);
+  --_todae-popover-motion-easing-exit: var(--todae-motion-easing-exit);
+  --_todae-popover-motion-scale: 0.98;
+  --_todae-sheet-motion-easing-enter: cubic-bezier(0.33, 1, 0.68, 1);
+  --_todae-sheet-motion-easing-exit: var(--todae-motion-easing-exit);
+  --_todae-toast-motion-easing-enter: cubic-bezier(0.33, 1, 0.68, 1);
+  --_todae-toast-motion-easing-exit: var(--todae-motion-easing-exit);
+  --_todae-tooltip-motion-easing-enter: cubic-bezier(0.33, 1, 0.68, 1);
+  --_todae-tree-motion-easing-enter: cubic-bezier(0.33, 1, 0.68, 1);
+  --_todae-tree-motion-easing-exit: var(--todae-motion-easing-exit);
+}
+
 :root:not([data-appearance]):not([data-density]):not([data-motion]),
 [data-appearance],
 [data-density],
 [data-motion] {
+  --todae-alert-motion-easing-enter: var(--_todae-alert-motion-easing-enter, var(--todae-motion-easing-enter));
+  --todae-coachmark-motion-easing-enter: var(--_todae-coachmark-motion-easing-enter, var(--todae-motion-easing-enter));
+  --todae-coachmark-motion-easing-exit: var(--_todae-coachmark-motion-easing-exit, var(--todae-motion-easing-exit));
+  --todae-conversation-motion-easing-enter: var(--_todae-conversation-motion-easing-enter, var(--todae-motion-easing-enter));
+  --todae-conversation-motion-easing-exit: var(--_todae-conversation-motion-easing-exit, var(--todae-motion-easing-exit));
+  --todae-dialog-motion-easing-enter: var(--_todae-dialog-motion-easing-enter, linear(0, 0.128, 0.372, 0.625, 0.824, 0.952, 1.015, 1.028, 1.022, 1.011, 1.003, 0.999, 0.998, 0.999, 1));
+  --todae-dialog-motion-easing-exit: var(--_todae-dialog-motion-easing-exit, var(--todae-motion-easing-exit));
+  --todae-dialog-motion-offset: var(--_todae-dialog-motion-offset, 0.5rem);
+  --todae-disclosure-motion-easing-enter: var(--_todae-disclosure-motion-easing-enter, var(--todae-motion-easing-enter));
+  --todae-disclosure-motion-easing-exit: var(--_todae-disclosure-motion-easing-exit, var(--todae-motion-easing-exit));
+  --todae-drawer-motion-easing-enter: var(--_todae-drawer-motion-easing-enter, var(--todae-motion-easing-enter));
+  --todae-drawer-motion-easing-exit: var(--_todae-drawer-motion-easing-exit, var(--todae-motion-easing-exit));
+  --todae-drilldown-motion-easing-enter: var(--_todae-drilldown-motion-easing-enter, var(--todae-motion-easing-enter));
+  --todae-drilldown-motion-easing-exit: var(--_todae-drilldown-motion-easing-exit, var(--todae-motion-easing-exit));
+  --todae-field-error-motion-easing-enter: var(--_todae-field-error-motion-easing-enter, var(--todae-motion-easing-enter));
+  --todae-message-actions-motion-easing-enter: var(--_todae-message-actions-motion-easing-enter, var(--todae-motion-easing-enter));
+  --todae-message-actions-motion-easing-exit: var(--_todae-message-actions-motion-easing-exit, var(--todae-motion-easing-exit));
+  --todae-motion-notice-duration-enter: var(--_todae-motion-notice-duration-enter, var(--todae-motion-duration-moderate));
+  --todae-motion-notice-duration-exit: var(--_todae-motion-notice-duration-exit, var(--todae-motion-duration-fast));
+  --todae-motion-panel-duration-enter: var(--_todae-motion-panel-duration-enter, var(--todae-motion-duration-slow));
+  --todae-motion-panel-duration-exit: var(--_todae-motion-panel-duration-exit, var(--todae-motion-duration-normal));
+  --todae-motion-popup-duration-enter: var(--_todae-motion-popup-duration-enter, var(--todae-motion-duration-moderate));
+  --todae-motion-popup-duration-exit: var(--_todae-motion-popup-duration-exit, var(--todae-motion-duration-fast));
+  --todae-motion-reveal-duration-enter: var(--_todae-motion-reveal-duration-enter, var(--todae-motion-duration-normal));
+  --todae-motion-reveal-duration-exit: var(--_todae-motion-reveal-duration-exit, var(--todae-motion-duration-fast));
+  --todae-motion-window-duration-enter: var(--_todae-motion-window-duration-enter, var(--todae-motion-duration-slow));
+  --todae-motion-window-duration-exit: var(--_todae-motion-window-duration-exit, var(--todae-motion-duration-normal));
+  --todae-nav-motion-easing-enter: var(--_todae-nav-motion-easing-enter, var(--todae-motion-easing-enter));
+  --todae-nav-motion-easing-exit: var(--_todae-nav-motion-easing-exit, var(--todae-motion-easing-exit));
+  --todae-popover-motion-easing-enter: var(--_todae-popover-motion-easing-enter, linear(0, 0.128, 0.372, 0.625, 0.824, 0.952, 1.015, 1.028, 1.022, 1.011, 1.003, 0.999, 0.998, 0.999, 1));
+  --todae-popover-motion-easing-exit: var(--_todae-popover-motion-easing-exit, var(--todae-motion-easing-exit));
+  --todae-popover-motion-scale: var(--_todae-popover-motion-scale, 0.96);
+  --todae-sheet-motion-easing-enter: var(--_todae-sheet-motion-easing-enter, var(--todae-motion-easing-enter));
+  --todae-sheet-motion-easing-exit: var(--_todae-sheet-motion-easing-exit, var(--todae-motion-easing-exit));
+  --todae-toast-motion-easing-enter: var(--_todae-toast-motion-easing-enter, var(--todae-motion-easing-enter));
+  --todae-toast-motion-easing-exit: var(--_todae-toast-motion-easing-exit, var(--todae-motion-easing-exit));
+  --todae-tooltip-motion-easing-enter: var(--_todae-tooltip-motion-easing-enter, var(--todae-motion-easing-enter));
+  --todae-tree-motion-easing-enter: var(--_todae-tree-motion-easing-enter, var(--todae-motion-easing-enter));
+  --todae-tree-motion-easing-exit: var(--_todae-tree-motion-easing-exit, var(--todae-motion-easing-exit));
+  --todae-button-base-motion-press-scale: var(--_todae-button-base-motion-press-scale, 0.97);
   --todae-button-primary-shadow: var(--_todae-button-primary-shadow, var(--todae-shadow-control));
   --todae-button-secondary-bg-default: var(--_todae-button-secondary-bg-default, var(--todae-color-bg-elevated));
   --todae-button-secondary-bg-focus: var(--_todae-button-secondary-bg-focus, var(--todae-color-bg-elevated));
@@ -118,6 +263,10 @@
   --todae-toast-shadow: var(--_todae-toast-shadow, var(--todae-shadow-floating));
   --todae-tooltip-border: var(--_todae-tooltip-border, var(--todae-color-bg-transparent));
   --todae-tooltip-shadow: var(--_todae-tooltip-shadow, var(--todae-shadow-floating));
+  --todae-control-motion-duration: var(--_todae-control-motion-duration, var(--todae-motion-duration-fast));
+  --todae-control-motion-easing: var(--_todae-control-motion-easing, var(--todae-motion-easing-enter));
+  --todae-control-motion-extended-duration: var(--_todae-control-motion-extended-duration, var(--todae-motion-duration-fast));
+  --todae-tooltip-motion-offset: var(--_todae-tooltip-motion-offset, 0.25rem);
   --giwa-brand-accent: var(--_giwa-brand-accent, var(--_todae-giwa-brand-accent, var(--todae-color-accent-default)));
   --giwa-brand-font-mono: var(--_giwa-brand-font-mono, var(--_todae-giwa-brand-font-mono, var(--todae-font-family-mono)));
   --giwa-brand-font-sans: var(--_giwa-brand-font-sans, var(--_todae-giwa-brand-font-sans, var(--todae-font-family-sans)));
@@ -129,6 +278,13 @@
   --giwa-layout-page: var(--_giwa-layout-page, var(--_todae-giwa-layout-page, var(--todae-space-8)));
   --giwa-layout-section: var(--_giwa-layout-section, var(--_todae-giwa-layout-section, var(--todae-space-6)));
   --giwa-layout-tight: var(--_giwa-layout-tight, var(--_todae-giwa-layout-tight, var(--todae-space-1)));
+  --giwa-motion-duration-fast: var(--_giwa-motion-duration-fast, var(--_todae-giwa-motion-duration-fast, var(--todae-motion-duration-fast)));
+  --giwa-motion-duration-moderate: var(--_giwa-motion-duration-moderate, var(--_todae-giwa-motion-duration-moderate, var(--todae-motion-duration-moderate)));
+  --giwa-motion-duration-normal: var(--_giwa-motion-duration-normal, var(--_todae-giwa-motion-duration-normal, var(--todae-motion-duration-normal)));
+  --giwa-motion-duration-reduced: var(--_giwa-motion-duration-reduced, var(--_todae-giwa-motion-duration-reduced, 180ms));
+  --giwa-motion-easing-enter: var(--_giwa-motion-easing-enter, var(--_todae-giwa-motion-easing-enter, var(--todae-motion-easing-enter)));
+  --giwa-motion-easing-exit: var(--_giwa-motion-easing-exit, var(--_todae-giwa-motion-easing-exit, var(--todae-motion-easing-exit)));
+  --giwa-motion-press-scale: var(--_giwa-motion-press-scale, var(--_todae-giwa-motion-press-scale, var(--todae-button-base-motion-press-scale)));
   --giwa-radius-full: var(--_giwa-radius-full, var(--_todae-giwa-radius-full, var(--todae-radius-full)));
   --giwa-radius-lg: var(--_giwa-radius-lg, var(--_todae-giwa-radius-lg, var(--todae-radius-lg)));
   --giwa-radius-md: var(--_giwa-radius-md, var(--_todae-giwa-radius-md, var(--todae-radius-md)));
@@ -160,5 +316,34 @@
   --giwa-type-title-size: var(--_giwa-type-title-size, var(--_todae-giwa-type-title-size, var(--todae-font-size-4)));
   --giwa-type-title-tracking: var(--_giwa-type-title-tracking, var(--_todae-giwa-type-title-tracking, var(--todae-font-letter-spacing-title)));
   --giwa-type-title-weight: var(--_giwa-type-title-weight, var(--_todae-giwa-type-title-weight, var(--todae-font-weight-medium)));
+}
+
+@supports not (transition-timing-function: linear(0, 1)) {
+  :root:not([data-appearance]):not([data-density]):not([data-motion]),
+  [data-appearance],
+  [data-density],
+  [data-motion] {
+    --todae-dialog-motion-easing-enter: var(--_todae-dialog-motion-easing-enter, cubic-bezier(0.22, 1, 0.36, 1));
+    --todae-popover-motion-easing-enter: var(--_todae-popover-motion-easing-enter, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-appearance]):not([data-density]):not([data-motion]),
+  [data-appearance],
+  [data-density],
+  [data-motion] {
+    --todae-dialog-motion-easing-enter: var(--_todae-dialog-motion-easing-enter, var(--todae-motion-easing-enter));
+    --todae-popover-motion-easing-enter: var(--_todae-popover-motion-easing-enter, var(--todae-motion-easing-enter));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-appearance]):not([data-density]):not([data-motion]),
+  [data-appearance],
+  [data-density],
+  [data-motion] {
+    --_todae--spring-reduced: var(--todae-motion-easing-enter);
+  }
 }
 }

@@ -1027,7 +1027,7 @@
       "path": "motion.duration.fast",
       "type": "duration",
       "cssVar": "--todae-motion-duration-fast",
-      "cssValue": "160ms",
+      "cssValue": "140ms",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1035,13 +1035,13 @@
         "kind": "set",
         "name": "core"
       },
-      "description": null
+      "description": "Fast UI control and exit duration (140ms)."
     },
     {
       "path": "motion.duration.moderate",
       "type": "duration",
       "cssVar": "--todae-motion-duration-moderate",
-      "cssValue": "240ms",
+      "cssValue": "220ms",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1049,13 +1049,13 @@
         "kind": "set",
         "name": "core"
       },
-      "description": null
+      "description": "Popover, toast, and notice enter duration (220ms)."
     },
     {
       "path": "motion.duration.normal",
       "type": "duration",
       "cssVar": "--todae-motion-duration-normal",
-      "cssValue": "200ms",
+      "cssValue": "180ms",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1063,13 +1063,13 @@
         "kind": "set",
         "name": "core"
       },
-      "description": null
+      "description": "Standard reveal and medium exit duration (180ms)."
     },
     {
       "path": "motion.duration.slow",
       "type": "duration",
       "cssVar": "--todae-motion-duration-slow",
-      "cssValue": "280ms",
+      "cssValue": "260ms",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1077,13 +1077,13 @@
         "kind": "set",
         "name": "core"
       },
-      "description": null
+      "description": "Dialog and drawer enter duration (260ms)."
     },
     {
       "path": "motion.duration.slower",
       "type": "duration",
       "cssVar": "--todae-motion-duration-slower",
-      "cssValue": "300ms",
+      "cssValue": "290ms",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1091,13 +1091,13 @@
         "kind": "set",
         "name": "core"
       },
-      "description": null
+      "description": "Maximum expressive or calm overlay duration, strictly under 300ms (290ms)."
     },
     {
       "path": "motion.easing.enter",
       "type": "cubicBezier",
       "cssVar": "--todae-motion-easing-enter",
-      "cssValue": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+      "cssValue": "cubic-bezier(0.22, 1, 0.36, 1)",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1105,13 +1105,13 @@
         "kind": "set",
         "name": "core"
       },
-      "description": null
+      "description": "Crisp ease-out enter curve for responsive tactile UI entrances."
     },
     {
       "path": "motion.easing.exit",
       "type": "cubicBezier",
       "cssVar": "--todae-motion-easing-exit",
-      "cssValue": "cubic-bezier(0.4, 0, 1, 1)",
+      "cssValue": "cubic-bezier(0.23, 1, 0.32, 1)",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1119,7 +1119,7 @@
         "kind": "set",
         "name": "core"
       },
-      "description": null
+      "description": "Ease-out exit curve replacing ease-in so dismissing overlays feels immediate rather than sluggish."
     },
     {
       "path": "opacity.8",
@@ -4357,10 +4357,10 @@
     },
     {
       "path": "dialog.motion.easing.enter",
-      "type": "cubicBezier",
+      "type": "linearEasing",
       "cssVar": "--todae-dialog-motion-easing-enter",
-      "cssValue": "var(--todae-motion-easing-enter)",
-      "ref": "motion.easing.enter",
+      "cssValue": "linear(0, 0.128, 0.372, 0.625, 0.824, 0.952, 1.015, 1.028, 1.022, 1.011, 1.003, 0.999, 0.998, 0.999, 1)",
+      "ref": null,
       "layer": "motion",
       "context": "standard",
       "entry": {
@@ -4527,8 +4527,8 @@
       "path": "motion.notice.duration.enter",
       "type": "duration",
       "cssVar": "--todae-motion-notice-duration-enter",
-      "cssValue": "var(--todae-motion-duration-normal)",
-      "ref": "motion.duration.normal",
+      "cssValue": "var(--todae-motion-duration-moderate)",
+      "ref": "motion.duration.moderate",
       "layer": "motion",
       "context": "standard",
       "entry": {
@@ -4569,8 +4569,8 @@
       "path": "motion.panel.duration.exit",
       "type": "duration",
       "cssVar": "--todae-motion-panel-duration-exit",
-      "cssValue": "var(--todae-motion-duration-moderate)",
-      "ref": "motion.duration.moderate",
+      "cssValue": "var(--todae-motion-duration-normal)",
+      "ref": "motion.duration.normal",
       "layer": "motion",
       "context": "standard",
       "entry": {
@@ -4597,8 +4597,8 @@
       "path": "motion.popup.duration.exit",
       "type": "duration",
       "cssVar": "--todae-motion-popup-duration-exit",
-      "cssValue": "var(--todae-motion-duration-normal)",
-      "ref": "motion.duration.normal",
+      "cssValue": "var(--todae-motion-duration-fast)",
+      "ref": "motion.duration.fast",
       "layer": "motion",
       "context": "standard",
       "entry": {
@@ -4625,8 +4625,8 @@
       "path": "motion.reveal.duration.exit",
       "type": "duration",
       "cssVar": "--todae-motion-reveal-duration-exit",
-      "cssValue": "var(--todae-motion-duration-normal)",
-      "ref": "motion.duration.normal",
+      "cssValue": "var(--todae-motion-duration-fast)",
+      "ref": "motion.duration.fast",
       "layer": "motion",
       "context": "standard",
       "entry": {
@@ -4693,10 +4693,10 @@
     },
     {
       "path": "popover.motion.easing.enter",
-      "type": "cubicBezier",
+      "type": "linearEasing",
       "cssVar": "--todae-popover-motion-easing-enter",
-      "cssValue": "var(--todae-motion-easing-enter)",
-      "ref": "motion.easing.enter",
+      "cssValue": "linear(0, 0.128, 0.372, 0.625, 0.824, 0.952, 1.015, 1.028, 1.022, 1.011, 1.003, 0.999, 0.998, 0.999, 1)",
+      "ref": null,
       "layer": "motion",
       "context": "standard",
       "entry": {
@@ -5955,8 +5955,8 @@
       "path": "coachmark.motion.easing.exit",
       "type": "cubicBezier",
       "cssVar": "--todae-coachmark-motion-easing-exit",
-      "cssValue": "cubic-bezier(0.32, 0, 0.67, 0)",
-      "ref": null,
+      "cssValue": "var(--todae-motion-easing-exit)",
+      "ref": "motion.easing.exit",
       "layer": "motion",
       "context": "calm",
       "entry": {
@@ -5983,8 +5983,8 @@
       "path": "conversation.motion.easing.exit",
       "type": "cubicBezier",
       "cssVar": "--todae-conversation-motion-easing-exit",
-      "cssValue": "cubic-bezier(0.32, 0, 0.67, 0)",
-      "ref": null,
+      "cssValue": "var(--todae-motion-easing-exit)",
+      "ref": "motion.easing.exit",
       "layer": "motion",
       "context": "calm",
       "entry": {
@@ -6011,8 +6011,8 @@
       "path": "dialog.motion.easing.exit",
       "type": "cubicBezier",
       "cssVar": "--todae-dialog-motion-easing-exit",
-      "cssValue": "cubic-bezier(0.32, 0, 0.67, 0)",
-      "ref": null,
+      "cssValue": "var(--todae-motion-easing-exit)",
+      "ref": "motion.easing.exit",
       "layer": "motion",
       "context": "calm",
       "entry": {
@@ -6025,7 +6025,7 @@
       "path": "dialog.motion.offset",
       "type": "dimension",
       "cssVar": "--todae-dialog-motion-offset",
-      "cssValue": "0.5rem",
+      "cssValue": "0.375rem",
       "ref": null,
       "layer": "motion",
       "context": "calm",
@@ -6053,8 +6053,8 @@
       "path": "disclosure.motion.easing.exit",
       "type": "cubicBezier",
       "cssVar": "--todae-disclosure-motion-easing-exit",
-      "cssValue": "cubic-bezier(0.32, 0, 0.67, 0)",
-      "ref": null,
+      "cssValue": "var(--todae-motion-easing-exit)",
+      "ref": "motion.easing.exit",
       "layer": "motion",
       "context": "calm",
       "entry": {
@@ -6081,8 +6081,8 @@
       "path": "drawer.motion.easing.exit",
       "type": "cubicBezier",
       "cssVar": "--todae-drawer-motion-easing-exit",
-      "cssValue": "cubic-bezier(0.32, 0, 0.67, 0)",
-      "ref": null,
+      "cssValue": "var(--todae-motion-easing-exit)",
+      "ref": "motion.easing.exit",
       "layer": "motion",
       "context": "calm",
       "entry": {
@@ -6109,8 +6109,8 @@
       "path": "drilldown.motion.easing.exit",
       "type": "cubicBezier",
       "cssVar": "--todae-drilldown-motion-easing-exit",
-      "cssValue": "cubic-bezier(0.32, 0, 0.67, 0)",
-      "ref": null,
+      "cssValue": "var(--todae-motion-easing-exit)",
+      "ref": "motion.easing.exit",
       "layer": "motion",
       "context": "calm",
       "entry": {
@@ -6151,8 +6151,8 @@
       "path": "message.actions.motion.easing.exit",
       "type": "cubicBezier",
       "cssVar": "--todae-message-actions-motion-easing-exit",
-      "cssValue": "cubic-bezier(0.32, 0, 0.67, 0)",
-      "ref": null,
+      "cssValue": "var(--todae-motion-easing-exit)",
+      "ref": "motion.easing.exit",
       "layer": "motion",
       "context": "calm",
       "entry": {
@@ -6319,8 +6319,8 @@
       "path": "nav.motion.easing.exit",
       "type": "cubicBezier",
       "cssVar": "--todae-nav-motion-easing-exit",
-      "cssValue": "cubic-bezier(0.32, 0, 0.67, 0)",
-      "ref": null,
+      "cssValue": "var(--todae-motion-easing-exit)",
+      "ref": "motion.easing.exit",
       "layer": "motion",
       "context": "calm",
       "entry": {
@@ -6347,8 +6347,8 @@
       "path": "popover.motion.easing.exit",
       "type": "cubicBezier",
       "cssVar": "--todae-popover-motion-easing-exit",
-      "cssValue": "cubic-bezier(0.32, 0, 0.67, 0)",
-      "ref": null,
+      "cssValue": "var(--todae-motion-easing-exit)",
+      "ref": "motion.easing.exit",
       "layer": "motion",
       "context": "calm",
       "entry": {
@@ -6361,7 +6361,7 @@
       "path": "popover.motion.scale",
       "type": "number",
       "cssVar": "--todae-popover-motion-scale",
-      "cssValue": "0.96",
+      "cssValue": "0.98",
       "ref": null,
       "layer": "motion",
       "context": "calm",
@@ -6389,8 +6389,8 @@
       "path": "sheet.motion.easing.exit",
       "type": "cubicBezier",
       "cssVar": "--todae-sheet-motion-easing-exit",
-      "cssValue": "cubic-bezier(0.32, 0, 0.67, 0)",
-      "ref": null,
+      "cssValue": "var(--todae-motion-easing-exit)",
+      "ref": "motion.easing.exit",
       "layer": "motion",
       "context": "calm",
       "entry": {
@@ -6417,8 +6417,8 @@
       "path": "toast.motion.easing.exit",
       "type": "cubicBezier",
       "cssVar": "--todae-toast-motion-easing-exit",
-      "cssValue": "cubic-bezier(0.32, 0, 0.67, 0)",
-      "ref": null,
+      "cssValue": "var(--todae-motion-easing-exit)",
+      "ref": "motion.easing.exit",
       "layer": "motion",
       "context": "calm",
       "entry": {
@@ -6459,8 +6459,8 @@
       "path": "tree.motion.easing.exit",
       "type": "cubicBezier",
       "cssVar": "--todae-tree-motion-easing-exit",
-      "cssValue": "cubic-bezier(0.32, 0, 0.67, 0)",
-      "ref": null,
+      "cssValue": "var(--todae-motion-easing-exit)",
+      "ref": "motion.easing.exit",
       "layer": "motion",
       "context": "calm",
       "entry": {
@@ -6613,7 +6613,7 @@
       "path": "button.base.motion.press.scale",
       "type": "number",
       "cssVar": "--todae-button-base-motion-press-scale",
-      "cssValue": "1",
+      "cssValue": "0.97",
       "ref": null,
       "layer": "contract",
       "context": null,
@@ -6621,7 +6621,7 @@
         "kind": "set",
         "name": "button"
       },
-      "description": "How far a button shrinks while it is pressed, by a transform, and grows back when it is let go, on control.motion. 1 keeps it still. It never scales under reduced motion, and it moves nothing around it."
+      "description": "Tactile button press scale (0.97) with zero layout shift; disabled automatically under prefers-reduced-motion."
     },
     {
       "path": "button.base.padding.x",
@@ -10301,7 +10301,7 @@
         "kind": "set",
         "name": "contract"
       },
-      "description": "How long a control's hover colors take to fade in and out."
+      "description": "Fast hover fade duration (140ms) for buttons, chips, links, and pagination."
     },
     {
       "path": "control.motion.easing",
@@ -10315,21 +10315,21 @@
         "kind": "set",
         "name": "contract"
       },
-      "description": "The curve of a control's hover fade."
+      "description": "Crisp ease-out hover fade curve shared across interactive controls."
     },
     {
       "path": "control.motion.extended.duration",
       "type": "duration",
       "cssVar": "--todae-control-motion-extended-duration",
-      "cssValue": "0ms",
-      "ref": null,
+      "cssValue": "var(--todae-motion-duration-fast)",
+      "ref": "motion.duration.fast",
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "How long the hover colors of Calendar, Contents, Field, Form's summary buttons, Mention, Nav, Splitter, Tabs and Tree take to fade in and out, on control.motion.easing. 0ms by default, so they change at once until a brand sets it."
+      "description": "Cohesive fast hover fade duration (140ms) for fields, nav links, tabs, tree rows, and calendar cells."
     },
     {
       "path": "overlay.scrim.bg",
@@ -11231,7 +11231,7 @@
       "path": "tooltip.motion.offset",
       "type": "dimension",
       "cssVar": "--todae-tooltip-motion-offset",
-      "cssValue": "0px",
+      "cssValue": "0.25rem",
       "ref": null,
       "layer": "contract",
       "context": null,
@@ -11239,7 +11239,7 @@
         "kind": "set",
         "name": "contract"
       },
-      "description": "How far toward its trigger a tip starts as it fades in cold, moved by layout. 0 keeps it in place, so it only fades."
+      "description": "Subtle directional travel (4px / 0.25rem) for cold tooltip entrances; warm tooltips remain instant."
     },
     {
       "path": "tooltip.offset",
@@ -20046,6 +20046,104 @@
         "name": "giwaLayout"
       },
       "description": "Tight layout gap between closely coupled elements such as badges or icon pairs."
+    },
+    {
+      "path": "giwa.motion.duration.fast",
+      "type": "duration",
+      "cssVar": "--giwa-motion-duration-fast",
+      "cssValue": "var(--todae-motion-duration-fast)",
+      "ref": "motion.duration.fast",
+      "layer": "contract",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "giwaMotion"
+      },
+      "description": "Fast hover, press, and exit transition duration (140ms)."
+    },
+    {
+      "path": "giwa.motion.duration.moderate",
+      "type": "duration",
+      "cssVar": "--giwa-motion-duration-moderate",
+      "cssValue": "var(--todae-motion-duration-moderate)",
+      "ref": "motion.duration.moderate",
+      "layer": "contract",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "giwaMotion"
+      },
+      "description": "Popover and overlay enter duration (220ms)."
+    },
+    {
+      "path": "giwa.motion.duration.normal",
+      "type": "duration",
+      "cssVar": "--giwa-motion-duration-normal",
+      "cssValue": "var(--todae-motion-duration-normal)",
+      "ref": "motion.duration.normal",
+      "layer": "contract",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "giwaMotion"
+      },
+      "description": "Standard UI state transition duration (180ms)."
+    },
+    {
+      "path": "giwa.motion.duration.reduced",
+      "type": "duration",
+      "cssVar": "--giwa-motion-duration-reduced",
+      "cssValue": "180ms",
+      "ref": null,
+      "layer": "contract",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "giwaMotion"
+      },
+      "description": "Gentle opacity/color fade duration preserved under prefers-reduced-motion: reduce (180ms)."
+    },
+    {
+      "path": "giwa.motion.easing.enter",
+      "type": "cubicBezier",
+      "cssVar": "--giwa-motion-easing-enter",
+      "cssValue": "var(--todae-motion-easing-enter)",
+      "ref": "motion.easing.enter",
+      "layer": "contract",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "giwaMotion"
+      },
+      "description": "Primary ease-out curve for UI entrances and state transitions."
+    },
+    {
+      "path": "giwa.motion.easing.exit",
+      "type": "cubicBezier",
+      "cssVar": "--giwa-motion-easing-exit",
+      "cssValue": "var(--todae-motion-easing-exit)",
+      "ref": "motion.easing.exit",
+      "layer": "contract",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "giwaMotion"
+      },
+      "description": "Ease-out exit curve (never ease-in) for dismissing surfaces."
+    },
+    {
+      "path": "giwa.motion.press-scale",
+      "type": "number",
+      "cssVar": "--giwa-motion-press-scale",
+      "cssValue": "var(--todae-button-base-motion-press-scale)",
+      "ref": "button.base.motion.press.scale",
+      "layer": "contract",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "giwaMotion"
+      },
+      "description": "Subtle tactile press scale applied to interactive buttons on :active (0.97)."
     },
     {
       "path": "giwa.radius.full",

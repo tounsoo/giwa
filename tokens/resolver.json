@@ -12,7 +12,18 @@
       }
     },
     "contract": {
-      "sources": [{ "$ref": "./components/surfaces.json" }],
+      "sources": [
+        { "$ref": "./components/surfaces.json" },
+        { "$ref": "./components/controls.json" }
+      ],
+      "$extensions": {
+        "dev.todae": {
+          "layer": "contract"
+        }
+      }
+    },
+    "button": {
+      "sources": [{ "$ref": "./components/button.base.json" }],
       "$extensions": {
         "dev.todae": {
           "layer": "contract"
@@ -29,6 +40,14 @@
     },
     "giwaLayout": {
       "sources": [{ "$ref": "./giwa.layout.json" }],
+      "$extensions": {
+        "dev.todae": {
+          "layer": "contract"
+        }
+      }
+    },
+    "giwaMotion": {
+      "sources": [{ "$ref": "./giwa.motion.json" }],
       "$extensions": {
         "dev.todae": {
           "layer": "contract"
@@ -84,6 +103,20 @@
         }
       }
     },
+    "motion": {
+      "default": "standard",
+      "contexts": {
+        "standard": [{ "$ref": "./motion/standard.json" }],
+        "calm": [{ "$ref": "./motion/calm.json" }]
+      },
+      "$extensions": {
+        "dev.todae": {
+          "layer": "motion",
+          "attribute": "data-motion",
+          "inputs": true
+        }
+      }
+    },
     "buttonVariant": {
       "default": "primary",
       "contexts": {
@@ -103,10 +136,13 @@
   "resolutionOrder": [
     { "$ref": "#/sets/core" },
     { "$ref": "#/modifiers/appearance" },
+    { "$ref": "#/modifiers/motion" },
     { "$ref": "#/modifiers/buttonVariant" },
     { "$ref": "#/sets/contract" },
+    { "$ref": "#/sets/button" },
     { "$ref": "#/sets/giwaBrand" },
     { "$ref": "#/sets/giwaLayout" },
+    { "$ref": "#/sets/giwaMotion" },
     { "$ref": "#/sets/giwaRadius" },
     { "$ref": "#/sets/giwaShadow" },
     { "$ref": "#/sets/giwaSurface" },

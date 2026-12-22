@@ -1,0 +1,7 @@
+.dialog-exit {
+  transition: opacity 150ms ease-in;
+}
+
+.sheet-exit {
+  animation-timing-function: ease-in;
+}

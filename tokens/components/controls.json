@@ -1,0 +1,32 @@
+{
+  "control": {
+    "motion": {
+      "duration": {
+        "$description": "Fast hover fade duration (140ms) for buttons, chips, links, and pagination.",
+        "$type": "duration",
+        "$value": { "$ref": "#/motion/duration/fast/$value" }
+      },
+      "easing": {
+        "$description": "Crisp ease-out hover fade curve shared across interactive controls.",
+        "$type": "cubicBezier",
+        "$value": { "$ref": "#/motion/easing/enter/$value" }
+      },
+      "extended": {
+        "duration": {
+          "$description": "Cohesive fast hover fade duration (140ms) for fields, nav links, tabs, tree rows, and calendar cells.",
+          "$type": "duration",
+          "$value": { "$ref": "#/motion/duration/fast/$value" }
+        }
+      }
+    }
+  },
+  "tooltip": {
+    "motion": {
+      "offset": {
+        "$description": "Subtle directional travel (4px / 0.25rem) for cold tooltip entrances; warm tooltips remain instant.",
+        "$type": "dimension",
+        "$value": { "value": 0.25, "unit": "rem" }
+      }
+    }
+  }
+}

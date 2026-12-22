@@ -75,6 +75,27 @@ describe("Giwa token layer", () => {
       "--todae-button-secondary-border-disabled: var(--_todae-button-secondary-border-disabled, var(--todae-color-border-subtle))",
     );
     expect(giwaBuilt.css).toContain("--todae-button-critical-shadow");
+    expect(giwaBuilt.css).toContain("--todae-motion-duration-fast: 140ms");
+    expect(giwaBuilt.css).toContain("--todae-motion-duration-slower: 290ms");
+    expect(giwaBuilt.css).toContain("--todae-motion-easing-enter: cubic-bezier(0.22, 1, 0.36, 1)");
+    expect(giwaBuilt.css).toContain("--todae-motion-easing-exit: cubic-bezier(0.23, 1, 0.32, 1)");
+    expect(giwaBuilt.css).toContain("--giwa-motion-duration-fast");
+    expect(giwaBuilt.css).toContain("--giwa-motion-duration-normal");
+    expect(giwaBuilt.css).toContain("--giwa-motion-duration-moderate");
+    expect(giwaBuilt.css).toContain("--giwa-motion-duration-reduced");
+    expect(giwaBuilt.css).toContain("--giwa-motion-easing-enter");
+    expect(giwaBuilt.css).toContain("--giwa-motion-easing-exit");
+    expect(giwaBuilt.css).toContain("--giwa-motion-press-scale");
+    expect(giwaBuilt.css).toContain("--todae-button-base-motion-press-scale");
+    expect(giwaBuilt.css).toContain("--todae-control-motion-extended-duration");
+    expect(giwaBuilt.css).toContain("--todae-tooltip-motion-offset");
+    expect(giwaBuilt.css).toContain('[data-motion="standard"]');
+    expect(giwaBuilt.css).toContain("--_todae-dialog-motion-easing-enter: linear(");
+    expect(giwaBuilt.css).toContain("--_todae-popover-motion-easing-enter: linear(");
+    expect(giwaBuilt.css).toContain("@supports not (transition-timing-function: linear(0, 1))");
+    expect(giwaBuilt.css).toContain("@media (prefers-reduced-motion: reduce)");
+    expect(giwaBuilt.css).not.toContain("cubic-bezier(0.4, 0, 1, 1)");
+    expect(giwaBuilt.css).not.toContain("cubic-bezier(0.32, 0, 0.67, 0)");
     expect(giwaBuilt.css).not.toContain("--todae-field-border-");
     expect(giwaBuilt.css).not.toContain("--todae-table-border");
     expect(giwaBuilt.css).toContain("--_giwa-layout-page");
@@ -135,7 +156,7 @@ describe("Giwa token layer", () => {
         isRecord(entry) && typeof entry["path"] === "string" && entry["path"].startsWith("giwa."),
     );
 
-    expect(giwaTokens.length).toBe(42);
+    expect(giwaTokens.length).toBe(49);
     for (const token of giwaTokens) {
       expect(typeof token["description"]).toBe("string");
       expect(String(token["description"]).trim().length).toBeGreaterThan(0);
@@ -154,7 +175,7 @@ describe("Giwa token layer", () => {
     }
   });
 
-  it("ships self-contained CSS layers with zero raw literals, zero lint diagnostics, zero !important, and Phase 1 stability rules", () => {
+  it("ships self-contained CSS layers with zero raw literals, zero lint diagnostics, zero !important, and Phase 1–2 stability & motion rules", () => {
     const stylesCssPath = resolve(ROOT, "src/styles/giwa.css");
     expect(existsSync(stylesCssPath)).toBe(true);
     const stylesCss = readFileSync(stylesCssPath, "utf8");
@@ -166,6 +187,7 @@ describe("Giwa token layer", () => {
     expect(stylesCss).not.toContain("--todae-giwa-");
     expect(stylesCss).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
     expect(stylesCss).not.toMatch(/\btransition:\s*all\b/);
+    expect(stylesCss).not.toMatch(/(?<![\w-])ease-in(?![\w-])/);
     expect(stylesCss).toContain("scrollbar-gutter: stable");
     expect(stylesCss).toContain("touch-action: manipulation");
     expect(stylesCss).toContain('input:not([type="range"])');
@@ -175,6 +197,10 @@ describe("Giwa token layer", () => {
     expect(stylesCss).toContain("@media (hover: hover) and (pointer: fine)");
     expect(stylesCss).toContain("@media (prefers-reduced-transparency: reduce)");
     expect(stylesCss).toContain("@media (prefers-contrast: more)");
+    expect(stylesCss).toContain("@media (prefers-reduced-motion: reduce)");
+    expect(stylesCss).toContain("--todae-dialog-motion-duration-enter: 0ms");
+    expect(stylesCss).toContain("--todae-dialog-motion-duration-exit: 0ms");
+    expect(stylesCss).toContain("--todae-dialog-motion-offset: 0px");
 
     const distTokensPath = resolve(ROOT, "dist/tokens.css");
     const distStylesPath = resolve(ROOT, "dist/styles.css");
@@ -187,6 +213,8 @@ describe("Giwa token layer", () => {
       expect(distTokens).toContain("--giwa-radius-lg");
       expect(distTokens).toContain("--giwa-shadow-raised");
       expect(distTokens).toContain("--giwa-surface-chrome");
+      expect(distTokens).toContain("--giwa-motion-easing-exit");
+      expect(distTokens).toContain("--giwa-motion-press-scale");
       expect(distTokens).not.toMatch(/^[\t ]*--todae-giwa-/m);
       expect(distStyles).toContain("@layer reset, todae, giwa, app;");
       expect(distStyles).toContain(
@@ -196,11 +224,13 @@ describe("Giwa token layer", () => {
       expect(distStyles).toContain("@layer todae.theme");
       expect(distStyles).toContain("--giwa-layout-page");
       expect(distStyles).toContain("--giwa-brand-accent");
+      expect(distStyles).toContain("--giwa-motion-easing-exit");
       expect(distStyles).toContain("@layer giwa");
       expect(distStyles).toContain("scrollbar-gutter: stable");
       expect(distStyles).toContain("touch-action: manipulation");
       expect(distStyles).toContain("@media (prefers-reduced-transparency: reduce)");
       expect(distStyles).toContain("@media (prefers-contrast: more)");
+      expect(distStyles).toContain("@media (prefers-reduced-motion: reduce)");
       expect(distStyles).not.toMatch(/^[\t ]*--todae-giwa-/m);
     }
   });

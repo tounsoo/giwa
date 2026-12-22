@@ -11,11 +11,11 @@ import {
 } from "../src/lib/content";
 
 describe("docs content loaders", () => {
-  it("loads full manifest contract for 61 components, 9 patterns, and 8 lint rules", () => {
+  it("loads full manifest contract for 61 components, 9 patterns, and 10 lint rules", () => {
     const manifest = getManifest();
     expect(manifest.components).toHaveLength(61);
     expect(manifest.patterns).toHaveLength(9);
-    expect(manifest.rules).toHaveLength(8);
+    expect(manifest.rules).toHaveLength(10);
   });
 
   it("loads and renders all 61 component markdown docs without raw .md links or duplicate h1s", () => {
