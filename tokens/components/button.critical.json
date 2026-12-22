@@ -3,7 +3,7 @@
     "critical": {
       "border": {
         "default": {
-          "$description": "Critical action buttons use matching danger border for a clean glazed silhouette.",
+          "$description": "Critical action pill buttons use matching danger border for a razor-clean silhouette.",
           "$type": "color",
           "$value": { "$ref": "#/color/danger/default/$value" }
         },
@@ -24,7 +24,7 @@
         }
       },
       "shadow": {
-        "$description": "Soft tactile ceramic lift for critical action buttons.",
+        "$description": "Subtle hairline lift for critical pill buttons.",
         "$type": "shadow",
         "$value": { "$ref": "#/shadow/control/$value" }
       }

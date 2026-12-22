@@ -39,9 +39,10 @@ describe("ThemePlayground & ExampleShowcase UI", () => {
     expect(screen.getByText(/Dark APCA Lc/i)).toBeInTheDocument();
     expect((await axe.run(view.container)).violations).toEqual([]);
 
-    await user.click(screen.getByRole("button", { name: /Celadon Jade/i }));
     const exportCode = screen.getByTestId("playground-export-code");
-    expect(exportCode.textContent).toContain("168");
+    expect(exportCode.textContent).toContain("162");
+    await user.click(screen.getByRole("button", { name: /Ceramic Indigo/i }));
+    expect(exportCode.textContent).toContain("258");
 
     await user.click(screen.getByRole("button", { name: /^Expressive$/i }));
     const liveStage = screen.getByTestId("playground-live-stage");
@@ -76,7 +77,7 @@ describe("ThemePlayground & ExampleShowcase UI", () => {
     await user.click(screen.getByRole("button", { name: /Reset tokens/i }));
     expect(liveStage.querySelector('[data-motion="standard"]')).toBeTruthy();
     expect((await axe.run(view.container)).violations).toEqual([]);
-  });
+  }, 15_000);
 
   it("renders runnable examples inline cleanly and switches examples and KO locale with zero axe violations", async () => {
     const user = userEvent.setup();

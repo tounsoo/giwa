@@ -2,151 +2,161 @@
   "color": {
     "bg": {
       "canvas": {
-        "$description": "Dark mode kiln-lacquer void canvas (#110D0C).",
+        "$description": "Dark mode deep obsidian-slate canvas (#080C0C).",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.145, 0.008, 25] }
+        "$value": { "colorSpace": "oklch", "components": [0.135, 0.007, 190] }
       },
       "surface": {
-        "$description": "Dark mode sculpted kiln-ash porcelain slab (#1D1716).",
+        "$description": "Dark mode sculpted pine-slate surface (#101616).",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.19, 0.009, 25] }
+        "$value": { "colorSpace": "oklch", "components": [0.185, 0.009, 190] }
       },
       "elevated": {
-        "$description": "Dark mode elevated stone slab for popovers and dialogs (#251E1D).",
+        "$description": "Dark mode elevated pine-slate surface for popovers and dialogs (#162020).",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.23, 0.01, 25] }
+        "$value": { "colorSpace": "oklch", "components": [0.225, 0.011, 190] }
       },
       "subtle": {
-        "$description": "Dark mode warm charcoal recessed well.",
+        "$description": "Dark mode cool obsidian recessed well (#182121).",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.245, 0.01, 25] }
+        "$value": { "colorSpace": "oklch", "components": [0.235, 0.01, 190] }
       }
     },
     "fg": {
       "default": {
-        "$description": "Dark mode warm hanji bone primary foreground (#F7F1E9).",
+        "$description": "Dark mode crisp ceramic mist primary ink (#EFF5F5).",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.955, 0.01, 75] }
+        "$value": { "colorSpace": "oklch", "components": [0.962, 0.006, 188] }
       },
       "muted": {
-        "$description": "Dark mode warm ash secondary foreground (APCA Lc >= 60).",
+        "$description": "Dark mode muted cool mist secondary ink (APCA Lc >= 60).",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.78, 0.014, 65] }
+        "$value": { "colorSpace": "oklch", "components": [0.775, 0.01, 188] }
       }
     },
     "border": {
       "default": {
-        "$description": "Dark mode delicate warm-ash control border (APCA Lc >= 30).",
+        "$description": "Dark mode crisp cool-slate control border (APCA Lc >= 30).",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.59, 0.014, 30] }
+        "$value": { "colorSpace": "oklch", "components": [0.59, 0.01, 190] }
       },
       "subtle": {
-        "$description": "Dark mode soft kiln-stone hairline divider.",
+        "$description": "Dark mode whisper-thin 1px pine-slate hairline divider.",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.3, 0.01, 30] }
+        "$value": { "colorSpace": "oklch", "components": [0.295, 0.009, 190] }
       }
     },
     "accent": {
       "default": {
-        "$description": "Dark mode luminous rose-plum brand accent.",
+        "$description": "Dark mode luminous Celadon Emerald surgical accent.",
         "$type": "color",
         "$value": { "$ref": "#/color/giwa/200/$value" }
       },
       "hover": {
-        "$description": "Dark mode rose-plum hover accent.",
+        "$description": "Dark mode luminous Celadon Emerald hover accent.",
         "$type": "color",
         "$value": { "$ref": "#/color/giwa/300/$value" }
       },
       "active": {
-        "$description": "Dark mode rose-plum active accent.",
+        "$description": "Dark mode luminous Celadon Emerald active accent.",
         "$type": "color",
         "$value": { "$ref": "#/color/giwa/400/$value" }
       }
     },
     "on-accent": {
-      "$description": "Text and icons on the dark mode rose-plum accent (Lc >= 60).",
+      "$description": "Text and icons on the dark mode Celadon Emerald accent (Lc >= 60).",
       "$type": "color",
       "$value": { "$ref": "#/color/gray/950/$value" }
     },
     "surface": {
       "chrome": {
-        "$description": "Dark mode frosted kiln-lacquer chrome background for sticky navigation.",
+        "$description": "Dark mode frosted obsidian-slate chrome background for sticky navigation.",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.145, 0.008, 25], "alpha": 0.86 }
+        "$value": { "colorSpace": "oklch", "components": [0.16, 0.008, 190], "alpha": 0.82 }
       },
       "chrome-solid": {
-        "$description": "Dark mode opaque kiln-lacquer chrome fallback.",
+        "$description": "Dark mode opaque obsidian-slate chrome fallback.",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.145, 0.008, 25] }
+        "$value": { "colorSpace": "oklch", "components": [0.16, 0.008, 190] }
       },
       "chrome-border": {
         "$description": "Dark mode delicate hairline beneath sticky navigation chrome.",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.95, 0.01, 75], "alpha": 0.1 }
+        "$value": { "colorSpace": "oklch", "components": [0.96, 0.006, 188], "alpha": 0.1 }
       },
       "rail": {
-        "$description": "Dark mode deep Jadan Plum nocturnal lacquer rail (#290914).",
+        "$description": "Dark mode calm nocturnal slate sidebar rail (#0C1111).",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.16, 0.06, 352] }
+        "$value": { "colorSpace": "oklch", "components": [0.155, 0.008, 190] }
       },
       "rail-fg": {
-        "$description": "Dark mode warm porcelain foreground text inside the plum lacquer rail.",
+        "$description": "Dark mode crisp ceramic mist primary ink inside the dark slate rail.",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.96, 0.008, 352] }
+        "$value": { "colorSpace": "oklch", "components": [0.962, 0.006, 188] }
       },
       "rail-muted": {
-        "$description": "Dark mode muted rose-ash secondary text inside the plum lacquer rail.",
+        "$description": "Dark mode muted cool mist secondary ink inside the dark slate rail.",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.78, 0.025, 352] }
+        "$value": { "colorSpace": "oklch", "components": [0.775, 0.01, 188] }
       },
       "rail-active": {
-        "$description": "Dark mode translucent active pill wash inside the plum lacquer rail.",
+        "$description": "Dark mode lifted pine-slate active navigation pill inside the rail.",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [1, 0, 0], "alpha": 0.14 }
+        "$value": { "colorSpace": "oklch", "components": [0.215, 0.01, 190] }
       },
       "rail-accent": {
-        "$description": "Dark mode Hwangto Ochre architectural accent inside the plum lacquer rail.",
+        "$description": "Dark mode luminous Celadon Emerald surgical indicator inside the rail.",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.84, 0.13, 82] }
+        "$value": { "colorSpace": "oklch", "components": [0.83, 0.132, 162] }
+      },
+      "ink-hover": {
+        "$description": "Dark mode ceramic mist primary button hover fill (APCA Lc >= 75 with dark ink).",
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [0.89, 0.008, 188] }
+      },
+      "ink-active": {
+        "$description": "Dark mode ceramic mist primary button pressed fill (APCA Lc >= 65 with dark ink).",
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [0.83, 0.009, 188] }
       }
     }
   },
   "shadow": {
     "control": {
-      "$description": "Dark mode soft tactile lift for interactive controls.",
+      "$description": "Dark mode crisp tactile lift for interactive controls.",
       "$type": "shadow",
       "$value": [
         {
-          "color": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.35 },
+          "color": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.36 },
           "offsetX": { "value": 0, "unit": "px" },
-          "offsetY": { "value": 2, "unit": "px" },
-          "blur": { "value": 6, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 3, "unit": "px" },
           "spread": { "value": 0, "unit": "px" }
         }
       ]
     },
     "raised": {
-      "$description": "Dark mode diffuse kiln-lacquer depth for cards and framed tables.",
+      "$description": "Dark mode quiet architectural depth for cards and framed tables.",
       "$type": "shadow",
       "$value": [
         {
-          "color": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.5 },
+          "color": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.45 },
           "offsetX": { "value": 0, "unit": "px" },
-          "offsetY": { "value": 16, "unit": "px" },
-          "blur": { "value": 36, "unit": "px" },
-          "spread": { "value": -12, "unit": "px" }
+          "offsetY": { "value": 12, "unit": "px" },
+          "blur": { "value": 28, "unit": "px" },
+          "spread": { "value": -10, "unit": "px" }
         }
       ]
     },
     "floating": {
-      "$description": "Dark mode floating depth for popovers, menus, tooltips, and toasts.",
+      "$description": "Dark mode floating depth for popovers, menus, tooltips, and split accordion cards.",
       "$type": "shadow",
       "$value": [
         {
           "color": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.58 },
           "offsetX": { "value": 0, "unit": "px" },
           "offsetY": { "value": 18, "unit": "px" },
-          "blur": { "value": 40, "unit": "px" },
+          "blur": { "value": 38, "unit": "px" },
           "spread": { "value": -10, "unit": "px" }
         }
       ]

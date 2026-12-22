@@ -1265,7 +1265,7 @@
       "path": "radius.lg",
       "type": "dimension",
       "cssVar": "--todae-radius-lg",
-      "cssValue": "0.875rem",
+      "cssValue": "1rem",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1273,13 +1273,13 @@
         "kind": "set",
         "name": "core"
       },
-      "description": "Generous 14px porcelain radius for cards, tables, dialogs, and bottom sheets."
+      "description": "Generous 16px outer architectural radius for cards, tables, dialogs, and bottom sheets."
     },
     {
       "path": "radius.md",
       "type": "dimension",
       "cssVar": "--todae-radius-md",
-      "cssValue": "0.625rem",
+      "cssValue": "0.75rem",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1287,13 +1287,13 @@
         "kind": "set",
         "name": "core"
       },
-      "description": "Sculpted 10px porcelain radius for secondary buttons, banners, popovers, and toasts."
+      "description": "Clean 12px nested radius for inner panels, accordion cards, popovers, and toasts."
     },
     {
       "path": "radius.sm",
       "type": "dimension",
       "cssVar": "--todae-radius-sm",
-      "cssValue": "0.375rem",
+      "cssValue": "0.5rem",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1301,7 +1301,7 @@
         "kind": "set",
         "name": "core"
       },
-      "description": "Tailored 6px porcelain radius for inputs, chips, and compact controls."
+      "description": "Crisp 8px nested radius for inputs, menu items, and compact controls."
     },
     {
       "path": "shadow.none",
@@ -1489,7 +1489,7 @@
       "path": "color.giwa.50",
       "type": "color",
       "cssVar": "--todae-color-giwa-50",
-      "cssValue": "oklch(0.975 0.012 352)",
+      "cssValue": "oklch(0.978 0.012 162)",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1497,13 +1497,13 @@
         "kind": "set",
         "name": "core"
       },
-      "description": "Jadan plum 50 tint."
+      "description": "Celadon jade 50 tint."
     },
     {
       "path": "color.giwa.100",
       "type": "color",
       "cssVar": "--todae-color-giwa-100",
-      "cssValue": "oklch(0.935 0.028 352)",
+      "cssValue": "oklch(0.94 0.028 162)",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1511,13 +1511,13 @@
         "kind": "set",
         "name": "core"
       },
-      "description": "Jadan plum 100 tint."
+      "description": "Celadon jade 100 tint."
     },
     {
       "path": "color.giwa.200",
       "type": "color",
       "cssVar": "--todae-color-giwa-200",
-      "cssValue": "oklch(0.815 0.115 352)",
+      "cssValue": "oklch(0.83 0.132 162)",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1525,13 +1525,13 @@
         "kind": "set",
         "name": "core"
       },
-      "description": "Jadan plum 200 tone (dark mode default accent, Lc >= 60)."
+      "description": "Celadon jade 200 tone (dark mode default surgical accent, Lc >= 65)."
     },
     {
       "path": "color.giwa.300",
       "type": "color",
       "cssVar": "--todae-color-giwa-300",
-      "cssValue": "oklch(0.845 0.1 352)",
+      "cssValue": "oklch(0.865 0.118 162)",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1539,13 +1539,13 @@
         "kind": "set",
         "name": "core"
       },
-      "description": "Jadan plum 300 tone (dark mode hover accent, Lc >= 60)."
+      "description": "Celadon jade 300 tone (dark mode hover accent, Lc >= 65)."
     },
     {
       "path": "color.giwa.400",
       "type": "color",
       "cssVar": "--todae-color-giwa-400",
-      "cssValue": "oklch(0.875 0.085 352)",
+      "cssValue": "oklch(0.895 0.098 162)",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1553,13 +1553,13 @@
         "kind": "set",
         "name": "core"
       },
-      "description": "Jadan plum 400 tone (dark mode active accent, Lc >= 60)."
+      "description": "Celadon jade 400 tone (dark mode active accent, Lc >= 65)."
     },
     {
       "path": "color.giwa.500",
       "type": "color",
       "cssVar": "--todae-color-giwa-500",
-      "cssValue": "oklch(0.52 0.145 352)",
+      "cssValue": "oklch(0.61 0.135 162)",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1567,13 +1567,13 @@
         "kind": "set",
         "name": "core"
       },
-      "description": "Jadan plum 500 midtone."
+      "description": "Celadon jade 500 midtone."
     },
     {
       "path": "color.giwa.600",
       "type": "color",
       "cssVar": "--todae-color-giwa-600",
-      "cssValue": "oklch(0.38 0.135 352)",
+      "cssValue": "oklch(0.47 0.118 162)",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1581,13 +1581,13 @@
         "kind": "set",
         "name": "core"
       },
-      "description": "Jadan plum 600 tone (light mode default lacquer accent, Lc >= 80)."
+      "description": "Celadon jade 600 tone (light mode default surgical accent, Lc >= 68)."
     },
     {
       "path": "color.giwa.700",
       "type": "color",
       "cssVar": "--todae-color-giwa-700",
-      "cssValue": "oklch(0.32 0.125 352)",
+      "cssValue": "oklch(0.41 0.108 162)",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1595,13 +1595,13 @@
         "kind": "set",
         "name": "core"
       },
-      "description": "Jadan plum 700 tone (light mode hover accent)."
+      "description": "Celadon jade 700 tone (light mode hover accent)."
     },
     {
       "path": "color.giwa.800",
       "type": "color",
       "cssVar": "--todae-color-giwa-800",
-      "cssValue": "oklch(0.27 0.11 352)",
+      "cssValue": "oklch(0.35 0.095 162)",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1609,13 +1609,13 @@
         "kind": "set",
         "name": "core"
       },
-      "description": "Jadan plum 800 tone (light mode active accent)."
+      "description": "Celadon jade 800 tone (light mode active accent)."
     },
     {
       "path": "color.giwa.900",
       "type": "color",
       "cssVar": "--todae-color-giwa-900",
-      "cssValue": "oklch(0.22 0.085 352)",
+      "cssValue": "oklch(0.27 0.072 162)",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1623,13 +1623,13 @@
         "kind": "set",
         "name": "core"
       },
-      "description": "Jadan plum 900 shade."
+      "description": "Celadon jade 900 shade."
     },
     {
       "path": "color.giwa.950",
       "type": "color",
       "cssVar": "--todae-color-giwa-950",
-      "cssValue": "oklch(0.16 0.055 352)",
+      "cssValue": "oklch(0.19 0.048 162)",
       "ref": null,
       "layer": "core",
       "context": null,
@@ -1637,7 +1637,7 @@
         "kind": "set",
         "name": "core"
       },
-      "description": "Jadan plum 950 shade."
+      "description": "Celadon jade 950 shade."
     },
     {
       "path": "font.leading.display",
@@ -1651,7 +1651,7 @@
         "kind": "set",
         "name": "core"
       },
-      "description": "Tight editorial display line height tuned for high-tension headlines."
+      "description": "Tight editorial display line height tuned for crisp high-craft headlines."
     },
     {
       "path": "font.leading.headline",
@@ -1749,7 +1749,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Jadan plum lacquer brand accent active tone."
+      "description": "Celadon Jade surgical brand accent active tone."
     },
     {
       "path": "color.accent.default",
@@ -1763,7 +1763,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Jadan plum lacquer brand accent default tone."
+      "description": "Celadon Jade surgical brand accent default tone."
     },
     {
       "path": "color.accent.hover",
@@ -1777,7 +1777,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Jadan plum lacquer brand accent hover tone."
+      "description": "Celadon Jade surgical brand accent hover tone."
     },
     {
       "path": "color.accent.soft",
@@ -1811,7 +1811,7 @@
       "path": "color.bg.canvas",
       "type": "color",
       "cssVar": "--todae-color-bg-canvas",
-      "cssValue": "oklch(0.955 0.011 80)",
+      "cssValue": "oklch(0.962 0.005 188)",
       "ref": null,
       "layer": "appearance",
       "context": "light",
@@ -1819,7 +1819,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode sunlit hanji courtyard canvas (#F5EFE6)."
+      "description": "Light mode cool architectural Ceramic Slate canvas (#F2F5F5)."
     },
     {
       "path": "color.bg.elevated",
@@ -1833,7 +1833,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode pure glazed porcelain elevated surface for popovers and dialogs."
+      "description": "Light mode pure white elevated surface for floating popovers and dialogs."
     },
     {
       "path": "color.bg.highlight",
@@ -1895,7 +1895,7 @@
       "path": "color.bg.subtle",
       "type": "color",
       "cssVar": "--todae-color-bg-subtle",
-      "cssValue": "oklch(0.928 0.013 80)",
+      "cssValue": "oklch(0.938 0.006 188)",
       "ref": null,
       "layer": "appearance",
       "context": "light",
@@ -1903,13 +1903,13 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode warm stoneware recessed well (#ECE4D8)."
+      "description": "Light mode cool recessed slate well (#E8EEEE)."
     },
     {
       "path": "color.bg.surface",
       "type": "color",
       "cssVar": "--todae-color-bg-surface",
-      "cssValue": "oklch(0.996 0.002 80)",
+      "cssValue": "oklch(0.998 0.001 188)",
       "ref": null,
       "layer": "appearance",
       "context": "light",
@@ -1917,7 +1917,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode sculpted white porcelain surface (#FFFFFF)."
+      "description": "Light mode crisp porcelain white surface (#FFFFFF)."
     },
     {
       "path": "color.bg.transparent",
@@ -1937,7 +1937,7 @@
       "path": "color.border.default",
       "type": "color",
       "cssVar": "--todae-color-border-default",
-      "cssValue": "oklch(0.68 0.015 75)",
+      "cssValue": "oklch(0.68 0.01 190)",
       "ref": null,
       "layer": "appearance",
       "context": "light",
@@ -1945,13 +1945,13 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode delicate warm stoneware control border."
+      "description": "Light mode crisp architectural ceramic control border."
     },
     {
       "path": "color.border.subtle",
       "type": "color",
       "cssVar": "--todae-color-border-subtle",
-      "cssValue": "oklch(0.87 0.012 78)",
+      "cssValue": "oklch(0.885 0.007 190)",
       "ref": null,
       "layer": "appearance",
       "context": "light",
@@ -1959,7 +1959,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode soft porcelain hairline divider."
+      "description": "Light mode whisper-thin 1px ceramic hairline divider."
     },
     {
       "path": "color.category.1.bg",
@@ -2315,7 +2315,7 @@
       "path": "color.fg.default",
       "type": "color",
       "cssVar": "--todae-color-fg-default",
-      "cssValue": "oklch(0.18 0.012 30)",
+      "cssValue": "oklch(0.185 0.011 190)",
       "ref": null,
       "layer": "appearance",
       "context": "light",
@@ -2323,13 +2323,13 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode warm espresso-ink primary foreground (#1E1614)."
+      "description": "Light mode deep pine-obsidian primary ink (#101818)."
     },
     {
       "path": "color.fg.muted",
       "type": "color",
       "cssVar": "--todae-color-fg-muted",
-      "cssValue": "oklch(0.45 0.012 45)",
+      "cssValue": "oklch(0.46 0.01 190)",
       "ref": null,
       "layer": "appearance",
       "context": "light",
@@ -2337,7 +2337,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode warm umber secondary ink."
+      "description": "Light mode slate-ash secondary ink (APCA Lc >= 60)."
     },
     {
       "path": "color.fg.placeholder",
@@ -2365,7 +2365,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Foreground legible over the Jadan plum brand accent (Lc >= 60)."
+      "description": "Foreground legible over the Celadon Jade brand accent (Lc >= 60)."
     },
     {
       "path": "color.status.critical.bg",
@@ -2539,7 +2539,7 @@
       "path": "color.surface.chrome",
       "type": "color",
       "cssVar": "--todae-color-surface-chrome",
-      "cssValue": "oklch(0.955 0.011 80 / 0.86)",
+      "cssValue": "oklch(0.998 0.001 188 / 0.82)",
       "ref": null,
       "layer": "appearance",
       "context": "light",
@@ -2547,13 +2547,13 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode frosted hanji chrome background for sticky navigation surfaces."
+      "description": "Light mode frosted Ceramic Slate chrome background for sticky navigation surfaces."
     },
     {
       "path": "color.surface.chrome-border",
       "type": "color",
       "cssVar": "--todae-color-surface-chrome-border",
-      "cssValue": "oklch(0.84 0.013 78)",
+      "cssValue": "oklch(0.885 0.007 190)",
       "ref": null,
       "layer": "appearance",
       "context": "light",
@@ -2561,13 +2561,13 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode soft porcelain hairline beneath sticky chrome."
+      "description": "Light mode whisper hairline beneath sticky chrome."
     },
     {
       "path": "color.surface.chrome-solid",
       "type": "color",
       "cssVar": "--todae-color-surface-chrome-solid",
-      "cssValue": "oklch(0.955 0.011 80)",
+      "cssValue": "oklch(0.998 0.001 188)",
       "ref": null,
       "layer": "appearance",
       "context": "light",
@@ -2575,13 +2575,41 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode opaque hanji chrome fallback."
+      "description": "Light mode opaque Ceramic Slate chrome fallback."
+    },
+    {
+      "path": "color.surface.ink-active",
+      "type": "color",
+      "cssVar": "--todae-color-surface-ink-active",
+      "cssValue": "oklch(0.31 0.013 190)",
+      "ref": null,
+      "layer": "appearance",
+      "context": "light",
+      "entry": {
+        "kind": "modifier",
+        "name": "appearance"
+      },
+      "description": "Light mode pine-obsidian primary button pressed fill (APCA Lc >= 80 with white ink)."
+    },
+    {
+      "path": "color.surface.ink-hover",
+      "type": "color",
+      "cssVar": "--todae-color-surface-ink-hover",
+      "cssValue": "oklch(0.26 0.012 190)",
+      "ref": null,
+      "layer": "appearance",
+      "context": "light",
+      "entry": {
+        "kind": "modifier",
+        "name": "appearance"
+      },
+      "description": "Light mode pine-obsidian primary button hover fill (APCA Lc >= 85 with white ink)."
     },
     {
       "path": "color.surface.rail",
       "type": "color",
       "cssVar": "--todae-color-surface-rail",
-      "cssValue": "oklch(0.24 0.095 352)",
+      "cssValue": "oklch(0.948 0.006 188)",
       "ref": null,
       "layer": "appearance",
       "context": "light",
@@ -2589,13 +2617,13 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode deep Jadan Plum lacquer architectural sidebar rail (#4C1024)."
+      "description": "Light mode calm recessed architectural Ceramic Slate sidebar rail (#ECF0F0)."
     },
     {
       "path": "color.surface.rail-accent",
       "type": "color",
       "cssVar": "--todae-color-surface-rail-accent",
-      "cssValue": "oklch(0.78 0.135 80)",
+      "cssValue": "oklch(0.47 0.118 162)",
       "ref": null,
       "layer": "appearance",
       "context": "light",
@@ -2603,13 +2631,13 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode Hwangto Ochre architectural accent inside the plum lacquer rail."
+      "description": "Light mode Celadon Jade surgical indicator inside the Ceramic Slate rail."
     },
     {
       "path": "color.surface.rail-active",
       "type": "color",
       "cssVar": "--todae-color-surface-rail-active",
-      "cssValue": "oklch(1 0 0 / 0.16)",
+      "cssValue": "oklch(0.998 0.001 188)",
       "ref": null,
       "layer": "appearance",
       "context": "light",
@@ -2617,13 +2645,13 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode translucent porcelain active pill wash inside the plum lacquer rail."
+      "description": "Light mode lifted pure white active navigation pill inside the Ceramic Slate rail."
     },
     {
       "path": "color.surface.rail-fg",
       "type": "color",
       "cssVar": "--todae-color-surface-rail-fg",
-      "cssValue": "oklch(0.97 0.008 352)",
+      "cssValue": "oklch(0.185 0.011 190)",
       "ref": null,
       "layer": "appearance",
       "context": "light",
@@ -2631,13 +2659,13 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode warm porcelain foreground text inside the plum lacquer rail."
+      "description": "Light mode pine-obsidian primary ink inside the Ceramic Slate rail."
     },
     {
       "path": "color.surface.rail-muted",
       "type": "color",
       "cssVar": "--todae-color-surface-rail-muted",
-      "cssValue": "oklch(0.84 0.024 352)",
+      "cssValue": "oklch(0.46 0.01 190)",
       "ref": null,
       "layer": "appearance",
       "context": "light",
@@ -2645,13 +2673,13 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode muted rose-porcelain secondary text inside the plum lacquer rail."
+      "description": "Light mode muted slate secondary ink inside the Ceramic Slate rail."
     },
     {
       "path": "shadow.control",
       "type": "shadow",
       "cssVar": "--todae-shadow-control",
-      "cssValue": "0px 1px 3px 0px oklch(0.22 0.02 352 / 0.08), 0px 4px 10px -2px oklch(0.22 0.02 352 / 0.05)",
+      "cssValue": "0px 1px 2px 0px oklch(0.18 0.01 190 / 0.06)",
       "ref": null,
       "layer": "appearance",
       "context": "light",
@@ -2659,13 +2687,13 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode soft sculpted porcelain lift for interactive controls."
+      "description": "Light mode subtle hairline lift for interactive Ceramic Slate controls."
     },
     {
       "path": "shadow.floating",
       "type": "shadow",
       "cssVar": "--todae-shadow-floating",
-      "cssValue": "0px 4px 10px -2px oklch(0.22 0.02 352 / 0.08), 0px 16px 36px -10px oklch(0.22 0.02 352 / 0.12)",
+      "cssValue": "0px 4px 10px -4px oklch(0.18 0.01 190 / 0.06), 0px 14px 30px -8px oklch(0.18 0.01 190 / 0.11)",
       "ref": null,
       "layer": "appearance",
       "context": "light",
@@ -2673,13 +2701,13 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode floating porcelain depth for popovers, menus, tooltips, and toasts."
+      "description": "Light mode refined floating depth for popovers, menus, tooltips, and split accordion cards."
     },
     {
       "path": "shadow.overlay",
       "type": "shadow",
       "cssVar": "--todae-shadow-overlay",
-      "cssValue": "0px 8px 20px -4px oklch(0.2 0.02 352 / 0.1), 0px 24px 48px -12px oklch(0.2 0.02 352 / 0.16)",
+      "cssValue": "0px 8px 20px -4px oklch(0.18 0.01 190 / 0.08), 0px 24px 48px -12px oklch(0.18 0.01 190 / 0.14)",
       "ref": null,
       "layer": "appearance",
       "context": "light",
@@ -2687,13 +2715,13 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode sculptural ceramic overlay depth for dialogs, drawers, and bottom sheets."
+      "description": "Light mode high-craft overlay depth for modal dialogs, drawers, and bottom sheets."
     },
     {
       "path": "shadow.raised",
       "type": "shadow",
       "cssVar": "--todae-shadow-raised",
-      "cssValue": "0px 1px 3px 0px oklch(0.22 0.02 352 / 0.06), 0px 12px 28px -10px oklch(0.22 0.02 352 / 0.09)",
+      "cssValue": "0px 1px 2px 0px oklch(0.18 0.01 190 / 0.04), 0px 8px 20px -8px oklch(0.18 0.01 190 / 0.06)",
       "ref": null,
       "layer": "appearance",
       "context": "light",
@@ -2701,7 +2729,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode diffuse porcelain ceramic depth for cards and framed tables."
+      "description": "Light mode quiet architectural elevation for cards and framed tables."
     },
     {
       "path": "color.accent.active",
@@ -2715,7 +2743,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Jadan plum lacquer brand accent active tone."
+      "description": "Celadon Jade surgical brand accent active tone."
     },
     {
       "path": "color.accent.default",
@@ -2729,7 +2757,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Jadan plum lacquer brand accent default tone."
+      "description": "Celadon Jade surgical brand accent default tone."
     },
     {
       "path": "color.accent.hover",
@@ -2743,7 +2771,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Jadan plum lacquer brand accent hover tone."
+      "description": "Celadon Jade surgical brand accent hover tone."
     },
     {
       "path": "color.accent.soft",
@@ -2777,7 +2805,7 @@
       "path": "color.bg.canvas",
       "type": "color",
       "cssVar": "--todae-color-bg-canvas",
-      "cssValue": "oklch(0.145 0.008 25)",
+      "cssValue": "oklch(0.135 0.007 190)",
       "ref": null,
       "layer": "appearance",
       "context": "dark",
@@ -2785,13 +2813,13 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode sunlit hanji courtyard canvas (#F5EFE6)."
+      "description": "Light mode cool architectural Ceramic Slate canvas (#F2F5F5)."
     },
     {
       "path": "color.bg.elevated",
       "type": "color",
       "cssVar": "--todae-color-bg-elevated",
-      "cssValue": "oklch(0.23 0.01 25)",
+      "cssValue": "oklch(0.225 0.011 190)",
       "ref": null,
       "layer": "appearance",
       "context": "dark",
@@ -2799,7 +2827,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode pure glazed porcelain elevated surface for popovers and dialogs."
+      "description": "Light mode pure white elevated surface for floating popovers and dialogs."
     },
     {
       "path": "color.bg.highlight",
@@ -2861,7 +2889,7 @@
       "path": "color.bg.subtle",
       "type": "color",
       "cssVar": "--todae-color-bg-subtle",
-      "cssValue": "oklch(0.245 0.01 25)",
+      "cssValue": "oklch(0.235 0.01 190)",
       "ref": null,
       "layer": "appearance",
       "context": "dark",
@@ -2869,13 +2897,13 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode warm stoneware recessed well (#ECE4D8)."
+      "description": "Light mode cool recessed slate well (#E8EEEE)."
     },
     {
       "path": "color.bg.surface",
       "type": "color",
       "cssVar": "--todae-color-bg-surface",
-      "cssValue": "oklch(0.19 0.009 25)",
+      "cssValue": "oklch(0.185 0.009 190)",
       "ref": null,
       "layer": "appearance",
       "context": "dark",
@@ -2883,7 +2911,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode sculpted white porcelain surface (#FFFFFF)."
+      "description": "Light mode crisp porcelain white surface (#FFFFFF)."
     },
     {
       "path": "color.bg.transparent",
@@ -2903,7 +2931,7 @@
       "path": "color.border.default",
       "type": "color",
       "cssVar": "--todae-color-border-default",
-      "cssValue": "oklch(0.59 0.014 30)",
+      "cssValue": "oklch(0.59 0.01 190)",
       "ref": null,
       "layer": "appearance",
       "context": "dark",
@@ -2911,13 +2939,13 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode delicate warm stoneware control border."
+      "description": "Light mode crisp architectural ceramic control border."
     },
     {
       "path": "color.border.subtle",
       "type": "color",
       "cssVar": "--todae-color-border-subtle",
-      "cssValue": "oklch(0.3 0.01 30)",
+      "cssValue": "oklch(0.295 0.009 190)",
       "ref": null,
       "layer": "appearance",
       "context": "dark",
@@ -2925,7 +2953,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode soft porcelain hairline divider."
+      "description": "Light mode whisper-thin 1px ceramic hairline divider."
     },
     {
       "path": "color.category.1.bg",
@@ -3281,7 +3309,7 @@
       "path": "color.fg.default",
       "type": "color",
       "cssVar": "--todae-color-fg-default",
-      "cssValue": "oklch(0.955 0.01 75)",
+      "cssValue": "oklch(0.962 0.006 188)",
       "ref": null,
       "layer": "appearance",
       "context": "dark",
@@ -3289,13 +3317,13 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode warm espresso-ink primary foreground (#1E1614)."
+      "description": "Light mode deep pine-obsidian primary ink (#101818)."
     },
     {
       "path": "color.fg.muted",
       "type": "color",
       "cssVar": "--todae-color-fg-muted",
-      "cssValue": "oklch(0.78 0.014 65)",
+      "cssValue": "oklch(0.775 0.01 188)",
       "ref": null,
       "layer": "appearance",
       "context": "dark",
@@ -3303,7 +3331,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode warm umber secondary ink."
+      "description": "Light mode slate-ash secondary ink (APCA Lc >= 60)."
     },
     {
       "path": "color.fg.placeholder",
@@ -3331,7 +3359,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Foreground legible over the Jadan plum brand accent (Lc >= 60)."
+      "description": "Foreground legible over the Celadon Jade brand accent (Lc >= 60)."
     },
     {
       "path": "color.status.critical.bg",
@@ -3505,7 +3533,7 @@
       "path": "color.surface.chrome",
       "type": "color",
       "cssVar": "--todae-color-surface-chrome",
-      "cssValue": "oklch(0.145 0.008 25 / 0.86)",
+      "cssValue": "oklch(0.16 0.008 190 / 0.82)",
       "ref": null,
       "layer": "appearance",
       "context": "dark",
@@ -3513,13 +3541,13 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode frosted hanji chrome background for sticky navigation surfaces."
+      "description": "Light mode frosted Ceramic Slate chrome background for sticky navigation surfaces."
     },
     {
       "path": "color.surface.chrome-border",
       "type": "color",
       "cssVar": "--todae-color-surface-chrome-border",
-      "cssValue": "oklch(0.95 0.01 75 / 0.1)",
+      "cssValue": "oklch(0.96 0.006 188 / 0.1)",
       "ref": null,
       "layer": "appearance",
       "context": "dark",
@@ -3527,13 +3555,13 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode soft porcelain hairline beneath sticky chrome."
+      "description": "Light mode whisper hairline beneath sticky chrome."
     },
     {
       "path": "color.surface.chrome-solid",
       "type": "color",
       "cssVar": "--todae-color-surface-chrome-solid",
-      "cssValue": "oklch(0.145 0.008 25)",
+      "cssValue": "oklch(0.16 0.008 190)",
       "ref": null,
       "layer": "appearance",
       "context": "dark",
@@ -3541,13 +3569,41 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode opaque hanji chrome fallback."
+      "description": "Light mode opaque Ceramic Slate chrome fallback."
+    },
+    {
+      "path": "color.surface.ink-active",
+      "type": "color",
+      "cssVar": "--todae-color-surface-ink-active",
+      "cssValue": "oklch(0.83 0.009 188)",
+      "ref": null,
+      "layer": "appearance",
+      "context": "dark",
+      "entry": {
+        "kind": "modifier",
+        "name": "appearance"
+      },
+      "description": "Light mode pine-obsidian primary button pressed fill (APCA Lc >= 80 with white ink)."
+    },
+    {
+      "path": "color.surface.ink-hover",
+      "type": "color",
+      "cssVar": "--todae-color-surface-ink-hover",
+      "cssValue": "oklch(0.89 0.008 188)",
+      "ref": null,
+      "layer": "appearance",
+      "context": "dark",
+      "entry": {
+        "kind": "modifier",
+        "name": "appearance"
+      },
+      "description": "Light mode pine-obsidian primary button hover fill (APCA Lc >= 85 with white ink)."
     },
     {
       "path": "color.surface.rail",
       "type": "color",
       "cssVar": "--todae-color-surface-rail",
-      "cssValue": "oklch(0.16 0.06 352)",
+      "cssValue": "oklch(0.155 0.008 190)",
       "ref": null,
       "layer": "appearance",
       "context": "dark",
@@ -3555,13 +3611,13 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode deep Jadan Plum lacquer architectural sidebar rail (#4C1024)."
+      "description": "Light mode calm recessed architectural Ceramic Slate sidebar rail (#ECF0F0)."
     },
     {
       "path": "color.surface.rail-accent",
       "type": "color",
       "cssVar": "--todae-color-surface-rail-accent",
-      "cssValue": "oklch(0.84 0.13 82)",
+      "cssValue": "oklch(0.83 0.132 162)",
       "ref": null,
       "layer": "appearance",
       "context": "dark",
@@ -3569,13 +3625,13 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode Hwangto Ochre architectural accent inside the plum lacquer rail."
+      "description": "Light mode Celadon Jade surgical indicator inside the Ceramic Slate rail."
     },
     {
       "path": "color.surface.rail-active",
       "type": "color",
       "cssVar": "--todae-color-surface-rail-active",
-      "cssValue": "oklch(1 0 0 / 0.14)",
+      "cssValue": "oklch(0.215 0.01 190)",
       "ref": null,
       "layer": "appearance",
       "context": "dark",
@@ -3583,13 +3639,13 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode translucent porcelain active pill wash inside the plum lacquer rail."
+      "description": "Light mode lifted pure white active navigation pill inside the Ceramic Slate rail."
     },
     {
       "path": "color.surface.rail-fg",
       "type": "color",
       "cssVar": "--todae-color-surface-rail-fg",
-      "cssValue": "oklch(0.96 0.008 352)",
+      "cssValue": "oklch(0.962 0.006 188)",
       "ref": null,
       "layer": "appearance",
       "context": "dark",
@@ -3597,13 +3653,13 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode warm porcelain foreground text inside the plum lacquer rail."
+      "description": "Light mode pine-obsidian primary ink inside the Ceramic Slate rail."
     },
     {
       "path": "color.surface.rail-muted",
       "type": "color",
       "cssVar": "--todae-color-surface-rail-muted",
-      "cssValue": "oklch(0.78 0.025 352)",
+      "cssValue": "oklch(0.775 0.01 188)",
       "ref": null,
       "layer": "appearance",
       "context": "dark",
@@ -3611,13 +3667,13 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode muted rose-porcelain secondary text inside the plum lacquer rail."
+      "description": "Light mode muted slate secondary ink inside the Ceramic Slate rail."
     },
     {
       "path": "shadow.control",
       "type": "shadow",
       "cssVar": "--todae-shadow-control",
-      "cssValue": "0px 2px 6px 0px oklch(0 0 0 / 0.35)",
+      "cssValue": "0px 1px 3px 0px oklch(0 0 0 / 0.36)",
       "ref": null,
       "layer": "appearance",
       "context": "dark",
@@ -3625,13 +3681,13 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode soft sculpted porcelain lift for interactive controls."
+      "description": "Light mode subtle hairline lift for interactive Ceramic Slate controls."
     },
     {
       "path": "shadow.floating",
       "type": "shadow",
       "cssVar": "--todae-shadow-floating",
-      "cssValue": "0px 18px 40px -10px oklch(0 0 0 / 0.58)",
+      "cssValue": "0px 18px 38px -10px oklch(0 0 0 / 0.58)",
       "ref": null,
       "layer": "appearance",
       "context": "dark",
@@ -3639,7 +3695,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode floating porcelain depth for popovers, menus, tooltips, and toasts."
+      "description": "Light mode refined floating depth for popovers, menus, tooltips, and split accordion cards."
     },
     {
       "path": "shadow.overlay",
@@ -3653,13 +3709,13 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode sculptural ceramic overlay depth for dialogs, drawers, and bottom sheets."
+      "description": "Light mode high-craft overlay depth for modal dialogs, drawers, and bottom sheets."
     },
     {
       "path": "shadow.raised",
       "type": "shadow",
       "cssVar": "--todae-shadow-raised",
-      "cssValue": "0px 16px 36px -12px oklch(0 0 0 / 0.5)",
+      "cssValue": "0px 12px 28px -10px oklch(0 0 0 / 0.45)",
       "ref": null,
       "layer": "appearance",
       "context": "dark",
@@ -3667,7 +3723,7 @@
         "kind": "modifier",
         "name": "appearance"
       },
-      "description": "Light mode diffuse porcelain ceramic depth for cards and framed tables."
+      "description": "Light mode quiet architectural elevation for cards and framed tables."
     },
     {
       "path": "space.chip.x",
@@ -6809,22 +6865,22 @@
       "path": "button.base.radius",
       "type": "dimension",
       "cssVar": "--todae-button-base-radius",
-      "cssValue": "var(--todae-radius-md)",
-      "ref": "radius.md",
+      "cssValue": "var(--todae-radius-full)",
+      "ref": "radius.full",
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "button"
       },
-      "description": "Button.Root geometry every variant shares: radius, padding, font, gap, icon size, border and pressed-ring widths, and the press scale."
+      "description": "High-craft pill button geometry across all Giwa button variants."
     },
     {
       "path": "button.primary.bg.active",
       "type": "color",
       "cssVar": "--todae-button-primary-bg-active",
-      "cssValue": "var(--todae-color-accent-active)",
-      "ref": "color.accent.active",
+      "cssValue": "var(--todae-color-surface-ink-active)",
+      "ref": "color.surface.ink-active",
       "layer": "contract",
       "context": "primary",
       "entry": {
@@ -6832,14 +6888,14 @@
         "name": "buttonVariant",
         "context": "primary"
       },
-      "description": "The primary Button.Root variant: the strongest action on a screen. Colors per state."
+      "description": "Primary ink button active pressed fill."
     },
     {
       "path": "button.primary.bg.default",
       "type": "color",
       "cssVar": "--todae-button-primary-bg-default",
-      "cssValue": "var(--todae-color-accent-default)",
-      "ref": "color.accent.default",
+      "cssValue": "var(--todae-color-fg-default)",
+      "ref": "color.fg.default",
       "layer": "contract",
       "context": "primary",
       "entry": {
@@ -6847,7 +6903,7 @@
         "name": "buttonVariant",
         "context": "primary"
       },
-      "description": "The primary Button.Root variant: the strongest action on a screen. Colors per state."
+      "description": "High-craft monochrome Pine-Obsidian primary button fill in light mode (flips to Ceramic Mist in dark mode)."
     },
     {
       "path": "button.primary.bg.disabled",
@@ -6868,8 +6924,8 @@
       "path": "button.primary.bg.focus",
       "type": "color",
       "cssVar": "--todae-button-primary-bg-focus",
-      "cssValue": "var(--todae-color-accent-default)",
-      "ref": "color.accent.default",
+      "cssValue": "var(--todae-color-fg-default)",
+      "ref": "color.fg.default",
       "layer": "contract",
       "context": "primary",
       "entry": {
@@ -6877,14 +6933,14 @@
         "name": "buttonVariant",
         "context": "primary"
       },
-      "description": "The primary Button.Root variant: the strongest action on a screen. Colors per state."
+      "description": "Primary ink button fill on keyboard focus."
     },
     {
       "path": "button.primary.bg.hover",
       "type": "color",
       "cssVar": "--todae-button-primary-bg-hover",
-      "cssValue": "var(--todae-color-accent-hover)",
-      "ref": "color.accent.hover",
+      "cssValue": "var(--todae-color-surface-ink-hover)",
+      "ref": "color.surface.ink-hover",
       "layer": "contract",
       "context": "primary",
       "entry": {
@@ -6892,14 +6948,14 @@
         "name": "buttonVariant",
         "context": "primary"
       },
-      "description": "The primary Button.Root variant: the strongest action on a screen. Colors per state."
+      "description": "Primary ink button hover fill."
     },
     {
       "path": "button.primary.border.active",
       "type": "color",
       "cssVar": "--todae-button-primary-border-active",
-      "cssValue": "var(--todae-color-accent-active)",
-      "ref": "color.accent.active",
+      "cssValue": "var(--todae-color-surface-ink-active)",
+      "ref": "color.surface.ink-active",
       "layer": "contract",
       "context": "primary",
       "entry": {
@@ -6907,14 +6963,14 @@
         "name": "buttonVariant",
         "context": "primary"
       },
-      "description": "Primary buttons match active accent border when pressed."
+      "description": "Primary buttons match active ink border when pressed."
     },
     {
       "path": "button.primary.border.default",
       "type": "color",
       "cssVar": "--todae-button-primary-border-default",
-      "cssValue": "var(--todae-color-accent-default)",
-      "ref": "color.accent.default",
+      "cssValue": "var(--todae-color-fg-default)",
+      "ref": "color.fg.default",
       "layer": "contract",
       "context": "primary",
       "entry": {
@@ -6922,7 +6978,7 @@
         "name": "buttonVariant",
         "context": "primary"
       },
-      "description": "Primary Jadan Plum lacquer buttons use matching accent borders for a clean glazed silhouette."
+      "description": "Primary ink buttons use matching ink border for a razor-clean pill silhouette."
     },
     {
       "path": "button.primary.border.disabled",
@@ -6943,8 +6999,8 @@
       "path": "button.primary.border.focus",
       "type": "color",
       "cssVar": "--todae-button-primary-border-focus",
-      "cssValue": "var(--todae-color-accent-default)",
-      "ref": "color.accent.default",
+      "cssValue": "var(--todae-color-fg-default)",
+      "ref": "color.fg.default",
       "layer": "contract",
       "context": "primary",
       "entry": {
@@ -6952,14 +7008,14 @@
         "name": "buttonVariant",
         "context": "primary"
       },
-      "description": "Primary buttons preserve matching accent border when focused."
+      "description": "Primary buttons preserve matching ink border when focused."
     },
     {
       "path": "button.primary.border.hover",
       "type": "color",
       "cssVar": "--todae-button-primary-border-hover",
-      "cssValue": "var(--todae-color-accent-hover)",
-      "ref": "color.accent.hover",
+      "cssValue": "var(--todae-color-surface-ink-hover)",
+      "ref": "color.surface.ink-hover",
       "layer": "contract",
       "context": "primary",
       "entry": {
@@ -6967,14 +7023,14 @@
         "name": "buttonVariant",
         "context": "primary"
       },
-      "description": "Primary buttons match hover accent border."
+      "description": "Primary buttons match hover ink border."
     },
     {
       "path": "button.primary.fg.active",
       "type": "color",
       "cssVar": "--todae-button-primary-fg-active",
-      "cssValue": "var(--todae-color-on-accent)",
-      "ref": "color.on-accent",
+      "cssValue": "var(--todae-color-bg-surface)",
+      "ref": "color.bg.surface",
       "layer": "contract",
       "context": "primary",
       "entry": {
@@ -6982,14 +7038,14 @@
         "name": "buttonVariant",
         "context": "primary"
       },
-      "description": "The primary Button.Root variant: the strongest action on a screen. Colors per state."
+      "description": "High-contrast surface ink foreground on primary button active state."
     },
     {
       "path": "button.primary.fg.default",
       "type": "color",
       "cssVar": "--todae-button-primary-fg-default",
-      "cssValue": "var(--todae-color-on-accent)",
-      "ref": "color.on-accent",
+      "cssValue": "var(--todae-color-bg-surface)",
+      "ref": "color.bg.surface",
       "layer": "contract",
       "context": "primary",
       "entry": {
@@ -6997,7 +7053,7 @@
         "name": "buttonVariant",
         "context": "primary"
       },
-      "description": "The primary Button.Root variant: the strongest action on a screen. Colors per state."
+      "description": "High-contrast surface ink foreground on primary buttons."
     },
     {
       "path": "button.primary.fg.disabled",
@@ -7018,8 +7074,8 @@
       "path": "button.primary.fg.focus",
       "type": "color",
       "cssVar": "--todae-button-primary-fg-focus",
-      "cssValue": "var(--todae-color-on-accent)",
-      "ref": "color.on-accent",
+      "cssValue": "var(--todae-color-bg-surface)",
+      "ref": "color.bg.surface",
       "layer": "contract",
       "context": "primary",
       "entry": {
@@ -7027,14 +7083,14 @@
         "name": "buttonVariant",
         "context": "primary"
       },
-      "description": "The primary Button.Root variant: the strongest action on a screen. Colors per state."
+      "description": "High-contrast surface ink foreground on primary button focus."
     },
     {
       "path": "button.primary.fg.hover",
       "type": "color",
       "cssVar": "--todae-button-primary-fg-hover",
-      "cssValue": "var(--todae-color-on-accent)",
-      "ref": "color.on-accent",
+      "cssValue": "var(--todae-color-bg-surface)",
+      "ref": "color.bg.surface",
       "layer": "contract",
       "context": "primary",
       "entry": {
@@ -7042,7 +7098,7 @@
         "name": "buttonVariant",
         "context": "primary"
       },
-      "description": "The primary Button.Root variant: the strongest action on a screen. Colors per state."
+      "description": "High-contrast surface ink foreground on primary button hover."
     },
     {
       "path": "button.primary.ring.focus",
@@ -7072,7 +7128,7 @@
         "name": "buttonVariant",
         "context": "primary"
       },
-      "description": "Soft tactile ceramic lift for primary Jadan Plum buttons."
+      "description": "Subtle hairline tactile lift for primary Ceramic Slate ink buttons."
     },
     {
       "path": "button.secondary.bg.active",
@@ -7102,7 +7158,7 @@
         "name": "buttonVariant",
         "context": "secondary"
       },
-      "description": "Secondary buttons rest on a crisp elevated paper/stone chip."
+      "description": "Secondary buttons rest on crisp elevated porcelain white (or pine-slate in dark mode)."
     },
     {
       "path": "button.secondary.bg.disabled",
@@ -7162,7 +7218,7 @@
         "name": "buttonVariant",
         "context": "secondary"
       },
-      "description": "Secondary buttons preserve architectural ink border when active or pressed in ToggleGroup."
+      "description": "Secondary buttons preserve Ceramic Slate border when active or pressed in ToggleGroup."
     },
     {
       "path": "button.secondary.border.default",
@@ -7177,7 +7233,7 @@
         "name": "buttonVariant",
         "context": "secondary"
       },
-      "description": "Secondary buttons carry a crisp architectural ink border."
+      "description": "Secondary buttons carry a crisp Ceramic Slate control border."
     },
     {
       "path": "button.secondary.border.disabled",
@@ -7192,7 +7248,7 @@
         "name": "buttonVariant",
         "context": "secondary"
       },
-      "description": "Secondary buttons step down to a subtle ink border when disabled."
+      "description": "Secondary buttons step down to a whisper hairline border when disabled."
     },
     {
       "path": "button.secondary.border.focus",
@@ -7222,7 +7278,7 @@
         "name": "buttonVariant",
         "context": "secondary"
       },
-      "description": "Secondary buttons maintain architectural ink border contrast on hover."
+      "description": "Secondary buttons maintain Ceramic Slate border contrast on hover."
     },
     {
       "path": "button.secondary.fg.active",
@@ -7327,7 +7383,7 @@
         "name": "buttonVariant",
         "context": "secondary"
       },
-      "description": "Crisp zero-blur offset ink shadow for secondary action buttons."
+      "description": "Subtle hairline lift for secondary pill buttons."
     },
     {
       "path": "button.ghost.bg.active",
@@ -7687,7 +7743,7 @@
         "name": "buttonVariant",
         "context": "critical"
       },
-      "description": "Critical action buttons use matching danger border for a clean glazed silhouette."
+      "description": "Critical action pill buttons use matching danger border for a razor-clean silhouette."
     },
     {
       "path": "button.critical.border.disabled",
@@ -7837,7 +7893,7 @@
         "name": "buttonVariant",
         "context": "critical"
       },
-      "description": "Soft tactile ceramic lift for critical action buttons."
+      "description": "Subtle hairline lift for critical pill buttons."
     },
     {
       "path": "stack.gap",
@@ -9461,7 +9517,7 @@
         "kind": "set",
         "name": "contract"
       },
-      "description": "Lifted porcelain surface background for filter and selection chips."
+      "description": "Crisp white surface background for filter and selection chips."
     },
     {
       "path": "chip.bg.disabled",
@@ -9509,15 +9565,15 @@
       "path": "chip.border.default",
       "type": "color",
       "cssVar": "--todae-chip-border-default",
-      "cssValue": "var(--todae-color-border-default)",
-      "ref": "color.border.default",
+      "cssValue": "var(--todae-color-border-subtle)",
+      "ref": "color.border.subtle",
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Delicate stoneware border for filter and selection chips."
+      "description": "Crisp ceramic border for filter and selection chips."
     },
     {
       "path": "chip.border.disabled",
@@ -10293,15 +10349,15 @@
       "path": "chip.radius",
       "type": "dimension",
       "cssVar": "--todae-chip-radius",
-      "cssValue": "var(--todae-radius-sm)",
-      "ref": "radius.sm",
+      "cssValue": "var(--todae-radius-full)",
+      "ref": "radius.full",
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Chip.Root: a compact, optionally dismissible item, as in ChipList and Field.ChipInput. The dismiss button is a box of dismiss.size around the icon, dismiss.inset from the chip's end."
+      "description": "High-craft pill radius for filter and selection chips."
     },
     {
       "path": "chip.ring.focus",
@@ -12247,7 +12303,7 @@
         "kind": "set",
         "name": "contract"
       },
-      "description": "Semibold editorial weight for tab labels."
+      "description": "Semibold weight for tab labels."
     },
     {
       "path": "tabs.gap",
@@ -12281,7 +12337,7 @@
       "path": "tabs.indicator.size",
       "type": "dimension",
       "cssVar": "--todae-tabs-indicator-size",
-      "cssValue": "3px",
+      "cssValue": "2px",
       "ref": null,
       "layer": "contract",
       "context": null,
@@ -12289,7 +12345,7 @@
         "kind": "set",
         "name": "contract"
       },
-      "description": "Bold 3px Jadan Plum active tab indicator bar."
+      "description": "Surgical 2px Celadon Jade active tab indicator bar."
     },
     {
       "path": "tabs.leading",
@@ -12779,7 +12835,7 @@
         "kind": "set",
         "name": "contract"
       },
-      "description": "Delicate porcelain border for critical banners."
+      "description": "Whisper ceramic hairline border for critical banners."
     },
     {
       "path": "alert.critical.fg",
@@ -12863,7 +12919,7 @@
         "kind": "set",
         "name": "contract"
       },
-      "description": "Delicate porcelain border for info banners."
+      "description": "Whisper ceramic hairline border for info banners."
     },
     {
       "path": "alert.info.fg",
@@ -12975,7 +13031,7 @@
         "kind": "set",
         "name": "contract"
       },
-      "description": "Delicate porcelain border for success banners."
+      "description": "Whisper ceramic hairline border for success banners."
     },
     {
       "path": "alert.success.fg",
@@ -13003,7 +13059,7 @@
         "kind": "set",
         "name": "contract"
       },
-      "description": "Semibold editorial title weight for inline banners and alerts."
+      "description": "Semibold title weight for inline banners and alerts."
     },
     {
       "path": "alert.warning.bg",
@@ -13031,7 +13087,7 @@
         "kind": "set",
         "name": "contract"
       },
-      "description": "Delicate porcelain border for warning banners."
+      "description": "Whisper ceramic hairline border for warning banners."
     },
     {
       "path": "alert.warning.fg",
@@ -13269,7 +13325,7 @@
         "kind": "set",
         "name": "contract"
       },
-      "description": "Subtle porcelain hairline between the plum lacquer rail and courtyard workspace."
+      "description": "Whisper ceramic hairline between the recessed slate rail and workspace."
     },
     {
       "path": "splitter.handle.color.hover",
@@ -14263,7 +14319,7 @@
         "kind": "set",
         "name": "contract"
       },
-      "description": "Delicate porcelain dividers for accordion and disclosure items."
+      "description": "Whisper ceramic dividers for accordion and disclosure items."
     },
     {
       "path": "disclosure.border-width",
@@ -14431,7 +14487,7 @@
         "kind": "set",
         "name": "contract"
       },
-      "description": "Semibold editorial weight for accordion triggers."
+      "description": "Semibold weight for accordion triggers."
     },
     {
       "path": "separator.color",
@@ -14557,7 +14613,7 @@
         "kind": "set",
         "name": "contract"
       },
-      "description": "Clean porcelain hairline separating table headers from rows."
+      "description": "Whisper 1px ceramic hairline separating table headers from rows."
     },
     {
       "path": "table.header.fg",
@@ -14577,7 +14633,7 @@
       "path": "table.header.font.letter-spacing",
       "type": "dimension",
       "cssVar": "--todae-table-header-font-letter-spacing",
-      "cssValue": "0.04em",
+      "cssValue": "0.03em",
       "ref": null,
       "layer": "contract",
       "context": null,
@@ -14585,7 +14641,7 @@
         "kind": "set",
         "name": "contract"
       },
-      "description": "Crisp tracked column headers for Courtyard Porcelain."
+      "description": "Crisp tracked column headers for Ceramic Slate."
     },
     {
       "path": "table.header.font.text-transform",
@@ -14599,7 +14655,7 @@
         "kind": "set",
         "name": "contract"
       },
-      "description": "Uppercase column headers for clear hierarchy."
+      "description": "Uppercase column headers for clear scannable hierarchy."
     },
     {
       "path": "table.header.font.weight",
@@ -14613,7 +14669,7 @@
         "kind": "set",
         "name": "contract"
       },
-      "description": "Porcelain ledger column headers use semibold weight."
+      "description": "Ceramic Slate table column headers use semibold weight."
     },
     {
       "path": "table.row.bg.selected",
@@ -15299,7 +15355,7 @@
         "kind": "set",
         "name": "contract"
       },
-      "description": "Semibold seal typography for status and category badges."
+      "description": "Semibold typography for status and category badges."
     },
     {
       "path": "badge.info.bg",
@@ -15383,7 +15439,7 @@
         "kind": "set",
         "name": "contract"
       },
-      "description": "Delicate stoneware border for neutral badges."
+      "description": "Whisper ceramic hairline border for neutral badges."
     },
     {
       "path": "badge.neutral.fg",
@@ -15431,15 +15487,15 @@
       "path": "badge.radius",
       "type": "dimension",
       "cssVar": "--todae-badge-radius",
-      "cssValue": "var(--todae-radius-sm)",
-      "ref": "radius.sm",
+      "cssValue": "var(--todae-radius-full)",
+      "ref": "radius.full",
       "layer": "contract",
       "context": null,
       "entry": {
         "kind": "set",
         "name": "contract"
       },
-      "description": "Badge.Root: a small non-interactive label, with neutral, status and category tones."
+      "description": "High-craft pill radius for status and category badges."
     },
     {
       "path": "badge.success.bg",
@@ -18337,7 +18393,7 @@
         "kind": "set",
         "name": "contract"
       },
-      "description": "Semibold weight for active pagination seal."
+      "description": "Semibold weight for active pagination pill."
     },
     {
       "path": "pagination.fg.default",
@@ -18897,7 +18953,7 @@
         "kind": "set",
         "name": "contract"
       },
-      "description": "Semibold editorial kicker weight for navigation group labels."
+      "description": "Semibold kicker weight for navigation group labels."
     },
     {
       "path": "nav.group.label.gap",
@@ -20423,7 +20479,7 @@
         "kind": "set",
         "name": "giwaSurface"
       },
-      "description": "Translucent sticky chrome surface tint adapting to active light/dark appearance."
+      "description": "Translucent frosted Ceramic Slate chrome surface tint adapting to active light/dark appearance."
     },
     {
       "path": "giwa.surface.chrome-blur",
@@ -20451,13 +20507,13 @@
         "kind": "set",
         "name": "giwaSurface"
       },
-      "description": "Subtle hairline separator bordering translucent navigation chrome."
+      "description": "Whisper hairline separator bordering translucent navigation chrome."
     },
     {
       "path": "giwa.surface.chrome-saturate",
       "type": "number",
       "cssVar": "--giwa-surface-chrome-saturate",
-      "cssValue": "1.6",
+      "cssValue": "1.8",
       "ref": null,
       "layer": "contract",
       "context": null,
@@ -20493,7 +20549,7 @@
         "kind": "set",
         "name": "giwaSurface"
       },
-      "description": "Deep Jadan Plum lacquer architectural rail background for AppShell navigation."
+      "description": "Calm recessed architectural Ceramic Slate sidebar rail background for AppShell navigation."
     },
     {
       "path": "giwa.surface.rail-accent",
@@ -20507,7 +20563,7 @@
         "kind": "set",
         "name": "giwaSurface"
       },
-      "description": "Hwangto Ochre architectural accent indicator inside the plum lacquer rail."
+      "description": "Celadon Jade surgical accent indicator inside the Ceramic Slate rail."
     },
     {
       "path": "giwa.surface.rail-active",
@@ -20521,7 +20577,7 @@
         "kind": "set",
         "name": "giwaSurface"
       },
-      "description": "Translucent porcelain highlight for active navigation items inside the plum lacquer rail."
+      "description": "Lifted surface pill highlight for active navigation items inside the Ceramic Slate rail."
     },
     {
       "path": "giwa.surface.rail-fg",
@@ -20535,7 +20591,7 @@
         "kind": "set",
         "name": "giwaSurface"
       },
-      "description": "Warm porcelain primary text color inside the AppShell plum lacquer rail."
+      "description": "Primary ink text color inside the AppShell Ceramic Slate rail."
     },
     {
       "path": "giwa.surface.rail-muted",
@@ -20549,7 +20605,7 @@
         "kind": "set",
         "name": "giwaSurface"
       },
-      "description": "Muted rose-porcelain secondary text color inside the AppShell plum lacquer rail."
+      "description": "Muted slate secondary text color inside the AppShell Ceramic Slate rail."
     },
     {
       "path": "giwa.type.body.tracking",

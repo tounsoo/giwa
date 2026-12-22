@@ -2,7 +2,7 @@
   "giwa": {
     "surface": {
       "chrome": {
-        "$description": "Translucent sticky chrome surface tint adapting to active light/dark appearance.",
+        "$description": "Translucent frosted Ceramic Slate chrome surface tint adapting to active light/dark appearance.",
         "$type": "color",
         "$value": { "$ref": "#/color/surface/chrome/$value" }
       },
@@ -12,7 +12,7 @@
         "$value": { "$ref": "#/color/surface/chrome-solid/$value" }
       },
       "chrome-border": {
-        "$description": "Subtle hairline separator bordering translucent navigation chrome.",
+        "$description": "Whisper hairline separator bordering translucent navigation chrome.",
         "$type": "color",
         "$value": { "$ref": "#/color/surface/chrome-border/$value" }
       },
@@ -24,30 +24,30 @@
       "chrome-saturate": {
         "$description": "Backdrop color saturation multiplier for frosted navigation chrome.",
         "$type": "number",
-        "$value": 1.6
+        "$value": 1.8
       },
       "rail": {
-        "$description": "Deep Jadan Plum lacquer architectural rail background for AppShell navigation.",
+        "$description": "Calm recessed architectural Ceramic Slate sidebar rail background for AppShell navigation.",
         "$type": "color",
         "$value": { "$ref": "#/color/surface/rail/$value" }
       },
       "rail-fg": {
-        "$description": "Warm porcelain primary text color inside the AppShell plum lacquer rail.",
+        "$description": "Primary ink text color inside the AppShell Ceramic Slate rail.",
         "$type": "color",
         "$value": { "$ref": "#/color/surface/rail-fg/$value" }
       },
       "rail-muted": {
-        "$description": "Muted rose-porcelain secondary text color inside the AppShell plum lacquer rail.",
+        "$description": "Muted slate secondary text color inside the AppShell Ceramic Slate rail.",
         "$type": "color",
         "$value": { "$ref": "#/color/surface/rail-muted/$value" }
       },
       "rail-active": {
-        "$description": "Translucent porcelain highlight for active navigation items inside the plum lacquer rail.",
+        "$description": "Lifted surface pill highlight for active navigation items inside the Ceramic Slate rail.",
         "$type": "color",
         "$value": { "$ref": "#/color/surface/rail-active/$value" }
       },
       "rail-accent": {
-        "$description": "Hwangto Ochre architectural accent indicator inside the plum lacquer rail.",
+        "$description": "Celadon Jade surgical accent indicator inside the Ceramic Slate rail.",
         "$type": "color",
         "$value": { "$ref": "#/color/surface/rail-accent/$value" }
       }

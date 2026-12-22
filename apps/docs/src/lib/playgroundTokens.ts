@@ -174,11 +174,21 @@ export const LAYOUT_SCALE_PRESETS: Readonly<
 
 export const PLAYGROUND_PRESETS: readonly PlaygroundPreset[] = [
   {
+    id: "celadon-jade",
+    name: "Ceramic Slate × Celadon",
+    koName: "청자 슬레이트",
+    description:
+      "Cool architectural slate-white, Pine-Obsidian ink primaries, and surgical Celadon Jade (162°) accents.",
+    accentHue: 162,
+    accentChroma: 0.118,
+    fontPreset: "ibm-plex",
+  },
+  {
     id: "jadan-plum",
     name: "Jadan Plum",
     koName: "자단 옻칠",
     description:
-      "Korean Courtyard Porcelain with Jadan Plum (352°), Cheongja Jade, and Hwangto Ochre.",
+      "Korean Courtyard Porcelain with Jadan Plum (352°), warm hanji, and ochre highlights.",
     accentHue: 352,
     accentChroma: 0.135,
     fontPreset: "ibm-plex",
@@ -190,15 +200,6 @@ export const PLAYGROUND_PRESETS: readonly PlaygroundPreset[] = [
     description: "Deep ceramic indigo hue 258° calibrated for bilingual Korean/English UI.",
     accentHue: 258,
     accentChroma: 0.14,
-    fontPreset: "ibm-plex",
-  },
-  {
-    id: "celadon-jade",
-    name: "Celadon Jade",
-    koName: "비색 청자",
-    description: "Cool celadon green tuned cleanly for calm studio consoles.",
-    accentHue: 168,
-    accentChroma: 0.11,
     fontPreset: "ibm-plex",
   },
   {
@@ -232,18 +233,18 @@ export const RADIUS_SCALE_PRESETS: Readonly<
     lgRem: 0.25,
   },
   tactile: {
-    label: "Porcelain (6 / 10 / 14px · Default)",
-    koLabel: "백자 곡선 (6 / 10 / 14px · 기본값)",
-    smRem: 0.375,
-    mdRem: 0.625,
-    lgRem: 0.875,
+    label: "Ceramic Slate (8 / 12 / 16px · Default)",
+    koLabel: "세라믹 슬레이트 (8 / 12 / 16px · 기본값)",
+    smRem: 0.5,
+    mdRem: 0.75,
+    lgRem: 1,
   },
   soft: {
-    label: "Soft (8 / 14 / 22px)",
-    koLabel: "소프트 (8 / 14 / 22px)",
-    smRem: 0.5,
-    mdRem: 0.875,
-    lgRem: 1.375,
+    label: "Soft (10 / 16 / 24px)",
+    koLabel: "소프트 (10 / 16 / 24px)",
+    smRem: 0.625,
+    mdRem: 1,
+    lgRem: 1.5,
   },
 };
 
@@ -704,9 +705,9 @@ export const MOTION_PRESETS: readonly {
 ];
 
 export const DEFAULT_PLAYGROUND_STATE: PlaygroundState = {
-  presetId: "jadan-plum",
-  accentHue: 352,
-  accentChroma: 0.135,
+  presetId: "celadon-jade",
+  accentHue: 162,
+  accentChroma: 0.118,
   fontPreset: "ibm-plex",
   layoutScale: "balanced",
   layoutTightRem: LAYOUT_SCALE_PRESETS.balanced.tightRem,
@@ -805,21 +806,21 @@ export function evaluatePlaygroundContrast(state: PlaygroundState): PlaygroundCo
 
 const CHROME_LIGHT_FROSTED: ThemeColorValue = {
   colorSpace: "oklch",
-  components: [0.955, 0.011, 84],
-  alpha: 0.86,
+  components: [0.998, 0.001, 188],
+  alpha: 0.82,
 };
 const CHROME_LIGHT_SOLID: ThemeColorValue = {
   colorSpace: "oklch",
-  components: [0.955, 0.011, 84],
+  components: [0.998, 0.001, 188],
 };
 const CHROME_DARK_FROSTED: ThemeColorValue = {
   colorSpace: "oklch",
-  components: [0.145, 0.005, 55],
-  alpha: 0.84,
+  components: [0.16, 0.008, 190],
+  alpha: 0.82,
 };
 const CHROME_DARK_SOLID: ThemeColorValue = {
   colorSpace: "oklch",
-  components: [0.145, 0.005, 55],
+  components: [0.16, 0.008, 190],
 };
 
 function formatShadowCss(layers: readonly ThemeShadowLayer[]): string {
@@ -919,7 +920,7 @@ export function buildGiwaThemeOverrides(
 
 function makeScaleDtcg(scale: Readonly<Record<ScaleStep, ThemeColorValue>>, hue: number) {
   return {
-    $description: `Giwa Dancheong // Ink brand OKLCH color scale (hue ${String(hue)}), tuned for APCA light/dark contrast.`,
+    $description: `Giwa Ceramic Slate × Celadon brand OKLCH color scale (hue ${String(hue)}), tuned for APCA light/dark contrast.`,
     $type: "color",
     "50": { $description: "Brand tint 50.", $type: "color", $value: scale["50"] },
     "100": { $description: "Brand tint 100.", $type: "color", $value: scale["100"] },

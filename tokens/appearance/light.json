@@ -2,189 +2,192 @@
   "color": {
     "bg": {
       "canvas": {
-        "$description": "Light mode sunlit hanji courtyard canvas (#F5EFE6).",
+        "$description": "Light mode cool architectural Ceramic Slate canvas (#F2F5F5).",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.955, 0.011, 80] }
+        "$value": { "colorSpace": "oklch", "components": [0.962, 0.005, 188] }
       },
       "surface": {
-        "$description": "Light mode sculpted white porcelain surface (#FFFFFF).",
+        "$description": "Light mode crisp porcelain white surface (#FFFFFF).",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.996, 0.002, 80] }
+        "$value": { "colorSpace": "oklch", "components": [0.998, 0.001, 188] }
       },
       "elevated": {
-        "$description": "Light mode pure glazed porcelain elevated surface for popovers and dialogs.",
+        "$description": "Light mode pure white elevated surface for floating popovers and dialogs.",
         "$type": "color",
         "$value": { "colorSpace": "oklch", "components": [1, 0, 0] }
       },
       "subtle": {
-        "$description": "Light mode warm stoneware recessed well (#ECE4D8).",
+        "$description": "Light mode cool recessed slate well (#E8EEEE).",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.928, 0.013, 80] }
+        "$value": { "colorSpace": "oklch", "components": [0.938, 0.006, 188] }
       }
     },
     "fg": {
       "default": {
-        "$description": "Light mode warm espresso-ink primary foreground (#1E1614).",
+        "$description": "Light mode deep pine-obsidian primary ink (#101818).",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.18, 0.012, 30] }
+        "$value": { "colorSpace": "oklch", "components": [0.185, 0.011, 190] }
       },
       "muted": {
-        "$description": "Light mode warm umber secondary ink.",
+        "$description": "Light mode slate-ash secondary ink (APCA Lc >= 60).",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.45, 0.012, 45] }
+        "$value": { "colorSpace": "oklch", "components": [0.46, 0.01, 190] }
       }
     },
     "border": {
       "default": {
-        "$description": "Light mode delicate warm stoneware control border.",
+        "$description": "Light mode crisp architectural ceramic control border.",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.68, 0.015, 75] }
+        "$value": { "colorSpace": "oklch", "components": [0.68, 0.01, 190] }
       },
       "subtle": {
-        "$description": "Light mode soft porcelain hairline divider.",
+        "$description": "Light mode whisper-thin 1px ceramic hairline divider.",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.87, 0.012, 78] }
+        "$value": { "colorSpace": "oklch", "components": [0.885, 0.007, 190] }
       }
     },
     "accent": {
       "default": {
-        "$description": "Jadan plum lacquer brand accent default tone.",
+        "$description": "Celadon Jade surgical brand accent default tone.",
         "$type": "color",
         "$value": { "$ref": "#/color/giwa/600/$value" }
       },
       "hover": {
-        "$description": "Jadan plum lacquer brand accent hover tone.",
+        "$description": "Celadon Jade surgical brand accent hover tone.",
         "$type": "color",
         "$value": { "$ref": "#/color/giwa/700/$value" }
       },
       "active": {
-        "$description": "Jadan plum lacquer brand accent active tone.",
+        "$description": "Celadon Jade surgical brand accent active tone.",
         "$type": "color",
         "$value": { "$ref": "#/color/giwa/800/$value" }
       }
     },
     "on-accent": {
-      "$description": "Foreground legible over the Jadan plum brand accent (Lc >= 60).",
+      "$description": "Foreground legible over the Celadon Jade brand accent (Lc >= 60).",
       "$type": "color",
       "$value": { "$ref": "#/color/gray/0/$value" }
     },
     "surface": {
       "chrome": {
-        "$description": "Light mode frosted hanji chrome background for sticky navigation surfaces.",
+        "$description": "Light mode frosted Ceramic Slate chrome background for sticky navigation surfaces.",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.955, 0.011, 80], "alpha": 0.86 }
+        "$value": { "colorSpace": "oklch", "components": [0.998, 0.001, 188], "alpha": 0.82 }
       },
       "chrome-solid": {
-        "$description": "Light mode opaque hanji chrome fallback.",
+        "$description": "Light mode opaque Ceramic Slate chrome fallback.",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.955, 0.011, 80] }
+        "$value": { "colorSpace": "oklch", "components": [0.998, 0.001, 188] }
       },
       "chrome-border": {
-        "$description": "Light mode soft porcelain hairline beneath sticky chrome.",
+        "$description": "Light mode whisper hairline beneath sticky chrome.",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.84, 0.013, 78] }
+        "$value": { "colorSpace": "oklch", "components": [0.885, 0.007, 190] }
       },
       "rail": {
-        "$description": "Light mode deep Jadan Plum lacquer architectural sidebar rail (#4C1024).",
+        "$description": "Light mode calm recessed architectural Ceramic Slate sidebar rail (#ECF0F0).",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.24, 0.095, 352] }
+        "$value": { "colorSpace": "oklch", "components": [0.948, 0.006, 188] }
       },
       "rail-fg": {
-        "$description": "Light mode warm porcelain foreground text inside the plum lacquer rail.",
+        "$description": "Light mode pine-obsidian primary ink inside the Ceramic Slate rail.",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.97, 0.008, 352] }
+        "$value": { "colorSpace": "oklch", "components": [0.185, 0.011, 190] }
       },
       "rail-muted": {
-        "$description": "Light mode muted rose-porcelain secondary text inside the plum lacquer rail.",
+        "$description": "Light mode muted slate secondary ink inside the Ceramic Slate rail.",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.84, 0.024, 352] }
+        "$value": { "colorSpace": "oklch", "components": [0.46, 0.01, 190] }
       },
       "rail-active": {
-        "$description": "Light mode translucent porcelain active pill wash inside the plum lacquer rail.",
+        "$description": "Light mode lifted pure white active navigation pill inside the Ceramic Slate rail.",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [1, 0, 0], "alpha": 0.16 }
+        "$value": { "colorSpace": "oklch", "components": [0.998, 0.001, 188] }
       },
       "rail-accent": {
-        "$description": "Light mode Hwangto Ochre architectural accent inside the plum lacquer rail.",
+        "$description": "Light mode Celadon Jade surgical indicator inside the Ceramic Slate rail.",
         "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.78, 0.135, 80] }
+        "$value": { "colorSpace": "oklch", "components": [0.47, 0.118, 162] }
+      },
+      "ink-hover": {
+        "$description": "Light mode pine-obsidian primary button hover fill (APCA Lc >= 85 with white ink).",
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [0.26, 0.012, 190] }
+      },
+      "ink-active": {
+        "$description": "Light mode pine-obsidian primary button pressed fill (APCA Lc >= 80 with white ink).",
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [0.31, 0.013, 190] }
       }
     }
   },
   "shadow": {
     "control": {
-      "$description": "Light mode soft sculpted porcelain lift for interactive controls.",
+      "$description": "Light mode subtle hairline lift for interactive Ceramic Slate controls.",
       "$type": "shadow",
       "$value": [
         {
-          "color": { "colorSpace": "oklch", "components": [0.22, 0.02, 352], "alpha": 0.08 },
+          "color": { "colorSpace": "oklch", "components": [0.18, 0.01, 190], "alpha": 0.06 },
           "offsetX": { "value": 0, "unit": "px" },
           "offsetY": { "value": 1, "unit": "px" },
-          "blur": { "value": 3, "unit": "px" },
+          "blur": { "value": 2, "unit": "px" },
           "spread": { "value": 0, "unit": "px" }
-        },
-        {
-          "color": { "colorSpace": "oklch", "components": [0.22, 0.02, 352], "alpha": 0.05 },
-          "offsetX": { "value": 0, "unit": "px" },
-          "offsetY": { "value": 4, "unit": "px" },
-          "blur": { "value": 10, "unit": "px" },
-          "spread": { "value": -2, "unit": "px" }
         }
       ]
     },
     "raised": {
-      "$description": "Light mode diffuse porcelain ceramic depth for cards and framed tables.",
+      "$description": "Light mode quiet architectural elevation for cards and framed tables.",
       "$type": "shadow",
       "$value": [
         {
-          "color": { "colorSpace": "oklch", "components": [0.22, 0.02, 352], "alpha": 0.06 },
+          "color": { "colorSpace": "oklch", "components": [0.18, 0.01, 190], "alpha": 0.04 },
           "offsetX": { "value": 0, "unit": "px" },
           "offsetY": { "value": 1, "unit": "px" },
-          "blur": { "value": 3, "unit": "px" },
+          "blur": { "value": 2, "unit": "px" },
           "spread": { "value": 0, "unit": "px" }
         },
         {
-          "color": { "colorSpace": "oklch", "components": [0.22, 0.02, 352], "alpha": 0.09 },
+          "color": { "colorSpace": "oklch", "components": [0.18, 0.01, 190], "alpha": 0.06 },
           "offsetX": { "value": 0, "unit": "px" },
-          "offsetY": { "value": 12, "unit": "px" },
-          "blur": { "value": 28, "unit": "px" },
-          "spread": { "value": -10, "unit": "px" }
+          "offsetY": { "value": 8, "unit": "px" },
+          "blur": { "value": 20, "unit": "px" },
+          "spread": { "value": -8, "unit": "px" }
         }
       ]
     },
     "floating": {
-      "$description": "Light mode floating porcelain depth for popovers, menus, tooltips, and toasts.",
+      "$description": "Light mode refined floating depth for popovers, menus, tooltips, and split accordion cards.",
       "$type": "shadow",
       "$value": [
         {
-          "color": { "colorSpace": "oklch", "components": [0.22, 0.02, 352], "alpha": 0.08 },
+          "color": { "colorSpace": "oklch", "components": [0.18, 0.01, 190], "alpha": 0.06 },
           "offsetX": { "value": 0, "unit": "px" },
           "offsetY": { "value": 4, "unit": "px" },
           "blur": { "value": 10, "unit": "px" },
-          "spread": { "value": -2, "unit": "px" }
+          "spread": { "value": -4, "unit": "px" }
         },
         {
-          "color": { "colorSpace": "oklch", "components": [0.22, 0.02, 352], "alpha": 0.12 },
+          "color": { "colorSpace": "oklch", "components": [0.18, 0.01, 190], "alpha": 0.11 },
           "offsetX": { "value": 0, "unit": "px" },
-          "offsetY": { "value": 16, "unit": "px" },
-          "blur": { "value": 36, "unit": "px" },
-          "spread": { "value": -10, "unit": "px" }
+          "offsetY": { "value": 14, "unit": "px" },
+          "blur": { "value": 30, "unit": "px" },
+          "spread": { "value": -8, "unit": "px" }
         }
       ]
     },
     "overlay": {
-      "$description": "Light mode sculptural ceramic overlay depth for dialogs, drawers, and bottom sheets.",
+      "$description": "Light mode high-craft overlay depth for modal dialogs, drawers, and bottom sheets.",
       "$type": "shadow",
       "$value": [
         {
-          "color": { "colorSpace": "oklch", "components": [0.2, 0.02, 352], "alpha": 0.1 },
+          "color": { "colorSpace": "oklch", "components": [0.18, 0.01, 190], "alpha": 0.08 },
           "offsetX": { "value": 0, "unit": "px" },
           "offsetY": { "value": 8, "unit": "px" },
           "blur": { "value": 20, "unit": "px" },
           "spread": { "value": -4, "unit": "px" }
         },
         {
-          "color": { "colorSpace": "oklch", "components": [0.2, 0.02, 352], "alpha": 0.16 },
+          "color": { "colorSpace": "oklch", "components": [0.18, 0.01, 190], "alpha": 0.14 },
           "offsetX": { "value": 0, "unit": "px" },
           "offsetY": { "value": 24, "unit": "px" },
           "blur": { "value": 48, "unit": "px" },

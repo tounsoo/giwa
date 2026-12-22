@@ -89,7 +89,7 @@ export function ThemePlayground({ locale, appearance }: ThemePlaygroundProps) {
   const [previewAppearance, setPreviewAppearance] = useState<"light" | "dark">(initialAppearance);
   const [previewLocale, setPreviewLocale] = useState<GiwaLocale>(initialLocale);
   const [exportTab, setExportTab] = useState<ExportFormat>("dtcg");
-  const [sampleText, setSampleText] = useState("Giwa Courtyard — 기와 마당 자단 디자인 시스템");
+  const [sampleText, setSampleText] = useState("Giwa Ceramic Slate — 청자 슬레이트 디자인 시스템");
   const [sampleSwitch, setSampleSwitch] = useState(true);
   const [motionDialogOpen, setMotionDialogOpen] = useState(false);
   const hasManualLocaleRef = useRef(false);
@@ -301,11 +301,8 @@ export function ThemePlayground({ locale, appearance }: ThemePlaygroundProps) {
           </Card>
 
           <Card
-            title={
-              isKo
-                ? "형태, 깊이감 & 반투명 크롬 (--giwa-radius-*, --giwa-shadow-*, --giwa-surface-*)"
-                : "Shape, Elevation & Chrome (--giwa-radius-*, --giwa-shadow-*, --giwa-surface-*)"
-            }
+            title={isKo ? "형태, 깊이감 & 반투명 크롬" : "Shape, Elevation & Chrome"}
+            description="--giwa-radius-* · --giwa-shadow-* · --giwa-surface-*"
           >
             <Stack gap="normal">
               <FormField

@@ -1,69 +1,69 @@
 {
   "color": {
     "giwa": {
-      "$description": "Giwa Jadan Plum (자단) brand color scale in OKLCH (hue 352°), paired with Cheongja Jade and Hwangto Ochre for Korean Courtyard Porcelain.",
+      "$description": "Giwa Celadon Jade (비색 청자) surgical signal color scale in OKLCH (hue 162°), paired with cool Ceramic Slate architectural neutrals and Pine-Obsidian ink.",
       "$type": "color",
       "50": {
-        "$description": "Jadan plum 50 tint.",
-        "$value": { "colorSpace": "oklch", "components": [0.975, 0.012, 352] }
+        "$description": "Celadon jade 50 tint.",
+        "$value": { "colorSpace": "oklch", "components": [0.978, 0.012, 162] }
       },
       "100": {
-        "$description": "Jadan plum 100 tint.",
-        "$value": { "colorSpace": "oklch", "components": [0.935, 0.028, 352] }
+        "$description": "Celadon jade 100 tint.",
+        "$value": { "colorSpace": "oklch", "components": [0.94, 0.028, 162] }
       },
       "200": {
-        "$description": "Jadan plum 200 tone (dark mode default accent, Lc >= 60).",
-        "$value": { "colorSpace": "oklch", "components": [0.815, 0.115, 352] }
+        "$description": "Celadon jade 200 tone (dark mode default surgical accent, Lc >= 65).",
+        "$value": { "colorSpace": "oklch", "components": [0.83, 0.132, 162] }
       },
       "300": {
-        "$description": "Jadan plum 300 tone (dark mode hover accent, Lc >= 60).",
-        "$value": { "colorSpace": "oklch", "components": [0.845, 0.1, 352] }
+        "$description": "Celadon jade 300 tone (dark mode hover accent, Lc >= 65).",
+        "$value": { "colorSpace": "oklch", "components": [0.865, 0.118, 162] }
       },
       "400": {
-        "$description": "Jadan plum 400 tone (dark mode active accent, Lc >= 60).",
-        "$value": { "colorSpace": "oklch", "components": [0.875, 0.085, 352] }
+        "$description": "Celadon jade 400 tone (dark mode active accent, Lc >= 65).",
+        "$value": { "colorSpace": "oklch", "components": [0.895, 0.098, 162] }
       },
       "500": {
-        "$description": "Jadan plum 500 midtone.",
-        "$value": { "colorSpace": "oklch", "components": [0.52, 0.145, 352] }
+        "$description": "Celadon jade 500 midtone.",
+        "$value": { "colorSpace": "oklch", "components": [0.61, 0.135, 162] }
       },
       "600": {
-        "$description": "Jadan plum 600 tone (light mode default lacquer accent, Lc >= 80).",
-        "$value": { "colorSpace": "oklch", "components": [0.38, 0.135, 352] }
+        "$description": "Celadon jade 600 tone (light mode default surgical accent, Lc >= 68).",
+        "$value": { "colorSpace": "oklch", "components": [0.47, 0.118, 162] }
       },
       "700": {
-        "$description": "Jadan plum 700 tone (light mode hover accent).",
-        "$value": { "colorSpace": "oklch", "components": [0.32, 0.125, 352] }
+        "$description": "Celadon jade 700 tone (light mode hover accent).",
+        "$value": { "colorSpace": "oklch", "components": [0.41, 0.108, 162] }
       },
       "800": {
-        "$description": "Jadan plum 800 tone (light mode active accent).",
-        "$value": { "colorSpace": "oklch", "components": [0.27, 0.11, 352] }
+        "$description": "Celadon jade 800 tone (light mode active accent).",
+        "$value": { "colorSpace": "oklch", "components": [0.35, 0.095, 162] }
       },
       "900": {
-        "$description": "Jadan plum 900 shade.",
-        "$value": { "colorSpace": "oklch", "components": [0.22, 0.085, 352] }
+        "$description": "Celadon jade 900 shade.",
+        "$value": { "colorSpace": "oklch", "components": [0.27, 0.072, 162] }
       },
       "950": {
-        "$description": "Jadan plum 950 shade.",
-        "$value": { "colorSpace": "oklch", "components": [0.16, 0.055, 352] }
+        "$description": "Celadon jade 950 shade.",
+        "$value": { "colorSpace": "oklch", "components": [0.19, 0.048, 162] }
       }
     }
   },
   "radius": {
     "sm": {
-      "$description": "Tailored 6px porcelain radius for inputs, chips, and compact controls.",
+      "$description": "Crisp 8px nested radius for inputs, menu items, and compact controls.",
       "$type": "dimension",
-      "$value": { "value": 0.375, "unit": "rem" }
+      "$value": { "value": 0.5, "unit": "rem" }
     },
     "md": {
-      "$description": "Sculpted 10px porcelain radius for secondary buttons, banners, popovers, and toasts.",
+      "$description": "Clean 12px nested radius for inner panels, accordion cards, popovers, and toasts.",
       "$type": "dimension",
-      "$value": { "value": 0.625, "unit": "rem" }
+      "$value": { "value": 0.75, "unit": "rem" }
     },
     "lg": {
-      "$description": "Generous 14px porcelain radius for cards, tables, dialogs, and bottom sheets.",
+      "$description": "Generous 16px outer architectural radius for cards, tables, dialogs, and bottom sheets.",
       "$type": "dimension",
-      "$value": { "value": 0.875, "unit": "rem" }
+      "$value": { "value": 1, "unit": "rem" }
     }
   },
   "font": {
@@ -95,7 +95,7 @@
     },
     "leading": {
       "display": {
-        "$description": "Tight editorial display line height tuned for high-tension headlines.",
+        "$description": "Tight editorial display line height tuned for crisp high-craft headlines.",
         "$type": "number",
         "$value": 1.08
       },

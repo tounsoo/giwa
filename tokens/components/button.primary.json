@@ -1,30 +1,74 @@
 {
   "button": {
     "primary": {
-      "border": {
+      "bg": {
         "default": {
-          "$description": "Primary Jadan Plum lacquer buttons use matching accent borders for a clean glazed silhouette.",
+          "$description": "High-craft monochrome Pine-Obsidian primary button fill in light mode (flips to Ceramic Mist in dark mode).",
           "$type": "color",
-          "$value": { "$ref": "#/color/accent/default/$value" }
+          "$value": { "$ref": "#/color/fg/default/$value" }
         },
         "hover": {
-          "$description": "Primary buttons match hover accent border.",
+          "$description": "Primary ink button hover fill.",
           "$type": "color",
-          "$value": { "$ref": "#/color/accent/hover/$value" }
+          "$value": { "$ref": "#/color/surface/ink-hover/$value" }
         },
         "active": {
-          "$description": "Primary buttons match active accent border when pressed.",
+          "$description": "Primary ink button active pressed fill.",
           "$type": "color",
-          "$value": { "$ref": "#/color/accent/active/$value" }
+          "$value": { "$ref": "#/color/surface/ink-active/$value" }
         },
         "focus": {
-          "$description": "Primary buttons preserve matching accent border when focused.",
+          "$description": "Primary ink button fill on keyboard focus.",
           "$type": "color",
-          "$value": { "$ref": "#/color/accent/default/$value" }
+          "$value": { "$ref": "#/color/fg/default/$value" }
+        }
+      },
+      "fg": {
+        "default": {
+          "$description": "High-contrast surface ink foreground on primary buttons.",
+          "$type": "color",
+          "$value": { "$ref": "#/color/bg/surface/$value" }
+        },
+        "hover": {
+          "$description": "High-contrast surface ink foreground on primary button hover.",
+          "$type": "color",
+          "$value": { "$ref": "#/color/bg/surface/$value" }
+        },
+        "active": {
+          "$description": "High-contrast surface ink foreground on primary button active state.",
+          "$type": "color",
+          "$value": { "$ref": "#/color/bg/surface/$value" }
+        },
+        "focus": {
+          "$description": "High-contrast surface ink foreground on primary button focus.",
+          "$type": "color",
+          "$value": { "$ref": "#/color/bg/surface/$value" }
+        }
+      },
+      "border": {
+        "default": {
+          "$description": "Primary ink buttons use matching ink border for a razor-clean pill silhouette.",
+          "$type": "color",
+          "$value": { "$ref": "#/color/fg/default/$value" }
+        },
+        "hover": {
+          "$description": "Primary buttons match hover ink border.",
+          "$type": "color",
+          "$value": { "$ref": "#/color/surface/ink-hover/$value" }
+        },
+        "active": {
+          "$description": "Primary buttons match active ink border when pressed.",
+          "$type": "color",
+          "$value": { "$ref": "#/color/surface/ink-active/$value" }
+        },
+        "focus": {
+          "$description": "Primary buttons preserve matching ink border when focused.",
+          "$type": "color",
+          "$value": { "$ref": "#/color/fg/default/$value" }
         }
       },
       "shadow": {
-        "$description": "Soft tactile ceramic lift for primary Jadan Plum buttons.",
+        "$description": "Subtle hairline tactile lift for primary Ceramic Slate ink buttons.",
         "$type": "shadow",
         "$value": { "$ref": "#/shadow/control/$value" }
       }
