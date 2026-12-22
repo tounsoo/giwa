@@ -20,12 +20,31 @@
       }
     }
   },
+  "togglegroup": {
+    "motion": {
+      "duration": {
+        "$description": "Sliding active thumb duration (180ms) for horizontal single-select ToggleGroup via CSS anchor positioning.",
+        "$type": "duration",
+        "$value": { "$ref": "#/motion/duration/normal/$value" }
+      },
+      "easing": {
+        "$description": "Crisp ease-out curve for the sliding horizontal ToggleGroup thumb.",
+        "$type": "cubicBezier",
+        "$value": { "$ref": "#/motion/easing/enter/$value" }
+      }
+    }
+  },
   "tooltip": {
     "motion": {
       "offset": {
         "$description": "Subtle directional travel (4px / 0.25rem) for cold tooltip entrances; warm tooltips remain instant.",
         "$type": "dimension",
         "$value": { "value": 0.25, "unit": "rem" }
+      },
+      "scale": {
+        "$description": "Origin-aware cold-open scale (0.96 -> 1.00) growing from the trigger; warm tooltip switches and reduced motion remain at full scale.",
+        "$type": "number",
+        "$value": 0.96
       }
     }
   }

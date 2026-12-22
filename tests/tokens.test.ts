@@ -89,6 +89,15 @@ describe("Giwa token layer", () => {
     expect(giwaBuilt.css).toContain("--todae-button-base-motion-press-scale");
     expect(giwaBuilt.css).toContain("--todae-control-motion-extended-duration");
     expect(giwaBuilt.css).toContain("--todae-tooltip-motion-offset");
+    expect(giwaBuilt.css).toContain(
+      "--todae-tooltip-motion-scale: var(--_todae-tooltip-motion-scale, 0.96)",
+    );
+    expect(giwaBuilt.css).toContain(
+      "--todae-togglegroup-motion-duration: var(--_todae-togglegroup-motion-duration, var(--todae-motion-duration-normal))",
+    );
+    expect(giwaBuilt.css).toContain(
+      "--todae-togglegroup-motion-easing: var(--_todae-togglegroup-motion-easing, var(--todae-motion-easing-enter))",
+    );
     expect(giwaBuilt.css).toContain('[data-motion="standard"]');
     expect(giwaBuilt.css).toContain("--_todae-dialog-motion-easing-enter: linear(");
     expect(giwaBuilt.css).toContain("--_todae-popover-motion-easing-enter: linear(");

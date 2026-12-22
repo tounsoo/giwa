@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react";
-import { useAppearance, useDensity, useMotion, useStrings } from "@tounsoo/todae";
+import { DEFAULT_STRINGS, useAppearance, useDensity, useMotion, useStrings } from "@tounsoo/todae";
 import axe from "axe-core";
 import { describe, expect, it } from "vite-plus/test";
-import { GiwaProvider, useGiwa } from "../src/index";
+import { GiwaProvider, TODAE_EN_STRINGS, TODAE_KO_STRINGS, useGiwa } from "../src/index";
 
 function Probe() {
   const appearance = useAppearance();
@@ -110,6 +110,11 @@ describe("GiwaProvider", () => {
       "--_todae-giwa-brand-accent: oklch(0.45 0.14 258)",
     );
     expect(themedEl?.getAttribute("style")).toContain("--_todae-giwa-shadow-raised:");
+  });
+
+  it("uses @tounsoo/todae DEFAULT_STRINGS for English and preserves full Korean key parity", () => {
+    expect(TODAE_EN_STRINGS).toBe(DEFAULT_STRINGS);
+    expect(Object.keys(TODAE_KO_STRINGS).sort()).toEqual(Object.keys(DEFAULT_STRINGS).sort());
   });
 });
 

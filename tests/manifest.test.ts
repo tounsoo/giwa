@@ -61,7 +61,7 @@ describe("Giwa manifest.json and agent surfaces", () => {
 
     expect(parsed["schemaVersion"]).toBe(1);
     expect(parsed["packageName"]).toBe("@tounsoo/giwa");
-    expect(parsed["todaeVersion"]).toBe("0.13.0");
+    expect(parsed["todaeVersion"]).toBe("0.13.1");
 
     const components = parsed["components"];
     expect(Array.isArray(components)).toBe(true);

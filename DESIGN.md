@@ -43,7 +43,7 @@ This contract records **Giwa (`@tounsoo/giwa`)**'s active **Ceramic Slate × Cel
   Express curves, durations, and springs through CSS transitions, `@starting-style`, CSS `:has()` card-splitting `Accordion` transitions, and Todae's CSS `linear()` springs (`@supports not` `cubic-bezier` fallback).
 
 - **Zero `ease-in` exit curves; `"standard"` retuned as Giwa's crisp default.**
-  Core motion durations stay strictly `< 300ms` (`140 / 180 / 220 / 260 / 290ms`), exits run strictly faster than enters (`[0.23, 1, 0.32, 1]`), `button.base.motion.press.scale` is `0.97`, `control.motion.extended.duration` is `140ms`, cold tooltips use a `0.25rem` directional entrance, and frequent actions (`CommandPalette`, warm tooltips, keyboard navigation) stay instant.
+  Core motion durations stay strictly `< 300ms` (`140 / 180 / 220 / 260 / 290ms`), exits run strictly faster than enters (`[0.23, 1, 0.32, 1]`), `button.base.motion.press.scale` is `0.97`, `control.motion.extended.duration` is `140ms`, cold tooltips use origin-aware scale (`tooltip.motion.scale: 0.96`) plus a `0.25rem` directional entrance, horizontal single-select `ToggleGroup` slides its active thumb via CSS anchor positioning (`togglegroup.motion.duration: normal`), `BottomSheet` carries asymptotic rubber-band overdrag, `Toaster` supports placement-aware pointer swipe-to-dismiss (`swipeDirection`, default `"auto"`), and frequent actions (`CommandPalette`, warm tooltips, keyboard navigation) stay instant.
 
 - **Ban `transition: all` (`giwa/no-transition-all`) and raw `ease-in` (`giwa/no-ease-in`) in `giwa lint` and Giwa CSS, and soften under `prefers-reduced-motion: reduce`.**
 

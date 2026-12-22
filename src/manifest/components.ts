@@ -646,13 +646,21 @@ export const GIWA_COMPONENT_SPECS: readonly ComponentSpec[] = [
         description: "Toast stacking layout.",
       },
       {
+        name: "swipeDirection",
+        type: '"auto" | "down" | "up" | "start" | "end" | "none"',
+        required: false,
+        defaultValue: '"auto"',
+        description:
+          "Pointer swipe-to-dismiss direction (`auto` follows `placement`; `none` disables swipe).",
+      },
+      {
         name: "renderToast",
         type: "(toast: GiwaToastRecord) => ReactNode",
         required: false,
         description: "Optional custom toast renderer.",
       },
     ],
-    defaults: { placement: '"bottom-end"', layout: '"stack"' },
+    defaults: { placement: '"bottom-end"', layout: '"stack"', swipeDirection: '"auto"' },
     slots: [{ name: "renderToast", description: "Optional custom toast card renderer." }],
     a11y: [
       "Provides live-region status announcements and localized Toast.Close aria-label via GiwaProvider.",

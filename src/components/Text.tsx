@@ -1,5 +1,15 @@
 import { Text as TodaeText, type TextAs, type TextRootProps } from "@tounsoo/todae";
 
+declare module "@tounsoo/todae" {
+  interface TextVariants {
+    display: true;
+    headline: true;
+    title: true;
+    body: true;
+    caption: true;
+  }
+}
+
 export type TextRole = "display" | "headline" | "title" | "body" | "label" | "caption";
 
 const DEFAULT_TAG_BY_ROLE: Readonly<Record<TextRole, TextAs>> = {
@@ -33,7 +43,7 @@ export function Text({ textRole = "body", as, className, ref, weight, ...props }
     <TodaeText.Root
       ref={ref}
       as={resolvedAs}
-      variant={textRole === "label" ? "label" : undefined}
+      variant={textRole}
       weight={weight}
       data-giwa-weight-override={weight ? "true" : undefined}
       className={mergedClassName}

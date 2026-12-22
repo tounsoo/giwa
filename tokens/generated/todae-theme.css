@@ -343,7 +343,10 @@
   --todae-control-motion-duration: var(--_todae-control-motion-duration, var(--todae-motion-duration-fast));
   --todae-control-motion-easing: var(--_todae-control-motion-easing, var(--todae-motion-easing-enter));
   --todae-control-motion-extended-duration: var(--_todae-control-motion-extended-duration, var(--todae-motion-duration-fast));
+  --todae-togglegroup-motion-duration: var(--_todae-togglegroup-motion-duration, var(--todae-motion-duration-normal));
+  --todae-togglegroup-motion-easing: var(--_todae-togglegroup-motion-easing, var(--todae-motion-easing-enter));
   --todae-tooltip-motion-offset: var(--_todae-tooltip-motion-offset, 0.25rem);
+  --todae-tooltip-motion-scale: var(--_todae-tooltip-motion-scale, 0.96);
   --todae-alert-critical-border: var(--_todae-alert-critical-border, var(--todae-color-border-subtle));
   --todae-alert-info-border: var(--_todae-alert-info-border, var(--todae-color-border-subtle));
   --todae-alert-success-border: var(--_todae-alert-success-border, var(--todae-color-border-subtle));

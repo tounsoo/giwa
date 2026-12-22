@@ -19,19 +19,30 @@ describe("Text", () => {
       </GiwaProvider>,
     );
 
-    expect(screen.getByRole("heading", { level: 1, name: "Display" })).toHaveClass(
-      "giwa-text--display",
-    );
-    expect(screen.getByRole("heading", { level: 2, name: "Headline" })).toHaveClass(
-      "giwa-text--headline",
-    );
-    expect(screen.getByRole("heading", { level: 3, name: "Title" })).toHaveClass(
-      "giwa-text--title",
-    );
-    expect(screen.getByText("Body").tagName).toBe("P");
-    expect(screen.getByText("Body")).toHaveClass("giwa-text--body");
-    expect(screen.getByText("Label").tagName).toBe("SPAN");
-    expect(screen.getByText("Caption")).toHaveClass("giwa-text--caption");
+    const display = screen.getByRole("heading", { level: 1, name: "Display" });
+    expect(display).toHaveClass("giwa-text--display");
+    expect(display).toHaveAttribute("data-variant", "display");
+
+    const headline = screen.getByRole("heading", { level: 2, name: "Headline" });
+    expect(headline).toHaveClass("giwa-text--headline");
+    expect(headline).toHaveAttribute("data-variant", "headline");
+
+    const title = screen.getByRole("heading", { level: 3, name: "Title" });
+    expect(title).toHaveClass("giwa-text--title");
+    expect(title).toHaveAttribute("data-variant", "title");
+
+    const body = screen.getByText("Body");
+    expect(body.tagName).toBe("P");
+    expect(body).toHaveClass("giwa-text--body");
+    expect(body).toHaveAttribute("data-variant", "body");
+
+    const label = screen.getByText("Label");
+    expect(label.tagName).toBe("SPAN");
+    expect(label).toHaveAttribute("data-variant", "label");
+
+    const caption = screen.getByText("Caption");
+    expect(caption).toHaveClass("giwa-text--caption");
+    expect(caption).toHaveAttribute("data-variant", "caption");
 
     const results = await axe.run(container);
     expect(results.violations).toHaveLength(0);

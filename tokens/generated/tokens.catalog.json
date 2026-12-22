@@ -11438,6 +11438,20 @@
       "description": "Subtle directional travel (4px / 0.25rem) for cold tooltip entrances; warm tooltips remain instant."
     },
     {
+      "path": "tooltip.motion.scale",
+      "type": "number",
+      "cssVar": "--todae-tooltip-motion-scale",
+      "cssValue": "0.96",
+      "ref": null,
+      "layer": "contract",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "contract"
+      },
+      "description": "Origin-aware cold-open scale (0.96 -> 1.00) growing from the trigger; warm tooltip switches and reduced motion remain at full scale."
+    },
+    {
       "path": "tooltip.offset",
       "type": "dimension",
       "cssVar": "--todae-tooltip-offset",
@@ -17372,6 +17386,34 @@
         "name": "contract"
       },
       "description": "ToggleGroup.Root: the track a horizontal group of secondary items (the default) sits in, and the parts of a segment that differ from Button. Defaults draw joined secondary buttons on no track. A vertical group does not draw the track."
+    },
+    {
+      "path": "togglegroup.motion.duration",
+      "type": "duration",
+      "cssVar": "--todae-togglegroup-motion-duration",
+      "cssValue": "var(--todae-motion-duration-normal)",
+      "ref": "motion.duration.normal",
+      "layer": "contract",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "contract"
+      },
+      "description": "Sliding active thumb duration (180ms) for horizontal single-select ToggleGroup via CSS anchor positioning."
+    },
+    {
+      "path": "togglegroup.motion.easing",
+      "type": "cubicBezier",
+      "cssVar": "--todae-togglegroup-motion-easing",
+      "cssValue": "var(--todae-motion-easing-enter)",
+      "ref": "motion.easing.enter",
+      "layer": "contract",
+      "context": null,
+      "entry": {
+        "kind": "set",
+        "name": "contract"
+      },
+      "description": "Crisp ease-out curve for the sliding horizontal ToggleGroup thumb."
     },
     {
       "path": "togglegroup.padding",

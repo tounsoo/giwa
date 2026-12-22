@@ -29,3 +29,4 @@ minimumReleaseAgeExclude:
   - "@oxc-project/types@0.162.0"
   - oxc-parser@0.162.0
   - marked@18.4.1
+  - "@tounsoo/todae@0.13.1"
